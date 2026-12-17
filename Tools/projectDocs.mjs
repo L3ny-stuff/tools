@@ -139,6 +139,9 @@ Expose every new feature through the public library API. A developer must be abl
 
 ### Match the visible interface
 
+> [!WARNING]
+> **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged. [See an example of useful feedback](README.md#refine-the-first-version).
+
 For a close recreation, fully redesign each element to match the reference. Use a built-in variant unchanged only when it matches every observed state. If any visible difference remains, change the renderer or build a completely new design. A close resemblance alone does not pass review. Follow the [element review](AGENTS.md#redesign-each-element-to-match-the-reference).
 
 Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages.

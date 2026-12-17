@@ -11,6 +11,9 @@ Use Leny UI in a Roblox experience or build an independent library from its sour
 | Create a library with AI | Open the extracted folder and follow the [AI guide](AI-GUIDE.md). |
 | Find a control or compare styles | Browse the [API](Documentation/Components.md), [examples](Examples/README.md) or [design catalog](Documentation/Variants.md). |
 
+> [!WARNING]
+> **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged. [See an example of useful feedback](Documentation/Reference.md#refine-the-first-version).
+
 ![Leny UI with the classic layout in Roblox Studio](Documentation/Images/ReleaseGeneral.jpg)
 
 The main example keeps preference saves small. To include the design in a copy, open **Profiles → Export → Include design**. See the [performance results](Documentation/StudioResults.md#performance-and-recycling).

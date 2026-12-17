@@ -2,6 +2,9 @@
 
 A self-contained Roblox UI library for Luau, built with Leny UI DevKit 1.7.2. This directory contains the editable source, Studio models, examples and API reference for __NAME__.
 
+> [!WARNING]
+> **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged. [See an example of useful feedback](#refine-the-first-version).
+
 Start with the [documentation index](Documentation/README.md) for installation, controls, appearance, profiles, architecture and testing. For AI-assisted changes, see the [AI guide](AI-GUIDE.md).
 
 For each feature, follow the [feature checklist](Tests/README.md#when-a-feature-changes). Update the Examples folder and documentation, implement save/load for user preferences, optimize measured performance and rerun regression tests.
@@ -20,7 +23,11 @@ Before delivery, [review the design and spacing in Studio](Tests/README.md#revie
 
 ## Refine the first version
 
-A first prompt may leave details to fix. Try the design in Studio, edit the Luau files yourself or ask the assistant for changes. Name the screen, expected behavior and what should stay the same. Rebuild and retest.
+Try the design in Studio. Name the screen and control, describe the difference and say what you want to change. For example, you could ask the assistant to make this adjustment.
+
+> “At 0:57, the dropdown lines up with the field above it. Mine is wider. Match that width and use the second screenshot for the selected row. Keep the current colors.”
+
+For motion, include a short clip if available. You can also edit the Luau files yourself. Rebuild and retest the changed behavior.
 
 Before choosing UI objects, follow the [Roblox documentation workflow](Tests/RobloxUI.md#before-designing-or-editing-a-ui). Every new library includes an [in-depth review and project benchmark](Tests/README.md#in-depth-review-for-every-new-library).
 

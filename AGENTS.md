@@ -16,6 +16,8 @@ Before making visual changes, consult the [Roblox UI documentation workflow](Doc
 
 ## Creating an independent library
 
+When a user asks for a reference recreation, tell them once at the start that the first version may need refinement. Invite them to point out priorities with a timestamp or an annotated screenshot and to share an extra reference for unclear details. Keep these suggestions optional and continue with the available material. Check and correct visible differences yourself before delivery.
+
 For a close recreation, fully redesign each element to match the reference. Use a built-in variant unchanged only when it matches every observed state. If any visible difference remains, change the renderer or build a completely new design. A close resemblance alone does not pass review. Follow the [element review](Documentation/Reference.md#redesign-each-element-to-match-the-reference).
 
 Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages. When maintaining the full DevKit, keep its layout catalog and regression coverage.

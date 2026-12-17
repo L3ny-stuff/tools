@@ -74,9 +74,14 @@ When a toolbar sits above the first section, check the gap between the divider a
 
 ## Refine the first version
 
-A single prompt may leave details to fix or redesign, even with a clear reference. Try the interface in Studio before deciding what to keep. You can edit the Luau files yourself, ask your AI assistant to revise them, or do both.
+> [!WARNING]
+> **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged.
 
-For a useful follow-up, name the screen and control, describe what happened and what you want instead, and mention what should stay the same. A screenshot or timestamp can help. For example, “On the Settings page, keep the colors, reduce the space above the sliders and stop the dropdown from covering the footer.” Rebuild and retest the changed behavior, including saved preferences.
+Try the UI in Studio. If something looks off, name the page and control, describe the difference and say what should change. You can edit the Luau files yourself or ask the assistant to revise them.
+
+> “At 0:57, the dropdown lines up with the field above it. Mine is wider. Match that width and use the second screenshot for the selected row. Keep the current colors.”
+
+A short recording helps with timing. For a color picker, show the swatch, the open editor and how the popup closes. If two sources disagree, identify which one takes priority. After each change, rebuild and retest the interaction and saved preferences.
 
 ## Use a design reference
 

@@ -2,6 +2,8 @@
 
 ## 1.7.2
 
+- Added a warning for users about first-pass accuracy and examples of how to request corrections using timestamps, annotated screenshots and additional references.
+
 - Updated the reference workflow to require a full redesign wherever an existing variant differs. Generated projects now record the source, implementation and Studio retest for each distinct element and state.
 
 - Required standalone usage examples and public API checks for new library features.

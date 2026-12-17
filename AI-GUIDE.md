@@ -14,6 +14,11 @@ For a direct integration, use the existing ModuleScript and the application's wi
 
 ## Write a design brief
 
+> [!WARNING]
+> **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged.
+
+> “At 0:57, the dropdown lines up with the field above it. Mine is wider. Match that width and use the second screenshot for the selected row. Keep the current colors.”
+
 Describe the intended users and the actions they need to perform. Include a screenshot, annotated mockup or video timestamps when a reference is available. Mark any effects or pages you want to omit. These two prompts illustrate the difference in scope.
 
 ### Use the existing module

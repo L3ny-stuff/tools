@@ -96,6 +96,18 @@ function checkFeatureGuidance(dir,kit=false) {
   assert(/Page:createSection\(/.test(nav) && /build\s*=\s*function\(page\)[\s\S]*?page:createSection\(/.test(nav),'Navigation must show both page creation paths')
   assert.equal(nav.match(/Library:mount\(\)/g)?.length,1,'Navigation must mount once')
   assert(file('Examples/README.md').includes('## Direct and deferred controls'))
+  // Keep the refinement warning visible to readers as well as the assistant.
+  for(const doc of ['README.md','AI-GUIDE.md']){
+    const content=file(doc)
+    const warning=content.indexOf('> [!WARNING]')
+    assert(warning>=0 && (doc!=='README.md' || warning<1200),doc+' missing the introductory reader warning')
+    const message=content.slice(warning).split('\n\n')[0]
+    for(const phrase of ['first version may not match','timestamp','annotated screenshot','extra reference','what to keep unchanged']){
+      assert(message.includes(phrase),doc+' missing reference guidance for '+phrase)
+    }
+  }
+  assert(file('AGENTS.md').includes('tell them once at the start') && file('AGENTS.md').includes('Keep these suggestions optional'))
+  assert(file(kit?'Documentation/Reference.md':'README.md').includes('At 0:57, the dropdown'),'Missing feedback example')
   const designGuides=kit?['Documentation/Reference.md']:['README.md','AGENTS.md']
   for (const guide of designGuides) {
     const contents=file(guide)
