@@ -20,7 +20,7 @@ Section:createThemePicker({
 
 Section:createButtons({text = "Palette", buttons = {
 	{text = "Light", callback = function() Library:setPreset("Light") end},
-	{text = "Dark", callback = function() Library:setPreset("Dark") end},
+	{text = "Midnight", callback = function() Library:setPreset("Midnight") end},
 	{text = "Random", callback = function() print(Library:randomPreset()) end},
 }})
 Section:createPicker({text = "Selected tab", key = "TabOnColor"})

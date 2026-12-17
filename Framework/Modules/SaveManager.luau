@@ -345,6 +345,8 @@ local function prepare(self, profile)
 			end
 			check(typeof(ref)==typeof(value),"Invalid theme value for "..key)
 			if key=="Preset" then
+				-- Old profiles store each color. Retain those colors under a valid picker name.
+				if value=="Dark" then value="Default" end
 				check(Presets.has(value),"Unknown theme preset "..tostring(value))
 			end
 			if key:find("Transparency$") then check(value >= 0 and value <= 1, "Invalid transparency") end

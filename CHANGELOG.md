@@ -2,6 +2,15 @@
 
 ## 1.7.2
 
+- Required standalone usage examples and public API checks for new library features.
+- Added alignment checks across all visible elements, including tab edges and divider joins. Added reference checks for UI backgrounds, tab seams, open dropdowns and nested pickers. Generated projects ignore outside backdrops and limit layout work to the requested design. Project benchmarks can measure just the shipped layouts.
+
+- Refreshed all 60 theme palettes. Classic keeps its blue, rail and sidebar colors. Its automatic section shadow uses 6 px blur, 2 px offset and no spread. Existing names and saved color values are preserved.
+
+- Added section shadow controls for opacity, blur, vertical offset and spread. The section reset leaves window and control effects alone.
+- Enabled smooth dragging by default at 110 ms. Settings now offers ten paired presets, layouts and styles. Older profiles can still restore other combinations.
+- Removed the Dark preset and increased built-in font sizes by one pixel. Existing profiles retain their saved colors and explicit text sizes. New projects use Midnight as their bundled dark option.
+
 - Recycle long dropdown lists, assemble detached rows before showing them and reuse one compatible color picker panel per window.
 - Bound the main and gallery motion comparisons to two live pages. Retain edits, searchable controls, padding, design IDs and session filters.
 - Skip redundant settled curve redraws, combine layout refreshes and separate ordinary saves from optional design export. Existing full profiles keep their design on overwrite.

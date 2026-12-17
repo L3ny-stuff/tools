@@ -16,6 +16,14 @@ Before making visual changes, consult the [Roblox UI documentation workflow](Doc
 
 ## Creating an independent library
 
+Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages. When maintaining the full DevKit, keep its layout catalog and regression coverage.
+
+Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.
+
+Ignore external backdrops by default. Leave the Roblox world visible around the interface. Exclude desktop wallpaper, taskbars, video frames, scenery and recording overlays. Reproduce the UI's own backgrounds, including floating panels and popup surfaces. Add a full-screen backdrop only when the user explicitly requests one.
+
+Follow the [background and open control checks](Documentation/Reference.md#inspect-ui-backgrounds-and-open-controls) before delivery.
+
 1. Honor the project name, reference scope, omissions and previous answers. Before generating, confirm any unresolved Settings, theme, Profiles, Components and mobile choices together. A dedicated Profiles page in a reference already answers that choice.
 2. Review the full reference and its motion. For an open brief, follow the [design research steps](Documentation/Reference.md#original-designs-without-a-reference) before choosing a layout. Set the chosen designs as library defaults.
 3. Follow the [validation and delivery steps](AI-GUIDE.md#4-validate-and-deliver) for every library. Run the project in Studio, test its actual controls and profile restoration, compare matching views, measure performance, fix issues and retest. Report unverified steps. Deliver all editable Luau sources and the verified package.
@@ -35,5 +43,7 @@ Change [window defaults](Documentation/QuickStart.md#adjust-the-classic-window) 
 ## Examples and verification
 
 Keep `Examples/Components/*.client.luau` short, readable and self-contained. Show the actual library calls, inline callbacks and one `Library:mount()` per window. Avoid helper functions, gallery loops and unrelated setup. Maintain full design and motion tests in `Examples/Comparisons/`. Use [StudioExamples](Tools/StudioExamples.luau) for those scripts and verify the direct examples separately.
+
+Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable.
 
 Follow the [feature checklist](Documentation/Checks.md#when-a-feature-changes). Include Settings, persistence, optimization, docs, examples and benchmark coverage. Check [window movement](Documentation/Checks.md#verify-window-dragging-in-every-layout), [touch](Documentation/Checks.md#mobile-dragging-and-resizing) and [control input](Documentation/Checks.md#mobile-control-test) when relevant. Record test scope and remaining limitations.

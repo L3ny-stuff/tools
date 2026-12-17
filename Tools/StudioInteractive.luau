@@ -37,9 +37,9 @@ return function(module)
 			assert(w.design.NavigationStyle==previous,"style changed layout")
 			assert(w.styleMode==name and w.UI.faces.Controls.size>=10)
 			local f=w.UI.faces["Section titles"]
-			if name=="Frost" then assert(f.size==10 and w.UI.faces.Controls.size==13) end
+			if name=="Frost" then assert(f.size==11 and w.UI.faces.Controls.size==14) end
 			if name=="Terminal" then assert(w.font=="Roboto Mono" and f.face.Weight==Enum.FontWeight.Bold) end
-			if name=="Paper" then assert(f.face.Style==Enum.FontStyle.Italic and f.size==16) end
+			if name=="Paper" then assert(f.face.Style==Enum.FontStyle.Italic and f.size==17) end
 			results.fonts+=1
 			for _,layout in ipairs(L.layouts) do
 				local order=w.header.order
@@ -106,7 +106,10 @@ return function(module)
 			results.sections+=1
 		end
 		local f=ui.Flags
-		f["appearance.style"]:set("Frost")
+		f["appearance.style"]:set("Daylight")
+		assert(ui.styleMode=="Daylight")
+		ui:setStyleMode("Frost") -- A saved style outside the menu stays visible.
+		assert(f["appearance.style"].value=="Frost")
 		f["appearance.layout"]:set("Ribbon")
 		f["appearance.corners"]:set("Round")
 		f["appearance.motionSpeed"]:set("Relaxed")
@@ -153,7 +156,7 @@ return function(module)
 		assert(fresh.styleMode=="Frost" and fresh.design.NavigationStyle=="Ribbon" and section.padding==7)
 		fresh.SaveManager:load("Test")
 		assert(fresh.Flags.grid.value=="H" and fresh.Flags.mode.value=="B" and fresh.Flags.icons.value=="eye")
-		assert(fresh.Flags.sample.mode=="Toggle" and fresh.UI.faces.Controls.size==13 and fresh.Theme.PageTransparency==.16)
+		assert(fresh.Flags.sample.mode=="Toggle" and fresh.UI.faces.Controls.size==14 and fresh.Theme.PageTransparency==.16)
 		results.profile=true
 		results.autoSave=true
 	end

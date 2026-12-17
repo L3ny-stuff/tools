@@ -47,6 +47,19 @@ For a project without a supplied reference, record how the design was selected b
 | --- | --- | --- | --- | --- |
 | Pending | | | | |
 
+### UI backgrounds and open controls
+
+List only layouts shown in the reference or requested by the user. Ignore external backdrops. Keep the Roblox world visible unless a full-screen backdrop was requested. Record a row per applicable surface and state.
+
+| Layout and state | Timestamp or source | Studio dimensions and observation | Difference, fix and retest |
+| --- | --- | --- | --- |
+| Window, page and section backgrounds | | | |
+| Tab endpoints, divider joins and selected seam | | | |
+| Label baselines, icons, sections, gutters and control centers | | | |
+| Overlay anchors, long text and fractional scale | | | |
+| Closed dropdown and open list | | | |
+| Color picker and nested editor | | | |
+
 ## Design and spacing review
 
 | Page and state | Viewport and scale | Expected gap or alignment | Studio measurement or capture | Correction and retest |
@@ -77,7 +90,7 @@ Record the selected geometry, title treatment and type scale. Note the reference
 
 ## Feature changes
 
-Add a row to both tables for every new or changed feature. Link the actual scripts, documentation, raw samples and regression assertions. Mark missing tests as unverified.
+Record the public call, standalone example result and alignment of nearby elements for each new feature. Add a row to both tables for every new or changed feature. Link the actual scripts, documentation, raw samples and regression assertions. Mark missing tests as unverified.
 
 | Feature | Settings review and default | Runnable example and index | Documentation updated | Saved and temporary fields | Save, load, compatibility and exclusion results |
 | --- | --- | --- | --- | --- | --- |
@@ -93,7 +106,7 @@ Describe the measured bottleneck and the change made, or why the original implem
 
 ## Window dragging by layout
 
-Add a row per layout mode, preset and project-specific layout. Record automated and pointer checks separately. Include the measured change in window position, release behavior, active controls, saved position and retest. Mark unsupported or untested devices explicitly.
+Add a row for each layout actually delivered. Record automated and pointer checks separately. Include the measured change in window position, release behavior, active controls, saved position and retest. Mark unsupported or untested devices explicitly.
 
 | Group and layout name | Header and scale | Automated result | Mouse or touch and target | Expected / actual movement | Control conflicts and restore | Fix and retest |
 | --- | --- | --- | --- | --- | --- | --- |

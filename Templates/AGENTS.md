@@ -18,14 +18,34 @@ When someone asks for a random UI library or gives no design reference, tell the
 
 If Dribbble images are inaccessible, disclose the limitation and use a viewable alternative such as Behance or a working dashboard. If browsing is unavailable or excluded, use local examples and say which design decisions you inferred. Never claim to have seen a design from its description alone.
 
+## Visual review for every project
+
+### Inspect UI backgrounds and open controls
+
+Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages.
+
+Ignore external backdrops by default. Leave the Roblox world visible around the interface. Exclude desktop wallpaper, taskbars, video frames, scenery and recording overlays. Reproduce the UI's own backgrounds, including floating panels and popup surfaces. Add a full-screen backdrop only when the user explicitly requests one.
+
+Use matching timestamps and equivalent window sizes. Capture the same states in Studio before signing off.
+
+- **Backgrounds.** Compare the window frame, title and footer, navigation strip, page, sections, fields and open menus separately. Sample clear interior pixels and edges across several frames. Check fill, transparency, gradients, inset highlights, borders, corner treatment, shadows and the gaps between layers. Verify transparency against a changing scene.
+- **Tabs.** Check idle, hover and selected states. Compare label weight, spacing, accent placement and the edge where the selected tab meets the page. Look for doubled borders or an unwanted line across that join.
+- **Dropdowns.** Check the closed field and expanded list. Compare their widths, gap, arrow direction, row height, text inset, selection color, hover fill and any checkmarks. Test long labels, multi-select, scrolling, dismissal and flipping near screen edges when applicable.
+- **Color pickers.** Open the swatch and each visible editor tab. Compare the saturation and value area, hue rail, opacity track, cursor, value field, nested menus and animation endpoints. Edit a value, reopen the picker and check profile restoration. Preserve the parent menu when dismissing a nested editor.
+
+Record the reference timestamp, Studio observation and any remaining difference. Mark unshown states as inferred and retest adjusted controls at normal and narrow widths.
+
 ### Review the design and spacing in Studio
 
-Review the rendered interface before delivery, including every page and its first and last visible controls. A successful build cannot verify layout. For a reference project, place a Studio capture beside the chosen design at the same scale. For an original project, compare against the selected visual direction.
+Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.
 
-1. **Measure the gaps.** Check the top bar, title, tab and subtab holders, filter, page edges, columns, cards, rows and popup interiors. Compare left and right insets and vertical spacing. Measure adjacent edges with `AbsolutePosition` and `AbsoluteSize`, then divide by the active scale when comparing logical pixels. A stroke or shadow needs visible clearance.
-2. **Inspect alignment and borders.** Align the edges of headers, tabs, form fields, action buttons and section columns. Look for doubled separators, stray lines, square rules across round corners, clipped shadows, crowded headings and uneven text baselines. Use one owner for each shared border or gap.
-3. **Exercise changing states.** Check standard and narrow widths, small and large text, different themes, open popups, long labels, empty lists and a fully scrolled page. Toggle the top bar, dividers, filter and sidebar. Switch between direct pages and pages with subtabs, then restore a profile. Hidden elements should release their space.
-4. **Fix and verify.** Correct the shared layout calculation when multiple pages have the same fault. Repeat the failing steps and check adjacent layouts for regressions. Record viewport, scale, expected and measured gaps, changes and retest results. Mark missing visual checks as unverified.
+1. Identify the shared edges, centerlines, baselines and gaps in the reference. Compare against a Studio capture at the same size. Use rendered `AbsolutePosition`, `AbsoluteSize` and `TextBounds` alongside a close visual inspection. Include the visible extent of strokes, insets and clipping. A correct frame size can still leave a one-pixel offset.
+2. **Tabs and divider lines.** Follow the line from the first tab to the last, across gaps, around the active tab and down both page edges. Align each endpoint with its adjoining border. Check that selection marks follow their labels or tab bounds as designed. Reject stray pixels, gaps, overhangs, doubled strokes and a line crossing an intentionally open selected tab. Repeat for subtabs, grouped controls and tabs inside popups.
+3. **Containers and text.** Check title bars, toolbars, search fields, columns, cards, section headings, separators, footers, scrollbars and resize grips. Verify matching insets and gutters. Align text with its intended column and compare icon centers, text baselines, label spacing, wrapping and truncation. Preserve intentional differences in height or indentation.
+4. **Controls and overlays.** Check every row type present, including buttons, toggles, checkboxes, slider tracks, handles, values, shortcuts, text inputs and arrows. Line dropdown lists up with their fields. Verify swatches, color tracks, values, popups, tooltips and notifications against their anchors and viewport edges. Check hit targets as well as painted bounds.
+5. Test idle, hover, focus, press, selection, disabled and open states where available. Move the pointer away and let animations settle. Repeat with long labels, scrolling, narrow and wide windows, fractional scale and restored profiles. Check for shifts after reflow. For repeated geometry, add assertions for the intended joins, gaps and centers to the project benchmark. Record the measured difference, fix and retest in the report.
+
+Inspect the first and last controls on every page. Divide rendered measurements by the active scale to compare logical pixels. Give each border one owner and allow room for rounded corners, shadows and strokes. Check empty lists, theme changes, text size and hidden regions. Hidden controls should release their space. Fix shared calculations at the source and record the viewport, scale and retest. Mark unverified states explicitly.
 
 ### Review navigation as a group
 
@@ -153,7 +173,7 @@ Follow the user's preference and the existing code style. The `build` callback i
 
 ## Verify window dragging in every layout
 
-Before delivery, [test window dragging](Tests/README.md#verify-window-dragging-in-every-layout) in every layout mode, preset and project-specific layout. Include the design taken from the reference. Run the automated sweep and use a real pointer in Studio on each layout. Test the title in each position and the fallback grip with the top bar hidden. Confirm that controls and navigation grips keep their own input. With the title in the tab holder, drag an empty area along the top with the top bar shown and hidden. Keep the title inside the primary tab rail. Check narrow left and right rails with long text and a separate subtab list. The title must leave the subtab holder clear and restore its normal font when more space is available. Record results by name, fix failures and repeat the failed cases and the full sweep. Mark any untested input or layout as unverified.
+Before delivery, [test window dragging](Tests/README.md#verify-window-dragging-in-every-layout) in each layout the project actually exposes. A single reference layout needs only its own checks. Include the design taken from the reference. Run the automated sweep and use a real pointer in Studio on each layout. Test each available title position and the fallback grip if the project supports a hidden top bar. Confirm that controls and navigation grips keep their own input. If the title can move into the tab holder, drag the top edge in each supported header state. Keep the title inside the primary tab rail. Check narrow left and right rails with long text and a separate subtab list. The title must leave the subtab holder clear and restore its normal font when more space is available. Record results by name, fix failures and repeat the failed cases and the full sweep. Mark any untested input or layout as unverified.
 
 When mobile is included, run [mobile drag and resize checks](Tests/README.md#mobile-dragging-and-resizing) for **every layout** on a phone and a tablet in portrait and landscape. Use the Studio Device Simulator and confirm Roblox receives `Touch`. Drag the title and the hidden-header grip, resize from the lower-right corner and verify release, safe bounds, rotation and profile restore. Record simulator, physical device and automated handler results separately. Leave untested devices unverified. Run the [mobile control test](Tests/README.md#mobile-control-test) too. Verify touch targets, input focus, nested popups, range handles, list scrolling, action counts and profile restore. Extend the fixture when adding controls.
 
@@ -164,6 +184,8 @@ Distinguish the navigation layout from the visual style. Preserve the active col
 Use window and section spacing for repeated structure. For an individual adjustment, choose a stable element ID and set only the needed sides. Compare equal labels with different IDs, compact sizes, grouped actions, add-ons and a profile reload. Include user-facing editors only where they serve the requested workflow.
 
 ## Before releasing a new feature
+
+Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable. Follow [the standalone test](Tests/README.md#make-the-feature-reusable).
 
 **Review Settings for every new or changed feature.** Decide which choices a person should be able to change while using this interface. Put each lasting preference in one appropriate Settings section, reuse its public setter and keep the displayed value synchronized with presets, code, reset and profile load. Record the Settings path and default or explain why the option belongs only in source. Keep one-time actions and temporary interaction state out of saved preferences. Test the controls themselves in Studio, including compact layouts, disabled features and older profiles.
 
@@ -204,4 +226,4 @@ Keep project-wide window dimensions and shadow settings in the library. A clean 
 
 Keep this project self-contained. Ship a linked `Documentation/README.md` with a quick start, control guide, appearance and motion settings, profiles, architecture and release checks. Include project-specific examples, the complete API and source index, an AI guide and measured Studio results. Keep the folder and source ZIP in sync. When adding controls or changing defaults, edit the examples, API, guide, benchmark and tests in the same change. Run the documented install and rebuild steps from a fresh extraction, and check links and module paths. Identify any untested behavior.
 
-If the user chooses ten theme presets, keep the authored design as Default, include named Light and Dark choices, then sample seven distinct additional palettes without replacement when creating the project. Store the resulting list in source and document the actual names. Reopening, rebuilding and loading profiles must preserve the selection. A Random theme action can choose another visible palette on demand. Test all ten, a saved theme and the Default reset.
+If the user chooses ten theme presets, keep the authored design as Default, include Light and Midnight for light and dark modes, then sample seven distinct additional palettes without replacement when creating the project. Store the resulting list in source and document the actual names. Reopening, rebuilding and loading profiles must preserve the selection. A Random theme action can choose another visible palette on demand. Test all ten, a saved theme and the Default reset.

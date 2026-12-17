@@ -33,6 +33,16 @@ Run this checklist for every new UI library and after material changes. Record t
 
 ## When a feature changes
 
+### Make the feature reusable
+
+Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable.
+
+- Build the behavior in the library. Have the demo, Settings and application code call the same public implementation. Reuse a control option for related behavior. Give a genuinely new control a constructor on the appropriate window, page or section.
+- Add a short standalone example with a stable ID, a callback and a programmatic change where applicable. Import just the shipped ModuleScript. Test direct construction and the optional page builder when supported. Use two instances with different values and check isolation, invalid inputs, disabled states, profile restore and destruction.
+- Extend the checks whenever a feature introduces a new element, state or interaction. Test its alignment and input targets alongside neighboring controls, including after resize, scale changes and profile restore. Cover any new popup or animation in both the visual review and the benchmark. Document the actual public call and record the standalone result.
+
+### Regression coverage
+
 For each new feature or behavior change, update the benchmark and regression tests in the same change. Give the feature its own named operation in the project fixture. Test normal use, invalid input, rapid repetition, resizing, cleanup and interaction with a neighboring feature. Assert what should persist after loading a profile and what must stay temporary. Include older profiles where applicable.
 
 Check Studio Output for client and applicable server errors and warnings. Save the smallest reproduction for each bug, fix it, add a failing-case regression and rerun both the affected path and related tests. Compare equivalent baseline and current workloads, including instance counts. Record samples, regressions, fixes and unverified targets in [Results](Results.md). Update the examples, API and package after testing.
@@ -100,12 +110,21 @@ Treat release review as part of creating the library, even when the request only
 
 ## Review the design and spacing in Studio
 
-Review the rendered interface before delivery, including every page and its first and last visible controls. A successful build cannot verify layout. For a reference project, place a Studio capture beside the chosen design at the same scale. For an original project, compare against the selected visual direction.
+### Verify alignment across the interface
 
-1. **Measure the gaps.** Check the top bar, title, tab and subtab holders, filter, page edges, columns, cards, rows and popup interiors. Compare left and right insets and vertical spacing. Measure adjacent edges with `AbsolutePosition` and `AbsoluteSize`, then divide by the active scale when comparing logical pixels. A stroke or shadow needs visible clearance.
-2. **Inspect alignment and borders.** Align the edges of headers, tabs, form fields, action buttons and section columns. Look for doubled separators, stray lines, square rules across round corners, clipped shadows, crowded headings and uneven text baselines. Use one owner for each shared border or gap.
-3. **Exercise changing states.** Check standard and narrow widths, small and large text, different themes, open popups, long labels, empty lists and a fully scrolled page. Toggle the top bar, dividers, filter and sidebar. Switch between direct pages and pages with subtabs, then restore a profile. Hidden elements should release their space.
-4. **Fix and verify.** Correct the shared layout calculation when multiple pages have the same fault. Repeat the failing steps and check adjacent layouts for regressions. Record viewport, scale, expected and measured gaps, changes and retest results. Mark missing visual checks as unverified.
+Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.
+
+Run the [full alignment review](../AGENTS.md#review-the-design-and-spacing-in-studio) on every shipped page and new feature. Compare rendered bounds, stroke endpoints and hit targets at normal, narrow and fractional sizes. Record mismatches and regression tests.
+
+### Inspect UI backgrounds and open controls
+
+Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages.
+
+Ignore external backdrops by default. Leave the Roblox world visible around the interface. Exclude desktop wallpaper, taskbars, video frames, scenery and recording overlays. Reproduce the UI's own backgrounds, including floating panels and popup surfaces. Add a full-screen backdrop only when the user explicitly requests one.
+
+Compare the window, page, section, field and popup fills at matched sizes. Check gradients, opacity, inner and outer borders, shadows, spacing and the selected tab's join with the page. Open dropdown lists and nested color pickers. Compare hovered and selected rows, field width, arrow, swatches, slider positions and dismissal behavior. Test on a narrow window and near a viewport edge. Record the observed states, inferred details and retest results.
+
+Inspect the first and last controls on every page. Divide rendered measurements by the active scale to compare logical pixels. Give each border one owner and allow room for rounded corners, shadows and strokes. Check empty lists, theme changes, text size and hidden regions. Hidden controls should release their space. Fix shared calculations at the source and record the viewport, scale and retest. Mark unverified states explicitly.
 
 ### Review navigation as a group
 
@@ -119,21 +138,21 @@ Review the rendered interface before delivery, including every page and its firs
 
 ## Verify window dragging in every layout
 
-When a toolbar sits above the first section, check the gap between the divider and the top of the cards. Use the page padding as a guide. Keep 8–16 logical pixels clear on direct pages and pages with inline subtabs. Give a separate subtab row its own margins. Check the divider on and off, the hidden toolbar, narrow windows, filter results and a restored profile. Avoid doubled lines where a stroke meets a divider. Review `report.windowDrag.toolbarGaps` for the measured values.
+When a toolbar sits above the first section, check the gap between the divider and the top of the cards. Use the page padding as a guide. Use the reference gap for a recreation. For the default design allow 8–16 logical pixels on direct pages and pages with inline subtabs. Give a separate subtab row its own margins. Check the divider on and off, the hidden toolbar, narrow windows, filter results and a restored profile. Avoid doubled lines where a stroke meets a divider. Record measurements in the project report. The full sweep uses `report.windowDrag.toolbarGaps`.
 
 When mobile support is included, test [mobile dragging and resizing](#mobile-dragging-and-resizing) for every layout. Skip both mobile sections for desktop-only projects.
 
-1. List every mode in `Library.layouts` and every preset in `Library.layoutPresets` separately. Add every registered or inline layout and any custom header arrangement used by the application. Keep the lists current when adding or removing layouts. A single default appearance still needs a drag test.
-2. Run the automated sweep below. Compare the names in `report.windowDrag.byLayout`, `byPreset` and `byCustom` with your inventory. Check that each entry records a start surface, movement by the requested distance, release and a working compact grip. Record any missing name as unverified.
-3. Use a pointer in Studio on **each** layout. Start away from viewport edges. Drag the window title in the top bar, move it to the tab holder and repeat with the top bar visible. Check the page title and empty toolbar space where available. Hide the top bar and test the bottom center grip. Confirm movement on both axes and verify that releasing stops the window. Test touch on supported devices.
+1. List each layout and header arrangement the project actually exposes. A project with one reference layout needs one entry. Reserve the complete `Library.layouts` and `Library.layoutPresets` sweep for the full catalog.
+2. For a focused build, return a `verifyWindowDrag(module, includeMobile)` function from its benchmark builder. Exercise the shipped window handlers and return a report with results keyed by name under `byCustom`, `byLayout` or `byPreset`. Without this function the runner uses the full catalog sweep below. Compare the names in `report.windowDrag.byLayout`, `byPreset` and `byCustom` with your inventory. Check that each entry records a start surface, movement by the requested distance, release and any available fallback grip. Record any missing name as unverified.
+3. Use a pointer in Studio on **each** layout. Start away from viewport edges. Drag the visible title and any supported drag areas. Test title relocation, hidden bars and fallback grips only when the application provides them. Confirm movement on both axes and verify that releasing stops the window. Test touch on supported devices.
 4. Try search, filter, configuration buttons, subtab selectors, dock grips, sliders and resizing. Each action must leave the window position unchanged. Repeat after switching layouts, changing scale, enabling smooth dragging and loading a saved position. Include compact screens and tabs without subtabs.
 5. Record the layout name, input, drag surface, expected and actual movement, and any failure or untested state. Fix failures and repeat the affected case and the complete sweep before delivery. The automated test invokes registered handlers. Only a pointer test can confirm that visible controls actually receive input through overlapping UI.
 
-The [Studio runner](StudioCheck.luau) includes this check automatically. Pass a fourth argument with your project layouts. Record both automated and pointer results in [Results](Results.md#window-dragging-by-layout).
+The [Studio runner](StudioCheck.luau) calls the project’s `verifyWindowDrag` when supplied. Only the full catalog sweep uses a fourth argument with extra layouts. Record both automated and pointer results in [Results](Results.md#window-dragging-by-layout).
 
-Supply a named entry in `projectLayouts` for each application-specific case. A registered name must already exist on the tested ModuleScript. An inline policy can use a base layout. The optional `header` field applies the project's title, navigation and visibility choices. The runner cannot discover layouts stored in application scripts.
+For that full sweep, supply a named entry in `projectLayouts` for each application-specific case. A registered name must already exist on the tested ModuleScript. An inline policy can use a base layout. The optional `header` field applies the project's title, navigation and visibility choices. The runner cannot discover layouts stored in application scripts.
 
-With the title in the tab holder, drag an empty area along the top with the top bar shown and hidden. Keep the title inside the primary tab rail. Check narrow left and right rails with long text and a separate subtab list. The title must leave the subtab holder clear and restore its normal font when more space is available.
+If the title can move into the tab holder, drag the top edge in each supported header state. Keep the title inside the primary tab rail. Check narrow left and right rails with long text and a separate subtab list. The title must leave the subtab holder clear and restore its normal font when more space is available.
 
 ### Mobile dragging and resizing
 
@@ -201,5 +220,5 @@ Create a fresh window with no demo overrides. Record its preferred dimensions, f
 
 ## Classic and generated libraries
 
-- In the Studio benchmark, inspect `windowDrag.themes` for the number of distinct palette choices, random sample count, mean time in microseconds and profile restoration. Test Light and Dark for readable buttons and toggle states. Reload a style whose underlying palette is outside the visible list.
+- In the Studio benchmark, inspect `windowDrag.themes` for the number of distinct palette choices, random sample count, mean time in microseconds and profile restoration. Test Light and Midnight for readable buttons and toggle states. Reload a style whose underlying palette is outside the visible list.
 - Verify the standalone library handbook and AI guide. Open a fresh source ZIP and follow its installation and build steps. Check the supplied controls against both the API and the runnable examples. Include measured results and limitations in the project report.

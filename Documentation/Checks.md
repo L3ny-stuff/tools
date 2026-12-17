@@ -35,6 +35,16 @@ Confirm `Window:destroy()` is safe to call twice. Try a held shortcut, an open p
 
 ## When a feature changes
 
+### Make the feature reusable
+
+Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable.
+
+- Build the behavior in the library. Have the demo, Settings and application code call the same public implementation. Reuse a control option for related behavior. Give a genuinely new control a constructor on the appropriate window, page or section.
+- Add a short standalone example with a stable ID, a callback and a programmatic change where applicable. Import just the shipped ModuleScript. Test direct construction and the optional page builder when supported. Use two instances with different values and check isolation, invalid inputs, disabled states, profile restore and destruction.
+- Extend the checks whenever a feature introduces a new element, state or interaction. Test its alignment and input targets alongside neighboring controls, including after resize, scale changes and profile restore. Cover any new popup or animation in both the visual review and the benchmark. Document the actual public call and record the standalone result.
+
+### Regression coverage
+
 1. Define a normal interaction, a boundary case and a failure case for each addition or change. Add a regression that asserts visible state, callbacks and cleanup. Record whether each value persists. Check save, reload, import, fresh-window autoload and a previous profile for saved values. Check that temporary state stays out of exports.
 2. Extend [StudioBenchmark](../Tools/StudioBenchmark.luau) with a named workload that actually uses the new feature. Keep a comparable baseline. Add assertions to the relevant Studio suite and validate the new metrics and case counts in [report.mjs](../Tools/report.mjs). Include new modules in the source manifest.
 3. Run the changed path and neighboring features in Studio Play. Compare typical and dense pages, compact and wide viewports, repeated actions and at least one unexpected action order. Check client and applicable server Output for errors and warnings. Record the smallest reproduction, fix the cause, add a regression and rerun the failing case and related tests.
@@ -319,6 +329,20 @@ Treat release review as part of creating the library, even when the request only
 
 ## Review the design and spacing in Studio
 
+### Verify alignment across the interface
+
+Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.
+
+Run the [full alignment review](Reference.md#review-the-design-and-spacing-in-studio) on every shipped page and new feature. Compare rendered bounds, stroke endpoints and hit targets at normal, narrow and fractional sizes. Record mismatches and regression tests.
+
+### Inspect UI backgrounds and open controls
+
+Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages. When maintaining the full DevKit, keep its layout catalog and regression coverage.
+
+Ignore external backdrops by default. Leave the Roblox world visible around the interface. Exclude desktop wallpaper, taskbars, video frames, scenery and recording overlays. Reproduce the UI's own backgrounds, including floating panels and popup surfaces. Add a full-screen backdrop only when the user explicitly requests one.
+
+Compare the window, page, section, field and popup fills at matched sizes. Check gradients, opacity, inner and outer borders, shadows, spacing and the selected tab's join with the page. Open dropdown lists and nested color pickers. Compare hovered and selected rows, field width, arrow, swatches, slider positions and dismissal behavior. Test on a narrow window and near a viewport edge. Record the observed states, inferred details and retest results.
+
 Review the rendered interface before delivery, including every page and its first and last visible controls. A successful build cannot verify layout. For a reference project, place a Studio capture beside the chosen design at the same scale. For an original project, compare against the selected visual direction.
 
 1. **Measure the gaps.** Check the top bar, title, tab and subtab holders, filter, page edges, columns, cards, rows and popup interiors. Compare left and right insets and vertical spacing. Measure adjacent edges with `AbsolutePosition` and `AbsoluteSize`, then divide by the active scale when comparing logical pixels. A stroke or shadow needs visible clearance.
@@ -354,6 +378,8 @@ Inspect `holders.groups` in the full benchmark. Test two custom groups at wide a
 When a toolbar sits above the first section, check the gap between the divider and the top of the cards. Use the page padding as a guide. Keep 8–16 logical pixels clear on direct pages and pages with inline subtabs. Give a separate subtab row its own margins. Check the divider on and off, the hidden toolbar, narrow windows, filter results and a restored profile. Avoid doubled lines where a stroke meets a divider. Review `report.windowDrag.toolbarGaps` for the measured values.
 
 Test [mobile dragging and resizing](#mobile-dragging-and-resizing) in every DevKit layout. For a new library, first confirm whether the user wants mobile compatibility and testing. Apply the mobile checks below only to the agreed scope. Desktop checks always apply.
+
+Check that **Layout & style** shows ten choices per list. Include other supported names in the compatibility tests. When smooth dragging is enabled, check the final position after release with a bounded wait. Save with smoothing off, open a fresh window and verify that the saved choice overrides the default.
 
 1. List every mode in `Library.layouts` and every preset in `Library.layoutPresets` separately. Add every registered or inline layout and any custom header arrangement used by the application. Keep the lists current when adding or removing layouts. A single default appearance still needs a drag test.
 2. Run the automated sweep below. Compare the names in `report.windowDrag.byLayout`, `byPreset` and `byCustom` with your inventory. Check that each entry records a start surface, movement by the requested distance, release and a working compact grip. Record any missing name as unverified.
@@ -494,5 +520,7 @@ Run `node Tools/verify.mjs` from the DevKit root. The suite generates projects i
 ## Classic and generated libraries
 
 - Check Classic at desktop and compact widths. Confirm that a fresh window and a full Classic reset use the original top bar, left icon rail, docked subtabs, breadcrumb and row dividers. Check 40 px minimum rows, Builder Sans and type 1 controls. Switch to page subtabs to check the extra indicator designs. Each toolbar action should appear once. On a long strip, verify each arrow advances the viewport, disappears at its endpoint and clears on a shorter page. Measure the first letter of an active label against the start of a left-aligned indicator at multiple font sizes. Check the preset grid in both orientations for 8 px spacing. Check blue focus and selected states against the charcoal cards, then repeat with Light. Confirm that cards clear the divider, the selected underline fits the label and changing layouts restores search, the title and profile controls.
-- In the Studio benchmark, inspect `windowDrag.themes` for the number of distinct palette choices, random sample count, mean time in microseconds and profile restoration. Test Light and Dark for readable buttons and toggle states. Reload a style whose underlying palette is outside the visible list.
+- In `StudioSurfaceEffects`, cycle every named palette, check foreground contrast on the actual color keys, save each choice, switch away and verify the restored values. Confirm Classic’s automatic 6 px blur, 2 px offset and zero spread and check that explicit settings survive theme changes.
+- In `StudioSurfaceEffects`, adjust section opacity, blur, offset and spread independently. Verify that the window shadow stays fixed, reset the section controls, toggle the master Shadows switch and reload overrides in a fresh window. Inspect `sectionShadow` for the live update sample.
+- In the Studio benchmark, inspect `windowDrag.themes` for the number of distinct palette choices, random sample count, mean time in microseconds and profile restoration. Test Light and Midnight for readable buttons and toggle states. Load a retired Dark profile and verify the color values, font overrides and Default selection. Reload a style whose underlying palette is outside the visible list.
 - Verify the standalone library handbook and AI guide. Open a fresh source ZIP and follow its installation and build steps. Check the supplied controls against both the API and the runnable examples. Include measured results and limitations in the project report.

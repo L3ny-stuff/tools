@@ -28,14 +28,29 @@ return function(module)
 		a:setSpacing({RowPadding=4},"level")
 		assert(a:openSettings("Layout & style"))
 		frame()
+		local menu=UI.appearanceChoices
+		assert(#menu.presets==10 and #menu.layouts==10 and #menu.styles==10 and #a.presetGroups==5)
+		local included={}
+		for i,name in ipairs(menu.presets) do
+			assert(a.Flags["appearance.preset."..name] and not included[name], name)
+			included[name]=i
+		end
+		report.menu={presets=#menu.presets,layouts=#menu.layouts,styles=#menu.styles}
 		local g1,g2=a.presetGroups[1],a.presetGroups[2]
 		report.buttonGaps={x=g1.gap,y=g2.root.Position.Y.Offset-g1.root.Position.Y.Offset-g1.height}
 		assert(report.buttonGaps.x>=8 and report.buttonGaps.y>=8,"Preset grid gap")
 		local original=a.Flags.amount
 		local seen={}
 		for i,name in ipairs(UI.layoutPresets) do
-			local button=assert(a.Flags["appearance.preset."..name],name)
-			button:press()
+			local button=a.Flags["appearance.preset."..name]
+			local choice=included[name]
+			if choice then
+				button:press()
+				assert(a.styleMode==menu.styles[choice] and a.design.NavigationStyle==menu.layouts[choice],name)
+			else
+				assert(not button,"Unexpected preset in Settings: "..name)
+				a:setLayoutPreset(name)
+			end
 			frame()
 			local d=a.design.NavigationStyle
 			assert(a.plainSections==(name~="Classic") and a.Flags["appearance.plainSections"].value==a.plainSections)

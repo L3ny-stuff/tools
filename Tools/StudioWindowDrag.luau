@@ -37,6 +37,8 @@ return function(module,projectLayouts,includeMobile)
 		w:applyLayout({x=.5,y=.5})
 		local report={presets=0,layouts=0,custom=0,docked=0,protected=0,
 			byPreset={},byLayout={},byCustom={},input="Simulated handlers"}
+		assert(w.smoothDragging and w.dragSmoothing==110,"Smooth dragging defaults")
+		report.smoothDragging=true
 		local function center(obj) return obj.AbsolutePosition+obj.AbsoluteSize*.5 end
 		local function check(target,dx,hit)
 			hit=hit or target
@@ -50,6 +52,12 @@ return function(module,projectLayouts,includeMobile)
 			drag.move(origin,origin)
 			drag.move(origin+delta,origin)
 			w:stopDrag()
+			-- A smooth drag reaches its target after release. Bound the wait so a
+			-- missing drag handler still fails instead of stalling the whole suite.
+			local deadline=os.clock()+1
+			while w.smoothDragging and (root.AbsolutePosition-start-delta).Magnitude>=1 and os.clock()<deadline do
+				game:GetService("RunService").Heartbeat:Wait()
+			end
 			local moved=root.AbsolutePosition-start
 			assert(not w.drag and (moved-delta).Magnitude<1,target.Name.." drag distance "..tostring(moved))
 			return {target=target.Name,dx=moved.X,dy=moved.Y}
@@ -292,7 +300,7 @@ return function(module,projectLayouts,includeMobile)
 		-- Generated projects sample once, then retain the same public palette IDs.
 		local presets=require(copy.Themes.Presets)
 		local names=presets.names
-		assert(names[1]=="Default" and table.find(names,"Light") and table.find(names,"Dark"),"Missing standard theme")
+		assert(names[1]=="Default" and table.find(names,"Light") and table.find(names,"Midnight"),"Missing standard theme")
 		local seen={}
 		for _,name in ipairs(names) do
 			assert(presets.has(name) and not seen[name],"Unknown or duplicate palette "..name)
@@ -300,22 +308,30 @@ return function(module,projectLayouts,includeMobile)
 		end
 		w:setPreset("Light")
 		assert(w.Theme.Page.G>.55,"Light surface")
-		w:setPreset("Dark")
-		assert(w.Theme.Page.G<.55 and w.Theme.Control.G>w.Theme.Page.G,"Dark surface")
-		assert(w.Theme.PrimaryColor.B>w.Theme.PrimaryColor.G,"Dark accent")
-		local slider=w.Flags.level
-		local hasGlow=slider.root:FindFirstChild("Glow",true)
-		assert(hasGlow,"Dark slider glow")
-		w:setSurfaceEffects({sliders="Off"})
-		assert(not slider.root:FindFirstChild("Glow",true),"Dark ignored explicit Off")
-		w:setSurfaceEffects({sliders="Inherit"})
+		w:setPreset("Midnight")
+		assert(w.Theme.Page.G<.55 and w.Theme.Section.G>w.Theme.Page.G,"Midnight palette")
+		-- Legacy profiles keep their individual colors and explicit font sizes.
+		assert(not seen.Dark and not presets.has("Dark"),"Retired preset was registered")
+		w:setLabelFont("Controls",{size=13})
+		w:setLabelFont("Window title",{size=17})
+		local previous=w.SaveManager:save("Legacy palette")
+		local accent=w.Theme.PrimaryColor
+		previous.theme.Preset="Dark"
+		w:setPreset("Light")
+		w:setLabelFont("Controls",{size=15})
+		w:setLabelFont("Window title",{size=15})
+		w.SaveManager:load("Legacy palette")
+		assert(w.Theme.Preset=="Default" and w.Theme.PrimaryColor==accent,"Legacy palette restore")
+		assert(w.UI.faces.Controls.size==13 and w.UI.faces["Window title"].size==17,"Font override restore")
+		w:setLabelFont("Controls",nil)
+		w:setLabelFont("Window title",nil)
 		local started=os.clock()
 		for _=1,10 do
 			local old=w.Theme.Preset
 			local picked=w:randomPreset()
 			assert(picked~=old and seen[picked] and w.Theme.Preset==picked,"Random theme did not change")
 		end
-		report.themes={count=#names,randomSamples=10,randomMeanUs=math.round((os.clock()-started)*100000)}
+		report.themes={count=#names,legacyRestored=true,fontRestored=true,randomSamples=10,randomMeanUs=math.round((os.clock()-started)*100000)}
 		-- A recipe may point to a palette absent from the ten visible choices.
 		w:setPreset("Forest")
 		w.SaveManager:save("Style base")

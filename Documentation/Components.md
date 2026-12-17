@@ -132,7 +132,7 @@ The [design resolver](../Framework/Modules/Design.luau) checks names and bounds 
 | `RowHeight` | 40 | 24–64 minimum. Tall and wrapped controls reserve the space they need |
 | `ComponentSpacing` | 0 extra | 0–20 between visible rows |
 | `BorderThickness` | 1 | 0–3 on outlines |
-| `FontSize` | Sizes by role | 10–16 as a fallback. Label and player overrides win |
+| `FontSize` | Sizes by role | 10–17 as a fallback. Label and player overrides win |
 | `ToggleStyle` | Switch | Switch, Checkbox |
 | `SliderStyle` | Stacked | Inline, Stacked, Classic, Meter |
 | `RangeSliderStyle` | Stacked | Same four styles |
@@ -642,9 +642,9 @@ Section:createPicker({
 
 Press **P** to cycle through presets. Set `themeKey = "T"` or `themeKey = false` in the constructor to change or omit the shortcut. The default Settings tab registers `ui.preset` at mount. Assignments, enabled state and mode are saved with other keybinds. A conflicting developer shortcut takes precedence. Typing in a field, hiding the window or editing a color suspends the shortcut. Use `Window:cyclePreset(-1)` to go back or `Window:cyclePreset()` for the next preset. Both wrap at the ends. The preset itself saves when Include theme is on.
 
-Dark uses near-black navigation, raised graphite fields and a blue accent. Its default card, active subtab and slider effects respect the shadow switch and explicit effect overrides. Returning to another theme removes those effects without discarding manual settings.
+The main example starts on Default. Profiles saved with the retired Dark preset restore their individual colors under Default. Choose **Reset colors** to restore the original palette.
 
-The full DevKit palette browser lists 61 choices across ten pages. Core includes Default, Light and Dark. Use `Window:randomPreset()` to apply a different visible palette and return its name. Use the arrow buttons to move between pages. Search matches names on every page. Pass `paged = false` to disable the page strip. Use `Window:setPreset("Light")` in code. Define custom saved keys in the constructor's `theme` table. Use `Window.Theme:setTheme(name, value)` to update a key later.
+The full DevKit palette browser lists 60 choices across ten pages, with 22 light and 38 dark palettes. Each preset defines its navigation, page, cards, fields, selection, text and accent. A white handle stays visible against an active light-theme switch. Existing profiles can keep their saved colors. Reapply a preset to try the updated colors, then save the profile to keep them. Core includes Default, Light and Midnight. Use `Window:randomPreset()` to apply a different visible palette and return its name. Use the arrow buttons to move between pages. Search matches names on every page. Pass `paged = false` to disable the page strip. Use `Window:setPreset("Light")` in code. Define custom saved keys in the constructor's `theme` table. Use `Window.Theme:setTheme(name, value)` to update a key later.
 
 ```luau
 Section:createThemePicker({
@@ -675,9 +675,9 @@ In **Settings → Colors → Surfaces**, the color and transparency of each laye
 
 ## Typography by label type
 
-Builder Sans is the default family. Window and section titles both start at Medium weight. Controls and section titles start at 15 pixels. Changing the **Controls** size updates section and popup titles too. Use **Section titles** to set a different size, or reset that role to follow Controls again. **All labels** updates every role without an explicit override. Profile loading restores each override.
+Builder Sans is the default family. Window and section titles both start at Medium weight. Classic uses 17 px for the window title, 16 px for tabs, controls and section titles, 15 px for the breadcrumb, tab groups, buttons, menu items and profiles, and 14 px for values. Changing the **Controls** size updates section and popup titles too. Use **Section titles** to set a different size, or reset that role to follow Controls again. **All labels** updates every role without an explicit override. Profile loading restores each override.
 
-Use one picker per property. The size picker is an editable slider from 10 to 16. Built-in families include Montserrat, Builder Sans, Source Sans, Roboto and Roboto Mono. `Window:setLabelFont("Tabs", {size = 14, fontStyle = "Medium"})` overrides a role. Pass nil to clear it.
+Use one picker per property. The size picker is an editable slider from 10 to 17. Built-in families include Montserrat, Builder Sans, Source Sans, Roboto and Roboto Mono. `Window:setLabelFont("Tabs", {size = 14, fontStyle = "Medium"})` overrides a role. Pass nil to clear it.
 
 ```luau
 Section:createFontPicker({property = "role"})
@@ -841,7 +841,7 @@ Profiles store `compactWidth` and `compactHeight` when a player sizes a constrai
 
 Use the title in either the top bar or the tab holder to move the window. You can also drag the page title or unused space in the top bar. With the title docked, empty space along the top of the window remains draggable even when the top bar is hidden. The title fits the primary tab rail and leaves the subtab list clear. Narrow rails allow a second line and truncate longer titles. The search and profile buttons, page selector, filter and navigation grips keep their own input. Locking navigation still allows the window to move. Test both placements in [Resize](../Examples/Components/Resize.client.luau).
 
-Dragging follows the pointer directly by default. Enable **Settings → General → Window dragging → Smooth dragging** or pass `smoothDragging = true` and `dragSmoothing = 110` to `Leny.new`. The range is 30–240 milliseconds. Higher values follow more gradually. Reduced motion keeps dragging immediate. Slider and resize gestures always track the pointer directly.
+Smooth dragging starts enabled at 110 ms. Turn it off in **Settings → General → Window dragging → Smooth dragging** or pass `smoothDragging = false` to `Leny.new`. Set `dragSmoothing` to adjust the duration. Saved profiles restore both values. The range is 30–240 milliseconds. Higher values follow more gradually. Reduced motion keeps dragging immediate. Slider and resize gestures always track the pointer directly.
 
 ```luau
 Window:setDragSmoothing(130)
@@ -1017,7 +1017,7 @@ Window:mount()
 
 | Page | Presets |
 | --- | --- |
-| Core | Default, Light, Dark, Midnight, Soft violet, Forest, Ember |
+| Core | Default, Light, Midnight, Soft violet, Forest, Ember |
 | Studio | Rosewood, Glacier, Sandstone, Graphite, Lagoon, Plum |
 | Earth | Cobalt, Matcha, Copper, Mulberry, Carbon, Ochre |
 | Calm | Spruce, Iris, Bordeaux, Deep sea, Sea salt, Lilac |
@@ -1097,14 +1097,25 @@ Use `UI.new({appearanceSettings=true, quickProfiles=true, saveDesign=true})` to 
 
 ### Surface effects
 
+**Section shadow** in **Settings → Appearance → Effects** changes all section cards independently of the window and controls. Choose Shadow or Both to give every card a shadow. Default follows each section design. Off removes the effect, and Glow keeps only the glow. The master Shadows switch still controls shadow visibility. Use **Reset section shadow** to restore the initial mode and values for cards alone.
+
+```luau
+Window:setSurfaceEffects({
+    sections = "Shadow", sectionShadowOpacity = 30, sectionShadowBlur = 6,
+    sectionShadowOffset = 2, sectionShadowSpread = 0,
+})
+```
+
+The four section settings accept whole numbers or `"Auto"` and persist with the layout. Automatic opacity follows the shared shadow opacity. Automatic blur and offset follow the section design or the shared shadow controls. With Classic and the Default theme, raised sections use 6 px blur, 2 px downward offset and zero spread. Switching to another theme returns the cards to their style settings. Explicit section overrides take priority across theme changes.
+
 **Window background** controls the outer surface independently. Use `Window:setSurfaceEffects({window="Both", windowGlowOpacity=24, windowShadowBlur=20})`. Each window override accepts a whole number or `"Auto"` to follow the style and shared settings. The sliders show the effective values rounded to the nearest whole unit. Saved profiles retain each explicit override. **Reset window effects** restores the window's initial mode and overrides while preserving the other effect groups.
 
 | Option | Units and range |
 | --- | --- |
-| `windowGlowOpacity` | 0–100 percent |
-| `windowGlowBlur`, `windowShadowBlur` | 0–32 px |
-| `windowGlowSpread`, `windowShadowSpread` | 0–6 px |
-| `windowShadowOffset` | −8 to 12 px vertically |
+| `windowGlowOpacity`, `sectionShadowOpacity` | 0–100 percent |
+| `windowGlowBlur`, `windowShadowBlur`, `sectionShadowBlur` | 0–32 px |
+| `windowGlowSpread`, `windowShadowSpread`, `sectionShadowSpread` | 0–6 px |
+| `windowShadowOffset`, `sectionShadowOffset` | −8 to 12 px vertically |
 
 Open **Settings → Appearance → Effects**. Choose a shared control treatment, then override individual families. The preview controls on the right are temporary. The choices apply to existing and newly built controls.
 
@@ -1302,7 +1313,7 @@ Use `controlPadding={["audio.level"]={left=8}}` at construction to provide initi
 
 ### Layout, style and spacing
 
-In the full DevKit, enable `appearanceSettings=true` and open **Settings → Appearance → Layout & style**. Use `Window:setLayoutPreset("Studio")` to apply a starting point and read `Leny.layoutPresets` for the available names. A focused build keeps the project's own defaults and omits the preset buttons. Include only the design requested for a custom library.
+In the full DevKit, enable `appearanceSettings=true` and open **Settings → Appearance → Layout & style**. Use `Window:setLayoutPreset("Studio")` to apply a starting point and read `Leny.appearanceChoices.presets`, `.layouts` and `.styles` for the ten choices in each Settings list. The three arrays use the same order. `Leny.layoutPresets`, `Leny.layouts` and `Leny.styles` preserve all supported names for existing scripts. When a profile uses an additional style, the selector shows its name without adding it to the menu. A focused build keeps the project's own defaults and omits the preset buttons. Include only the design requested for a custom library.
 
 #### Use the Onyx layout with the Classic appearance
 
@@ -1318,25 +1329,35 @@ To change only the sidebar of the current layout, use `Window:setHeader({sidebar
 | Preset | Navigation and content | Style |
 | --- | --- | --- |
 | Classic | Top bar, left icon rail, docked subtabs, breadcrumbs and two equal columns | Classic |
+| Onyx | Narrow dark sidebar, compact page menu and captions above the cards | Onyx |
 | Fluent | Light labeled navigation with left-aligned page tabs above the cards | Daylight |
 | Studio | Compact tool rail with docked navigation and independently scrolling columns | Console |
 | Inspector | Right tool rail, wide primary panel and a page dropdown | Graphite |
 | Ribbon | Shared top strip, marine panels and cyan highlights | Marine |
 | Material | Top navigation, pill tabs and balanced cards with generous margins | Pill |
 | Reader | Single warm column, centered text tabs and a micro underline | Linen |
+| Toolbar | Icons and text above a compact split-dash navigation row | Cloud |
+| Palette | Floating tool strip and a centered, fitted page holder | Violet ink |
+
+The remaining presets are available by name for existing scripts and profiles.
+
+<details>
+<summary>Additional API presets</summary>
+
+| Preset | Navigation and content | Style |
+| --- | --- | --- |
 | Cupertino | Bottom navigation, pale panels and a segmented page strip | Porcelain |
 | Dashboard | Bright top navigation and a side list with a wider primary column | Cloud |
 | Workspace | Warm graphite panels between opposing tool rails | Graphite |
 | Minimal | Dark single column and a dot below the active page | Carbon ink |
-| Toolbar | Icons and text above a compact split-dash navigation row | Cloud |
-| Palette | Floating tool strip and a centered, fitted page holder | Violet ink |
 | Shelf | Bottom tools, right-side list and amber highlights | Carbon ink |
 | Navigator | Grouped sidebar, frosted white cards and a tapered rule | Daylight |
-| Onyx | Narrow dark sidebar, compact page menu and captions above the cards | Onyx |
 | Cobalt | Independent scrolling columns and a dot with a short line | Cobalt |
 | Jade | Wider secondary column, open spacing and left-aligned short marks | Jade |
 | Slate | One wide column, a compact shortcut and right-aligned micro lines | Slate |
 | Dusk | Violet panels, centered three-dot indicators and balanced cards | Dusk |
+
+</details>
 
 **Section titles** uses `headingPlacement="Auto"` to follow the style. Choose `"Inside"` or `"Above"` to position inherited titles. Tabbed sections and explicitly decorated cards keep their own headings. **Preset buttons** changes the DevKit gallery from paired `"Rows"` to a single `"Column"` without replacing the actions. Use `Window:setAppearanceOptions({headingPlacement="Above",presetButtons="Column"})`. A full preset restores automatic heading placement and keeps the gallery arrangement. Both values survive profile reload.
 

@@ -77,7 +77,7 @@ Use [the example index](../Examples/README.md) to find runnable declarations. Th
 
 ${off?'The example does not include a Settings tab. Use the window API for color changes.':scope.settings==='included'?'Settings includes a color editor. Use it to compare text, fields, outlines and selected states on the same page.':'Confirm whether Settings should be included before adding a theme editor.'}
 
-${listed?'This project ships with **'+palettes.join('**, **')+'**. Default restores the design. Light and Dark stay available. Seven additional palettes were sampled without replacement at creation. Builds and profile loads preserve these choices. Use §Window:randomPreset()§ to try another visible palette.':'The example has no preset browser. Use §Window.Theme:setTheme("PrimaryColor", Color3.fromHex("7088E8"))§ to change the accent.'}
+${listed?'This project ships with **'+palettes.join('**, **')+'**. Default restores the design. Light and Midnight stay available. Seven additional palettes were sampled without replacement at creation. Builds and profile loads preserve these choices. Use §Window:randomPreset()§ to try another visible palette.':'The example has no preset browser. Use §Window.Theme:setTheme("PrimaryColor", Color3.fromHex("7088E8"))§ to change the accent.'}
 
 ## Navigation and movement
 
@@ -126,7 +126,7 @@ The first command rebuilds models, source indexes and the shareable archive. The
 1. Rebuild and run the [Studio runner](../Tests/StudioCheck.luau) with the [test instructions](../Tests/README.md). Exercise the actual project workload as well as the library baseline. Record sample counts, timings, errors and retests in [Results](../Tests/Results.md).
 2. Compare screenshots at normal and narrow widths. Inspect the toolbar gap, card edges, text clipping, icon spacing and both states of the Appearance strip. Test rapid page changes and reduced motion.
 3. Drag and resize in every supported layout. Check dock locks, keyboard input and focus after closing menus. ${scope.mobile==='included'?'Test phones and tablets in both orientations, distinguishing simulation from hardware.':scope.mobile==='excluded'?'This project targets desktop.':'Confirm device scope before claiming support.'}
-4. Test [profile restoration](Profiles.md) across windows, including a failed import. ${listed?'Apply all ten palettes and check Default, Light, Dark and repeated random choices.':''}
+4. Test [profile restoration](Profiles.md) across windows, including a failed import. ${listed?'Apply all ten palettes and check Default, Light, Midnight and repeated random choices.':''}
 5. Check cleanup with a queued save, held key and notification. Cancel any destruction prompt, then confirm it. Reopen the saved profile in a new window and check that no stale callbacks run.
 6. Open the source ZIP in a clean folder. Check local links, run the build again, and audit Output and cleanup after mounting and destroying two windows.
 
@@ -134,6 +134,20 @@ Follow the [feature checklist](../Tests/README.md#when-a-feature-changes) whenev
   write('AI-GUIDE.md',`# Working on ${name} with AI
 
 Read [the project instructions](AGENTS.md), [project scope](Documentation/README.md) and [source index](Sources.md) first. Confirm unresolved choices. Preserve this project's visual identity and public IDs.
+
+Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable. Follow [the standalone test](Tests/README.md#make-the-feature-reusable).
+
+### Match the visible interface
+
+Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages.
+
+Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.
+
+Ignore external backdrops by default. Leave the Roblox world visible around the interface. Exclude desktop wallpaper, taskbars, video frames, scenery and recording overlays. Reproduce the UI's own backgrounds, including floating panels and popup surfaces. Add a full-screen backdrop only when the user explicitly requests one.
+
+Review open controls as carefully as closed controls. Check dropdown lists, nested color editors and the way the selected tab joins the page. Compare every UI background at matching timestamps. Record observations in the project report.
+
+See the [visual checks](AGENTS.md#inspect-ui-backgrounds-and-open-controls).
 
 For each change, update the implementation, a runnable example, the [handbook](Documentation/README.md), [API](Components.md) and [benchmark](Tests/README.md). Keep the guide accurate for the selected controls and device scope. Check [Roblox UI behavior](Tests/RobloxUI.md), [motion](Tests/Motion.md), [profile restoration](Documentation/Profiles.md) and [release checks](Documentation/Checks.md). Record measurements and limitations in [Results](Tests/Results.md). Rebuild and inspect the packaged source before delivery.`)
 }

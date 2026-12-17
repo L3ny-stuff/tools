@@ -75,7 +75,7 @@ function checkFeatureGuidance(dir,kit=false) {
   for(const [,question,flags] of choices) {
     for(const text of [question,...flags.split(' or ')]) assert(instructions.includes(text),entry+' missing '+text)
   }
-  for(const topic of ['1:1','dedicated Profiles page','Theme','Light','Dark','Tests/StudioCheck.luau',
+  for(const topic of ['1:1','dedicated Profiles page','Theme','Light','Midnight','Tests/StudioCheck.luau',
       'Tests/Results.md','src/Components/<Control>.luau','Project.json','node build.mjs --package','node build.mjs --check']) {
     assert(instructions.includes(topic),entry+' missing library creation guidance for '+topic)
   }
@@ -112,12 +112,24 @@ function checkFeatureGuidance(dir,kit=false) {
   const checks=file(checklist)
   assert(checks.includes('For an original design, review the layout'),checklist+' missing review for original designs')
   assert(checks.includes('primary shot') && checks.includes('compare a Studio capture'),checklist+' missing visual reference check')
+  for(const doc of ['AGENTS.md','AI-GUIDE.md',checklist]) {
+    assert(file(doc).includes('Expose every new feature through the public library API.'),doc+' missing public API guidance')
+  }
+  assert(checks.includes('### Make the feature reusable') && checks.includes('Test its alignment and input targets'))
   assert(checks.includes('## Review the design and spacing in Studio') && checks.includes('### Review navigation as a group'))
   for (const term of ['subtabIconGap','tabIconGap','subtabDotGap','autoExpandGroups','Lock tabs and subtabs','Adaptive','Glide','Lift']) assert(file(api).includes(term),api+' missing '+term)
   const reviewGuide=kit?'Documentation/Reference.md':'AGENTS.md'
   assert(file(reviewGuide).includes('### Review the design and spacing in Studio'),reviewGuide+' missing visual review')
+  for(const target of [reviewGuide,'AI-GUIDE.md',kit?'Documentation/Checks.md':'Tests/README.md']){
+    assert(file(target).includes('Check alignment for every visible element.'),target+' missing alignment guidance')
+    assert(file(target).includes('Match tab edges to divider lines'),target+' missing divider check')
+    assert(file(target).includes('Ignore external backdrops by default.'),target+' missing backdrop guidance')
+    assert(file(target).includes('Build only the layouts shown in the reference'),target+' missing layout scope')
+  }
+  assert(file(reviewGuide).includes('### Inspect UI backgrounds and open controls'))
+  assert(file(kit?'Templates/StudioCheck.luau':'Tests/StudioCheck.luau').includes('actions.verifyWindowDrag'))
   const researchReport=file(kit?'Templates/Results.md':'Tests/Results.md')
-  for (const field of ['### Original design research','Dribbble searches','Primary visual reference','Studio comparison','## Design and spacing review']) {
+  for (const field of ['Record the public call, standalone example result','Tab endpoints, divider joins and selected seam','Label baselines, icons, sections, gutters and control centers','### UI backgrounds and open controls','### Original design research','Dribbble searches','Primary visual reference','Studio comparison','## Design and spacing review']) {
     assert(researchReport.includes(field),'Missing project report field '+field)
   }
   assert(checks.includes('## In-depth review for every new library') && checks.includes('Run a project benchmark'))
@@ -242,7 +254,7 @@ try {
   const cdata=source=>'<![CDATA['+source.replaceAll('\r\n','\n').replaceAll(']]>',']]]]><![CDATA[>')+']]>'
   for (const name of ['Leny.rbxmx','Examples/LenyMainExample.rbxmx','Examples/LenyExamples.rbxmx']) {
     const model=read(path.join(root,name)).replaceAll('\r\n','\n')
-    for(const file of ['Library.luau','Components/Settings.luau','Themes/Default.luau','Components/Resize.luau','Modules/SurfaceEffects.luau','Components/Dock.luau','Modules/PageTabs.luau','Modules/Header.luau',
+    for(const file of ['Library.luau','Components/Settings.luau','Themes/Default.luau','Themes/Presets.luau','Modules/Fonts.luau','Components/Resize.luau','Modules/SurfaceEffects.luau','Components/Dock.luau','Modules/PageTabs.luau','Modules/Header.luau',
       'Components/Section.luau','Components/Dropdown.luau','Components/PageMotion.luau','Modules/Appearance.luau','Modules/Motion.luau','Views/Marks.luau','Views/Toggle.luau'])
       assert(model.includes(cdata(read(path.join(folder,file)))),name+' differs from '+file+' — run Tools/rebuild.mjs')
     if(name.includes('MainExample')) assert(model.includes(cdata(mainSource)),'Rebuild the main example from its current source')
@@ -424,7 +436,7 @@ try {
     if(choices.includes('--themes')) {
       const palette=read(path.join(project,'src/Themes/Presets.luau')).split('Presets.names =')[0]
       const names=[...palette.matchAll(/values=\{([^}]+)\}/g)].flatMap(m=>JSON.parse('['+m[1]+']'))
-      assert.deepEqual(names.slice(0,3),['Default','Light','Dark'])
+      assert.deepEqual(names.slice(0,3),['Default','Light','Midnight'])
       assert.equal(names.length,10)
       assert.equal(new Set(names).size,10)
       const documented=read(path.join(project,'Components.md')).split('## Theme catalog')[1].split('## What a profile restores')[0]

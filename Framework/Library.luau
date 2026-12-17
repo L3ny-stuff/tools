@@ -34,6 +34,7 @@ Library.subtabStyles=Header.styles
 Library.drawSubtabMark=require(script.Modules.PageTabs).drawMark
 Library.setHeader,Library.setPageTitle,Library.headerOrders=Header.set,Header.setPage,Header.orders
 Library.styles,Library.layouts=Appearance.names,Appearance.layouts
+Library.appearanceChoices=Appearance.choices
 Library.createBackgroundPage=Settings.backgrounds
 Library.setSpacing=require(script.Modules.Spacing).update
 Library.setControlPadding=require(script.Modules.Spacing).set

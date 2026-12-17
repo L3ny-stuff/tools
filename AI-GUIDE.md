@@ -37,7 +37,7 @@ Read the brief and inspect the reference first. Resolve Settings, Profiles and m
 
 If no answer is available, keep that choice pending. For a supplied library, preserve the existing choices when making unrelated changes.
 
-If the user chooses ten theme presets, keep the authored design as Default, include named Light and Dark choices, then sample seven distinct additional palettes without replacement when creating the project. Store the resulting list in source and document the actual names. Reopening, rebuilding and loading profiles must preserve the selection. A Random theme action can choose another visible palette on demand. Test all ten, a saved theme and the Default reset.
+If the user chooses ten theme presets, keep the authored design as Default, include Light and Midnight for light and dark modes, then sample seven distinct additional palettes without replacement when creating the project. Store the resulting list in source and document the actual names. Reopening, rebuilding and loading profiles must preserve the selection. A Random theme action can choose another visible palette on demand. Test all ten, a saved theme and the Default reset.
 
 ## Plan for mobile before building
 
@@ -54,6 +54,18 @@ Use the answer already given in the brief or conversation. Record it in the test
 When mobile is included, follow the [mobile design guide](Documentation/RobloxUI.md#design-for-phones-and-tablets) before implementing the first page. Build a working phone layout early. Check safe areas, readable labels, touch targets, scrolling, drag and resize, popup placement and keyboard access. Test one real project page in both orientations before repeating the pattern. Keep the test harness and unused design variants out of the production UI.
 
 ## Design and motion
+
+### Match the visible interface
+
+Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages. When maintaining the full DevKit, keep its layout catalog and regression coverage.
+
+Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.
+
+Ignore external backdrops by default. Leave the Roblox world visible around the interface. Exclude desktop wallpaper, taskbars, video frames, scenery and recording overlays. Reproduce the UI's own backgrounds, including floating panels and popup surfaces. Add a full-screen backdrop only when the user explicitly requests one.
+
+Review open controls as carefully as closed controls. Check dropdown lists, nested color editors and the way the selected tab joins the page. Compare every UI background at matching timestamps. Record observations in the project report.
+
+See the [reference checks](Documentation/Reference.md#inspect-ui-backgrounds-and-open-controls) for the full comparison.
 
 References are optional. A screenshot, sketch, recording or link and a short brief are enough. Measure the interface yourself. Ask for clarification only where the intended use is unclear.
 
@@ -150,6 +162,8 @@ Deliver the [complete source tree](Documentation/SourceDelivery.md) with a real 
 Run `node build.mjs --package` and `node build.mjs --check`. Inspect `Sources.md` and verify a clean extraction of the ZIP. Provide installation paths, rebuild and test steps, remaining differences and any unverified behavior.
 
 ## Before releasing a new feature
+
+Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable. Follow [the standalone test](Documentation/Checks.md#make-the-feature-reusable).
 
 Follow the [feature checklist](Documentation/Checks.md#when-a-feature-changes) for every behavior change.
 

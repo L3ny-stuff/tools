@@ -15,6 +15,8 @@ Use Leny UI in a Roblox experience or build an independent library from its sour
 
 The main example keeps preference saves small. To include the design in a copy, open **Profiles → Export → Include design**. See the [performance results](Documentation/StudioResults.md#performance-and-recycling).
 
+For new features, follow [the public API and standalone test checklist](Documentation/Checks.md#make-the-feature-reusable). For reference work, use [the visual comparison guide](Documentation/Reference.md#inspect-ui-backgrounds-and-open-controls).
+
 ## Use Leny UI directly
 
 1. Import [Leny.rbxmx](Leny.rbxmx) into **ReplicatedStorage**. Keep the ModuleScript named `Leny`.

@@ -60,6 +60,90 @@ return function(module)
 		result.classic=true
 		local controls=w.Flags
 		local targets=w.UI.surfaces.targets
+		local section=w.Flags.c.owner.root
+		local layer=section.UIShadow
+		local originalBlur=layer.BlurRadius
+		local windowBlur=root.UIShadow.BlurRadius
+		-- Exercise every palette on mounted controls. Contrast here is calculated
+		-- from the authored colors, before background blending or user edits.
+		local function luminance(c)
+			local function linear(v)
+				return v<=.04045 and v/12.92 or ((v+.055)/1.055)^2.4
+			end
+			return .2126*linear(c.R)+.7152*linear(c.G)+.0722*linear(c.B)
+		end
+		local function contrast(a,b)
+			local x,y=luminance(a),luminance(b)
+			return (math.max(x,y)+.05)/(math.min(x,y)+.05)
+		end
+		local palettes={count=0,light=0,dark=0,restores=0,minContrast=21}
+		local seen={}
+		local timer=0
+		for _,name in ipairs(require(module.Themes.Presets).names) do
+			local start=os.clock()
+			w:setPreset(name)
+			timer+=os.clock()-start
+			local t=w.Theme
+			local identity=t.Window:ToHex()..t.Section:ToHex()..t.PrimaryColor:ToHex()
+			assert(not seen[identity] and t.Preset==name,name.." palette")
+			seen[identity]=true
+			palettes.count+=1
+			if t.Page.G>.55 then palettes.light+=1 else palettes.dark+=1 end
+			for _,field in ipairs({"PrimaryTextColor","SecondaryTextColor","PrimaryColor","Muted"}) do
+				for _,surface in ipairs({"Window","Rail","Sidebar","Page","Section","Control","TabOnColor","Selected"}) do
+					if field=="Muted" and (surface=="TabOnColor" or surface=="Selected") then continue end
+					local ratio=contrast(t[field],t[surface])
+					assert(ratio>=4.5,name.." "..field.." on "..surface.." "..ratio)
+					palettes.minContrast=math.min(palettes.minContrast,ratio)
+				end
+			end
+			assert(t.Handle~=t.PrimaryColor,name.." switch handle")
+			local classic=name=="Default"
+			assert(section.UIShadow==layer and layer.BlurRadius.Offset==(classic and 6 or 3),name.." card blur")
+			assert(layer.Offset.Y.Offset==(classic and 2 or 1) and layer.Spread.X.Offset==0)
+			assert(controls["effects.sectionShadowBlur"].value==layer.BlurRadius.Offset)
+			assert(controls["effects.sectionShadowSpread"].value==layer.Spread.X.Offset)
+			assert(root.UIShadow.BlurRadius==windowBlur and root.Glow~=nil)
+			local saved=w.SaveManager:save("Palette",palettes.count>1)
+			w:setPreset(classic and "Light" or "Default")
+			w.SaveManager:load("Palette")
+			assert(t.Preset==name,name.." reload")
+			for key,color in pairs(saved.theme) do
+				if typeof(t[key])=="Color3" then
+					assert(t[key]:ToHex():upper()==color:sub(2):upper(),name.." "..key.." restore")
+				end
+			end
+			palettes.restores+=1
+		end
+		w.SaveManager:remove("Palette")
+		palettes.meanUs=math.round(1e6*timer/palettes.count)
+		palettes.minContrast=math.floor(palettes.minContrast*100)/100
+		result.palettes=palettes
+		w:setPreset("Default")
+		local started=os.clock()
+		for i=1,20 do controls["effects.sectionShadowOpacity"]:set(i) end
+		result.sectionShadow={samples=20,meanUs=math.round((os.clock()-started)*50000)}
+		controls["effects.sectionShadowBlur"]:set(15)
+		controls["effects.sectionShadowSpread"]:set(3)
+		controls["effects.sectionShadowOffset"]:set(-2)
+		w:setPreset("Light")
+		assert(layer.BlurRadius.Offset==15 and layer.Spread.X.Offset==3 and layer.Offset.Y.Offset==-2)
+		w:setPreset("Default")
+		assert(section.UIShadow==layer and math.abs(layer.Transparency-.8)<.001)
+		assert(layer.BlurRadius.Offset==15 and layer.Spread.X.Offset==3 and layer.Offset.Y.Offset==-2)
+		assert(root.UIShadow.BlurRadius==windowBlur and root.UIShadow.Spread.X.Offset==4)
+		w.Theme:setTheme("ShadowTransparency",.45)
+		assert(math.abs(layer.Transparency-.8)<.001 and math.abs(root.UIShadow.Transparency-.45)<.001)
+		w.Theme:setTheme("Shadows",false)
+		assert(not layer.Enabled)
+		w.Theme:setTheme("Shadows",true)
+		controls["effects.resetSection"]:press()
+		assert(layer.BlurRadius==originalBlur and math.abs(layer.Transparency-.45)<.001)
+		assert(controls["effects.sectionShadowOpacity"].value==55)
+		w.Theme:setTheme("ShadowTransparency",.36)
+		assert(controls["effects.sectionShadowOpacity"].value==64)
+		assert(not pcall(function() w:setSurfaceEffects({sectionShadowOpacity=101}) end))
+		result.sectionShadow.isolated=true
 		for key,bucket in pairs(targets) do
 			local editor=assert(controls["effects."..key],key)
 			for _,mode in ipairs({"Both","Glow","Shadow","Off"}) do
@@ -115,12 +199,16 @@ return function(module)
 		w:resetLayout()
 		assert(w:getSurfaceEffects().controls=="Both")
 		w:setSurfaceEffects({tabs="Glow",glowColor="#FFCCAA",sliders="Shadow",dropdowns="Off"})
+		w:setSurfaceEffects({sections="Shadow",sectionShadowOpacity=31,sectionShadowBlur=9,sectionShadowSpread=2,sectionShadowOffset=-1})
 		w.SaveManager:save("Depth")
 		w.SaveManager:setAutoload("Depth")
 		local snapshot=w.SaveManager:export("Depth")
 		local function check(window)
 			local o=window:getSurfaceEffects()
 			assert(o.tabs=="Glow" and o.glowColor=="FFCCAA" and o.sliders=="Shadow" and o.dropdowns=="Off" and o.glowOpacity==30 and o.controls=="Both")
+			assert(o.sectionShadowOpacity==31 and o.sectionShadowBlur==9 and o.sectionShadowOffset==-1 and o.sectionShadowSpread==2)
+			local s=window.Flags.c.owner.root.UIShadow
+			assert(s and math.abs(s.Transparency-.69)<.001 and s.BlurRadius.Offset==9 and s.Spread.X.Offset==2 and s.Offset.Y.Offset==-1)
 			result.restores+=1
 		end
 		local b=new()

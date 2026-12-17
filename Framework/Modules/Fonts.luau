@@ -16,9 +16,9 @@ Fonts.roles = {"All labels", "Window title", "Breadcrumb", "Tab groups", "Tabs",
 -- Design defaults are separate from profile overrides. Changing "All labels"
 -- should resize every role the developer or player hasn't customized.
 local defaultSizes = {
-	["All labels"] = 15, ["Window title"] = 16, Breadcrumb = 14, ["Tab groups"] = 14,
-	Tabs = 15, ["Section titles"] = 15, Controls = 15, Values = 13,
-	Buttons = 14, ["Menu items"] = 14, Profiles = 14,
+	["All labels"] = 16, ["Window title"] = 17, Breadcrumb = 15, ["Tab groups"] = 15,
+	Tabs = 16, ["Section titles"] = 16, Controls = 16, Values = 14,
+	Buttons = 15, ["Menu items"] = 15, Profiles = 15,
 }
 local weights = {["Window title"] = "Medium", Tabs = "Medium", ["Section titles"] = "Medium"}
 local faces = {}
@@ -45,7 +45,7 @@ function Fonts.copy(raw)
 				if table.find(Fonts.families, input.font) then row.font = input.font end
 				if table.find(Fonts.styles, input.fontStyle) then row.fontStyle = input.fontStyle end
 			end
-			if type(input.size) == "number" and input.size >= 10 and input.size <= 16 then
+			if type(input.size) == "number" and input.size >= 10 and input.size <= 17 then
 				row.size = math.round(input.size)
 			end
 			if next(row) then result[role] = row end

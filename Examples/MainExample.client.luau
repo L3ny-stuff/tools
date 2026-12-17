@@ -24,8 +24,7 @@ local Window = UI.new({
 	folderName = "LenyMainExample",
 	-- Inherit Classic size and shadow from Leny. Set sizeX or sizeY to override either axis.
 	tabSizeX = 141,
-	smoothDragging = false, -- Enable this in Settings → General → Window dragging.
-	dragSmoothing = 110, -- Milliseconds, from 30 to 240.
+	-- Smooth dragging defaults to 110 ms. Set smoothDragging = false for direct movement.
 	-- Turn the floating panel on in Settings when you have room for it.
 	showKeybinds = false,
 	keysMinimized = false,

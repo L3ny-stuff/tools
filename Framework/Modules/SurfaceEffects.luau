@@ -8,11 +8,15 @@ local defaults={controls="Default",checkboxes="Inherit",switches="Inherit",slide
 	buttons="Inherit",inputs="Inherit",colorPickers="Inherit",tabs="Off",subtabs="Default",sections="Default",window="Default",popups="Default",panels="Default",
 	glowColor="Accent",glowOpacity=38,glowBlur=9,glowSpread=1,shadowBlur=8,shadowOffset=2}
 local limits={glowOpacity={0,100},glowBlur={0,32},glowSpread={0,6},shadowBlur={0,32},shadowOffset={-8,12}}
--- Auto follows the current style and shared effects. A numeric value only
--- overrides the window, leaving controls, popups and their bindings untouched.
+-- Auto follows the current style and shared effects. Numeric overrides
+-- affect only their own group, leaving controls and popups unchanged.
 local windowLimits={windowGlowOpacity={0,100},windowGlowBlur={0,32},windowGlowSpread={0,6},
 	windowShadowBlur={0,32},windowShadowOffset={-8,12},windowShadowSpread={0,6}}
-for key,range in pairs(windowLimits) do defaults[key]="Auto" limits[key]=range end
+local sectionLimits={sectionShadowOpacity={0,100},sectionShadowBlur={0,32},
+	sectionShadowOffset={-8,12},sectionShadowSpread={0,6}}
+for _,ranges in ipairs({windowLimits,sectionLimits}) do
+	for key,range in pairs(ranges) do defaults[key]="Auto" limits[key]=range end
+end
 local modes={"Off","Shadow","Glow","Both"}
 local inherited={"Default","Off","Shadow","Glow","Both"}
 local overrides={"Inherit","Off","Shadow","Glow","Both"}
@@ -33,7 +37,7 @@ function Surface.read(raw,strict)
 			if typeof(v)=="Color3" then v=v:ToHex() end
 			if v=="Accent" then patch[key]=v
 			elseif type(v)=="string" and v:match("^#?%x%x%x%x%x%x$") then patch[key]=v:sub(-6):upper() end
-		elseif windowLimits[key] and v=="Auto" then patch[key]=v
+		elseif (windowLimits[key] or sectionLimits[key]) and v=="Auto" then patch[key]=v
 		elseif bounds then
 			if type(v)=="number" and v%1==0 and v>=bounds[1] and v<=bounds[2] then patch[key]=v end
 		elseif table.find(groups,key) and table.find(choices(key),v) then patch[key]=v end
@@ -42,11 +46,9 @@ function Surface.read(raw,strict)
 	return patch
 end
 
--- Classic uses a soft window glow. Dark also lifts cards, thumbs and active subtabs.
--- Explicit effects retain the full opacity selected by the caller.
+-- Classic adds a soft outer glow until the window mode is explicitly set.
 local function softEffect(self,key,mode)
-	return mode=="Default" and ((key=="window" and self.classic) or
-		(self.dark and (key=="sliders" or key=="subtabs" or key=="sections")))
+	return mode=="Default" and key=="window" and self.classic
 end
 local function windowValue(self,key)
 	local o=self.values
@@ -59,6 +61,38 @@ local function windowValue(self,key)
 	if key=="windowGlowOpacity" then return soft and o.glowOpacity*.4 or o.glowOpacity end
 	if key=="windowGlowBlur" then return soft and math.min(32,o.glowBlur*2) or o.glowBlur end
 	return o.glowSpread
+end
+
+-- Auto follows the card style or the shared Shadow controls. Explicit opacity
+-- is independent of the window, while the master Shadows switch still applies.
+local function sectionValue(self,key,base)
+	local o=self.values
+	if o[key]~="Auto" then return o[key] end
+	if key=="sectionShadowOpacity" then return (1-self.theme.ShadowTransparency)*100 end
+	-- The original palette has a small difference in brightness between card
+	-- and page. Give its raised cards a wider shadow, keeping opacity independent.
+	if self.classicCards and o.sections=="Default" then
+		if key=="sectionShadowBlur" then return 6 end
+		if key=="sectionShadowOffset" then return 2 end
+	end
+	if key=="sectionShadowBlur" then return base or o.shadowBlur end
+	if key=="sectionShadowOffset" then return base and 1 or o.shadowOffset end
+	return 0
+end
+local function editorValue(self,key)
+	if sectionLimits[key] then
+		return math.round(sectionValue(self,key,self.values.sections=="Default" and 3))
+	end
+	if windowLimits[key] then return math.round(windowValue(self,key)) end
+	return self.values[key]
+end
+local function syncSections(self)
+	if not self.editors then return end
+	for key in pairs(sectionLimits) do
+		local slider=self.editors[key]
+		local value=editorValue(self,key)
+		if slider and slider.value~=value then slider:set(value,true) end
+	end
 end
 
 local function syncWindow(self)
@@ -89,8 +123,6 @@ function Surface:paint(key,object,target)
 	local theme=self.theme
 	local mode=o[key]=="Inherit" and o.controls or o[key]
 	local base=mode=="Default" and target.blur
-	local raised=self.dark and mode=="Default" and key=="sections"
-	if raised then base=12 end
 	local shade=target.active and (base or mode=="Shadow" or mode=="Both")
 	local soft=softEffect(self,key,mode)
 	local glow=target.active and (soft or mode=="Glow" or mode=="Both")
@@ -98,31 +130,38 @@ function Surface:paint(key,object,target)
 		local blur=key=="window" and windowValue(self,"windowShadowBlur") or base or o.shadowBlur
 		local y=key=="window" and windowValue(self,"windowShadowOffset") or base and 1 or o.shadowOffset
 		local spread=key=="window" and windowValue(self,"windowShadowSpread") or 0
+		local section=key=="sections"
+		if section then
+			blur=sectionValue(self,"sectionShadowBlur",base)
+			y=sectionValue(self,"sectionShadowOffset",base)
+			spread=sectionValue(self,"sectionShadowSpread")
+		end
 		local s=target.shadow
 		if not s then
 			s=layer(object,"UIShadow",theme.Shadow,theme.ShadowTransparency,blur,y,spread,1)
-			theme:bind(s,{Color="Shadow",Transparency="ShadowTransparency",Enabled="Shadows"})
+			theme:bind(s,{Color="Shadow",Enabled="Shadows"})
 			target.shadow=s
 		else
 			s.BlurRadius=UDim.new(0,blur)
 			s.Offset=UDim2.fromOffset(0,y)
 			s.Spread=UDim2.fromOffset(spread,spread)
 		end
+		local auto=not section or o.sectionShadowOpacity=="Auto"
+		if target.autoOpacity~=auto then
+			if auto then theme:bind(s,{Transparency="ShadowTransparency"})
+			else theme:unbind(s,"Transparency") end
+			target.autoOpacity=auto
+		end
+		if not auto then s.Transparency=1-o.sectionShadowOpacity/100 end
 	elseif target.shadow then
 		target.shadow:Destroy()
-		target.shadow=nil
+		target.shadow,target.autoOpacity=nil,nil
 	end
 	if glow then
 		local color=self.customColor or theme.PrimaryColor
 		local alpha=1-(key=="window" and windowValue(self,"windowGlowOpacity") or o.glowOpacity)/100
 		local blur=key=="window" and windowValue(self,"windowGlowBlur") or o.glowBlur
 		local spread=key=="window" and windowValue(self,"windowGlowSpread") or o.glowSpread
-		if soft and key~="window" then
-			local factor=key=="sections" and .055 or key=="subtabs" and .17 or .56
-			alpha=1-o.glowOpacity*factor/100
-			blur=math.clamp(math.round(o.glowBlur*(key=="sections" and 1.65 or 1)),0,32)
-			spread=0
-		end
 		local g=target.glow
 		if not g then
 			g=layer(object,"Glow",color,alpha,blur,0,spread,2)
@@ -176,9 +215,21 @@ function Surface:attach(object,key,blur,enabled)
 	end
 end
 
+local function refreshCards(self)
+	local classic = self.classic == true and self.theme.Preset == "Default"
+	if self.classicCards == classic then return end
+	self.classicCards = classic
+	if self.values.sections ~= "Default" then return end
+	syncSections(self)
+	for card,target in pairs(self.targets.sections) do
+		if target.active and target.blur and card.Parent then self:paint("sections",card,target) end
+	end
+end
+
 function Surface:setClassic(value)
 	if self.classic==value then return end
 	self.classic=value
+	refreshCards(self)
 	syncWindow(self)
 	-- Reuse the existing root and shadow while switching style.
 	if self.values.window=="Default" then
@@ -193,21 +244,8 @@ function Surface.new(theme,raw)
 	for key,v in pairs(Surface.read(raw,true)) do state[key]=v end
 	local self=setmetatable({theme=theme,values=state,initial=table.clone(state),targets={}},Surface)
 	for _,key in ipairs(groups) do self.targets[key]={} end
-	self.dark=theme.Preset=="Dark"
-	-- Repaint only default effects that differ when entering or leaving Dark.
-	-- Explicit Off, Shadow, Glow and Both preferences take priority.
-	theme:onChanged(function(key,value)
-		if key~="Preset" or self.dark==(value=="Dark") then return end
-		self.dark=value=="Dark"
-		for _,group in ipairs({"sections","sliders","subtabs"}) do
-			local mode=self.values[group]
-			if mode=="Inherit" then mode=self.values.controls end
-			if mode=="Default" then
-				for object,target in pairs(self.targets[group]) do
-					if object.Parent and target.active then self:paint(group,object,target) end
-				end
-			end
-		end
+	theme:onChanged(function(key)
+		if key=="Preset" then refreshCards(self) end
 	end)
 	if state.glowColor~="Accent" then self.customColor=Color3.fromHex(state.glowColor) end
 	return self
@@ -237,7 +275,7 @@ local function apply(w,patch,restore)
 	-- Precompute UDim values once per input instead of once per control.
 	local delta=next(changed)
 	local layerName,property,value
-	if delta and not next(changed,delta) and limits[delta] and not windowLimits[delta] then
+	if delta and not next(changed,delta) and limits[delta] and not windowLimits[delta] and not sectionLimits[delta] then
 		layerName=delta:sub(1,4)=="glow" and "glow" or "shadow"
 		if delta=="glowOpacity" then property,value="Transparency",1-o.glowOpacity/100
 		elseif delta=="glowSpread" then property,value="Spread",UDim2.fromOffset(o.glowSpread,o.glowSpread)
@@ -247,6 +285,9 @@ local function apply(w,patch,restore)
 	for key in pairs(windowLimits) do
 		if changed[key] then changed.window=true break end
 	end
+	for key in pairs(sectionLimits) do
+		if changed[key] then changed.sections=true break end
+	end
 	local glow=changed.glowColor or changed.glowOpacity or changed.glowBlur or changed.glowSpread
 	local shade=changed.shadowOffset or changed.shadowBlur
 	for _,key in ipairs(groups) do
@@ -255,7 +296,7 @@ local function apply(w,patch,restore)
 		local soft=softEffect(self,key,mode)
 		if changed[key] or (inherits and changed.controls) or (glow and (soft or mode=="Glow" or mode=="Both")) or (shade and (mode=="Shadow" or mode=="Both")) then
 			for object,target in pairs(self.targets[key]) do
-				if property and key~="window" and not soft then
+				if property and key~="window" and key~="sections" and not soft then
 					local effect=target[layerName]
 					if effect then effect[property]=value end
 				elseif object.Parent then self:paint(key,object,target) end
@@ -265,11 +306,12 @@ local function apply(w,patch,restore)
 	for key,control in pairs(self.editors or {}) do
 		if key=="glowColor" and (changed.glowColor or changed.glowOpacity) then
 			control:set(self.customColor or self.theme.PrimaryColor,1-o.glowOpacity/100,true)
-		elseif changed[key] and not windowLimits[key] then
+		elseif changed[key] and not windowLimits[key] and not sectionLimits[key] then
 			if control.value~=o[key] then control:set(o[key],true) end
 		end
 	end
 	if changed.window or glow or shade then syncWindow(self) end
+	if changed.sections or shade then syncSections(self) end
 	if not restore then w.SaveManager:changed() end
 end
 
@@ -283,11 +325,12 @@ function Surface.restore(w,raw)
 end
 
 function Surface.page(w,tab)
-	tab:createSubTab({text="Effects",group="Appearance",searchTerms="window background glow shadows light blur spread offset",build=function(page)
+	tab:createSubTab({text="Effects",group="Appearance",searchTerms="section shadow opacity window background glow shadows light blur spread offset",build=function(page)
 		local self=w.UI.surfaces
 		local o=self.values
 		local editors={}
 		self.editors=editors
+		local cards=page:createSection({text="Section shadow",id="effects.cards"})
 		local elements=page:createSection({text="Control effects",id="effects.overrides"})
 		local background=page:createSection({text="Window background",id="effects.background",position="Right"})
 		local demo=page:createSection({text="Preview",id="effects.sample",position="Right"})
@@ -299,17 +342,26 @@ function Surface.page(w,tab)
 		local captions={"All controls","Selected tab","Selected subtab","Sections","Window","Popups","Floating panels",
 			"Checkboxes","Switches","Sliders","Dropdowns","Buttons","Text inputs","Color pickers"}
 		for i,key in ipairs(groups) do
-			local group=key=="window" and background or (key=="controls" or defaults[key]=="Inherit") and elements or targets
-			editors[key]=group:createDropdown({text=captions[i],id="effects."..key,save=false,
+			local group=key=="sections" and cards or key=="window" and background or (key=="controls" or defaults[key]=="Inherit") and elements or targets
+			editors[key]=group:createDropdown({text=key=="sections" and "Effect" or captions[i],id="effects."..key,save=false,
 				list=table.clone(choices(key)),default=o[key],callback=function(value) Surface.set(w,{[key]=value}) end})
 		end
 		targets:createButton({text="Reset effects",id="effects.reset",callback=function() Surface.set(w,nil) end})
 		local glow=page:createSection({text="Glow",id="effects.light",position="Right"})
 		local function adjust(section,key,label,unit)
 			local range=limits[key]
-			editors[key]=section:createSlider({text=label,id="effects."..key,min=range[1],max=range[2],default=windowLimits[key] and math.round(windowValue(self,key)) or o[key],suffix=unit or " px",
+			editors[key]=section:createSlider({text=label,id="effects."..key,min=range[1],max=range[2],default=editorValue(self,key),suffix=unit or " px",
 				save=false,callback=function(value) Surface.set(w,{[key]=value}) end})
 		end
+		adjust(cards,"sectionShadowOpacity","Opacity","%")
+		adjust(cards,"sectionShadowBlur","Blur")
+		adjust(cards,"sectionShadowOffset","Vertical offset")
+		adjust(cards,"sectionShadowSpread","Spread")
+		cards:createButton({text="Reset section shadow",id="effects.resetSection",callback=function()
+			local patch={sections=self.initial.sections}
+			for key in pairs(sectionLimits) do patch[key]=self.initial[key] end
+			Surface.set(w,patch)
+		end})
 		adjust(background,"windowGlowOpacity","Glow opacity","%")
 		adjust(background,"windowGlowBlur","Glow blur")
 		adjust(background,"windowGlowSpread","Glow spread")
@@ -328,6 +380,7 @@ function Surface.page(w,tab)
 		glow:createButton({text="Use accent color",id="effects.accent",callback=function() Surface.set(w,{glowColor="Accent"}) end})
 		w.Theme:onChanged(function(key,value)
 			if key=="PrimaryColor" and not self.customColor then editors.glowColor:set(value,1-o.glowOpacity/100,true) end
+			if key=="ShadowTransparency" and o.sectionShadowOpacity=="Auto" then syncSections(self) end
 		end,glow.root)
 		adjust(glow,"glowOpacity","Opacity","%")
 		adjust(glow,"glowBlur","Blur")

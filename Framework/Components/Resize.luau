@@ -22,7 +22,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 	local tabs = math.clamp(math.round(options.tabSizeX or options.tabWidth or 141), minTabs, maxTabs)
 	window.uiScale = math.clamp(options.uiScale or 100,65,150)
 	window.notificationPosition = options.notificationPosition == "Screen" and "Screen" or "Window"
-	window.smoothDragging = options.smoothDragging == true
+	window.smoothDragging = options.smoothDragging ~= false
 	window.dragSmoothing = math.round(options.dragSmoothing or 110)
 	local defaults = {watermark = options.watermark == true, tagX = 0.985, tagY = 0.02, smoothDragging = window.smoothDragging, dragSmoothing = window.dragSmoothing, uiScale = window.uiScale, floatSide=window.floatSide, dock = window.dock, floatX = window.floatX, floatY = window.floatY, tabHeight = window.tabHeight, width = width, height = height, tabWidth = tabs, x = 0.5, y = 0.5, collapsed = false}
 	-- x and y are fractions of the free space, independent of resolution or UI scale.

@@ -642,7 +642,7 @@ function Section:createFontPicker(options)
 	}
 	local picker
 	if key == "size" then
-		config.min, config.max, config.suffix = 10, 16, " px"
+		config.min, config.max, config.suffix = 10, 17, " px"
 		config.type=config.type or Variants.primary(window,"Slider")
 		picker = self:createSlider(config)
 	else

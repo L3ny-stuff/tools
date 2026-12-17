@@ -30,7 +30,7 @@ local bounds = {
 	MenuSize = {10,18},
 	RowPadding = {2,12},
 	CornerRadius = {0, 16}, RowHeight = {24, 64}, SectionPadding = {6, 20},
-	ComponentSpacing = {0, 20}, BorderThickness = {0, 3}, FontSize = {10, 16},
+	ComponentSpacing = {0, 20}, BorderThickness = {0, 3}, FontSize = {10, 17},
 }
 local tracks = {"Inline", "Stacked", "Classic", "Meter"}
 local styles = {

@@ -189,4 +189,4 @@ See [Source files and packaging](SourceDelivery.md) for the complete project str
 
 ## Library handbooks and themes
 
-Read the generated `Documentation/README.md` and `AI-GUIDE.md` before extending a project. With `--themes` the example includes Default, Light, Dark and seven unique random choices. The list is written once at creation. See [project delivery](SourceDelivery.md#deliver-a-documented-library).
+Read the generated `Documentation/README.md` and `AI-GUIDE.md` before extending a project. With `--themes` the example includes Default, Light, Midnight and seven unique random choices. The list is written once at creation. See [project delivery](SourceDelivery.md#deliver-a-documented-library).

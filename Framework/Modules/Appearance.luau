@@ -7,6 +7,17 @@ local Fonts=require(script.Parent.Fonts)
 local Spacing=require(script.Parent.Spacing)
 local LayoutPresets=require(script.Parent.LayoutPresets)
 local Appearance={presets=LayoutPresets.names}
+-- The built-in Settings page uses one paired list. Keep the full API catalogs
+-- and numeric IDs stable for existing scripts and saved profiles.
+local menuPresets={"Classic","Onyx","Fluent","Studio","Inspector","Ribbon","Material","Reader","Toolbar","Palette"}
+local menuLayouts,menuStyles={},{}
+for i,name in ipairs(menuPresets) do
+	local recipe=LayoutPresets.recipes[name]
+	menuLayouts[i],menuStyles[i]=recipe.layout,recipe.style
+end
+Appearance.choices=table.freeze({
+	presets=table.freeze(menuPresets),layouts=table.freeze(menuLayouts),styles=table.freeze(menuStyles),
+})
 local layouts={"Sidebar","Console","Horizontal","Floating","Minimal","Dashboard","Inspector","Workbench","Reader","Frost","Ribbon","Crossbar","Shelf","Bookends","Navigator","Onyx","Cobalt","Jade","Slate","Dusk"}
 -- Stable order: name, palette, section, radius, row height,
 -- card gap, extra space between rows, shadow, base, accent, surface.
@@ -49,26 +60,26 @@ local recipes={
 }
 -- Family, size, heading weight, optional heading face and numeric face.
 local fonts={
-	Onyx={"Roboto",14,"Medium"},
-	Cobalt={"Roboto",13,"Medium",nil,"Roboto Mono"},
-	Jade={"Builder Sans",15,"Bold","Builder Sans"},
-	Slate={"Source Sans",16,"Bold","Source Sans","Roboto Mono"},
-	Dusk={"Montserrat",14,"Bold","Montserrat"},
-	Daylight={"Builder Sans",15,"Bold"}, Marine={"Roboto",14,"Bold","Builder Sans"},
-	Linen={"Source Sans",16,"Medium"}, ["Carbon ink"]={"Roboto",13,"Medium",nil,"Roboto Mono"},
-	Cloud={"Builder Sans",15,"Bold"}, ["Violet ink"]={"Montserrat",14,"Medium",nil,"Roboto Mono"},
-	Ribbon={"Source Sans",15,"Bold","Builder Sans"}, Crossbar={"Roboto",13,"Medium","Roboto Mono","Roboto Mono"},
-	Shelf={"Montserrat",15,"Bold"}, Bookends={"Builder Sans",15,"Bold italic","Source Sans"},
-	Console={"Roboto",14,"Medium"}, Terminal={"Roboto Mono",13,"Bold"},
-	Blueprint={"Roboto",14,"Bold","Roboto Mono","Roboto Mono"},
-	["Soft glass"]={"Montserrat",14,"Medium"}, Paper={"Source Sans",16,"Bold italic"},
-	Graphite={"Builder Sans",14,"Bold"}, Pill={"Montserrat",14,"Bold"},
-	Ember={"Roboto",15,"Bold","Montserrat"}, Porcelain={"Source Sans",16,"Medium"},
-	Orchid={"Montserrat",14,"Medium"}, Signal={"Roboto",14,"Bold","Roboto Mono"},
-	Ledger={"Roboto Mono",13,"Medium","Roboto"}, Meadow={"Builder Sans",15,"Medium","Montserrat"},
-	Editorial={"Source Sans",16,"Bold italic","Montserrat"}, Coral={"Montserrat",14,"Medium"},
-	Frost={"Builder Sans",13,"Medium"}, ["Studio ink"]={"Roboto",14,"Bold","Builder Sans","Roboto Mono"},
-	Lagoon={"Montserrat",14,"Medium","Roboto"}, Notebook={"Source Sans",16,"Italic","Source Sans","Roboto Mono"},
+	Onyx={"Roboto",15,"Medium"},
+	Cobalt={"Roboto",14,"Medium",nil,"Roboto Mono"},
+	Jade={"Builder Sans",16,"Bold","Builder Sans"},
+	Slate={"Source Sans",17,"Bold","Source Sans","Roboto Mono"},
+	Dusk={"Montserrat",15,"Bold","Montserrat"},
+	Daylight={"Builder Sans",16,"Bold"}, Marine={"Roboto",15,"Bold","Builder Sans"},
+	Linen={"Source Sans",17,"Medium"}, ["Carbon ink"]={"Roboto",14,"Medium",nil,"Roboto Mono"},
+	Cloud={"Builder Sans",16,"Bold"}, ["Violet ink"]={"Montserrat",15,"Medium",nil,"Roboto Mono"},
+	Ribbon={"Source Sans",16,"Bold","Builder Sans"}, Crossbar={"Roboto",14,"Medium","Roboto Mono","Roboto Mono"},
+	Shelf={"Montserrat",16,"Bold"}, Bookends={"Builder Sans",16,"Bold italic","Source Sans"},
+	Console={"Roboto",15,"Medium"}, Terminal={"Roboto Mono",14,"Bold"},
+	Blueprint={"Roboto",15,"Bold","Roboto Mono","Roboto Mono"},
+	["Soft glass"]={"Montserrat",15,"Medium"}, Paper={"Source Sans",17,"Bold italic"},
+	Graphite={"Builder Sans",15,"Bold"}, Pill={"Montserrat",15,"Bold"},
+	Ember={"Roboto",16,"Bold","Montserrat"}, Porcelain={"Source Sans",17,"Medium"},
+	Orchid={"Montserrat",15,"Medium"}, Signal={"Roboto",15,"Bold","Roboto Mono"},
+	Ledger={"Roboto Mono",14,"Medium","Roboto"}, Meadow={"Builder Sans",16,"Medium","Montserrat"},
+	Editorial={"Source Sans",17,"Bold italic","Montserrat"}, Coral={"Montserrat",15,"Medium"},
+	Frost={"Builder Sans",14,"Medium"}, ["Studio ink"]={"Roboto",15,"Bold","Builder Sans","Roboto Mono"},
+	Lagoon={"Montserrat",15,"Medium","Roboto"}, Notebook={"Source Sans",17,"Italic","Source Sans","Roboto Mono"},
 }
 local feedback={"By variant","Instant","Ease","Spring","Pop","Bounce","Sweep","Turn"}
 local choices={presetScope={"Full preset","Layout only"},presetButtons={"Rows","Column"},headingPlacement={"Auto","Inside","Above"},feedback=feedback,popupMotion=feedback,density={"Default","Compact","Comfortable","Spacious"},corners={"Default","Square","Soft","Round"},
@@ -96,9 +107,9 @@ local function typography(w,r)
 	if not t then Fonts.apply(w,w.defaultFont,w.defaultStyle,w.baseFonts) return end
 	local frost=r[1]=="Frost" or Appearance.externalTitles[r[1]]
 	Fonts.apply(w,t[1],"Regular",{
-		["All labels"]={size=t[2]},["Window title"]={font=t[4],fontStyle="Bold",size=math.min(16,t[2]+1)},
-		["Section titles"]={font=t[4],fontStyle=t[3],size=frost and 10 or math.min(16,t[2]+1)},
-		["Tab groups"]={font=t[4],size=frost and 10 or 12},Values={font=t[5],size=math.max(11,t[2]-2)},
+		["All labels"]={size=t[2]},["Window title"]={font=t[4],fontStyle="Bold",size=math.min(17,t[2]+1)},
+		["Section titles"]={font=t[4],fontStyle=t[3],size=frost and 11 or math.min(17,t[2]+1)},
+		["Tab groups"]={font=t[4],size=frost and 11 or 13},Values={font=t[5],size=math.max(12,t[2]-2)},
 	})
 end
 local byName,names={},{}
@@ -128,7 +139,7 @@ end
 
 local function sync(w)
 	if w.styleSelector then w.styleSelector:set(w.styleMode,true) end
-	if w.layoutSelector and table.find(layouts,w.design.NavigationStyle) then w.layoutSelector:set(w.design.NavigationStyle,true) end
+	if w.layoutSelector then w.layoutSelector:set(w.design.NavigationStyle,true) end
 	Spacing.sync(w)
 	for key,picker in pairs(w.appearancePickers or {}) do
 		if picker.value~=w[key] then picker:set(w[key],true) end
@@ -298,10 +309,10 @@ function Appearance.page(w,tab,options)
 					w.presetScope=v
 					w.SaveManager:changed()
 				end})
-			for i=1,#Appearance.presets,2 do
+			for i=1,#menuPresets,2 do
 				local pair={}
-				for j=i,math.min(i+1,#Appearance.presets) do
-					local name=Appearance.presets[j]
+				for j=i,math.min(i+1,#menuPresets) do
+					local name=menuPresets[j]
 					table.insert(pair,{text=name,id="appearance.preset."..name,callback=function() w:setLayoutPreset(name,w.presetScope) end})
 				end
 				local spec={id="appearance.presets."..i,buttons=pair}
@@ -312,10 +323,15 @@ function Appearance.page(w,tab,options)
 			end
 		end
 		local second=page:createSection({text="Layout and style",id="appearance.custom"})
-		w.layoutSelector=second:createDropdown({id="appearance.layout",text="Layout",list=layouts,save=false,
-			default=table.find(layouts,w.design.NavigationStyle) and w.design.NavigationStyle or "Sidebar",callback=function(value) w:setLayoutMode(value) end})
-		w.styleSelector=second:createDropdown({id="appearance.style",text="Style",list=names,search=true,save=false,
-			default=w.styleMode,callback=function(value) w:setStyleMode(value) end})
+		-- A restored or custom choice may be outside the menu. Display it as the
+		-- current value without making it an eleventh option.
+		local Dropdown=require(script.Parent.Parent.Components.Dropdown)
+		local function activeLayout() return w.design.NavigationStyle end
+		local function activeStyle() return w.styleMode end
+		w.layoutSelector=Dropdown.create(w,second,{id="appearance.layout",text="Layout",list=menuLayouts,save=false,
+			default=activeLayout(),callback=function(value) w:setLayoutMode(value) end},activeLayout)
+		w.styleSelector=Dropdown.create(w,second,{id="appearance.style",text="Style",list=menuStyles,search=true,save=false,
+			default=activeStyle(),callback=function(value) w:setStyleMode(value) end},activeStyle)
 		second:createButton({text="Reset layout and style",id="appearance.reset",callback=function()
 			if next(Variants.projectDefaults) then
 				w:setLayoutMode("Sidebar")

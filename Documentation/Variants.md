@@ -132,7 +132,7 @@ Pass measurements through `tokens` in `UI.new`. They override matching numeric `
 | `SectionPadding` | 6–20 |
 | `ComponentSpacing` | 0–20 |
 | `BorderThickness` | 0–3 |
-| `FontSize` | 10–16 |
+| `FontSize` | 10–17 |
 
 A minimum row height cannot shrink a tall field or wrapped paragraph. The inset border keeps at least 12 units of interior padding. The meter track keeps room for its readout.
 

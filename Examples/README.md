@@ -2,6 +2,8 @@
 
 The [main example](LenyMainExample.rbxmx) and [window example](Components/Window.client.luau) inherit the library’s 840 × 660 Classic size and window shadow. Both fit smaller viewports. The main example opens on Components. The other tabs are Variants, Profiles and Settings. Choose **Settings → Appearance → Effects → Reset window effects** to restore the example’s shadow. Use **General → Window → Reset layout** to restore the starting size and position.
 
+The main example starts with Classic, the **Default** palette and smooth dragging at 110 ms. Open **Effects → Section shadow** and check the 6 px blur, 2 px offset and zero spread. Try Light and Midnight, then return to Default. A custom blur should stay in place until you reset it. **Layout & style** offers ten presets and ten choices each for layout and style. Compare the palettes under **Settings → Appearance → Colors → Theme Preset**. Controls start at 16 px. Try changing their size in **Typography**, then reset the role.
+
 Use the examples to test a control in Studio, integrate it into an experience or specify the appearance of a custom library.
 
 - **Using Leny UI directly** — Start with the [main example](LenyMainExample.rbxmx) or [one component](#try-a-single-component). Copy the relevant declaration and callback into your existing window.
@@ -189,9 +191,9 @@ In the full kit, start with **PageHolders** for the 24 page styles, Left, Center
 | [Console](Components/Console.client.luau) | Try split scrolling, quick configurations, appearance controls and shortcuts. |
 | [Onyx](Components/Onyx.client.luau) | Compare Onyx, Cobalt, Jade, Slate and Dusk. Under Header, hide the title icon and user row. Check that the list expands. Save a profile, restore the defaults and load the profile. Try the user icon and labels independently. |
 | [Page holders](Components/PageHolders.client.luau) | Try all 24 styles. Compare Dot (9) beside the label with Center dot (15) below it. Use **Adjust size and padding** to switch automatic expansion off. Open Display or Audio from Preferences. Restore expansion and check both pages reappear in a wide row. Save and reload the dot gap and group choice. |
-| [Surface effects](Components/SurfaceEffects.client.luau) | Compare **Shorter shadow** (14 px blur) and **Automatic blur** (26 px in Classic). Save the shorter shadow and reload it after restoring the defaults. Check that control effects stay independent. |
+| [Surface effects](Components/SurfaceEffects.client.luau) | Open **Edit effects → Section shadow**. Change opacity, blur, offset and spread. Reset the section shadow and check that the window stays unchanged. Compare **Shorter shadow** (14 px blur) and **Automatic blur** (26 px in Classic). Save the shorter shadow and reload it after restoring the defaults. Check that control effects stay independent. |
 | [Appearance](Components/Appearance.client.luau) | Keep Classic and apply the Onyx layout only. Hide the top bar and adjust one control in Spacing. Reload the profile and verify the same ID. |
 
 ## Navigation and color examples
 
-In the main example, open **Variants → Explore → Tab indicators** to compare marks directly. Use the [page holder example](Components/PageHolders.client.luau) to try all 24 styles, placement and alignment options. The [theme example](Components/ThemePicker.client.luau) demonstrates Light, Dark and a different random palette. In **Settings → Appearance → Header** you can also hide the sidebar badge or set an image asset ID.
+In the main example, open **Variants → Explore → Tab indicators** to compare marks directly. Use the [page holder example](Components/PageHolders.client.luau) to try all 24 styles, placement and alignment options. The [theme example](Components/ThemePicker.client.luau) demonstrates Light, Midnight and a different random palette. In **Settings → Appearance → Header** you can also hide the sidebar badge or set an image asset ID.

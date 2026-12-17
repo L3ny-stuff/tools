@@ -109,6 +109,7 @@ Library.subtabStyles=Header.styles
 Library.drawSubtabMark=require(script.Modules.PageTabs).drawMark
 Library.setHeader,Library.setPageTitle,Library.headerOrders=Header.set,Header.setPage,Header.orders
 Library.styles,Library.layouts=Appearance.names,Appearance.layouts
+Library.appearanceChoices=Appearance.choices
 Library.createBackgroundPage=Settings.backgrounds
 Library.setSpacing=require(script.Modules.Spacing).update
 Library.setControlPadding=require(script.Modules.Spacing).set
@@ -4616,7 +4617,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 	local tabs = math.clamp(math.round(options.tabSizeX or options.tabWidth or 141), minTabs, maxTabs)
 	window.uiScale = math.clamp(options.uiScale or 100,65,150)
 	window.notificationPosition = options.notificationPosition == "Screen" and "Screen" or "Window"
-	window.smoothDragging = options.smoothDragging == true
+	window.smoothDragging = options.smoothDragging ~= false
 	window.dragSmoothing = math.round(options.dragSmoothing or 110)
 	local defaults = {watermark = options.watermark == true, tagX = 0.985, tagY = 0.02, smoothDragging = window.smoothDragging, dragSmoothing = window.dragSmoothing, uiScale = window.uiScale, floatSide=window.floatSide, dock = window.dock, floatX = window.floatX, floatY = window.floatY, tabHeight = window.tabHeight, width = width, height = height, tabWidth = tabs, x = 0.5, y = 0.5, collapsed = false}
 	-- x and y are fractions of the free space, independent of resolution or UI scale.
@@ -6209,7 +6210,7 @@ function Section:createFontPicker(options)
 	}
 	local picker
 	if key == "size" then
-		config.min, config.max, config.suffix = 10, 16, " px"
+		config.min, config.max, config.suffix = 10, 17, " px"
 		config.type=config.type or Variants.primary(window,"Slider")
 		picker = self:createSlider(config)
 	else
@@ -7480,6 +7481,17 @@ local Fonts=require(script.Parent.Fonts)
 local Spacing=require(script.Parent.Spacing)
 local LayoutPresets=require(script.Parent.LayoutPresets)
 local Appearance={presets=LayoutPresets.names}
+-- The built-in Settings page uses one paired list. Keep the full API catalogs
+-- and numeric IDs stable for existing scripts and saved profiles.
+local menuPresets={"Classic","Onyx","Fluent","Studio","Inspector","Ribbon","Material","Reader","Toolbar","Palette"}
+local menuLayouts,menuStyles={},{}
+for i,name in ipairs(menuPresets) do
+	local recipe=LayoutPresets.recipes[name]
+	menuLayouts[i],menuStyles[i]=recipe.layout,recipe.style
+end
+Appearance.choices=table.freeze({
+	presets=table.freeze(menuPresets),layouts=table.freeze(menuLayouts),styles=table.freeze(menuStyles),
+})
 local layouts={"Sidebar","Console","Horizontal","Floating","Minimal","Dashboard","Inspector","Workbench","Reader","Frost","Ribbon","Crossbar","Shelf","Bookends","Navigator","Onyx","Cobalt","Jade","Slate","Dusk"}
 -- Stable order: name, palette, section, radius, row height,
 -- card gap, extra space between rows, shadow, base, accent, surface.
@@ -7522,26 +7534,26 @@ local recipes={
 }
 -- Family, size, heading weight, optional heading face and numeric face.
 local fonts={
-	Onyx={"Roboto",14,"Medium"},
-	Cobalt={"Roboto",13,"Medium",nil,"Roboto Mono"},
-	Jade={"Builder Sans",15,"Bold","Builder Sans"},
-	Slate={"Source Sans",16,"Bold","Source Sans","Roboto Mono"},
-	Dusk={"Montserrat",14,"Bold","Montserrat"},
-	Daylight={"Builder Sans",15,"Bold"}, Marine={"Roboto",14,"Bold","Builder Sans"},
-	Linen={"Source Sans",16,"Medium"}, ["Carbon ink"]={"Roboto",13,"Medium",nil,"Roboto Mono"},
-	Cloud={"Builder Sans",15,"Bold"}, ["Violet ink"]={"Montserrat",14,"Medium",nil,"Roboto Mono"},
-	Ribbon={"Source Sans",15,"Bold","Builder Sans"}, Crossbar={"Roboto",13,"Medium","Roboto Mono","Roboto Mono"},
-	Shelf={"Montserrat",15,"Bold"}, Bookends={"Builder Sans",15,"Bold italic","Source Sans"},
-	Console={"Roboto",14,"Medium"}, Terminal={"Roboto Mono",13,"Bold"},
-	Blueprint={"Roboto",14,"Bold","Roboto Mono","Roboto Mono"},
-	["Soft glass"]={"Montserrat",14,"Medium"}, Paper={"Source Sans",16,"Bold italic"},
-	Graphite={"Builder Sans",14,"Bold"}, Pill={"Montserrat",14,"Bold"},
-	Ember={"Roboto",15,"Bold","Montserrat"}, Porcelain={"Source Sans",16,"Medium"},
-	Orchid={"Montserrat",14,"Medium"}, Signal={"Roboto",14,"Bold","Roboto Mono"},
-	Ledger={"Roboto Mono",13,"Medium","Roboto"}, Meadow={"Builder Sans",15,"Medium","Montserrat"},
-	Editorial={"Source Sans",16,"Bold italic","Montserrat"}, Coral={"Montserrat",14,"Medium"},
-	Frost={"Builder Sans",13,"Medium"}, ["Studio ink"]={"Roboto",14,"Bold","Builder Sans","Roboto Mono"},
-	Lagoon={"Montserrat",14,"Medium","Roboto"}, Notebook={"Source Sans",16,"Italic","Source Sans","Roboto Mono"},
+	Onyx={"Roboto",15,"Medium"},
+	Cobalt={"Roboto",14,"Medium",nil,"Roboto Mono"},
+	Jade={"Builder Sans",16,"Bold","Builder Sans"},
+	Slate={"Source Sans",17,"Bold","Source Sans","Roboto Mono"},
+	Dusk={"Montserrat",15,"Bold","Montserrat"},
+	Daylight={"Builder Sans",16,"Bold"}, Marine={"Roboto",15,"Bold","Builder Sans"},
+	Linen={"Source Sans",17,"Medium"}, ["Carbon ink"]={"Roboto",14,"Medium",nil,"Roboto Mono"},
+	Cloud={"Builder Sans",16,"Bold"}, ["Violet ink"]={"Montserrat",15,"Medium",nil,"Roboto Mono"},
+	Ribbon={"Source Sans",16,"Bold","Builder Sans"}, Crossbar={"Roboto",14,"Medium","Roboto Mono","Roboto Mono"},
+	Shelf={"Montserrat",16,"Bold"}, Bookends={"Builder Sans",16,"Bold italic","Source Sans"},
+	Console={"Roboto",15,"Medium"}, Terminal={"Roboto Mono",14,"Bold"},
+	Blueprint={"Roboto",15,"Bold","Roboto Mono","Roboto Mono"},
+	["Soft glass"]={"Montserrat",15,"Medium"}, Paper={"Source Sans",17,"Bold italic"},
+	Graphite={"Builder Sans",15,"Bold"}, Pill={"Montserrat",15,"Bold"},
+	Ember={"Roboto",16,"Bold","Montserrat"}, Porcelain={"Source Sans",17,"Medium"},
+	Orchid={"Montserrat",15,"Medium"}, Signal={"Roboto",15,"Bold","Roboto Mono"},
+	Ledger={"Roboto Mono",14,"Medium","Roboto"}, Meadow={"Builder Sans",16,"Medium","Montserrat"},
+	Editorial={"Source Sans",17,"Bold italic","Montserrat"}, Coral={"Montserrat",15,"Medium"},
+	Frost={"Builder Sans",14,"Medium"}, ["Studio ink"]={"Roboto",15,"Bold","Builder Sans","Roboto Mono"},
+	Lagoon={"Montserrat",15,"Medium","Roboto"}, Notebook={"Source Sans",17,"Italic","Source Sans","Roboto Mono"},
 }
 local feedback={"By variant","Instant","Ease","Spring","Pop","Bounce","Sweep","Turn"}
 local choices={presetScope={"Full preset","Layout only"},presetButtons={"Rows","Column"},headingPlacement={"Auto","Inside","Above"},feedback=feedback,popupMotion=feedback,density={"Default","Compact","Comfortable","Spacious"},corners={"Default","Square","Soft","Round"},
@@ -7569,9 +7581,9 @@ local function typography(w,r)
 	if not t then Fonts.apply(w,w.defaultFont,w.defaultStyle,w.baseFonts) return end
 	local frost=r[1]=="Frost" or Appearance.externalTitles[r[1]]
 	Fonts.apply(w,t[1],"Regular",{
-		["All labels"]={size=t[2]},["Window title"]={font=t[4],fontStyle="Bold",size=math.min(16,t[2]+1)},
-		["Section titles"]={font=t[4],fontStyle=t[3],size=frost and 10 or math.min(16,t[2]+1)},
-		["Tab groups"]={font=t[4],size=frost and 10 or 12},Values={font=t[5],size=math.max(11,t[2]-2)},
+		["All labels"]={size=t[2]},["Window title"]={font=t[4],fontStyle="Bold",size=math.min(17,t[2]+1)},
+		["Section titles"]={font=t[4],fontStyle=t[3],size=frost and 11 or math.min(17,t[2]+1)},
+		["Tab groups"]={font=t[4],size=frost and 11 or 13},Values={font=t[5],size=math.max(12,t[2]-2)},
 	})
 end
 local byName,names={},{}
@@ -7601,7 +7613,7 @@ end
 
 local function sync(w)
 	if w.styleSelector then w.styleSelector:set(w.styleMode,true) end
-	if w.layoutSelector and table.find(layouts,w.design.NavigationStyle) then w.layoutSelector:set(w.design.NavigationStyle,true) end
+	if w.layoutSelector then w.layoutSelector:set(w.design.NavigationStyle,true) end
 	Spacing.sync(w)
 	for key,picker in pairs(w.appearancePickers or {}) do
 		if picker.value~=w[key] then picker:set(w[key],true) end
@@ -7771,10 +7783,10 @@ function Appearance.page(w,tab,options)
 					w.presetScope=v
 					w.SaveManager:changed()
 				end})
-			for i=1,#Appearance.presets,2 do
+			for i=1,#menuPresets,2 do
 				local pair={}
-				for j=i,math.min(i+1,#Appearance.presets) do
-					local name=Appearance.presets[j]
+				for j=i,math.min(i+1,#menuPresets) do
+					local name=menuPresets[j]
 					table.insert(pair,{text=name,id="appearance.preset."..name,callback=function() w:setLayoutPreset(name,w.presetScope) end})
 				end
 				local spec={id="appearance.presets."..i,buttons=pair}
@@ -7785,10 +7797,15 @@ function Appearance.page(w,tab,options)
 			end
 		end
 		local second=page:createSection({text="Layout and style",id="appearance.custom"})
-		w.layoutSelector=second:createDropdown({id="appearance.layout",text="Layout",list=layouts,save=false,
-			default=table.find(layouts,w.design.NavigationStyle) and w.design.NavigationStyle or "Sidebar",callback=function(value) w:setLayoutMode(value) end})
-		w.styleSelector=second:createDropdown({id="appearance.style",text="Style",list=names,search=true,save=false,
-			default=w.styleMode,callback=function(value) w:setStyleMode(value) end})
+		-- A restored or custom choice may be outside the menu. Display it as the
+		-- current value without making it an eleventh option.
+		local Dropdown=require(script.Parent.Parent.Components.Dropdown)
+		local function activeLayout() return w.design.NavigationStyle end
+		local function activeStyle() return w.styleMode end
+		w.layoutSelector=Dropdown.create(w,second,{id="appearance.layout",text="Layout",list=menuLayouts,save=false,
+			default=activeLayout(),callback=function(value) w:setLayoutMode(value) end},activeLayout)
+		w.styleSelector=Dropdown.create(w,second,{id="appearance.style",text="Style",list=menuStyles,search=true,save=false,
+			default=activeStyle(),callback=function(value) w:setStyleMode(value) end},activeStyle)
 		second:createButton({text="Reset layout and style",id="appearance.reset",callback=function()
 			if next(Variants.projectDefaults) then
 				w:setLayoutMode("Sidebar")
@@ -8079,7 +8096,7 @@ local bounds = {
 	MenuSize = {10,18},
 	RowPadding = {2,12},
 	CornerRadius = {0, 16}, RowHeight = {24, 64}, SectionPadding = {6, 20},
-	ComponentSpacing = {0, 20}, BorderThickness = {0, 3}, FontSize = {10, 16},
+	ComponentSpacing = {0, 20}, BorderThickness = {0, 3}, FontSize = {10, 17},
 }
 local tracks = {"Inline", "Stacked", "Classic", "Meter"}
 local styles = {
@@ -8308,9 +8325,9 @@ Fonts.roles = {"All labels", "Window title", "Breadcrumb", "Tab groups", "Tabs",
 -- Design defaults are separate from profile overrides. Changing "All labels"
 -- should resize every role the developer or player hasn't customized.
 local defaultSizes = {
-	["All labels"] = 15, ["Window title"] = 16, Breadcrumb = 14, ["Tab groups"] = 14,
-	Tabs = 15, ["Section titles"] = 15, Controls = 15, Values = 13,
-	Buttons = 14, ["Menu items"] = 14, Profiles = 14,
+	["All labels"] = 16, ["Window title"] = 17, Breadcrumb = 15, ["Tab groups"] = 15,
+	Tabs = 16, ["Section titles"] = 16, Controls = 16, Values = 14,
+	Buttons = 15, ["Menu items"] = 15, Profiles = 15,
 }
 local weights = {["Window title"] = "Medium", Tabs = "Medium", ["Section titles"] = "Medium"}
 local faces = {}
@@ -8337,7 +8354,7 @@ function Fonts.copy(raw)
 				if table.find(Fonts.families, input.font) then row.font = input.font end
 				if table.find(Fonts.styles, input.fontStyle) then row.fontStyle = input.fontStyle end
 			end
-			if type(input.size) == "number" and input.size >= 10 and input.size <= 16 then
+			if type(input.size) == "number" and input.size >= 10 and input.size <= 17 then
 				row.size = math.round(input.size)
 			end
 			if next(row) then result[role] = row end
@@ -10720,6 +10737,8 @@ local function prepare(self, profile)
 			end
 			check(typeof(ref)==typeof(value),"Invalid theme value for "..key)
 			if key=="Preset" then
+				-- Old profiles store each color. Retain those colors under a valid picker name.
+				if value=="Dark" then value="Default" end
 				check(Presets.has(value),"Unknown theme preset "..tostring(value))
 			end
 			if key:find("Transparency$") then check(value >= 0 and value <= 1, "Invalid transparency") end
@@ -11074,11 +11093,15 @@ local defaults={controls="Default",checkboxes="Inherit",switches="Inherit",slide
 	buttons="Inherit",inputs="Inherit",colorPickers="Inherit",tabs="Off",subtabs="Default",sections="Default",window="Default",popups="Default",panels="Default",
 	glowColor="Accent",glowOpacity=38,glowBlur=9,glowSpread=1,shadowBlur=8,shadowOffset=2}
 local limits={glowOpacity={0,100},glowBlur={0,32},glowSpread={0,6},shadowBlur={0,32},shadowOffset={-8,12}}
--- Auto follows the current style and shared effects. A numeric value only
--- overrides the window, leaving controls, popups and their bindings untouched.
+-- Auto follows the current style and shared effects. Numeric overrides
+-- affect only their own group, leaving controls and popups unchanged.
 local windowLimits={windowGlowOpacity={0,100},windowGlowBlur={0,32},windowGlowSpread={0,6},
 	windowShadowBlur={0,32},windowShadowOffset={-8,12},windowShadowSpread={0,6}}
-for key,range in pairs(windowLimits) do defaults[key]="Auto" limits[key]=range end
+local sectionLimits={sectionShadowOpacity={0,100},sectionShadowBlur={0,32},
+	sectionShadowOffset={-8,12},sectionShadowSpread={0,6}}
+for _,ranges in ipairs({windowLimits,sectionLimits}) do
+	for key,range in pairs(ranges) do defaults[key]="Auto" limits[key]=range end
+end
 local modes={"Off","Shadow","Glow","Both"}
 local inherited={"Default","Off","Shadow","Glow","Both"}
 local overrides={"Inherit","Off","Shadow","Glow","Both"}
@@ -11099,7 +11122,7 @@ function Surface.read(raw,strict)
 			if typeof(v)=="Color3" then v=v:ToHex() end
 			if v=="Accent" then patch[key]=v
 			elseif type(v)=="string" and v:match("^#?%x%x%x%x%x%x$") then patch[key]=v:sub(-6):upper() end
-		elseif windowLimits[key] and v=="Auto" then patch[key]=v
+		elseif (windowLimits[key] or sectionLimits[key]) and v=="Auto" then patch[key]=v
 		elseif bounds then
 			if type(v)=="number" and v%1==0 and v>=bounds[1] and v<=bounds[2] then patch[key]=v end
 		elseif table.find(groups,key) and table.find(choices(key),v) then patch[key]=v end
@@ -11108,11 +11131,9 @@ function Surface.read(raw,strict)
 	return patch
 end
 
--- Classic uses a soft window glow. Dark also lifts cards, thumbs and active subtabs.
--- Explicit effects retain the full opacity selected by the caller.
+-- Classic adds a soft outer glow until the window mode is explicitly set.
 local function softEffect(self,key,mode)
-	return mode=="Default" and ((key=="window" and self.classic) or
-		(self.dark and (key=="sliders" or key=="subtabs" or key=="sections")))
+	return mode=="Default" and key=="window" and self.classic
 end
 local function windowValue(self,key)
 	local o=self.values
@@ -11125,6 +11146,38 @@ local function windowValue(self,key)
 	if key=="windowGlowOpacity" then return soft and o.glowOpacity*.4 or o.glowOpacity end
 	if key=="windowGlowBlur" then return soft and math.min(32,o.glowBlur*2) or o.glowBlur end
 	return o.glowSpread
+end
+
+-- Auto follows the card style or the shared Shadow controls. Explicit opacity
+-- is independent of the window, while the master Shadows switch still applies.
+local function sectionValue(self,key,base)
+	local o=self.values
+	if o[key]~="Auto" then return o[key] end
+	if key=="sectionShadowOpacity" then return (1-self.theme.ShadowTransparency)*100 end
+	-- The original palette has a small difference in brightness between card
+	-- and page. Give its raised cards a wider shadow, keeping opacity independent.
+	if self.classicCards and o.sections=="Default" then
+		if key=="sectionShadowBlur" then return 6 end
+		if key=="sectionShadowOffset" then return 2 end
+	end
+	if key=="sectionShadowBlur" then return base or o.shadowBlur end
+	if key=="sectionShadowOffset" then return base and 1 or o.shadowOffset end
+	return 0
+end
+local function editorValue(self,key)
+	if sectionLimits[key] then
+		return math.round(sectionValue(self,key,self.values.sections=="Default" and 3))
+	end
+	if windowLimits[key] then return math.round(windowValue(self,key)) end
+	return self.values[key]
+end
+local function syncSections(self)
+	if not self.editors then return end
+	for key in pairs(sectionLimits) do
+		local slider=self.editors[key]
+		local value=editorValue(self,key)
+		if slider and slider.value~=value then slider:set(value,true) end
+	end
 end
 
 local function syncWindow(self)
@@ -11155,8 +11208,6 @@ function Surface:paint(key,object,target)
 	local theme=self.theme
 	local mode=o[key]=="Inherit" and o.controls or o[key]
 	local base=mode=="Default" and target.blur
-	local raised=self.dark and mode=="Default" and key=="sections"
-	if raised then base=12 end
 	local shade=target.active and (base or mode=="Shadow" or mode=="Both")
 	local soft=softEffect(self,key,mode)
 	local glow=target.active and (soft or mode=="Glow" or mode=="Both")
@@ -11164,31 +11215,38 @@ function Surface:paint(key,object,target)
 		local blur=key=="window" and windowValue(self,"windowShadowBlur") or base or o.shadowBlur
 		local y=key=="window" and windowValue(self,"windowShadowOffset") or base and 1 or o.shadowOffset
 		local spread=key=="window" and windowValue(self,"windowShadowSpread") or 0
+		local section=key=="sections"
+		if section then
+			blur=sectionValue(self,"sectionShadowBlur",base)
+			y=sectionValue(self,"sectionShadowOffset",base)
+			spread=sectionValue(self,"sectionShadowSpread")
+		end
 		local s=target.shadow
 		if not s then
 			s=layer(object,"UIShadow",theme.Shadow,theme.ShadowTransparency,blur,y,spread,1)
-			theme:bind(s,{Color="Shadow",Transparency="ShadowTransparency",Enabled="Shadows"})
+			theme:bind(s,{Color="Shadow",Enabled="Shadows"})
 			target.shadow=s
 		else
 			s.BlurRadius=UDim.new(0,blur)
 			s.Offset=UDim2.fromOffset(0,y)
 			s.Spread=UDim2.fromOffset(spread,spread)
 		end
+		local auto=not section or o.sectionShadowOpacity=="Auto"
+		if target.autoOpacity~=auto then
+			if auto then theme:bind(s,{Transparency="ShadowTransparency"})
+			else theme:unbind(s,"Transparency") end
+			target.autoOpacity=auto
+		end
+		if not auto then s.Transparency=1-o.sectionShadowOpacity/100 end
 	elseif target.shadow then
 		target.shadow:Destroy()
-		target.shadow=nil
+		target.shadow,target.autoOpacity=nil,nil
 	end
 	if glow then
 		local color=self.customColor or theme.PrimaryColor
 		local alpha=1-(key=="window" and windowValue(self,"windowGlowOpacity") or o.glowOpacity)/100
 		local blur=key=="window" and windowValue(self,"windowGlowBlur") or o.glowBlur
 		local spread=key=="window" and windowValue(self,"windowGlowSpread") or o.glowSpread
-		if soft and key~="window" then
-			local factor=key=="sections" and .055 or key=="subtabs" and .17 or .56
-			alpha=1-o.glowOpacity*factor/100
-			blur=math.clamp(math.round(o.glowBlur*(key=="sections" and 1.65 or 1)),0,32)
-			spread=0
-		end
 		local g=target.glow
 		if not g then
 			g=layer(object,"Glow",color,alpha,blur,0,spread,2)
@@ -11242,9 +11300,21 @@ function Surface:attach(object,key,blur,enabled)
 	end
 end
 
+local function refreshCards(self)
+	local classic = self.classic == true and self.theme.Preset == "Default"
+	if self.classicCards == classic then return end
+	self.classicCards = classic
+	if self.values.sections ~= "Default" then return end
+	syncSections(self)
+	for card,target in pairs(self.targets.sections) do
+		if target.active and target.blur and card.Parent then self:paint("sections",card,target) end
+	end
+end
+
 function Surface:setClassic(value)
 	if self.classic==value then return end
 	self.classic=value
+	refreshCards(self)
 	syncWindow(self)
 	-- Reuse the existing root and shadow while switching style.
 	if self.values.window=="Default" then
@@ -11259,21 +11329,8 @@ function Surface.new(theme,raw)
 	for key,v in pairs(Surface.read(raw,true)) do state[key]=v end
 	local self=setmetatable({theme=theme,values=state,initial=table.clone(state),targets={}},Surface)
 	for _,key in ipairs(groups) do self.targets[key]={} end
-	self.dark=theme.Preset=="Dark"
-	-- Repaint only default effects that differ when entering or leaving Dark.
-	-- Explicit Off, Shadow, Glow and Both preferences take priority.
-	theme:onChanged(function(key,value)
-		if key~="Preset" or self.dark==(value=="Dark") then return end
-		self.dark=value=="Dark"
-		for _,group in ipairs({"sections","sliders","subtabs"}) do
-			local mode=self.values[group]
-			if mode=="Inherit" then mode=self.values.controls end
-			if mode=="Default" then
-				for object,target in pairs(self.targets[group]) do
-					if object.Parent and target.active then self:paint(group,object,target) end
-				end
-			end
-		end
+	theme:onChanged(function(key)
+		if key=="Preset" then refreshCards(self) end
 	end)
 	if state.glowColor~="Accent" then self.customColor=Color3.fromHex(state.glowColor) end
 	return self
@@ -11303,7 +11360,7 @@ local function apply(w,patch,restore)
 	-- Precompute UDim values once per input instead of once per control.
 	local delta=next(changed)
 	local layerName,property,value
-	if delta and not next(changed,delta) and limits[delta] and not windowLimits[delta] then
+	if delta and not next(changed,delta) and limits[delta] and not windowLimits[delta] and not sectionLimits[delta] then
 		layerName=delta:sub(1,4)=="glow" and "glow" or "shadow"
 		if delta=="glowOpacity" then property,value="Transparency",1-o.glowOpacity/100
 		elseif delta=="glowSpread" then property,value="Spread",UDim2.fromOffset(o.glowSpread,o.glowSpread)
@@ -11313,6 +11370,9 @@ local function apply(w,patch,restore)
 	for key in pairs(windowLimits) do
 		if changed[key] then changed.window=true break end
 	end
+	for key in pairs(sectionLimits) do
+		if changed[key] then changed.sections=true break end
+	end
 	local glow=changed.glowColor or changed.glowOpacity or changed.glowBlur or changed.glowSpread
 	local shade=changed.shadowOffset or changed.shadowBlur
 	for _,key in ipairs(groups) do
@@ -11321,7 +11381,7 @@ local function apply(w,patch,restore)
 		local soft=softEffect(self,key,mode)
 		if changed[key] or (inherits and changed.controls) or (glow and (soft or mode=="Glow" or mode=="Both")) or (shade and (mode=="Shadow" or mode=="Both")) then
 			for object,target in pairs(self.targets[key]) do
-				if property and key~="window" and not soft then
+				if property and key~="window" and key~="sections" and not soft then
 					local effect=target[layerName]
 					if effect then effect[property]=value end
 				elseif object.Parent then self:paint(key,object,target) end
@@ -11331,11 +11391,12 @@ local function apply(w,patch,restore)
 	for key,control in pairs(self.editors or {}) do
 		if key=="glowColor" and (changed.glowColor or changed.glowOpacity) then
 			control:set(self.customColor or self.theme.PrimaryColor,1-o.glowOpacity/100,true)
-		elseif changed[key] and not windowLimits[key] then
+		elseif changed[key] and not windowLimits[key] and not sectionLimits[key] then
 			if control.value~=o[key] then control:set(o[key],true) end
 		end
 	end
 	if changed.window or glow or shade then syncWindow(self) end
+	if changed.sections or shade then syncSections(self) end
 	if not restore then w.SaveManager:changed() end
 end
 
@@ -11349,11 +11410,12 @@ function Surface.restore(w,raw)
 end
 
 function Surface.page(w,tab)
-	tab:createSubTab({text="Effects",group="Appearance",searchTerms="window background glow shadows light blur spread offset",build=function(page)
+	tab:createSubTab({text="Effects",group="Appearance",searchTerms="section shadow opacity window background glow shadows light blur spread offset",build=function(page)
 		local self=w.UI.surfaces
 		local o=self.values
 		local editors={}
 		self.editors=editors
+		local cards=page:createSection({text="Section shadow",id="effects.cards"})
 		local elements=page:createSection({text="Control effects",id="effects.overrides"})
 		local background=page:createSection({text="Window background",id="effects.background",position="Right"})
 		local demo=page:createSection({text="Preview",id="effects.sample",position="Right"})
@@ -11365,17 +11427,26 @@ function Surface.page(w,tab)
 		local captions={"All controls","Selected tab","Selected subtab","Sections","Window","Popups","Floating panels",
 			"Checkboxes","Switches","Sliders","Dropdowns","Buttons","Text inputs","Color pickers"}
 		for i,key in ipairs(groups) do
-			local group=key=="window" and background or (key=="controls" or defaults[key]=="Inherit") and elements or targets
-			editors[key]=group:createDropdown({text=captions[i],id="effects."..key,save=false,
+			local group=key=="sections" and cards or key=="window" and background or (key=="controls" or defaults[key]=="Inherit") and elements or targets
+			editors[key]=group:createDropdown({text=key=="sections" and "Effect" or captions[i],id="effects."..key,save=false,
 				list=table.clone(choices(key)),default=o[key],callback=function(value) Surface.set(w,{[key]=value}) end})
 		end
 		targets:createButton({text="Reset effects",id="effects.reset",callback=function() Surface.set(w,nil) end})
 		local glow=page:createSection({text="Glow",id="effects.light",position="Right"})
 		local function adjust(section,key,label,unit)
 			local range=limits[key]
-			editors[key]=section:createSlider({text=label,id="effects."..key,min=range[1],max=range[2],default=windowLimits[key] and math.round(windowValue(self,key)) or o[key],suffix=unit or " px",
+			editors[key]=section:createSlider({text=label,id="effects."..key,min=range[1],max=range[2],default=editorValue(self,key),suffix=unit or " px",
 				save=false,callback=function(value) Surface.set(w,{[key]=value}) end})
 		end
+		adjust(cards,"sectionShadowOpacity","Opacity","%")
+		adjust(cards,"sectionShadowBlur","Blur")
+		adjust(cards,"sectionShadowOffset","Vertical offset")
+		adjust(cards,"sectionShadowSpread","Spread")
+		cards:createButton({text="Reset section shadow",id="effects.resetSection",callback=function()
+			local patch={sections=self.initial.sections}
+			for key in pairs(sectionLimits) do patch[key]=self.initial[key] end
+			Surface.set(w,patch)
+		end})
 		adjust(background,"windowGlowOpacity","Glow opacity","%")
 		adjust(background,"windowGlowBlur","Glow blur")
 		adjust(background,"windowGlowSpread","Glow spread")
@@ -11394,6 +11465,7 @@ function Surface.page(w,tab)
 		glow:createButton({text="Use accent color",id="effects.accent",callback=function() Surface.set(w,{glowColor="Accent"}) end})
 		w.Theme:onChanged(function(key,value)
 			if key=="PrimaryColor" and not self.customColor then editors.glowColor:set(value,1-o.glowOpacity/100,true) end
+			if key=="ShadowTransparency" and o.sectionShadowOpacity=="Auto" then syncSections(self) end
 		end,glow.root)
 		adjust(glow,"glowOpacity","Opacity","%")
 		adjust(glow,"glowBlur","Blur")
@@ -12028,22 +12100,22 @@ local hex = Color3.fromHex
 return {
 	Preset = "Default",
 	PrimaryColor = hex("87ABFF"),
-	PrimaryTextColor = hex("C3DBE0"),
-	SecondaryTextColor = hex("ADC5CA"),
-	Muted = hex("718187"),
+	PrimaryTextColor = hex("DDEDEF"),
+	SecondaryTextColor = hex("BBD1D6"),
+	Muted = hex("91A5AE"),
 	Window = hex("20252B"),
 	Rail = hex("20252B"), -- Primary icon rail.
 	Sidebar = hex("1A1D21"), -- Tab list (subtab holder), independent of the icon rail.
 	Page = hex("1B1E22"),
-	Section = hex("1A1D21"),
-	TabOnColor = hex("29354D"),
-	Selected = hex("2F405D"),
-	Control = hex("101315"),
-	Inactive = hex("3D424C"),
+	Section = hex("20252A"),
+	TabOnColor = hex("2A3853"),
+	Selected = hex("2D3D59"),
+	Control = hex("0F1318"),
+	Inactive = hex("505D6B"),
 	Handle = hex("FFFFFF"),
-	Line = hex("0E1114"),
-	Divider = hex("2B3136"),
-	Shadow = hex("020509"),
+	Line = hex("0D1014"),
+	Divider = hex("343C44"),
+	Shadow = hex("010307"),
 	WindowTransparency = 0.08,
 	RailTransparency = 0.12,
 	SidebarTransparency = 0.14,
@@ -12063,7 +12135,7 @@ return {
 local hex = Color3.fromHex
 local Presets = {}
 Presets.pages = {
-	{text = "Core", values = {"Default", "Light", "Dark", "Midnight", "Soft violet", "Forest", "Ember"}},
+	{text = "Core", values = {"Default", "Light", "Midnight", "Soft violet", "Forest", "Ember"}},
 	{text = "Studio", values = {"Rosewood", "Glacier", "Sandstone", "Graphite", "Lagoon", "Plum"}},
 	{text = "Earth", values = {"Cobalt", "Matcha", "Copper", "Mulberry", "Carbon", "Ochre"}},
 	{text = "Calm", values = {"Spruce", "Iris", "Bordeaux", "Deep sea", "Sea salt", "Lilac"}},
@@ -12079,103 +12151,100 @@ for _, page in ipairs(Presets.pages) do
 	for _, name in ipairs(page.values) do table.insert(Presets.names, name) end
 end
 
--- Window base, raised card and accent. Derive the other colors once so each
--- preset supplies every surface, including the two navigation backgrounds.
+-- Each row sets window, card, accent, rail, sidebar, page, field, active tab and title.
+-- Related ink and divider colors are computed once when the module loads.
 local swatches = {
-	["Dark"] = {"0D0E15", "15151F", "658AFF"},
-	["Midnight"] = {"0C1427", "18253D", "7FAEFF"},
-	["Soft violet"] = {"211E2D", "302B43", "B8A2FF"},
-	["Forest"] = {"111F1D", "1B312D", "74D8A6"},
-	["Light"] = {"E8EEF6", "FCFEFF", "285CB6"},
-	["Ember"] = {"211919", "342527", "FF9572"},
-	["Rosewood"] = {"25191E", "3B2631", "F4A4B0"},
-	["Glacier"] = {"101E2B", "1C3143", "84DAF8"},
-	["Sandstone"] = {"ECE3D4", "FFFAF1", "915428"},
-	["Graphite"] = {"17181A", "27292D", "B2C2DB"},
-	["Lagoon"] = {"0F2028", "193440", "4ED6C9"},
-	["Plum"] = {"22182A", "352541", "E0A0F1"},
-	["Cobalt"] = {"101B32", "192F52", "72ABFF"},
-	["Matcha"] = {"E6ECD8", "F9FCEF", "496E36"},
-	["Copper"] = {"1F1D1B", "322B26", "F4AD77"},
-	["Mulberry"] = {"231522", "3A2235", "F490C7"},
-	["Carbon"] = {"0F1114", "1C1F24", "E6C67D"},
-	["Ochre"] = {"252018", "373025", "E4BD64"},
-	["Spruce"] = {"101F23", "1D3036", "7CCEB6"},
-	["Iris"] = {"191A2B", "282A43", "A3A8FF"},
-	["Bordeaux"] = {"25151C", "3B222A", "FF8C9F"},
-	["Deep sea"] = {"0C1929", "132E44", "52CBCF"},
-	["Sea salt"] = {"DFECEB", "F7FFFE", "176962"},
-	["Lilac"] = {"EEE7F4", "FDFBFF", "71469D"},
-	["Cotton"] = {"F2E7EB", "FFFBFC", "A24673"},
-	["Porcelain"] = {"ECEFF3", "FFFFFF", "45617C"},
-	["Olive"] = {"EAEBDC", "FCFCF4", "596B25"},
-	["Apricot"] = {"F7E6D9", "FFF9F1", "A24623"},
-	["Parchment"] = {"EEE6D1", "FFFBEF", "76551D"},
-	["Snow"] = {"EDF3FB", "FFFFFF", "2665A3"},
-	["Amethyst"] = {"1D172A", "30243F", "CA93FA"},
-	["Blackberry"] = {"161425", "251F39", "BE9CFA"},
-	["Wisteria"] = {"E7E5FA", "F9F8FF", "5945AE"},
-	["Orchid"] = {"27172C", "40243F", "F58DE9"},
-	["Heather"] = {"EDE3EA", "FCF7FB", "885279"},
-	["Ultraviolet"] = {"121125", "241E48", "A18BFF"},
-	["Abyss"] = {"071921", "102D36", "4CE4D3"},
-	["Reef"] = {"102535", "1E3849", "FFAC92"},
-	["Tidepool"] = {"DDEEF0", "F7FFFF", "09677C"},
-	["Nautical"] = {"0D1C37", "193154", "83BAFF"},
-	["Surf"] = {"E2F0FD", "FAFCFF", "1C62B2"},
-	["Driftwood"] = {"242221", "36322F", "DAC1A2"},
-	["Cypress"] = {"0B211D", "14382C", "6EDEAA"},
-	["Basil"] = {"162217", "283626", "A6D682"},
-	["Pistachio"] = {"EAF0D9", "FDFFF5", "4C7025"},
-	["Verdigris"] = {"142626", "203E3B", "66D5C6"},
-	["Sage"] = {"E1ECE3", "FAFFF9", "346548"},
-	["Lichen"] = {"1F2419", "343B24", "CCDB7B"},
-	["Cranberry"] = {"28151D", "432433", "FF89AF"},
-	["Paprika"] = {"281A18", "412621", "FF8C6B"},
-	["Mango"] = {"282119", "3D3123", "FFBF54"},
-	["Sorbet"] = {"FAE6DF", "FFFAF7", "AD442B"},
-	["Peony"] = {"F5E1EA", "FFF9FC", "A72F65"},
-	["Saffron"] = {"F6EACC", "FFFBF0", "895813"},
-	["Blueprint"] = {"101C32", "1C3252", "79A0FF"},
-	["Electric"] = {"131828", "212A40", "51E4F3"},
-	["Terminal"] = {"0C1715", "152A21", "77EBA2"},
-	["Blueprint paper"] = {"E1E9F8", "F7FBFF", "294F9C"},
-	["Inkstone"] = {"181C26", "292F3D", "A4BEDD"},
-	["Titanium"] = {"E1E6EB", "F9FBFC", "475A72"},
+	["Light"] = {"F7F9FC", "FFFFFF", "2152B5", "E4EBF6", "F0F4FA", "E9EEF6", "EDF2F8", "D8E6FC", "101D32"},
+	["Midnight"] = {"101826", "19263B", "93BBFF", "090F1B", "121E30", "0C1321", "0A1423", "243D65", "EBFAFF"},
+	["Soft violet"] = {"241F31", "312B40", "D1B8FF", "1A1724", "292437", "201C2C", "191622", "443458", "FBF5FF"},
+	["Forest"] = {"13231E", "1C3128", "8CD9A5", "0C1814", "152A20", "101E19", "0B1812", "204733", "F4FFE9"},
+	["Ember"] = {"241A18", "342520", "FFA986", "191312", "2B1D18", "1E1614", "180F0D", "503025", "FFF1DF"},
+
+	["Rosewood"] = {"281A20", "38252C", "F7A9B7", "1B1016", "2C1E25", "21161B", "1C1117", "53303F", "FFF3F0"},
+	["Glacier"] = {"13222C", "203542", "88DCF8", "0F1A24", "172A36", "111D27", "091720", "20445B", "F0FDFF"},
+	["Sandstone"] = {"F2EDE5", "FFFCF6", "8C4022", "E3D9CB", "ECE4D9", "EFE8DE", "F4EDE2", "F1DBC7", "33261B"},
+	["Graphite"] = {"1C1D20", "27292D", "C9D2E0", "111214", "202124", "17181B", "121316", "3A3D44", "F6F7FA"},
+	["Lagoon"] = {"0F242B", "19363B", "58E2CE", "0A1B21", "122D33", "0C1E26", "0A181E", "174B4C", "E7FFFD"},
+	["Plum"] = {"281C2B", "39273D", "F0A4DD", "1C1321", "2D2033", "221827", "19101E", "512D50", "FFF1FA"},
+
+	["Cobalt"] = {"0A1730", "142B4D", "83B7FF", "071022", "0F2140", "091426", "061327", "163969", "F2F8FF"},
+	["Matcha"] = {"EEF1DF", "FBFDF2", "436026", "D9E2C0", "E6EBD4", "E9EFD8", "EDF2DE", "DCEAC1", "232E1A"},
+	["Copper"] = {"211F1D", "302C28", "F6B682", "161614", "26231F", "1B1917", "131211", "493527", "FFF4E5"},
+	["Mulberry"] = {"251724", "361F34", "FF94CB", "1B101C", "2D1A2C", "211320", "190D18", "522341", "FFF2FD"},
+	["Carbon"] = {"121315", "1D1F21", "EDC579", "090A0C", "161719", "0F1012", "08090B", "3D3526", "FAF6EE"},
+	["Ochre"] = {"282318", "37301E", "FADC81", "1A170F", "2E281C", "211D14", "17140D", "4D401D", "FFF9DD"},
+
+	["Spruce"] = {"152627", "1F3534", "94D8C0", "0E1D1D", "182D2B", "11201F", "0A1818", "264740", "ECFFFA"},
+	["Iris"] = {"1C1D2D", "282B43", "AEB8FF", "141525", "21233A", "181929", "111220", "343C68", "F4F5FF"},
+	["Bordeaux"] = {"26161B", "372128", "FF9BA1", "1B0F13", "2F1A22", "211317", "170C10", "552432", "FFF4EC"},
+	["Deep sea"] = {"091C2C", "102D45", "62D3EA", "071421", "0D2538", "081824", "05121D", "16445B", "EBFCFF"},
+	["Sea salt"] = {"F2FAF9", "FCFFFF", "09645F", "D9EBE9", "E4F3F0", "EBF6F5", "E7F3F0", "CDEBE5", "123435"},
+	["Lilac"] = {"F5F2FB", "FFFCFF", "654196", "E9E0F3", "F0EAF8", "EEE9F7", "F2EFF9", "E6DAF9", "2E2042"},
+
+	["Cotton"] = {"FFF6F7", "FFFFFF", "A43062", "F6E0E6", "FCF0F3", "FBF0F3", "FEEEF3", "F8DAE7", "39222D"},
+	["Porcelain"] = {"F7F6F4", "FFFFFF", "345675", "E6E7E9", "EFEFEE", "F0F1F3", "EEEFF1", "DCE7F1", "202A35"},
+	["Olive"] = {"F0F0E5", "FDFDF6", "535F22", "DEE1C9", "EAEBDA", "E7EAD7", "F0F1E3", "E1E7BE", "292D1B"},
+	["Apricot"] = {"FFF2E9", "FFFDF9", "A2371A", "FADBCD", "FFE9DA", "FAEBDF", "FCECDF", "FFDDC6", "412419"},
+	["Parchment"] = {"F7F0DD", "FFFBF0", "74501A", "E8DCBF", "F0E6CE", "F2E9D3", "F6EFDE", "EDDEB9", "352A18"},
+	["Snow"] = {"F9FBFF", "FFFFFF", "005BAD", "E1EBFA", "F1F6FE", "EFF5FD", "EBF3FD", "D9EBFF", "11243E"},
+
+	["Amethyst"] = {"20182E", "2D2040", "D29BFF", "160F22", "261C38", "1A1426", "120D1B", "462962", "FBF4FF"},
+	["Blackberry"] = {"171322", "231C35", "C1A2FF", "0F0B18", "1B162B", "120F1E", "0D0B16", "382958", "F9F5FF"},
+	["Wisteria"] = {"EFEFFD", "FCFBFF", "4847A9", "DEDDF8", "E9E8FC", "E8E9FA", "EDEDFB", "DCDBFF", "222449"},
+	["Orchid"] = {"2B172B", "3B2140", "FF9FE5", "1E1022", "301C36", "24132A", "190E1E", "562858", "FFF1FD"},
+	["Heather"] = {"F4ECF2", "FFFBFE", "843F66", "E8D8E4", "EFE3EC", "EDE3EB", "F5EAF1", "EDD6E8", "362331"},
+	["Ultraviolet"] = {"15132A", "211F3E", "B3A0FF", "0B0A1A", "191731", "100E22", "0C0A1C", "342B62", "F5F3FF"},
+
+	["Abyss"] = {"081A21", "0F2A31", "51EBD5", "041116", "0C222A", "06151C", "040F14", "11463F", "E5FFFA"},
+	["Reef"] = {"112331", "1B3444", "FFB397", "0C1926", "152B39", "0F1D29", "091722", "403841", "FFF8F1"},
+	["Tidepool"] = {"E8F5F6", "FAFFFF", "075E71", "CFE7EA", "DBEFF1", "E1EFF1", "E4F2F3", "C5E8EC", "102F39"},
+	["Nautical"] = {"0D1D33", "182F4A", "98C9FF", "081528", "122642", "0B192E", "081323", "244970", "F3F9FF"},
+	["Surf"] = {"E7F5FF", "FBFEFF", "035A95", "CFE6F7", "DBEEFE", "E0F0FD", "E0F1FF", "CCE6FE", "112D45"},
+	["Driftwood"] = {"272523", "34312F", "E7CFAB", "1C1B19", "2C2A27", "211F1E", "161514", "494035", "FFF9F0"},
+
+	["Cypress"] = {"0F211B", "183326", "71EBAD", "081811", "12291F", "0B1B15", "07150F", "194731", "E9FFF1"},
+	["Basil"] = {"182217", "253421", "ACDE82", "10180F", "1F2B1B", "141D13", "0D170C", "324927", "F5FFEB"},
+	["Pistachio"] = {"EEF8E8", "FCFFF9", "356328", "D8EACA", "E4F1DA", "E7F4E0", "E6F4DF", "D2EDC1", "20321B"},
+	["Verdigris"] = {"152322", "203432", "79D9CD", "0C1919", "192B2B", "111E1D", "0B1616", "254843", "ECFFFC"},
+	["Sage"] = {"EDF4EE", "FBFFFB", "2F5A45", "D6E6DA", "E4F0E8", "E4EFE7", "E8F1E9", "CFE7D8", "1C332A"},
+	["Lichen"] = {"22261C", "303724", "D4E581", "181C12", "282E20", "1B2016", "11160D", "434B26", "FCFFE9"},
+
+	["Cranberry"] = {"29161E", "3A212B", "FF95AC", "1E0E16", "311A25", "22121A", "180A12", "56253B", "FFF5F7"},
+	["Paprika"] = {"2D1A16", "3A2520", "FF9B81", "1D120F", "321F19", "251613", "1B0F0C", "532C21", "FFF0EA"},
+	["Mango"] = {"292218", "392E1D", "FFC568", "1D180F", "302719", "231B12", "171109", "503718", "FFF8DF"},
+	["Sorbet"] = {"FFF1EE", "FFFBFB", "A43430", "FAD7D0", "FEE5DF", "F9E9E4", "FDE9E6", "FFD9D4", "43211E"},
+	["Peony"] = {"FDF0F5", "FFFEFF", "922056", "F3D6E4", "F9E5EE", "F8E7F0", "FCEAF3", "F6D5E5", "411E32"},
+	["Saffron"] = {"FFF5DC", "FFFDF6", "80500B", "F1E2BA", "FBEECF", "F9EEDF", "FCEDD1", "F9E2AB", "392911"},
+
+	["Blueprint"] = {"0E1D36", "142E52", "97B8FF", "0B172C", "132645", "0C192E", "091426", "1D3D71", "EFF7FF"},
+	["Electric"] = {"121622", "1B2535", "50E5FF", "090F19", "161D2B", "0C111D", "080D17", "143B50", "EEFCFF"},
+	["Terminal"] = {"0C1511", "13251E", "7AF4A8", "060D0B", "101D17", "09120F", "050D09", "15412B", "E3FFEF"},
+	["Blueprint paper"] = {"ECF1FB", "FEFFFF", "234D9C", "D8E1F4", "E3EBFB", "E3ECF9", "E9F0FC", "D3E1FF", "182A4E"},
+	["Inkstone"] = {"171C25", "262D39", "AAC6EC", "10151D", "1E2531", "141923", "101620", "31435D", "F2F7FF"},
+	["Titanium"] = {"E9EDF2", "F9FBFD", "394E6B", "D7DFE8", "E2E7ED", "E0E6ED", "E7EDF4", "D3DDEB", "1A2432"},
 }
 local colors = {}
+local white, deepShade = hex("FFFFFF"), hex("020409")
 for name, codes in pairs(swatches) do
-	local base, card, accent = hex(codes[1]), hex(codes[2]), hex(codes[3])
-	local light = base.G > 0.55
-	local ink = light and hex("101726") or hex("F6FAFF")
-	local shade = light and hex("384357") or hex("02040B")
+	local window, card, accent = hex(codes[1]), hex(codes[2]), hex(codes[3])
+	local rail, sidebar, page = hex(codes[4]), hex(codes[5]), hex(codes[6])
+	local control, tab, ink = hex(codes[7]), hex(codes[8]), hex(codes[9])
+	local light = window.G > 0.55
 	colors[name] = {
-		PrimaryColor = accent, Window = base, Section = card,
-		PrimaryTextColor = card:Lerp(ink, 0.94),
-		SecondaryTextColor = card:Lerp(ink, 0.80),
-		Muted = card:Lerp(ink, light and 0.66 or 0.54),
-		Page = base:Lerp(shade, light and 0.04 or 0.2),
-		Rail = base:Lerp(accent, light and 0.09 or 0.045),
-		Sidebar = base:Lerp(card, 0.68),
-		TabOnColor = card:Lerp(accent, light and 0.18 or 0.26),
-		Selected = card:Lerp(accent, light and 0.14 or 0.21),
-		Control = light and base:Lerp(card, 0.12) or base:Lerp(shade, 0.24),
-		Inactive = card:Lerp(ink, 0.29),
-		Handle = light and accent or hex("FFFFFF"),
-		Line = base:Lerp(shade, light and 0.17 or 0.48),
-		Divider = card:Lerp(ink, light and 0.16 or 0.11),
-		Shadow = light and base:Lerp(shade, 0.62) or shade,
+		Window = window, Section = card, PrimaryColor = accent,
+		Rail = rail, Sidebar = sidebar, Page = page, Control = control,
+		PrimaryTextColor = ink,
+		SecondaryTextColor = card:Lerp(ink, light and 0.89 or 0.84),
+		Muted = card:Lerp(ink, light and 0.77 or 0.65),
+		TabOnColor = tab, Selected = card:Lerp(tab, 0.77),
+		Inactive = card:Lerp(ink, light and 0.42 or 0.34),
+		-- Keep the knob distinct from the switch track on light palettes too.
+		Handle = white,
+		Line = light and card:Lerp(ink, 0.17) or page:Lerp(deepShade, 0.38),
+		Divider = card:Lerp(ink, light and 0.14 or 0.10),
+		Shadow = light and page:Lerp(ink, 0.36) or page:Lerp(deepShade, 0.84),
 	}
 end
-
--- Dark keeps the navigation and page neutral. Saturated blue marks interaction.
-colors.Dark = {
-	Window=hex("0D0E15"), Rail=hex("090B12"), Sidebar=hex("101119"), Page=hex("0D0E15"),
-	Section=hex("15151F"), Control=hex("1E1E2A"), Line=hex("1F202B"), Divider=hex("1D1E29"),
-	PrimaryColor=hex("658AFF"), PrimaryTextColor=hex("F3F3FA"), SecondaryTextColor=hex("D4D4DF"),
-	Muted=hex("9797A7"), Inactive=hex("444956"), Handle=hex("FFFFFF"),
-	TabOnColor=hex("272732"), Selected=hex("2B2B3A"), Shadow=hex("010206"),
-}
 
 -- Style recipes and older profiles can use a palette outside the picker.
 function Presets.has(name)

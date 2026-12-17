@@ -125,7 +125,14 @@ return function(module,build,rounds,projectLayouts,includeMobile)
 		-- The phone and tablet sweep tests geometry outside the timing samples.
 		-- Record native touch input separately in Results.md.
 		report.mobileScope=if includeMobile then "included" elseif mobileScope=="pending" then "pending" else "excluded"
-		report.windowDrag=checkWindowDrag(module,projectLayouts,includeMobile)
+		if actions.verifyWindowDrag then
+			report.windowDrag=actions.verifyWindowDrag(module,includeMobile)
+			local drag=report.windowDrag
+			assert(type(drag)=="table" and (next(drag.byLayout or {}) or next(drag.byPreset or {}) or next(drag.byCustom or {})),
+				"Return drag measurements for each shipped layout")
+		else
+			report.windowDrag=checkWindowDrag(module,projectLayouts,includeMobile)
+		end
 		if includeMobile then report.mobileControls=checkMobileControls(module) end
 		report.passed=true
 	end)

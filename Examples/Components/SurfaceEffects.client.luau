@@ -23,6 +23,8 @@ local Library = Leny.new({
 		colorPickers = "Glow",
 		tabs = "Glow",
 		subtabs = "Glow",
+		sections = "Shadow", sectionShadowOpacity = 30, sectionShadowBlur = 6,
+		sectionShadowOffset = 2, sectionShadowSpread = 0,
 		glowOpacity = 45,
 	},
 })

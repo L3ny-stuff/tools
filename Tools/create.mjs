@@ -115,7 +115,7 @@ const profilesScope={
 }[profiles]
 const reviewScope=components==='included'?'Included. Review every project control in context.':
   components==='excluded'?'Hidden. Keep the review out of the application.':'Pending. Ask whether to show the review tab.'
-const themesScope=settings==='excluded'?'Outside scope.':themes==='included'?'Ten palettes include Default, Light, Dark and seven chosen at project creation.':
+const themesScope=settings==='excluded'?'Outside scope.':themes==='included'?'Ten palettes include Default, Light, Midnight and seven chosen at project creation.':
   themes==='excluded'?'Use manual colors and reset only.':'Pending. Confirm whether to include presets.'
 function projectSource(file,code) {
   if(file==='Library.luau') return settingsDefaults(code)
@@ -129,8 +129,8 @@ function projectSource(file,code) {
   }
   if(file==='Themes/Presets.luau' && themes==='included') {
     const pool=[...code.matchAll(/^\s*\["([^"]+)"\]\s*=\s*\{"[A-Fa-f0-9]{6}"/gm)]
-      .map(match=>match[1]).filter(n=>!['Default','Light','Dark'].includes(n))
-    const names=['Default','Light','Dark']
+      .map(match=>match[1]).filter(n=>!['Default','Light','Midnight'].includes(n))
+    const names=['Default','Light','Midnight']
     if(new Set(pool).size!==pool.length || pool.length<7) throw Error('Expected seven or more distinct color palettes')
     // Sample once at project creation. Rebuilding or loading a profile must never reshuffle this list.
     while(names.length<10) names.push(...pool.splice(randomInt(pool.length),1))
@@ -371,7 +371,7 @@ fs.mkdirSync(target)
     guide=guide.replace(/-- Keep the original card[^]*?(?=```)/,mainExample)
   }
   guide=guide.replace(/^The full DevKit palette browser .*$/m,themes==='included'?
-    'The theme picker contains ten colors on two pages. Default, Light and Dark are always available. Seven additional palettes are selected when the project is created. Use `Window:randomPreset()` to choose a different palette or `Window:setPreset("Light")` to select one by name.':
+    'The theme picker contains ten colors on two pages. Default, Light and Midnight are always available. Seven additional palettes are selected when the project is created. Use `Window:randomPreset()` to choose a different palette or `Window:setPreset("Light")` to select one by name.':
     'The example uses the original project colors without a theme browser. Edit the constructor theme or use `Window.Theme:setTheme(name, value)` for manual adjustments.')
   // Read the generated palette list so the handbook names the same choices as the project.
   const paletteSource=fs.readFileSync(path.join(target,'src/Themes/Presets.luau'),'utf8').split('Presets.names =')[0]

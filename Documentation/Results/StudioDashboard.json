@@ -276,12 +276,14 @@
     "dockLock": true,
     "pageTransitions": 9,
     "layouts": 20,
-    "subtabFontSize": 15,
+    "subtabFontSize": 16,
     "themes": {
       "restored": true,
       "randomSamples": 10,
-      "count": 61,
-      "randomMeanUs": 414
+      "count": 60,
+      "randomMeanUs": 282,
+      "fontRestored": true,
+      "legacyRestored": true
     },
     "byCustom": [],
     "toolbarGaps": {
@@ -2198,7 +2200,8 @@
         }
       }
     },
-    "protected": 5
+    "protected": 5,
+    "smoothDragging": true
   },
   "inlineTabs": {
     "styles": 24,
@@ -2241,7 +2244,12 @@
       "x": 8
     },
     "fullHeight": 5,
-    "classicRestored": true
+    "classicRestored": true,
+    "menu": {
+      "layouts": 10,
+      "styles": 10,
+      "presets": 10
+    }
   },
   "layout": "5,6,5,5,4,5,7,5,6,6",
   "mount": 28671,
@@ -2277,7 +2285,6 @@
   "menuInstances": 114,
   "page": "136,135,115,144,183,175,154,182,118,138",
   "effects": {
-    "legacy": true,
     "defaults": {
       "offset": 6,
       "heightOnly": {
@@ -2298,12 +2305,26 @@
         "width": 720
       }
     },
-    "groups": 14,
+    "restores": 3,
     "invalid": 6,
     "classic": true,
+    "sectionShadow": {
+      "isolated": true,
+      "samples": 20,
+      "meanUs": 61
+    },
+    "palettes": {
+      "minContrast": 4.83,
+      "count": 60,
+      "dark": 38,
+      "restores": 60,
+      "meanUs": 866,
+      "light": 22
+    },
+    "legacy": true,
     "modes": 56,
     "stable": true,
-    "restores": 3
+    "groups": 14
   },
   "directTab": "125,114,143,191,162,135,152,142,149,141",
   "dropdown": "6220,6275,5638,6789,6378,6533,5820,6447,6583,6054",
@@ -2338,11 +2359,51 @@
     "buttonColumns": "1,1,1,1,1,1,1,1,1,1",
     "flyout": "3598,3273,2975,2850,4030,3245,3124,3258,3335,2935",
     "geometry": "1015,1457,1802,1609,1411,1582,1514,1417,1529,1535",
-    "selectors": "76,64,69,68,68,72,70,74,75,77"
+    "selectors": "76,64,69,68,68,72,70,74,75,77",
+    "fonts": 35,
+    "backgrounds": 9,
+    "sections": 10,
+    "autoSave": true,
+    "rejected": 7,
+    "profile": true,
+    "combinations": 700
   },
   "filter": "42,47,41,43,41,49,39,32,41,39",
   "initialInstances": 560,
   "theme": "2478,1943,2179,2316,2324,1885,2030,1929,1949,1924",
   "selectedRail": true,
-  "searchMulti": "175,173,188,205,239,172,187,164,198,177"
+  "searchMulti": "175,173,188,205,239,172,187,164,198,177",
+  "revisionChecks": {
+    "persistence": {
+      "importLimitKiB": 512,
+      "exportModes": true,
+      "autoSaveTriggers": 19,
+      "fresh": true,
+      "coalescedWrites": 1,
+      "deferred": true,
+      "rejectedWrite": true
+    },
+    "layout": {
+      "aligned": true,
+      "shown": 10,
+      "legacy": true,
+      "hidden": 10,
+      "layouts": 20
+    },
+    "design": [
+      "Classic defaults",
+      "Per-window design",
+      "Tabbed groups and callback counts",
+      "Decimal tracks and display",
+      "Search, sort, input and profile",
+      "Invalid declarations leave no flags",
+      "Dock lock and restoration",
+      "Failed builder restores view preferences",
+      "Layout Floating",
+      "Layout Horizontal",
+      "Layout Sidebar",
+      "Layout Minimal",
+      "Layout Dashboard"
+    ]
+  }
 }
