@@ -1,0 +1,35 @@
+-- Window is the base below the three independently tinted surfaces.
+local hex = Color3.fromHex
+return {
+	Preset = "Default",
+	PrimaryColor = hex("87ABFF"),
+	PrimaryTextColor = hex("C3DBE0"),
+	SecondaryTextColor = hex("ADC5CA"),
+	Muted = hex("718187"),
+	Window = hex("20252B"),
+	Rail = hex("20252B"), -- Primary icon rail.
+	Sidebar = hex("1A1D21"), -- Tab list (subtab holder), independent of the icon rail.
+	Page = hex("1B1E22"),
+	Section = hex("1A1D21"),
+	TabOnColor = hex("29354D"),
+	Selected = hex("2F405D"),
+	Control = hex("101315"),
+	Inactive = hex("3D424C"),
+	Handle = hex("FFFFFF"),
+	Line = hex("0E1114"),
+	Divider = hex("2B3136"),
+	Shadow = hex("020509"),
+	WindowTransparency = 0.08,
+	RailTransparency = 0.12,
+	SidebarTransparency = 0.14,
+	PageTransparency = 0.18,
+	SectionTransparency = 0.06,
+	AccentTransparency = 0,
+	TabOnTransparency = 0,
+	TabOffTransparency = 1,
+	ControlTransparency = 0,
+	TextTransparency = 0,
+	TitleTransparency = 0,
+	ShadowTransparency = 0.36,
+	Shadows = true,
+}

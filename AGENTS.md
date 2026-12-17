@@ -1,0 +1,39 @@
+# Leny UI DevKit
+
+## Choose the workflow
+
+If a message contains only the DevKit link, folder or archive and no clear request, ask once and wait for the answer.
+
+> Would you like to create your own UI library or learn how to use Leny UI?
+
+If the conversation already gives a goal, follow it directly.
+
+- **Use Leny UI.** Follow the [installation example](README.md#use-leny-ui-directly) and [API](Documentation/Components.md). Show where to put the module and a runnable LocalScript in Studio. Reuse an existing window and its mount call. Keep application-specific changes out of the shared library.
+- **Create or customize a library.** Read the [AI guide](AI-GUIDE.md) first. Resolve [unanswered project choices](AI-GUIDE.md#confirm-navigation-before-generation), follow the [reference workflow](Documentation/Reference.md) and deliver [complete editable source](Documentation/SourceDelivery.md). Use the generated project's own instructions for subsequent changes.
+- **Maintain the DevKit.** Follow the steps below. Keep the two workflows above working independently.
+
+Before making visual changes, consult the [Roblox UI documentation workflow](Documentation/RobloxUI.md#before-designing-or-editing-a-ui).
+
+## Creating an independent library
+
+1. Honor the project name, reference scope, omissions and previous answers. Before generating, confirm any unresolved Settings, theme, Profiles, Components and mobile choices together. A dedicated Profiles page in a reference already answers that choice.
+2. Review the full reference and its motion. For an open brief, follow the [design research steps](Documentation/Reference.md#original-designs-without-a-reference) before choosing a layout. Set the chosen designs as library defaults.
+3. Follow the [validation and delivery steps](AI-GUIDE.md#4-validate-and-deliver) for every library. Run the project in Studio, test its actual controls and profile restoration, compare matching views, measure performance, fix issues and retest. Report unverified steps. Deliver all editable Luau sources and the verified package.
+
+## Maintain the DevKit
+
+Keep the main example on the Classic window with type 1 defaults and the complete catalog available through **Browse variants**.
+
+Change [window defaults](Documentation/QuickStart.md#adjust-the-classic-window) in the shared library. Let the main example and ordinary component examples inherit them. Keep explicit dimensions only for examples that demonstrate a different layout. Test a fresh standalone window, each dimension independently, automatic and explicit shadow values, preset changes, reset and a saved profile. Check the fitted window separately on a small viewport. Update the guides, API, example exercises, [benchmark](Documentation/Checks.md#classic-window-defaults) and recorded results together. Rebuild the models and compare the packaged scripts with the editable files.
+
+1. Review [Architecture](Documentation/Architecture.md) and [Components](Documentation/Components.md). Edit the shared sources in `Framework/`. Keep callbacks and persistence in the controller, and presentation in the view.
+2. Preserve method signatures, type numbers, control IDs and storage names. Update validation, the generator, examples and documentation when the API changes.
+3. Keep startup controls and global shortcuts available before the first visit to a [deferred page](Documentation/Components.md#large-page-lists). Test interrupted builds, retries, scroll reachability and profile restoration for unopened pages.
+4. Update [the examples index](Examples/README.md), the matching script in `Examples/Components/` and the component API together. Give each sample a short exercise and explain its data flow. Keep the optional folder disabled on import. Run `node Tools/rebuild.mjs` and `node Tools/verify.mjs`. Keep test modules separate from production models.
+5. Follow [the test guide](Documentation/Checks.md) for changes to controls, layouts or storage. Run the classic, design, variant, visual and persistence suites. Measure the affected [benchmark workloads](Tools/StudioBenchmark.luau) and update the summary and raw results together. Resolve failures and repeat the relevant checks. Report the providers and devices tested.
+
+## Examples and verification
+
+Keep `Examples/Components/*.client.luau` short, readable and self-contained. Show the actual library calls, inline callbacks and one `Library:mount()` per window. Avoid helper functions, gallery loops and unrelated setup. Maintain full design and motion tests in `Examples/Comparisons/`. Use [StudioExamples](Tools/StudioExamples.luau) for those scripts and verify the direct examples separately.
+
+Follow the [feature checklist](Documentation/Checks.md#when-a-feature-changes). Include Settings, persistence, optimization, docs, examples and benchmark coverage. Check [window movement](Documentation/Checks.md#verify-window-dragging-in-every-layout), [touch](Documentation/Checks.md#mobile-dragging-and-resizing) and [control input](Documentation/Checks.md#mobile-control-test) when relevant. Record test scope and remaining limitations.

@@ -1,0 +1,75 @@
+# Review animation in a UI reference
+
+Use the requested interval and original reference scale. Build a list of the interactions the library will ship. Review motion before selecting animation defaults and again after implementation.
+
+Take time to review the complete requested video. A quick scan or a few keyframes cannot establish fidelity. Start with a timeline of every screen, layout, popup and transition, then revisit each interaction at higher temporal resolution. Recheck the beginning and end, cursor paths, intermediate and settled positions, repeated actions and reverse transitions. Compare actual measurements and normal-speed playback before declaring a match. State any gaps in the footage or review.
+
+### Review navigation as a group
+
+**Horizontal groups adapt to available space.** With `autoExpandGroups` enabled, show the individual pages of every group when the complete row fits. Measure their labels at the current font and scale. Account for icons, the dot and its gap, button padding, gaps and the grip. When space runs out, show the group menus again. Test both custom groups and Settings → Appearance. Preserve the selected page, close obsolete menus and recheck after resizing or changing fonts. Keep vertical groups collapsible and respect an explicit Dropdown style.
+
+- Anchor selection marks to rendered text. Keep a leading dot beside the label or icon and reserve its space on inactive rows. Compare a plain tab with a dropdown at several widths and scales. Change fonts, switch quickly and reload the profile. Verify that one mark remains visible and the text stays in place.
+- Keep each icon with its label. Center the pair within the button. Set the icon gap separately from the gap between buttons and the holder padding. Check short and long names, text-only items, selected states, chevrons and stretched rows after changing the font or scale.
+- Use the same font family, weight, size and baseline for a plain subtab and a dropdown trigger at the same level. Compare **General** and **Appearance** after rendering. Reserve width for the arrow. Keep the smaller category style for static headings.
+- Match motion from a supplied reference. For missing transitions, start with **Adaptive**. Use **Glide** along a horizontal strip and **Lift** for a vertical list. Keep navigation stationary. Use Fade when it suits the design. Test forward, backward and interrupted transitions, reduced motion and profile restore.
+- Offer a dock lock when placement is configurable. Verify both grips disappear, both placement controls are disabled and switching pages, dragging the window and resizing still work. Restore the saved placement and lock together. Respect author-pinned layouts.
+
+## Inspect the recording
+
+1. Watch the full interval at normal speed, including the beginning and end. Mark every change of state and the time of each action. Look for repeat visits, slow and fast input, keyboard navigation and nested windows. Check later examples of the same control.
+2. Revisit each transition at a tighter interval, frame by frame when available. Record the last resting frame before input, first visible change, midpoint, peak or overshoot, first settled frame and any delay. Use the actual presentation timestamps. For constant frame rate footage, duration in milliseconds is 1000 times the frame difference divided by frames per second. Give timing ranges for sparse samples. Cuts, compression, dropped frames and cursor movement can hide the start.
+3. Identify which layers move independently. Measure position, size, opacity, color, rotation, clipping, anchor, shadow, stagger and direction. Check intermediate frames before selecting easing. Separate a camera move or edit from movement of the interface. Keep stationary surfaces still.
+4. Inspect both directions. Check hover and leave, press and release, selected and cleared, focus and blur, menu open and dismiss, nested back navigation, scroll, tab changes, window show and hide, tooltips, loading, search results, confirmation and errors. Include each element the project actually uses.
+
+## Complete missing elements and states
+
+Use Leny components for most of the interface. Inventory the reference by user task, match each control to the closest Leny constructor and start with the reference's geometry and palette. Pick one default design per component. Keep the existing behavior, callbacks, focus handling, profile IDs and input helpers when changing its renderer. Do not ship a gallery or unrelated features to increase coverage.
+
+When a control is obscured, cut off or absent from the recording, infer the missing details and finish the interaction. Compare nearby labels, spacing, typography, icon weight, corner radius, alignment, colors, shadows, motion and density. For an unseen dropdown menu, carry the field's width, the card's rounding, the row spacing and the existing selected color into its options. Provide empty, long, selected, disabled and dismissal states where appropriate. If the brief requires a control the reference never shows, style the closest Leny element to fit. If none is suitable, build a dedicated component in the same visual language and register its source, example and checks.
+
+Record which details were observed, adapted from Leny or newly designed, along with the comparison and test result. Do not invent product behavior or override explicit omissions. Keep optional navigation decisions separate from these visual inferences.
+
+## Responsive controls
+
+Resize through a group’s fit point in both directions. Leny moves and fades the incoming page labels in a short sequence. The returning group button moves in the opposite direction. The hit areas already sit at their final positions. Resizing within one mode should preserve the running transition. Reverse direction before it settles and check that the active page, indicator and input targets still agree. Repeat with motion off or Instant page transitions.
+
+Move the pointer from the caption onto a toggle, switch or checkbox. The outline belongs to the control surface. Keep the selected state readable and the add-on targets separate. While the pointer is still over a caption, hide its row or switch pages using the keyboard. Return with the pointer elsewhere and check that the idle outline is restored.
+
+## Choose motion in order
+
+**Use Leny motion first for missing states.** Match any animation the reference actually shows, including deliberate instant responses. When motion is missing, try the corresponding Leny control’s default animation in the finished design. Reuse the closest existing Leny animation and tune its duration, easing or travel to fit the neighboring controls. Create a custom effect only if none fits. Record the source of each choice and verify it at normal speed, on interruption and with reduced motion.
+
+1. **Observed** — Reproduce the reference timing and direction. If only part of a transition is visible, keep that part and use Leny for the missing phase.
+2. **Reused or adapted** — Review `Framework/Modules/Motion.luau`, `Examples/Components/Animations.client.luau` and the corresponding component example in the DevKit. In a generated project use `src/Modules/Motion.luau`, the available examples and `UI.animations`. Start with the component default. For an understated interface, test Ease first. Compare it with one relevant alternative. Keep one matching behavior per element.
+3. **Custom** — If no existing option fits the interaction, adapt the shared motion helper. Explain why existing effects fell short. Keep the animation local to the relevant layer.
+
+The Leny activation choices are 0 Instant, 1 Ease, 2 Spring, 3 Pop, 4 Bounce, 5 Sweep and 6 Turn. Check the current catalog before using an index. Hover, menu, page and window transitions use their own handlers. Inspect those separately. Use bounded easing for progress and sliders, keep live dragging direct and avoid adding motion to a static divider. Honor the user’s reduced-motion preference and Roblox reduced motion. The timing suggestions below are fallback starting points.
+
+## Fill gaps in the reference
+
+Reproduce visible behavior, including immediate responses. When an element or state is missing, **add a subtle, polished transition** consistent with nearby interactions. Choose one default for the component. Mark it as inferred in the comparison. A still image establishes no duration or easing. Respect explicit motion limits and reduced motion.
+
+| Missing state | Starting point to tune against the rest of the UI |
+| --- | --- |
+| Button, row or icon | Tint the background over 90–130 ms. Settle a press quickly. |
+| Checkbox, switch or selection | Ease the mark or thumb and its fill together over 130–180 ms. Keep the hit area fixed. |
+| Dropdown, picker, tooltip or search | Fade the surface and settle it by 2–5 px over 120–180 ms. Dismiss in 90–140 ms. Keep the anchor and nested menus stable. |
+| Page or subtab | Start with Adaptive. Glide across horizontal tabs or lift content into place for vertical navigation. Preserve the nav and cancel prior tweens. |
+| Section or dialog | Match nearby controls with a small rise or scale change. Keep interaction targets steady. |
+| Continuous drag, slider, color cursor or resize | Follow input immediately. Ease a small release highlight. Never delay the value or pointer. |
+
+Prefer one shared motion implementation. In Roblox, review [TweenService](https://create.roblox.com/docs/reference/engine/classes/TweenService) and [TweenBase](https://create.roblox.com/docs/reference/engine/classes/TweenBase) before wiring cancellation. Cancel stale completions, start an interrupted transition at its visible value and prevent dismissed layers from taking input. Do not run a render loop for an idle control. Apply initial, restored and reduced-motion states immediately. Save the motion preference when appropriate. Keep active tweens and hover state temporary.
+
+## Polish inferred motion
+
+Choose a consistent tempo by watching related controls in the reference. Use small, purposeful changes in emphasis. Coordinate the thumb, track, icon and text so they feel like a single action. Try at least two timings for a new motion pattern at normal speed. Keep the one that feels immediate, settles cleanly and lets the next interaction begin without a wait. Reverse from the current visual state. Avoid bounce on routine actions, large travel, flashing surfaces, delayed input and unrelated movement. Keep decorative animation away from reading and editing. Check the completed sequence in context, including close, cancel, rapid repetition and reduced motion.
+
+## Compare and verify
+
+Capture the same action in Studio with the same theme, viewport and input sequence. Align both recordings at input, compare start, intermediate and settled states at normal speed and again in slow motion. Check movement distance, timing, opacity, clipping, stacking, easing, focus, return path and clickability. Adjust the implementation and repeat the comparison. A matching final frame alone cannot verify animation.
+
+Test rapid reversals, reopen during dismissal, focus loss, resize, hidden parents, reload and destruction mid-animation. Check reduced motion, low frame rate and touch when requested. Confirm a single callback per committed action, no invisible blocker, correct final value and no growing instance or connection counts. Time the first response and full visible transition separately from synchronous setter cost. Record gaps honestly.
+
+| Element and direction | Source times or missing state | Measured or inferred | Studio comparison and differences | Interruption and reduced motion |
+| --- | --- | --- | --- | --- |
+| | | | | |

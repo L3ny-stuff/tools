@@ -1,0 +1,2348 @@
+{
+  "holders": {
+    "docks": 24,
+    "restores": 24,
+    "groups": {
+      "profile": true,
+      "autoload": true,
+      "options": 4,
+      "layouts": 11,
+      "legacy": true,
+      "changes": 6,
+      "selector": true
+    },
+    "alignments": 33,
+    "indicators": {
+      "maxEdgeError": 1,
+      "cleaned": true,
+      "maxGapError": 0.5,
+      "dots": 84,
+      "switches": 20,
+      "marks": 396,
+      "icons": 12
+    },
+    "dropdown": true,
+    "styles": 24
+  },
+  "directSearch": 2,
+  "instances": 2804,
+  "pageMulti": "82,57,85,123,69,65,66,66,68,102",
+  "globalSearch": "379,352,375,352,497,286,211,216,214,321",
+  "searchResults": 48,
+  "coverage": {
+    "us": {
+      "pickerCombinations": 4874,
+      "subtabLayouts": 3815,
+      "watermark": 87,
+      "surfaceTransparency": 136,
+      "spacing": 540,
+      "settingsPages": 15820,
+      "panel": 442,
+      "headerLabels": 231,
+      "headerOrder": 109,
+      "fullRestore": 18382,
+      "feedback": 4059,
+      "holder": 224,
+      "bindingFilter": 1907,
+      "sectionPadding": 137,
+      "shortcut": 154,
+      "style": 23962,
+      "sectionAlignment": 3140,
+      "tabInsets": 224,
+      "tabRadius": 192,
+      "dockSize": 293,
+      "configVisibility": 2646
+    },
+    "count": {
+      "pickerCombinations": 100,
+      "subtabLayouts": 40,
+      "watermark": 4,
+      "surfaceTransparency": 9,
+      "spacing": 6,
+      "settingsPages": 10,
+      "panel": 4,
+      "headerLabels": 4,
+      "headerOrder": 6,
+      "fullRestore": 1,
+      "feedback": 8,
+      "holder": 6,
+      "bindingFilter": 6,
+      "sectionPadding": 6,
+      "shortcut": 4,
+      "style": 35,
+      "sectionAlignment": 20,
+      "tabInsets": 4,
+      "tabRadius": 4,
+      "dockSize": 4,
+      "configVisibility": 12
+    },
+    "designBytes": 8220,
+    "profileBytes": 11492,
+    "restorePassed": true
+  },
+  "pageFilter": "167,163,185,280,214,213,165,185,297,183",
+  "firstOpen": 8933,
+  "selectedPage": true,
+  "variants": {
+    "checkbox": "57,33,37,28,33,44,31,28,25,47",
+    "exportDesign": "312,188,276,187,186,195,254,197,306,199",
+    "restorePassed": true,
+    "mount": 352662,
+    "layout": "Sidebar",
+    "instances": 11041,
+    "picker": "5371,4922,5408,5571,5042,4890,5234,5225,5102,5220",
+    "count": 332,
+    "restore": "5251,3234,3242,3517,3364,3776,5262,3836,4154,3357",
+    "profileBytes": 25427,
+    "menu": "1990,2258,1882,1865,1840,2395,2116,1992,1889,1951",
+    "pickerPopup": "5312,5104,4748,4966,5411,5498,5263,5250,5361,4939",
+    "slider": "36,8,5,6,5,7,4,4,4,4"
+  },
+  "searchScope": "261,259,248,237,234,213,254,259,371,227",
+  "features": {
+    "listFilter": "239,175,129,134,295,281,159,133,130,158",
+    "dockLock": "214,194,198,171,201,169,173,189,165,185",
+    "decimal": "8,6,6,5,5,5,6,6,5,7",
+    "progress": "4,6,5,5,4,4,4,4,4,5",
+    "watermark": "99,112,86,92,91,102,83,78,97,86",
+    "instances": 1307,
+    "tableSort": "404,384,375,309,380,333,354,351,382,497",
+    "selection": "23,17,17,14,41,22,17,20,16,13",
+    "initialInstances": 460,
+    "sectionTab": "43,44,57,45,47,44,53,45,52,62",
+    "restorePassed": true,
+    "layout": "Sidebar",
+    "load": "2062,1603,1434,1436,1721,1819,1553,2396,1515,2153",
+    "profileBytes": 1730,
+    "records": 80,
+    "snapshot": "31,32,30,33,27,30,25,31,25,27",
+    "decimalRange": "171,185,188,209,191,194,288,187,160,220",
+    "tableFilter": "201,314,208,278,213,170,195,303,225,209",
+    "input": "17,16,13,26,14,13,16,16,16,18",
+    "mount": 22526,
+    "openBrowser": 76179,
+    "branch": "30,50,47,34,37,35,36,37,35,35"
+  },
+  "performance": {
+    "d8": {
+      "min": 2618,
+      "max": 6079,
+      "nodes": 62,
+      "median": 3117,
+      "n": 11
+    },
+    "picker": {
+      "min": 862,
+      "max": 1413,
+      "nodes": 84,
+      "median": 1020,
+      "n": 11
+    },
+    "scrollChecks": 8,
+    "d80": {
+      "min": 2700,
+      "max": 3933,
+      "nodes": 62,
+      "median": 2959,
+      "n": 11
+    },
+    "paged240": {
+      "min": 4912,
+      "max": 7019,
+      "nodes": 119,
+      "median": 5263,
+      "n": 11
+    },
+    "d240": {
+      "min": 2216,
+      "max": 3856,
+      "nodes": 62,
+      "median": 2770,
+      "n": 11
+    },
+    "theme": {
+      "min": 4517,
+      "max": 6524,
+      "nodes": 114,
+      "median": 5216,
+      "n": 11
+    },
+    "pickerReopens": 11
+  },
+  "layoutPreset": "3331,3750,3722,3350,3472,3756,3146,3458,3528,3685",
+  "load": "2701,1950,2342,2291,2583,2230,2340,2406,2136,2374",
+  "slider": "37,39,47,35,55,42,35,44,38,41",
+  "tab": "189,211,236,205,216,318,245,323,215,203",
+  "settingsReview": {
+    "cleanup": {
+      "registries": true,
+      "timers": true,
+      "holdReleases": 1,
+      "repeated": true
+    },
+    "columns": true,
+    "windowValues": 6,
+    "docked": 4,
+    "destroyUI": {
+      "singlePrompt": true,
+      "cancel": true,
+      "isolated": true,
+      "profile": true
+    },
+    "feedback": {
+      "resizes": 7,
+      "animated": true,
+      "exact": 113,
+      "invalid": 5,
+      "interruptions": true,
+      "preset": 125,
+      "motionOff": true,
+      "reload": true
+    },
+    "sidebarValues": 6,
+    "profile": true,
+    "iconRail": "20252B",
+    "tabList": "1A1D21",
+    "footer": true,
+    "legacy": true,
+    "invalid": 9,
+    "compact": true
+  },
+  "pageSliders": 4,
+  "mobileControls": {
+    "input": "Programmatic",
+    "views": {
+      "phoneLandscape": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "phonePortrait": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "tabletPortrait": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "tabletLandscape": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      }
+    }
+  },
+  "searchElement": "178,188,183,175,199,165,210,166,180,192",
+  "pageCombined": 8,
+  "windowDrag": {
+    "dockLock": true,
+    "pageTransitions": 9,
+    "layouts": 20,
+    "subtabFontSize": 15,
+    "themes": {
+      "restored": true,
+      "randomSamples": 10,
+      "count": 61,
+      "randomMeanUs": 414
+    },
+    "byCustom": [],
+    "toolbarGaps": {
+      "direct": 12,
+      "returnToInline": 12,
+      "noDivider": 12,
+      "inline": 12
+    },
+    "iconGaps": [
+      0,
+      4,
+      20
+    ],
+    "byLayout": {
+      "Reader": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Onyx": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Floating": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Bookends": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Frost": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Minimal": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Sidebar": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Slate": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Dusk": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Navigator": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Inspector": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Shelf": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Jade": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Cobalt": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Workbench": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Console": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Crossbar": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Horizontal": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Ribbon": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Dashboard": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      }
+    },
+    "presets": 20,
+    "docked": 10,
+    "restored": true,
+    "mobile": {
+      "restored": true,
+      "titleBounds": true,
+      "input": "Simulated handlers",
+      "viewports": {
+        "phoneLandscape": [
+          750,
+          323
+        ],
+        "phonePortrait": [
+          390,
+          736
+        ],
+        "tabletLandscape": [
+          1024,
+          710
+        ],
+        "tabletPortrait": [
+          768,
+          966
+        ]
+      },
+      "cases": 160,
+      "scaled": true
+    },
+    "custom": 0,
+    "input": "Simulated handlers",
+    "byPreset": {
+      "Reader": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Onyx": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Jade": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Cupertino": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Fluent": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Workspace": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Minimal": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Material": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Slate": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Dusk": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Navigator": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Inspector": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Classic": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Shelf": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Toolbar": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Palette": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Studio": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Cobalt": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Dashboard": {
+        "normal": {
+          "target": "DockTitle",
+          "dy": 12,
+          "dx": 24
+        },
+        "compactTitle": true,
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      },
+      "Ribbon": {
+        "normal": {
+          "target": "TitleBar",
+          "dy": 12,
+          "dx": 24
+        },
+        "mobile": {
+          "phoneLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "phonePortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "DockTitle",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletLandscape": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          },
+          "tabletPortrait": {
+            "dx": 4,
+            "dy": 2,
+            "resizeX": -32,
+            "target": "TitleBar",
+            "resizeY": -16,
+            "grip": -4
+          }
+        },
+        "compact": {
+          "target": "MoveWindow",
+          "dy": -12,
+          "dx": -24
+        }
+      }
+    },
+    "protected": 5
+  },
+  "inlineTabs": {
+    "styles": 24,
+    "compact": 3,
+    "short": 222,
+    "profile": true,
+    "markAnchor": true,
+    "arrows": true,
+    "long": 765,
+    "alignments": 24,
+    "larger": 243,
+    "drops": 60,
+    "layouts": 20
+  },
+  "customization": {
+    "profile": true,
+    "headerDrops": 40,
+    "classic": true,
+    "shortcuts": 18,
+    "padding": 4,
+    "layouts": 20,
+    "profiles": 20
+  },
+  "pickerPopups": {
+    "small": 33,
+    "menus": 1100,
+    "design": true,
+    "invalid": 6,
+    "layouts": 11,
+    "profiles": 11
+  },
+  "presets": {
+    "locked": true,
+    "onyx": true,
+    "restores": 20,
+    "sizes": 60,
+    "choices": 20,
+    "buttonGaps": {
+      "y": 8,
+      "x": 8
+    },
+    "fullHeight": 5,
+    "classicRestored": true
+  },
+  "layout": "5,6,5,5,4,5,7,5,6,6",
+  "mount": 28671,
+  "headerStyles": {
+    "lines": 4,
+    "layouts": 20,
+    "settingsCompact": 209,
+    "corners": 5,
+    "profile": true,
+    "settingsWide": 786,
+    "grouped": true,
+    "positions": 59,
+    "headings": 6
+  },
+  "lastRail": true,
+  "searchInstances": 90,
+  "snapshot": "60,62,47,51,45,74,51,51,83,88",
+  "font": "521,477,477,513,714,756,479,673,739,631",
+  "lastControl": true,
+  "subtabDrag": {
+    "dockUs": 746,
+    "pageUs": 849,
+    "pinned": true,
+    "standalone": true,
+    "autoReload": true,
+    "roundTrips": 41,
+    "legacy": true,
+    "rejected": 80,
+    "original": true,
+    "layouts": 20
+  },
+  "lastPage": true,
+  "menuInstances": 114,
+  "page": "136,135,115,144,183,175,154,182,118,138",
+  "effects": {
+    "legacy": true,
+    "defaults": {
+      "offset": 6,
+      "heightOnly": {
+        "height": 540,
+        "blur": 26,
+        "width": 840
+      },
+      "blur": 26,
+      "returned": true,
+      "opacity": 64,
+      "width": 840,
+      "custom": true,
+      "height": 660,
+      "spread": 4,
+      "widthOnly": {
+        "height": 660,
+        "blur": 26,
+        "width": 720
+      }
+    },
+    "groups": 14,
+    "invalid": 6,
+    "classic": true,
+    "modes": 56,
+    "stable": true,
+    "restores": 3
+  },
+  "directTab": "125,114,143,191,162,135,152,142,149,141",
+  "dropdown": "6220,6275,5638,6789,6378,6533,5820,6447,6583,6054",
+  "interactive": {
+    "restore": "3630,3265,3353,3104,3750,3200,3301,3092,3372,3531",
+    "glowOpacity": "29,29,28,25,42,30,30,31,35,31",
+    "restorePassed": true,
+    "layoutOnly": "2584,2157,2188,2075,2390,2517,2520,2449,2697,2384",
+    "compactHeader": "57,71,84,58,58,57,65,57,58,57",
+    "sidebarIdentity": "102,85,84,91,85,114,84,100,86,87",
+    "instances": 789,
+    "windowEffects": "5,8,6,6,5,5,6,5,6,5",
+    "barUpdate": "69,64,60,60,81,85,59,65,65,63",
+    "effects": "540,503,471,527,566,678,780,738,499,522",
+    "spacing": "160,217,127,172,150,128,199,135,175,130",
+    "pageStyle": "250,193,168,178,178,188,191,240,229,212",
+    "background": "5,6,6,6,7,6,6,5,4,5",
+    "columnFilter": "275,149,153,167,150,166,147,187,156,148",
+    "controlPadding": "23,20,20,21,21,21,26,20,23,19",
+    "pickerPopupType": "0,0,1,1,0,1,0,1,0,1",
+    "gridFilter": "1614,1194,1305,1203,1441,1293,1209,1235,1328,1253",
+    "motion": "91,75,103,59,59,60,60,68,59,65",
+    "inlineHeader": "743,900,638,679,655,596,732,688,723,594",
+    "pickerOrder": "3,3,3,3,3,3,3,3,3,2",
+    "pageAlignment": "105,66,73,105,65,54,65,74,75,79",
+    "holder": "119,124,125,123,138,160,120,117,99,101",
+    "curve": "381,316,357,318,286,297,412,309,328,341",
+    "header": "481,526,568,513,477,510,531,510,524,451",
+    "mount": 26670,
+    "style": "1413,1142,1409,1151,1274,1239,1378,1216,1158,1195",
+    "sectionTitles": "402,462,509,453,369,356,430,446,382,371",
+    "buttonColumns": "1,1,1,1,1,1,1,1,1,1",
+    "flyout": "3598,3273,2975,2850,4030,3245,3124,3258,3335,2935",
+    "geometry": "1015,1457,1802,1609,1411,1582,1514,1417,1529,1535",
+    "selectors": "76,64,69,68,68,72,70,74,75,77"
+  },
+  "filter": "42,47,41,43,41,49,39,32,41,39",
+  "initialInstances": 560,
+  "theme": "2478,1943,2179,2316,2324,1885,2030,1929,1949,1924",
+  "selectedRail": true,
+  "searchMulti": "175,173,188,205,239,172,187,164,198,177"
+}

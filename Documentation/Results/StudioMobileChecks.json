@@ -1,0 +1,1293 @@
+{
+  "version": "1.7.2",
+  "source": "Roblox Studio Device Simulator",
+  "orientationSetting": "Sensor",
+  "insets": "CoreUISafeInsets",
+  "physicalHardware": "Unverified",
+  "nativeCases": 168,
+  "eventFields": [
+    "target",
+    "inputType",
+    "released",
+    "positionDeltaX",
+    "positionDeltaY",
+    "sizeDeltaX",
+    "sizeDeltaY"
+  ],
+  "benchmark": {
+    "restored": true,
+    "titleBounds": true,
+    "input": "Simulated handlers",
+    "viewports": {
+      "phoneLandscape": [750, 323],
+      "phonePortrait": [390, 736],
+      "tabletLandscape": [1024, 710],
+      "tabletPortrait": [768, 966]
+    },
+    "cases": 168,
+    "scaled": true
+  },
+  "generated": {
+    "restored": true,
+    "titleBounds": true,
+    "input": "Simulated handlers",
+    "viewports": {
+      "phoneLandscape": [750, 323],
+      "phonePortrait": [390, 736],
+      "tabletLandscape": [1024, 710],
+      "tabletPortrait": [768, 966]
+    },
+    "cases": 168,
+    "scaled": true
+  },
+  "handlers": {
+    "byLayout": {
+      "Reader": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Onyx": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Floating": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Bookends": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Frost": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Minimal": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Sidebar": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Slate": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Dusk": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Navigator": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Inspector": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Shelf": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Jade": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Cobalt": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Workbench": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Console": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Crossbar": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Horizontal": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Ribbon": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Dashboard": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      }
+    },
+    "byPreset": {
+      "Reader": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Onyx": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Jade": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Cupertino": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Fluent": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Workspace": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Minimal": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Material": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Slate": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Dusk": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Navigator": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Inspector": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Classic": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Shelf": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Toolbar": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Palette": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Studio": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      },
+      "Cobalt": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Dashboard": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Ribbon": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "TitleBar", "resizeY": -16, "grip": -4 }
+      }
+    },
+    "byCustom": {
+      "Registered": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      },
+      "Inline": {
+        "phoneLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "phonePortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletLandscape": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 },
+        "tabletPortrait": { "dx": 4, "dy": 2, "resizeX": -32, "target": "DockTitle", "resizeY": -16, "grip": -4 }
+      }
+    }
+  },
+  "touch": {
+    "phonePortrait": {
+      "device": "iPhone 17 Pro",
+      "safeArea": [401, 720],
+      "layouts": {
+        "Sidebar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Console": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Horizontal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Floating": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workbench": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Frost": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Crossbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Bookends": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "presets": {
+        "Classic": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Fluent": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Studio": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Material": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cupertino": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workspace": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Toolbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Palette": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "custom": {
+        "Registered": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inline": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "hidden": {
+        "Classic": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      }
+    },
+    "phoneLandscape": {
+      "device": "iPhone 17 Pro",
+      "safeArea": [750, 323],
+      "layouts": {
+        "Sidebar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Console": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Horizontal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Floating": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workbench": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Frost": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Crossbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Bookends": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "presets": {
+        "Classic": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Fluent": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Studio": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Material": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cupertino": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workspace": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Toolbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Palette": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "custom": {
+        "Registered": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inline": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "hidden": {
+        "Classic": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      }
+    },
+    "tabletPortrait": {
+      "device": "iPad Pro M5 (13in)",
+      "safeArea": [1032, 1317],
+      "layouts": {
+        "Sidebar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Console": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Horizontal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Floating": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workbench": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Frost": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Crossbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Bookends": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "presets": {
+        "Classic": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Fluent": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Studio": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Material": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cupertino": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workspace": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Toolbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Palette": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "custom": {
+        "Registered": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inline": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "hidden": {
+        "Classic": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      }
+    },
+    "tabletLandscape": {
+      "device": "iPad Pro M5 (13in)",
+      "safeArea": [1375, 974],
+      "layouts": {
+        "Sidebar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Console": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Horizontal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Floating": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workbench": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Frost": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Crossbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Bookends": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "presets": {
+        "Classic": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Fluent": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Studio": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inspector": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Ribbon": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Material": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Reader": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cupertino": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dashboard": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Workspace": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Minimal": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Toolbar": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Palette": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Shelf": [
+          ["TitleBar", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Navigator": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Cobalt": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Jade": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Slate": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Dusk": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "custom": {
+        "Registered": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Inline": [
+          ["DockTitle", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      },
+      "hidden": {
+        "Classic": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ],
+        "Onyx": [
+          ["MoveWindow", "Touch", true, 5, 5, 0, 0],
+          ["WindowResize", "Touch", true, 5, 5, -32, -16]
+        ]
+      }
+    }
+  },
+  "rotation": {
+    "device": "iPhone 17 Pro",
+    "fields": [
+      "x",
+      "y",
+      "width",
+      "height"
+    ],
+    "before": [11, 130, 357, 454],
+    "landscape": [35, 6, 612, 311],
+    "restored": [11, 130, 357, 454]
+  },
+  "top": {
+    "device": "iPad Pro M5 (13in)",
+    "layout": "Onyx",
+    "hidden": ["Window", "Touch", true, 18, 9, 0, 0],
+    "visible": ["TitleBar", "Touch", true, 18, 9, 0, 0]
+  },
+  "controls": {
+    "textEntry": "Touch focus, simulated keyboard text and Return",
+    "profile": "Disposable JSON round trip in session:verify()",
+    "benchmark": {
+      "phoneLandscape": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "phonePortrait": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "tabletPortrait": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "tabletLandscape": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      }
+    },
+    "generated": {
+      "phoneLandscape": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "phonePortrait": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "tabletPortrait": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      },
+      "tabletLandscape": {
+        "choice": "Night",
+        "color": "f07837",
+        "high": 70,
+        "presses": 1,
+        "low": 35,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 80,
+        "check": true,
+        "touches": [],
+        "stable": true,
+        "slider": 72
+      }
+    },
+    "touch": {
+      "phonePortrait": {
+        "choice": "Night",
+        "color": "c7b667",
+        "high": 68,
+        "presses": 1,
+        "low": 34,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 439,
+        "check": true,
+        "touches": {
+          "choice": true,
+          "color": true,
+          "range": true,
+          "scroll": true,
+          "input": true,
+          "toggle": true,
+          "button": true,
+          "check": true,
+          "slider": true
+        },
+        "stable": true,
+        "slider": 72
+      },
+      "phoneLandscape": {
+        "choice": "Night",
+        "color": "c7b468",
+        "high": 68,
+        "presses": 1,
+        "low": 34,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 226,
+        "check": true,
+        "touches": {
+          "choice": true,
+          "color": true,
+          "range": true,
+          "scroll": true,
+          "input": true,
+          "toggle": true,
+          "button": true,
+          "check": true,
+          "slider": true
+        },
+        "stable": true,
+        "slider": 72
+      },
+      "tabletPortrait": {
+        "choice": "Night",
+        "color": "c7b667",
+        "high": 68,
+        "presses": 1,
+        "low": 34,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 497,
+        "check": true,
+        "touches": {
+          "choice": true,
+          "color": true,
+          "range": true,
+          "scroll": true,
+          "input": true,
+          "toggle": true,
+          "button": true,
+          "check": true,
+          "slider": true
+        },
+        "stable": true,
+        "slider": 72
+      },
+      "tabletLandscape": {
+        "choice": "Night",
+        "color": "c7b667",
+        "high": 68,
+        "presses": 1,
+        "low": 34,
+        "input": "Mobile",
+        "toggle": true,
+        "scroll": 497,
+        "check": true,
+        "touches": {
+          "choice": true,
+          "color": true,
+          "range": true,
+          "scroll": true,
+          "input": true,
+          "toggle": true,
+          "button": true,
+          "check": true,
+          "slider": true
+        },
+        "stable": true,
+        "slider": 72
+      }
+    }
+  }
+}
