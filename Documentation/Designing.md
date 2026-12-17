@@ -10,7 +10,7 @@ Configure the window through [design settings](Components.md#design-settings). O
 | --- | --- |
 | Navigation and content columns | Choose any built-in layout, pass a layout policy table or call `UI.registerLayout`. Coordinate structural changes with `Dock`, `Navigation`, `Resize` and `Section`. |
 | Spacing and geometry | Set row height, component spacing, section padding, corner radius and border thickness in `design`. Keep input areas aligned with rendered controls. |
-| Control presentation | Choose a numeric type from [the catalog](Variants.md) before editing `Views/`. Keep state, validation and callbacks in the corresponding controller. |
+| Control presentation | For reference work, [design each view from the reference](Reference.md#redesign-each-element-to-match-the-reference). Use a [catalog type](Variants.md) only where it matches, or build a new view in `Views/`. Keep state, validation and callbacks in the corresponding controller. |
 | Color and typography | Use semantic theme keys and font roles. Provide values for each supported preset. |
 | Motion | Use the shared Motion module. Respect reduced motion and cancel superseded transitions. |
 
@@ -20,7 +20,7 @@ Verify the layout at narrow and wide viewport sizes, with long labels, scaled te
 
 ## Choose a component design
 
-The full main example starts with type 1 in each family, including the classic section. Open **Actions → Browse variants** to compare alternatives. For original and reference-based libraries, select just one design per family. Use the catalog to communicate the selected designs to your assistant. For example, `--only "Section=2;Checkbox=1"` makes the diamond rule section and inset tick checkbox the defaults in every new window. The two numbers are independent.
+The full main example starts with type 1 in each family, including the classic section. Open **Actions → Browse variants** to compare alternatives. For an independent library, keep only the designs the brief calls for. The catalog can supply starting code for a custom view. For example, `--only "Section=2;Checkbox=1"` makes the diamond rule section and inset tick checkbox the defaults in every new window. The two numbers are independent.
 
 ```luau
 local section = page:createSection({text = "Display"})

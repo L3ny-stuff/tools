@@ -329,6 +329,10 @@ Treat release review as part of creating the library, even when the request only
 
 ## Review the design and spacing in Studio
 
+For a close recreation, fully redesign each element to match the reference. Use a built-in variant unchanged only when it matches every observed state. If any visible difference remains, change the renderer or build a completely new design. A close resemblance alone does not pass review.
+
+Compare every distinct element and state in Studio with its source frame. Record the implementation, visible differences, corrections and retest in the project report. Include open and nested controls. Classify missing evidence as unverified and label inferred states. A passing build or functional test cannot establish visual fidelity.
+
 ### Verify alignment across the interface
 
 Check alignment for every visible element. Match tab edges to divider lines, including the first and last tab. Inspect all text baselines, icons, control centers, panel edges, gutters and open popups in Studio before and after interaction, resizing and scaling.

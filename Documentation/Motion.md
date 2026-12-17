@@ -23,9 +23,11 @@ Take time to review the complete requested video. A quick scan or a few keyframe
 
 ## Complete missing elements and states
 
-Use Leny components for most of the interface. Inventory the reference by user task, match each control to the closest Leny constructor and start with the reference's geometry and palette. Pick one default design per component. Keep the existing behavior, callbacks, focus handling, profile IDs and input helpers when changing its renderer. Do not ship a gallery or unrelated features to increase coverage.
+For a close recreation, fully redesign each element to match the reference. Use a built-in variant unchanged only when it matches every observed state. If any visible difference remains, change the renderer or build a completely new design. A close resemblance alone does not pass review.
 
-When a control is obscured, cut off or absent from the recording, infer the missing details and finish the interaction. Compare nearby labels, spacing, typography, icon weight, corner radius, alignment, colors, shadows, motion and density. For an unseen dropdown menu, carry the field's width, the card's rounding, the row spacing and the existing selected color into its options. Provide empty, long, selected, disabled and dismissal states where appropriate. If the brief requires a control the reference never shows, style the closest Leny element to fit. If none is suitable, build a dedicated component in the same visual language and register its source, example and checks.
+Use the reference to design the visible parts of each control. Reuse compatible Leny behavior, callbacks, focus handling, profile IDs and input helpers independently of the visual design. Keep unrelated variants and galleries out of the project.
+
+When a control is obscured, cut off or absent from the recording, infer the missing details and finish the interaction. Compare nearby labels, spacing, typography, icon weight, corner radius, alignment, colors, shadows, motion and density. For an unseen dropdown menu, carry the field's width, the card's rounding, the row spacing and the existing selected color into its options. Provide empty, long, selected, disabled and dismissal states where appropriate. For a requested control that never appears, design it in the same visual language and document the inference. Register its source, example and checks.
 
 Record which details were observed, adapted from Leny or newly designed, along with the comparison and test result. Do not invent product behavior or override explicit omissions. Keep optional navigation decisions separate from these visual inferences.
 

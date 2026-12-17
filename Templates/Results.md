@@ -47,6 +47,13 @@ For a project without a supplied reference, record how the design was selected b
 | --- | --- | --- | --- | --- |
 | Pending | | | | |
 
+### Element comparison
+
+Record every distinct element and observed state. Group repeated instances that share the same design. Include each open overlay and nested interaction. Report any remaining differences, inferred details and unverified states.
+
+| Element and state | Source frame | Renderer reused, adapted or built from scratch | Studio capture and differences | Fix and retest |
+| --- | --- | --- | --- | --- |
+
 ### UI backgrounds and open controls
 
 List only layouts shown in the reference or requested by the user. Ignore external backdrops. Keep the Roblox world visible unless a full-screen backdrop was requested. Record a row per applicable surface and state.

@@ -2,6 +2,8 @@
 
 ## 1.7.2
 
+- Updated the reference workflow to require a full redesign wherever an existing variant differs. Generated projects now record the source, implementation and Studio retest for each distinct element and state.
+
 - Required standalone usage examples and public API checks for new library features.
 - Added alignment checks across all visible elements, including tab edges and divider joins. Added reference checks for UI backgrounds, tab seams, open dropdowns and nested pickers. Generated projects ignore outside backdrops and limit layout work to the requested design. Project benchmarks can measure just the shipped layouts.
 

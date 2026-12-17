@@ -82,7 +82,7 @@ function checkFeatureGuidance(dir,kit=false) {
   assert(instructions.includes('Tests/Comparisons/') || (kit && instructions.includes('Examples/Comparisons/')),
     entry+' must keep comparison tests separate')
   assert(instructions.includes('Use Leny motion first for missing states'))
-  assert(instructions.includes('Use Leny components for most') && instructions.includes('Motion.md'))
+  assert(instructions.includes('Motion.md'),entry+' missing motion guidance')
   assert(instructions.includes('## Plan for mobile before building') && instructions.includes(mobileGuide+'#design-for-phones-and-tablets'))
   for(const text of [sample,'Review Settings','(Examples/README.md)','('+api+')','Implement save and load','Optimize the feature',checklist+'#when-a-feature-changes',checklist+'#verify-window-dragging-in-every-layout']) {
     assert(instructions.includes(text),entry+' missing feature guidance for '+text)
@@ -126,10 +126,21 @@ function checkFeatureGuidance(dir,kit=false) {
     assert(file(target).includes('Ignore external backdrops by default.'),target+' missing backdrop guidance')
     assert(file(target).includes('Build only the layouts shown in the reference'),target+' missing layout scope')
   }
+  // A catalog choice cannot certify a visual match. Check the workflow shipped
+  // with both the DevKit and generated libraries. Studio supplies the evidence.
+  const motionGuide=kit?'Documentation/Motion.md':'Tests/Motion.md'
+  for(const target of new Set(['AGENTS.md','AI-GUIDE.md',reviewGuide,checklist,motionGuide])){
+    const guide=file(target)
+    assert(guide.includes('fully redesign each element to match the reference'),target+' missing per-element redesign rule')
+    assert(guide.includes('build a completely new design'),target+' missing custom design requirement')
+    assert(!/restyle the closest control|use the closest single design|style the closest Leny element/i.test(guide),target+' still recommends accepting a near match')
+  }
+  assert(file(reviewGuide).includes('### Redesign each element to match the reference'))
+  assert(file(reviewGuide).includes('Fix visible mismatches, repeat the interaction and capture it again.'))
   assert(file(reviewGuide).includes('### Inspect UI backgrounds and open controls'))
   assert(file(kit?'Templates/StudioCheck.luau':'Tests/StudioCheck.luau').includes('actions.verifyWindowDrag'))
   const researchReport=file(kit?'Templates/Results.md':'Tests/Results.md')
-  for (const field of ['Record the public call, standalone example result','Tab endpoints, divider joins and selected seam','Label baselines, icons, sections, gutters and control centers','### UI backgrounds and open controls','### Original design research','Dribbble searches','Primary visual reference','Studio comparison','## Design and spacing review']) {
+  for (const field of ['### Element comparison','Renderer reused, adapted or built from scratch','Fix and retest','Record the public call, standalone example result','Tab endpoints, divider joins and selected seam','Label baselines, icons, sections, gutters and control centers','### UI backgrounds and open controls','### Original design research','Dribbble searches','Primary visual reference','Studio comparison','## Design and spacing review']) {
     assert(researchReport.includes(field),'Missing project report field '+field)
   }
   assert(checks.includes('## In-depth review for every new library') && checks.includes('Run a project benchmark'))

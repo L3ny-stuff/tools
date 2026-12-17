@@ -20,6 +20,17 @@ If Dribbble images are inaccessible, disclose the limitation and use a viewable 
 
 ## Visual review for every project
 
+### Redesign each element to match the reference
+
+For a close recreation, fully redesign each element to match the reference. Use a built-in variant unchanged only when it matches every observed state. If any visible difference remains, change the renderer or build a completely new design. A close resemblance alone does not pass review.
+
+1. **Inventory the parts.** Work through every requested page, container, control and overlay. For each distinct design, collect the source frame and interaction for each visible state. Include labels, icons, separators, borders, handles and nested controls. Respect explicit omissions and changes.
+2. **Build from the observed design.** Match the structure, dimensions, typography, spacing, surfaces, artwork and motion. A different structure may require replacing the entire view, including the arrangement of Roblox UI objects. Reuse compatible input handling, validation, callbacks and profile IDs. If the behavior also differs, implement it in a reusable component with a public API, editable source, an example and tests. Make the finished design the library default for that control.
+3. **Review the entire interaction.** For a dropdown, verify the field, arrow, open list, row treatment, selection, scrolling and dismissal. For a color picker, verify the swatch, popup layout, editor tabs, color area, hue and opacity controls, values and nested menus. Apply the same review to every other element, including hover, press, focus, disabled states and transitions where shown.
+4. **Compare and correct.** Capture each state in Studio at the same scale as the source. Fix visible mismatches, repeat the interaction and capture it again. A palette change alone cannot resolve differences in shape or behavior. Record each remaining limitation and mark unseen details as inferred. Claim a match only for states the comparison supports.
+
+For inspiration requests, apply this process to the details the user wants to preserve. Use the agreed creative direction for the rest.
+
 ### Inspect UI backgrounds and open controls
 
 Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages. When maintaining the full DevKit, keep its layout catalog and regression coverage.
@@ -115,13 +126,13 @@ Choose a sharp frame for each state. Record the source viewport and the window r
 | Motion | Trigger, start and end frames, duration, easing, direction, interrupted transitions and dismissal |
 | State | Initial values, hover, press, selection, editing, opened overlays, reordering, resizing and restoration |
 
-Capture a sequence for transient states. For a dropdown, record the closed field, the opening direction, the selected row, scrolling behavior and how the list closes. Check alternate pages for exceptions before selecting a default. When the available variants differ visibly, adapt the generated component or renderer. Keep only the treatments required by the reference.
+Capture a sequence for transient states. For a dropdown, record the closed field, the opening direction, the selected row, scrolling behavior and how the list closes. Check alternate pages for exceptions before selecting a default. Follow the [element review](#redesign-each-element-to-match-the-reference) for every distinct design.
 
 ## Complete missing elements and states
 
-Use Leny components for most of the interface. Inventory the reference by user task, match each control to the closest Leny constructor and start with the reference's geometry and palette. Pick one default design per component. Keep the existing behavior, callbacks, focus handling, profile IDs and input helpers when changing its renderer. Do not ship a gallery or unrelated features to increase coverage.
+Use the reference to design the visible parts of each control. Reuse compatible Leny behavior, callbacks, focus handling, profile IDs and input helpers independently of the visual design. Keep unrelated variants and galleries out of the project.
 
-When a control is obscured, cut off or absent from the recording, infer the missing details and finish the interaction. Compare nearby labels, spacing, typography, icon weight, corner radius, alignment, colors, shadows, motion and density. For an unseen dropdown menu, carry the field's width, the card's rounding, the row spacing and the existing selected color into its options. Provide empty, long, selected, disabled and dismissal states where appropriate. If the brief requires a control the reference never shows, style the closest Leny element to fit. If none is suitable, build a dedicated component in the same visual language and register its source, example and checks.
+When a control is obscured, cut off or absent from the recording, infer the missing details and finish the interaction. Compare nearby labels, spacing, typography, icon weight, corner radius, alignment, colors, shadows, motion and density. For an unseen dropdown menu, carry the field's width, the card's rounding, the row spacing and the existing selected color into its options. Provide empty, long, selected, disabled and dismissal states where appropriate. For a requested control that never appears, design it in the same visual language and document the inference. Register its source, example and checks.
 
 Use the [motion guide](Motion.md) to fill animation gaps. Record which details were observed, adapted from Leny or newly designed, along with the comparison and test result. Do not invent product behavior or override explicit omissions. Keep optional navigation decisions separate from these visual inferences.
 
@@ -145,7 +156,7 @@ Report unverified interactions, substitutions and rendering differences. Reserve
 
 ## Review the whole design
 
-For a new design, a close recreation or an interpretation, decide which visual features belong together before choosing controls. Compare the title, section outline, navigation, field corners, typography, selected state and elevation at the actual target size. Use the closest single design per component as the project default. Keep comparison galleries and unused alternatives in the DevKit.
+For a new design, a close recreation or an interpretation, decide which visual features belong together before choosing controls. Compare the title, section outline, navigation, field corners, typography, selected state and elevation at the actual target size. Use the verified design as the project default. Include additional treatments only where the reference or brief requires them. Keep comparison galleries and unused alternatives in the DevKit.
 
 A square title bar or block marker can collide with the curved edge of a rounded card. Prefer an inset label and one quiet divider on rounded surfaces. If the reference clearly shows a band, measure its inset and match the upper corners or clip it to a matching inner surface. Keep a visible reason for every extra accent. Check a plain heading, a tabbed section and a long label side by side in both narrow and wide windows.
 

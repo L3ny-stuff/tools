@@ -20,6 +20,17 @@ If Dribbble images are inaccessible, disclose the limitation and use a viewable 
 
 ## Visual review for every project
 
+### Redesign each element to match the reference
+
+For a close recreation, fully redesign each element to match the reference. Use a built-in variant unchanged only when it matches every observed state. If any visible difference remains, change the renderer or build a completely new design. A close resemblance alone does not pass review.
+
+1. **Inventory the parts.** Work through every requested page, container, control and overlay. For each distinct design, collect the source frame and interaction for each visible state. Include labels, icons, separators, borders, handles and nested controls. Respect explicit omissions and changes.
+2. **Build from the observed design.** Match the structure, dimensions, typography, spacing, surfaces, artwork and motion. A different structure may require replacing the entire view, including the arrangement of Roblox UI objects. Reuse compatible input handling, validation, callbacks and profile IDs. If the behavior also differs, implement it in a reusable component with a public API, editable source, an example and tests. Make the finished design the library default for that control.
+3. **Review the entire interaction.** For a dropdown, verify the field, arrow, open list, row treatment, selection, scrolling and dismissal. For a color picker, verify the swatch, popup layout, editor tabs, color area, hue and opacity controls, values and nested menus. Apply the same review to every other element, including hover, press, focus, disabled states and transitions where shown.
+4. **Compare and correct.** Capture each state in Studio at the same scale as the source. Fix visible mismatches, repeat the interaction and capture it again. A palette change alone cannot resolve differences in shape or behavior. Record each remaining limitation and mark unseen details as inferred. Claim a match only for states the comparison supports.
+
+For inspiration requests, apply this process to the details the user wants to preserve. Use the agreed creative direction for the rest.
+
 ### Inspect UI backgrounds and open controls
 
 Build only the layouts shown in the reference or explicitly requested. A single layout is a complete project. Keep responsive resizing, alternate tab states and color themes within that layout. Omit unrelated presets, layout selectors and comparison pages.
@@ -96,7 +107,7 @@ If no answer is available, keep that choice pending. For a supplied library, pre
 
 ## Complete partial references
 
-Use Leny components for most of the interface. Restyle the closest control and retain its behavior. Complete unseen or obscured elements, menus, states and animations using the design patterns around them. Build a custom component when needed. Record measured and inferred choices separately. Use the [element coverage guide](Tests/Motion.md#complete-missing-elements-and-states) and test every shipped interaction.
+Reuse Leny controllers where their behavior fits. Design unseen or obscured parts from nearby elements and interactions. Keep inferred details consistent with the finished design. Record measured and inferred choices separately. Use the [element coverage guide](Tests/Motion.md#complete-missing-elements-and-states) and test every shipped interaction.
 
 ## Review animations against the reference
 
@@ -136,12 +147,12 @@ Aim for a 1:1 match in appearance and interaction within the requested scope. Fo
 
 1. Review every supplied image and the entire requested video interval, including its ending. Without a time range, cover the whole video. Revisit rapid actions at slow speed or frame by frame. Record timestamps for each distinct page, overlay, control state and transition. If any part is unavailable, describe the gap and request only what is missing.
 2. Measure a clear resting frame at a known viewport. Record window bounds, column widths, baselines, padding, gaps, font sizes and weights, colors, opacity, borders, radii, shadows and icons. Distinguish scaled video pixels from UI units. Compare repeated controls across pages.
-3. Trace the input and outcome for each interaction. Check hover, selection, focus, dragging, scrolling, popups, dismissal, keyboard actions and motion timing. Separate observed behavior from inferred defaults. Prefer one matching design per component. Adapt the project's renderer if the nearest built-in design still differs.
+3. Trace the input and outcome for each interaction. Check hover, selection, focus, dragging, scrolling, popups, dismissal, keyboard actions and motion timing. Separate observed behavior from inferred defaults. Follow the [element review](#redesign-each-element-to-match-the-reference) for every distinct design.
 4. Run the rebuilt demo in Studio. Compare screenshots in the same state at the same scale against the recorded frames. Align on the window bounds and inspect the overall layout and individual controls side by side or as an overlay. Fix visible differences, repeat the comparison and test the transitions. Record remaining differences, assumptions and untested states. Only claim an exact match when the comparison supports it.
 
 ## Review the whole design
 
-For a new design, a close recreation or an interpretation, decide which visual features belong together before choosing controls. Compare the title, section outline, navigation, field corners, typography, selected state and elevation at the actual target size. Use the closest single design per component as the project default. Keep comparison galleries and unused alternatives in the DevKit.
+For a new design, a close recreation or an interpretation, decide which visual features belong together before choosing controls. Compare the title, section outline, navigation, field corners, typography, selected state and elevation at the actual target size. Use the verified design as the project default. Include additional treatments only where the reference or brief requires them. Keep comparison galleries and unused alternatives in the DevKit.
 
 A square title bar or block marker can collide with the curved edge of a rounded card. Prefer an inset label and one quiet divider on rounded surfaces. If the reference clearly shows a band, measure its inset and match the upper corners or clip it to a matching inner surface. Keep a visible reason for every extra accent. Check a plain heading, a tabbed section and a long label side by side in both narrow and wide windows.
 
