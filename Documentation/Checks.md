@@ -1,6 +1,6 @@
 # Verify a library
 
-See the [current Classic run](StudioResults.md#classic-release) for all 24 holder styles, 33 mark alignments and 20 registered layout presets. Run `node Tools/report.mjs` to validate the recorded release.
+Start with the [latest Studio results](StudioResults.md) and the [Classic baseline](StudioResults.md#classic-release). Run `node Tools/report.mjs` to verify the recorded measurements.
 
 For a direct integration, run the [Studio example](QuickStart.md#use-leny-ui-directly) against the imported module and continue with the [regression checks](#studio-regression-checks). For a generated library, rebuild the project before testing its models. Record the devices, input methods and storage providers used for each test.
 
@@ -48,7 +48,7 @@ Expose every new feature through the public library API. A developer must be abl
 1. Define a normal interaction, a boundary case and a failure case for each addition or change. Add a regression that asserts visible state, callbacks and cleanup. Record whether each value persists. Check save, reload, import, fresh-window autoload and a previous profile for saved values. Check that temporary state stays out of exports.
 2. Extend [StudioBenchmark](../Tools/StudioBenchmark.luau) with a named workload that actually uses the new feature. Keep a comparable baseline. Add assertions to the relevant Studio suite and validate the new metrics and case counts in [report.mjs](../Tools/report.mjs). Include new modules in the source manifest.
 3. Run the changed path and neighboring features in Studio Play. Compare typical and dense pages, compact and wide viewports, repeated actions and at least one unexpected action order. Check client and applicable server Output for errors and warnings. Record the smallest reproduction, fix the cause, add a regression and rerun the failing case and related tests.
-4. Keep raw samples, environment, median and tail timings, instance counts, observed differences and any untested targets. Separate synchronous call duration from frame and animation time. Compare like workloads and investigate regressions. Update the example, API, changelog and [release evidence](Results/StudioSourceChecks.json). Rebuild the models, run `node Tools/verify.mjs` and `node Tools/report.mjs`, then test the packaged build.
+4. Keep raw samples, environment, median and tail timings, instance counts, observed differences and any untested targets. Separate synchronous call duration from frame and animation time. Compare like workloads and investigate regressions. Update the example, API, changelog and [release evidence](StudioResults.md). Rebuild the models, run `node Tools/verify.mjs` and `node Tools/report.mjs`, then test the packaged build.
 5. For a generated library, follow the equivalent workflow in `Tests/README.md`. Record each feature and its benchmark in `Tests/Results.md`. Report blocked or skipped checks as unverified. A green build or an older benchmark cannot establish a new feature’s behavior.
 
 ### Review Settings
@@ -170,7 +170,7 @@ Visit every page before export. Check restored controls, add-ons, layout and the
 
 For the combined Animations comparison, pass its interactive family names to StudioExamples. It checks Compare, seven motion pages, their replay buttons and popup animations. The other comparisons also check the design snippet for every retained type. Keep the direct scripts free of test helpers.
 
-Run StudioPersistence to check failed writes, the import limit and each autosave trigger. Keep the profile store isolated. Rerun the full client benchmark, record the new sample results under `examples`, `comparisons` and `interfaces` in StudioSourceChecks.json, then run `node Tools/report.mjs` and `node Tools/verify.mjs`.
+Run [StudioPersistence](../Tools/StudioPersistence.luau) with an isolated store to check failed writes, the import limit and autosave triggers. Keep earlier measurements labeled by version. Record fresh example, comparison and interface runs with their tested version, then update [the report checker](../Tools/report.mjs) and run the build checks.
 
 ## Check defaults and selected designs
 
@@ -288,7 +288,7 @@ for _, onDemand in ipairs({false, true}) do
 end
 ```
 
-The first window runs the classic workload. After cleanup, a second window times the new features. The ninth argument defaults to `"Sidebar"`. Pass `false` to skip the second window for a baseline comparison. Pass nil as the dock to use the chosen layout's initial edge. An explicit dock and scale affect both windows. Pass true as argument eleven for a third window measuring all 332 catalog entries. A fourth window measures curves, selectors, grids, graphs, independent style and layout switching, spacing, headers, holder resizing, color editor order, motion, background changes, profile menus and restoration. Pass `"all"` in place of `true` to include the [coverage sweep](../Tools/StudioCoverage.luau), [subtab drops](../Tools/StudioSubtabDrag.luau), [surface effects](../Tools/StudioSurfaceEffects.luau), [page holders](../Tools/StudioPageHolders.luau), [presets](../Tools/StudioPresets.luau), [picker popups](../Tools/StudioPickerPopups.luau), [inline tabs](../Tools/StudioInlineTabs.luau), [header styles](../Tools/StudioHeaderStyles.luau), [Settings and button columns](../Tools/StudioSettingsReview.luau), [window movement](../Tools/StudioWindowDrag.luau), [mobile controls](../Tools/StudioMobileControls.luau), [customization](../Tools/StudioCustomization.luau), [performance](../Tools/StudioPerformance.luau), [editing](../Tools/StudioEditing.luau) and [input](../Tools/StudioControlInput.luau). Place all fifteen ModuleScripts beside StudioBenchmark with their original names. The additional results appear in `coverage`, `subtabDrag`, `effects`, `holders`, `presets`, `pickerPopups`, `inlineTabs`, `headerStyles`, `settingsReview`, `windowDrag`, `mobileControls`, `customization`, `performance`, `editing` and `controlInput`. The interactive workload times `compactHeader`, `controlPadding`, `layoutOnly`, `buttonColumns`, `columnFilter`, `windowEffects`, `sectionTitles`, `effects`, `glowOpacity`, `pageStyle`, `pageAlignment`, `inlineHeader` and `pickerPopupType` and checks their restoration. When batching different layouts, run the full suite once separately. Record the sample count alongside each set of timings. The tenth argument sets the number of records in each list. Use an integer of at least two. The default is 100. Use at least two tabs and two pages per tab, a positive sample count and a row count divisible by four, starting at four.
+The first window runs the classic workload. A second window measures the feature workload. The ninth argument defaults to `"Sidebar"`. Pass `false` to skip the second window for a baseline comparison. Pass nil as the dock to use the chosen layout's initial edge. An explicit dock and scale affect both windows. Pass true as argument eleven for a third window measuring all registered designs. A fourth window measures curves, selectors, grids, graphs, independent style and layout switching, spacing, headers, holder resizing, color editor order, motion, background changes, profile menus and restoration. Pass `"all"` in place of `true` to include the [coverage sweep](../Tools/StudioCoverage.luau), [subtab drops](../Tools/StudioSubtabDrag.luau), [surface effects](../Tools/StudioSurfaceEffects.luau), [page holders](../Tools/StudioPageHolders.luau), [presets](../Tools/StudioPresets.luau), [picker popups](../Tools/StudioPickerPopups.luau), [inline tabs](../Tools/StudioInlineTabs.luau), [header styles](../Tools/StudioHeaderStyles.luau), [Settings and button columns](../Tools/StudioSettingsReview.luau), [window movement](../Tools/StudioWindowDrag.luau), [mobile controls](../Tools/StudioMobileControls.luau), [customization](../Tools/StudioCustomization.luau), [performance](../Tools/StudioPerformance.luau), [editing](../Tools/StudioEditing.luau) and [input](../Tools/StudioControlInput.luau). Place all fifteen ModuleScripts beside StudioBenchmark with their original names. The additional results appear in `coverage`, `subtabDrag`, `effects`, `holders`, `presets`, `pickerPopups`, `inlineTabs`, `headerStyles`, `settingsReview`, `windowDrag`, `mobileControls`, `customization`, `performance`, `editing` and `controlInput`. The interactive workload times `compactHeader`, `controlPadding`, `layoutOnly`, `buttonColumns`, `columnFilter`, `windowEffects`, `sectionTitles`, `effects`, `glowOpacity`, `pageStyle`, `pageAlignment`, `inlineHeader` and `pickerPopupType` and checks their restoration. When batching different layouts, run the full suite once separately. Record the sample count alongside each set of timings. The tenth argument sets the number of records in each list. Use an integer of at least two. The default is 100. Use at least two tabs and two pages per tab, a positive sample count and a row count divisible by four, starting at four.
 
 To compare layouts at a fixed size, keep the first three local declarations above and replace the first loop with this one.
 
@@ -313,7 +313,7 @@ The nested `features` results include the following measurements. Keep the same 
 | `listFilter`, `tableFilter`, `tableSort`, `selection` | Search, numeric sort direction and stable key selection |
 | `snapshot`, `load`, `profileBytes`, `restorePassed` | Snapshot and load times, encoded size and restore assertions. Each load starts from deliberately changed values outside the timer |
 
-Use the full library with its built-in color theme names. For a v0.8.1 comparison, pass `false` in argument nine on both versions. For older releases without subtab builders, also pass `false` in argument six. The benchmark stays out of generated UI models.
+For [a focused search comparison](../Tools/StudioSearchComparison.luau), pass the previous and current library ModuleScripts to the same Play client. The test alternates versions and verifies matching counts for slider and label queries across 960 controls. Keep benchmark scripts out of production models.
 
 | Result | Measurement |
 | --- | --- |
@@ -484,52 +484,41 @@ For the five full-height layouts, use [StudioPresets](../Tools/StudioPresets.lua
 
 Run `node Tools/report.mjs` to validate the recorded results against the current constructors, design catalog, layouts, example profiles and comparison evidence. It prints the verified case counts. Record new measurements in Studio after changing the workloads. Rebuild the models, then run `node Tools/verify.mjs` to include the report check. The checker does not start Studio.
 
-The fixed-size example above holds the workload constant. Use the following 960-control workloads for separate stress tests. The [current measurements](Results/StudioSourceChecks.json) describe the exact release workload and checks. Use the same ReplicatedStorage setup as the Studio benchmark. Timing values depend on the machine.
+The [Studio benchmark](#studio-benchmark) includes a fixed workload for comparisons. For stress testing, run 960 controls per registered layout using the same ReplicatedStorage setup. Compare results with the matching version and workload in [Studio results](StudioResults.md).
 
 ```luau
 local storage = game:GetService("ReplicatedStorage")
 local run = require(storage:WaitForChild("StudioBenchmark"))
 local library = storage:WaitForChild("Leny")
 
--- Feature layout, classic tabs, pages per tab, rows per page, scale, records per list.
-local cases = {
-    {"Sidebar", 2, 30, 16, 100, 100},
-    {"Horizontal", 2, 4, 120, 125, 100},
-    {"Floating", 20, 3, 16, 80, 100},
-    {"Minimal", 2, 30, 16, 125, 100},
-    {"Dashboard", 2, 4, 120, 100, 250},
-    {"Inspector", 2, 30, 16, 100, 100},
-    {"Workbench", 2, 30, 16, 100, 100},
-    {"Reader", 2, 30, 16, 100, 100},
-    {"Console", 2, 30, 16, 100, 100},
-    {"Frost", 2, 30, 16, 100, 100},
-    {"Ribbon", 2, 30, 16, 100, 100},
-    {"Crossbar", 2, 30, 16, 100, 100},
-    {"Shelf", 2, 30, 16, 100, 100},
-    {"Bookends", 2, 30, 16, 100, 100},
-    {"Navigator", 2, 30, 16, 100, 100},
-    {"Onyx", 2, 30, 16, 100, 100},
-    {"Cobalt", 2, 30, 16, 100, 100},
-    {"Jade", 2, 30, 16, 100, 100},
-    {"Slate", 2, 30, 16, 100, 100},
-    {"Dusk", 2, 30, 16, 100, 100},
+-- Tabs, pages per tab, rows per page, scale, records per list.
+local standard = {2, 30, 16, 100, 100}
+local workloads = {
+    Horizontal = {2, 4, 120, 125, 100},
+    Floating = {20, 3, 16, 80, 100},
+    Minimal = {2, 30, 16, 125, 100},
+    Dashboard = {2, 4, 120, 100, 250},
 }
 
-for _, entry in ipairs(cases) do
-    local layout, tabs, pages, rows, scale, records = table.unpack(entry)
+local UI = require(library)
+local designs = 0
+for _, family in pairs(UI.types) do designs += #family end
+
+for _, layout in ipairs(UI.layouts) do
+    local tabs, pages, rows, scale, records = table.unpack(workloads[layout] or standard)
     for _, deferred in ipairs({false, true}) do
         local result = run(library, tabs, pages, rows, 5, deferred, nil, scale, layout, records, true)
         assert(result.selectedRail and result.selectedPage, "Selection did not scroll into view")
         assert(result.lastRail and result.lastPage and result.lastControl, "Last item unreachable")
         assert(result.features.restorePassed, "Feature restore failed")
-        assert(result.variants.restorePassed and result.variants.count==332)
+        assert(result.variants.restorePassed and result.variants.count==designs)
         assert(result.interactive.restorePassed)
         print(layout, deferred and "Deferred" or "Immediate", result)
     end
 end
 ```
 
-For a separate **36-case overflow check**, use the first three workload shapes above with both build modes, Left and Top docks and scales of 80%, 100% and 125%. Pass false as argument nine to measure just the original controls. This tests the icon rail, page list and content scroll area independently of the new feature window.
+For the **36-case overflow check**, use the Sidebar, Horizontal and Floating workload shapes. Run both build modes with Left and Top docks at 80%, 100% and 125% scale. Pass `false` as argument nine to isolate the icon rail, page list and content scrolling.
 
 ## Source delivery checks
 

@@ -1,6 +1,6 @@
 # Feature audit for 1.8.3
 
-[Studio results](StudioResults.md) · [Raw records](Results/StudioSourceChecks.json) · [Example index](../Examples/README.md)
+[Studio results](StudioResults.md) · [Per-example records](Results/StudioSourceChecks.json) · [Example index](../Examples/README.md)
 
 ## Search, theme changes and profile loads
 
@@ -35,7 +35,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 
 ## Per-example results
 
-[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 65 direct examples. The current run recorded 138 stored entries, 104 deliberate value changes and 220 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) separately tested fresh-window restoration for every direct example, comparison and complete interface. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
+[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 65 direct examples. The component checks recorded 138 stored entries, 104 deliberate value changes and 220 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) covered fresh-window restoration for all samples in the baseline run. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
 
 | Example | Saved entries | Changed | Temporary |
 | --- | ---: | ---: | ---: |

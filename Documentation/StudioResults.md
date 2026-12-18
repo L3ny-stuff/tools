@@ -1,10 +1,10 @@
 # Leny UI DevKit 1.8.3 · Studio results
 
-[1.8.1 raw measurements](Results/StudioSourceChecks.json) · [Feature audit](FeatureAudit.md) · [Run the checks](Checks.md)
+[Current measurements](Results/StudioPerformance.json) · [Feature audit](FeatureAudit.md) · [Run the checks](Checks.md)
 
 ## Theme editing, search and profiles in 1.8.3
 
-[Raw timings and regression results](Results/StudioPerformance.json) · [Run the checks](Checks.md#performance-and-recycling)
+[Repeat the timing and regression checks](Checks.md#performance-and-recycling)
 
 A local Studio Play client ran the same main example in the order 1.8.2, 1.8.3, 1.8.3, 1.8.2. Each pass used a fresh window, an isolated memory store, a 2255 × 1114 viewport and a tour of all tabs before the repeated measurements. Each table entry shows the two run medians for 21 synchronous calls after two warm-ups. Smaller numbers are faster.
 
@@ -40,9 +40,9 @@ The seven styles passed reversals, style changes and reduced motion. Separate ch
 
 ## Classic release
 
-The results below are the 1.8.1 baseline. See the [1.8.2 visibility checks](Results/StudioVisibility.json) for this update.
+[1.8.1 baseline measurements](Results/StudioSourceChecks.json)
 
-Desktop Play client in a local Roblox Studio place. Tests used temporary client modules and disposable stores. The 1.8.1 Play client measured 975 × 623 pixels. The full release benchmark and main example checks ran in Studio. Separate suites, unchanged component and comparison results, generated-library tests and visual comparisons from 1.8.0 remain identified as baseline evidence. The integrated benchmark used three tabs, three pages, twelve rows per page, three timing samples, deferred creation, a left dock, 100% scale, the Sidebar layout and 120 records. Timing includes synchronous Luau work unless specified.
+The 1.8.1 desktop Play client used temporary modules and isolated profile stores. Its viewport measured 975 × 623 pixels. The full release benchmark and main example checks ran in Studio. Separate suites, unchanged component and comparison results, generated-library tests and visual comparisons from 1.8.0 remain identified as baseline evidence. The integrated benchmark used three tabs, three pages, twelve rows per page, three timing samples, deferred creation, a left dock, 100% scale, the Sidebar layout and 120 records. Timing includes synchronous Luau work unless specified.
 
 | Test | Observed |
 | --- | --- |

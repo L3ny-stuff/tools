@@ -102,7 +102,7 @@ Known controls are validated before import and load. Keep IDs stable across rele
 
 The default Leny project uses `Leny/settings` for files, `LenyProfileStorage` for the remote and `LenyProfiles_v1` for server records. A single export is `Leny/1`. A full store uses `LenyStore/1` with `profiles` and optional `autoload`. Existing plain maps of Leny profiles also work. Only the configured folder or store is queried.
 
-If you have profiles from before the rename, back them up first. In v0.7.1, load each one, save under a fresh name and export the new row. Import the `Leny/1` exports into the updated install. Verify the controls and reselect autoload. Keep both client and server on the same version.
+Before migrating older profiles, back up the store and export each profile from the installation that created it. Import compatible `Leny/1` exports into the updated library. Verify the controls, select the autoload profile again and keep client and server versions aligned.
 
 ## How examples are packaged
 

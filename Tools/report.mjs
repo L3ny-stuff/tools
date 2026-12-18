@@ -1,4 +1,4 @@
-// Validate the current measured release against the current sources and docs.
+// Check the current run and retain earlier measurements for versioned comparisons.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {readCatalog} from './select.mjs'
@@ -141,5 +141,8 @@ equal(visual.edited.reference,visual.undo.reference)
 equal(visual.edited.actual,visual.undo.actual)
 assert(visual.undo.pass && visual.undo.ignored===0 && visual.undo.regions.every(r=>r.changed===0))
 const summary=read('Documentation/StudioResults.md')
-for(const number of [inputs.count,inputs.events,b.editing.checks,b.variants.count,s.Visual.cases])assert(summary.includes(String(number)),number+' missing from results')
-console.log('Verified '+version+' with '+size+' variants, '+inputs.count+' input cases, '+b.editing.checks+' editing checks and '+Object.keys(examples).length+' example profiles.')
+const {StudioEditing,StudioVisual}=current.suites
+for(const number of [current.input.count,current.input.events,StudioEditing.checks,current.classic.variants.count,StudioVisual.cases]){
+  assert(summary.includes(String(number)),number+' missing from results')
+}
+console.log('Verified '+version+' with '+size+' variants, '+current.input.count+' input cases, '+StudioEditing.checks+' editing checks and '+Object.keys(examples).length+' example profiles.')
