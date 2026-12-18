@@ -692,6 +692,10 @@ function Section:createColorPicker(options)
 	return self:createPicker(options)
 end
 
+function Section:createControl(options)
+	return require(script.Parent.Parent.Modules.Renderer).control(self,options)
+end
+
 function Section:createPicker(options)
 	return require(script.Parent.ColorPicker).create(self.window, self, options)
 end

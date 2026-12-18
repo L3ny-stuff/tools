@@ -72,20 +72,87 @@ function stats(name,box,opts){
   assert(Number.isFinite(tolerance)&&tolerance>=0&&tolerance<=255&&Number.isFinite(maxChanged)&&maxChanged>=0&&maxChanged<=1,'Invalid comparison thresholds')
   return {name,box,tolerance,maxChanged,pixels:0,changed:0,sum:0,bounds:null}
 }
+// A Studio capture can be smaller than its live viewport. Transform both edges
+// independently, so adjacent rectangles still share an edge after rounding.
+function captureRect(im,r,viewport) {
+  if(!viewport) return rect(r??[0,0,im.width,im.height],im.width,im.height)
+  assert(Array.isArray(viewport)&&viewport.length===2&&viewport.every(n=>Number.isInteger(n)&&n>0),'Invalid viewport')
+  const [w,h]=viewport
+  const [x,y,cw,ch]=rect(r??[0,0,w,h],w,h)
+  const left=Math.round(x*im.width/w),top=Math.round(y*im.height/h)
+  return rect([left,top,Math.round((x+cw)*im.width/w)-left,Math.round((y+ch)*im.height/h)-top],im.width,im.height)
+}
+// Exact area coverage on a shrinking axis and linear interpolation at pixel
+// centers on a growing one. No samples outside the selected UI rectangle.
+function weights(input,output,mode) {
+  const step=input/output
+  return Array.from({length:output},(_,i)=>{
+    if(input===output) return [[i,1]]
+    if(mode==='nearest') return [[Math.min(input-1,Math.floor((i+.5)*step)),1]]
+    if(step>1 && mode==='adaptive'){
+      const start=i*step,end=Math.min(input,(i+1)*step),taps=[]
+      for(let k=Math.floor(start);k<end;k++) taps.push([k,(Math.min(k+1,end)-Math.max(k,start))/step])
+      return taps
+    }
+    const center=Math.max(0,Math.min(input-1,(i+.5)*step-.5)),a=Math.floor(center),t=center-a
+    return t===0?[[a,1]]:[[a,1-t],[a+1,t]]
+  })
+}
+function resample(im,[x,y,w,h],width,height,mode) {
+  const xs=weights(w,width,mode),ys=weights(h,height,mode)
+  const data=Buffer.alloc(width*height*4)
+  for(let j=0;j<height;j++) for(let i=0;i<width;i++){
+    const k=(j*width+i)*4
+    for(let c=0;c<4;c++){
+      let n=0
+      for(const [py,dy] of ys[j]) for(const [px,dx] of xs[i])
+        n+=im.data[((y+py)*im.width+x+px)*4+c]*dx*dy
+      data[k+c]=Math.round(n)
+    }
+  }
+  return {width,height,data}
+}
 export function compare(ref,actual,spec={}){
-  const crop=(im,r)=>rect(r??[0,0,im.width,im.height],im.width,im.height)
-  const [rx,ry,w,h]=crop(ref,spec.reference),[ax,ay,aw,ah]=crop(actual,spec.actual)
+  const [rx,ry,w,h]=captureRect(ref,spec.reference,spec.referenceViewport)
+  const [ax,ay,aw,ah]=captureRect(actual,spec.actual,spec.actualViewport)
   const scaled=w!==aw||h!==ah
   assert(!scaled||spec.resize===true,'Menu sizes differ. Match the capture dimensions or explicitly enable resize to inspect normalized pixels.')
+  const mode=spec.resample??'adaptive'
+  assert(['nearest','linear','adaptive'].includes(mode),'Unknown resampling method')
+  const aspectError=Math.abs(aw*h/(ah*w)-1)
+  if(spec.maxAspectError!=null) {
+    assert(Number.isFinite(spec.maxAspectError)&&spec.maxAspectError>=0,'Invalid aspect limit')
+    assert(aspectError<=spec.maxAspectError,'Crop aspect ratios differ beyond maxAspectError')
+  }
+  const grid=spec.grid??'reference'
+  assert(['reference','shared'].includes(grid),'Unknown comparison grid')
+  if(scaled && grid==='shared'){
+    const width=Math.min(w,aw),height=Math.min(h,ah)
+    const mapped=r=>captureRect({width,height},rect(r,w,h),[w,h])
+    const a=resample(ref,[rx,ry,w,h],width,height,mode)
+    const b=resample(actual,[ax,ay,aw,ah],width,height,mode)
+    const paired=compare(a,b,{
+      tolerance:spec.tolerance,maxChanged:spec.maxChanged,
+      ignore:(spec.ignore??[]).map(mapped),
+      regions:(spec.regions??[]).map(r=>({...r,box:mapped(r.box)})),
+    })
+    Object.assign(paired.report,{grid,reference:[rx,ry,w,h],actual:[ax,ay,aw,ah],
+      sourcePixels:[ref.width,ref.height],capturePixels:[actual.width,actual.height],
+      resized:true,resample:mode,aspectError})
+    paired.normalized=png(width,height,b.data)
+    paired.referenceGrid=png(width,height,a.data)
+    return paired
+  }
+  const aligned=scaled?resample(actual,[ax,ay,aw,ah],w,h,mode):actual
   const masks=(spec.ignore??[]).map(r=>rect(r,w,h))
   const regions=[stats('Full crop',[0,0,w,h],spec),...(spec.regions??[]).map(r=>stats(r.name,rect(r.box,w,h),{...spec,...r}))]
   const data=Buffer.alloc(w*h*4)
   for(let y=0;y<h;y++) for(let x=0;x<w;x++){
     const p=4*(y*w+x)
     if(masks.some(r=>inside(x,y,r)))continue
-    const a=((ry+y)*ref.width+rx+x)*4,b=((ay+Math.floor((y+.5)*ah/h))*actual.width+ax+Math.floor((x+.5)*aw/w))*4
+    const a=((ry+y)*ref.width+rx+x)*4,b=scaled?p:((ay+y)*actual.width+ax+x)*4
     let error=0
-    for(let k=0;k<4;k++) error=Math.max(error,Math.abs(ref.data[a+k]-actual.data[b+k]))
+    for(let k=0;k<4;k++) error=Math.max(error,Math.abs(ref.data[a+k]-aligned.data[b+k]))
     let bad=false
     for(const r of regions){
       if(!inside(x,y,r.box))continue
@@ -103,15 +170,17 @@ export function compare(ref,actual,spec={}){
     r.changedFraction=r.changed/r.pixels;r.meanMaxChannelError=r.sum/r.pixels;delete r.sum
     r.pass=r.changedFraction<=r.maxChanged
   }
-  const report={pass:regions.every(r=>r.pass),reference:[rx,ry,w,h],actual:[ax,ay,aw,ah],resized:scaled,ignored:w*h-regions[0].pixels,regions}
-  return {report,diff:png(w,h,data)}
+  const report={grid,gridPixels:[w,h],pass:regions.every(r=>r.pass),reference:[rx,ry,w,h],actual:[ax,ay,aw,ah],resized:scaled,resample:scaled?mode:'none',aspectError,sourcePixels:[ref.width,ref.height],capturePixels:[actual.width,actual.height],ignored:w*h-regions[0].pixels,regions}
+  return {report,diff:png(w,h,data),normalized:scaled?png(w,h,aligned.data):undefined}
 }
 if(process.argv[1] && path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const [a,b,specFile,out='comparison']=process.argv.slice(2)
   assert(a&&b,'node compare.mjs reference.png studio.png [spec.json] [outputFolder]')
   const read=f=>readPNG(fs.readFileSync(f))
-  const {report,diff}=compare(read(a),read(b),specFile?JSON.parse(fs.readFileSync(specFile,'utf8')):{})
+  const {report,diff,normalized,referenceGrid}=compare(read(a),read(b),specFile?JSON.parse(fs.readFileSync(specFile,'utf8')):{})
   fs.mkdirSync(out,{recursive:true})
+  if(normalized)fs.writeFileSync(path.join(out,'normalized.png'),normalized)
+  if(referenceGrid)fs.writeFileSync(path.join(out,'reference-grid.png'),referenceGrid)
   fs.writeFileSync(path.join(out,'diff.png'),diff)
   fs.writeFileSync(path.join(out,'report.json'),JSON.stringify(report,null,2)+'\n')
   for(const s of report.regions)console.log(s.pass?'PASS':'FAIL',s.name,s.changed+'/'+s.pixels,'changed',s.bounds??'')

@@ -23,7 +23,7 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.8.3", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.9.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
 local SectionDock=require(script.Modules.SectionDock)
 Library.setSectionsLocked=SectionDock.setLocked
 Library.resetSectionLayout=SectionDock.reset
@@ -56,6 +56,7 @@ Library.exportDesign = DesignProfile.export
 function Library.new(options)
 	if options==nil then options={} end
 	Validate.window(options)
+	local renderers=require(script.Modules.Renderer).prepare(options.renderers)
 	local elements
 	-- Resolve design data before creating any rows. Load profile values after mounting.
 	options,elements=DesignProfile.read(options)
@@ -72,6 +73,7 @@ function Library.new(options)
 		end
 	end
 	local self = setmetatable({Flags = {}, dropdownPages = {}, dropdownModes = {}, colorTransparency = {}, notices = {}, overlays = {}, popupValues = {}}, Library)
+	self.renderers=renderers
 	self.design, self.layoutPolicy = Design.resolve(options)
 	self.designElements=elements
 	self.designSections=setmetatable({},{__mode="k"})
@@ -81,6 +83,7 @@ function Library.new(options)
 	self.copyText = options.copyText or (type(setclipboard) == "function" and setclipboard or nil)
 	self.themeKey = options.themeKey
 	self.livePreview = options.livePreview == true
+	self.colorPlayback=options.colorPlayback~=false
 	self.settingsTab = options.settingsTab ~= false
 	self.appearanceSettings = options.appearanceSettings == true
 	self.defaultPickerPopup=PickerLayout.popup.read(options.pickerPopupType,true) or PickerLayout.popup.default
@@ -120,6 +123,15 @@ end
 function Library:syncPickers(key, value)
 	for _, control in ipairs(self.pickers[key] or {}) do
 		if control.value ~= value then control:set(value, true) end
+	end
+end
+
+function Library:setColorPlayback(enabled)
+	assert(type(enabled)=="boolean","Expected true or false")
+	if self.colorPlayback~=enabled then
+		self.colorPlayback=enabled
+		if self.playbackPicker then self.playbackPicker:set(enabled,true) end
+		self.SaveManager:changed()
 	end
 end
 
@@ -228,6 +240,7 @@ end
 
 function Library:addControl(section, options)
 	local kind = options.kind
+	if kind=="Custom" then return section:createControl(options) end
 	if kind=="Segments" then return section:createSegments(options) end
 	if kind=="IconStrip" then return section:createIconStrip(options) end
 	if kind=="Graph" then return section:createGraph(options) end

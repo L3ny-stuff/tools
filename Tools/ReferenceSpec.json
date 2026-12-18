@@ -2,6 +2,8 @@
   "tolerance": 10,
   "maxChanged": 0.02,
   "resize": false,
+  "grid": "reference",
+  "resample": "adaptive",
   "ignore": [],
   "regions": []
 }

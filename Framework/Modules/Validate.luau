@@ -6,7 +6,7 @@ type Fields = {[string]: unknown}
 -- Reuse the field lists across large pages. Construct failure details only for invalid values.
 local ids = {"id","flag"}
 local callbacks = {"callback","onMinimize","copyText","onKeybindsMinimized"}
-local switches = {"quickProfiles","searchShortcut","liveWatermark","chips","search","searchAll","inline","important","save","state","paged","multi","multiple","enabled","livePreview","smoothDragging","settingsTab","showKeybinds","keysMinimized","watermark","dockLocked","showDockLock"}
+local switches = {"colorPlayback","quickProfiles","searchShortcut","liveWatermark","chips","search","searchAll","inline","important","save","state","paged","multi","multiple","enabled","livePreview","smoothDragging","settingsTab","showKeybinds","keysMinimized","watermark","dockLocked","showDockLock"}
 
 function Validate.expect(ok: boolean, where: string, detail: string)
 	if not ok then error("[Leny] " .. where .. " — " .. detail, 3) end

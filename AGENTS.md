@@ -61,3 +61,11 @@ Follow [visual verification](Documentation/VisualFidelity.md) for each reference
 ## Main example coverage
 
 When adding a user-facing feature, expose it in the shipped main example and a small direct example. Check the actual path from startup, explain the gesture where the user can try it, and provide a way to undo or reset changes. Keep project-specific libraries within their requested scope. Test persistence through fresh instances and recycled pages with an isolated store. The [main example regression](Documentation/Checks.md#main-example-regression) covers section positions and graph editing.
+
+## Views, animated colors and capture scale
+
+When a reference introduces a distinct look, keep the controller if its behavior fits. Replace its view hooks through `renderers` on the window or `renderer` on the row. Check the open menu, editing, keyboard and touch targets as well as the resting trigger. Use `Section:createControl` for a new boolean, number or string row. Return a handle, register cleanup and route edits through the same setter used for profile loading. Avoid a second hidden window to handle state.
+
+Inspect animated swatches separately from ordinary transitions. Match keyframe colors, opacity, sequence, speed, looping and the editor itself. Add `motion` only where it fits. A static theme color should not repaint the entire window on every frame. Test pause, cancel, reset, hidden windows, reduced motion and fresh-profile loading. Save the motion definition and exclude the current playback phase.
+
+Record the actual viewport and capture image dimensions. Compare matching UI crops at native resolution when possible. For different resolutions, declare both viewport mappings and compare on a shared grid. Keep a reference-grid result too. Record both changed pixels and mean color error, and inspect the difference images. Never choose a sampling mode or tolerance after the fact just to make a result pass.

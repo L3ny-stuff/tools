@@ -1,7 +1,7 @@
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local Slider = require(script.Parent.Parent.Modules.SliderState)
-local View = require(script.Parent.Parent.Views.Slider)
+local BaseView = require(script.Parent.Parent.Views.Slider)
 local RangeSlider = {}
 
 function RangeSlider.create(window, section, options)
@@ -14,6 +14,7 @@ function RangeSlider.create(window, section, options)
 	n=require(script.Parent.Parent.Views.Finishes).base("RangeSlider",n)
 	options.style = n and (n==7 and "Meter" or n==8 and "Inline" or "Stacked") or options.style or window.design.RangeSliderStyle
 	local min, max = options.min or 0, options.max or 100
+	local View=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"RangeSlider",BaseView,"Slider")
 	local Control, Line, Fill, Drag, thumb = View.track(window, section, options, "RangeSlider")
 	local left, right = thumb("Low"), thumb("High")
 	local function change(index, n, animate)

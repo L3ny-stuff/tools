@@ -51,3 +51,26 @@ Use separate captures at onset, midpoint and completion to inspect motion. Time 
 ## 4. Record the result
 
 Write the frame IDs, crops, masks, thresholds, measured results, manual findings, changes and remaining limitations in the release report. Distinguish reviewed states from unobserved or inferred ones. For a project with no supplied reference, approve a baseline capture after manual review and use it for future regression checks. If comparable frames are unavailable, explicitly mark visual comparison unverified. Do not fabricate similarity scores.
+
+## Viewport coordinates and unequal resolutions
+
+Use a lossless capture when available. A Studio screenshot may have fewer pixels than the viewport reported by the client. Add the applicable GUI inset to the measured origin once. Set `referenceViewport` or `actualViewport` to the full coordinate space used for the corresponding crop. The comparator converts both edges to capture pixels before sampling.
+
+```json
+{
+  "reference": [578, 188, 562, 562],
+  "referenceViewport": [1920, 1080],
+  "actual": [745, 228, 562, 562],
+  "actualViewport": [2255, 1172],
+  "resize": true,
+  "grid": "shared",
+  "resample": "adaptive",
+  "maxAspectError": 0.01,
+  "tolerance": 10,
+  "maxChanged": 0.02
+}
+```
+
+- With `resize` omitted, different crop dimensions are rejected. With `resize: true`, the default reference grid keeps the reference resolution. The shared grid uses the smaller width and height to avoid inventing missing pixels. Define masks and regions in reference crop pixels. Their reported boxes and error bounds use the comparison grid.
+- Adaptive sampling uses area coverage when reducing and linear interpolation at pixel centers when enlarging. Use `linear` for bilinear only, or `nearest` to reproduce earlier measurements. Set `maxAspectError` to limit the relative aspect ratio error. A mismatched aspect ratio may indicate an incorrect crop.
+- Keep separate output folders for every run. Inspect normalized.png and, for unequal shared grids, reference-grid.png beside diff.png. The report records capture, source and grid dimensions, sample mode, per-region error and pass status. A smaller grid can hide tiny shifts. Verify baselines and single-pixel seams at native resolution separately. Compression artifacts remain measurable after converting JPEG to PNG.

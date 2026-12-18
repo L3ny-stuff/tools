@@ -1,6 +1,8 @@
-# Feature audit for 1.8.3
+# Feature audit for 1.9.0
 
-[Studio results](StudioResults.md) · [Per-example records](Results/StudioSourceChecks.json) · [Example index](../Examples/README.md)
+[Current verification records](Results/StudioRendering.json) cover per-window views, custom rows, animation lifecycle, nested color editing and comparison at different resolutions. The prior [baseline](Results/StudioSourceChecks.json) is retained for historical comparisons.
+
+[Studio results](StudioResults.md) · [Per-example records](Results/StudioRendering.json) · [Example index](../Examples/README.md)
 
 ## Search, theme changes and profile loads
 
@@ -35,7 +37,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 
 ## Per-example results
 
-[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 65 direct examples. The component checks recorded 138 stored entries, 104 deliberate value changes and 220 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) covered fresh-window restoration for all samples in the baseline run. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
+[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 66 direct examples. The component checks recorded 140 stored entries, 106 deliberate value changes and 221 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) covered fresh-window restoration for all samples in the 1.9.0 run. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
 
 | Example | Saved entries | Changed | Temporary |
 | --- | ---: | ---: | ---: |
@@ -48,7 +50,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 | [Buttons](../Examples/Components/Buttons.client.luau) | 1 | 1 | 16 |
 | [Checkbox](../Examples/Components/Checkbox.client.luau) | 1 | 1 | 0 |
 | [ChipDropdown](../Examples/Components/ChipDropdown.client.luau) | 1 | 0 | 0 |
-| [ColorPicker](../Examples/Components/ColorPicker.client.luau) | 1 | 1 | 0 |
+| [ColorPicker](../Examples/Components/ColorPicker.client.luau) | 2 | 2 | 0 |
 | [Confirmation](../Examples/Components/Confirmation.client.luau) | 1 | 1 | 0 |
 | [Console](../Examples/Components/Console.client.luau) | 2 | 0 | 7 |
 | [Curve](../Examples/Components/Curve.client.luau) | 2 | 1 | 0 |
@@ -86,6 +88,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 | [Resize](../Examples/Components/Resize.client.luau) | 0 | 0 | 6 |
 | [ScalePicker](../Examples/Components/ScalePicker.client.luau) | 0 | 0 | 2 |
 | [Search](../Examples/Components/Search.client.luau) | 7 | 7 | 2 |
+| [Renderer](../Examples/Components/Renderer.client.luau) | 1 | 1 | 1 |
 | [Section](../Examples/Components/Section.client.luau) | 0 | 0 | 2 |
 | [SectionDock](../Examples/Components/SectionDock.client.luau) | 1 | 1 | 4 |
 | [SectionTabs](../Examples/Components/SectionTabs.client.luau) | 2 | 2 | 0 |

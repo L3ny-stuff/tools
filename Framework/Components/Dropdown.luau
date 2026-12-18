@@ -57,6 +57,7 @@ function Dropdown.create(window, section, options, currentChoice)
 	local n=require(script.Parent.Parent.Views.Finishes).base("Dropdown",id)
 	local style = n and (n==7 and "Inline" or "Stacked") or options.style or window.design.DropdownStyle
 	local h = window.design.FieldHeight or 24
+	local renderer=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"Dropdown",require(script.Parent.Parent.Views.Dropdown))
 	local Control = section:row(options,style == "Stacked" and h+21 or h,"Dropdown")
 	Control.type,Control.animation = id, Effects.resolve(window,options,id)
 	local seconds = Effects.time(UI,Control.animation)
@@ -90,7 +91,7 @@ function Dropdown.create(window, section, options, currentChoice)
 		if self.panel and self.panel.Parent then self:open() end
 	end
 
-	local Box, TextButton, Arrow = require(script.Parent.Parent.Views.Dropdown).mount(UI, Control, section, options)
+	local Box, TextButton, Arrow = renderer.mount(UI, Control, section, options)
 
 	function Control:set(value, silent)
 		if self.readOnly then return false end
@@ -143,6 +144,10 @@ function Dropdown.create(window, section, options, currentChoice)
 			end
 		end
 		local depth = section.depth
+		if renderer.open then
+			return renderer.open({window=window,control=self,anchor=Box,arrow=Arrow,depth=depth,
+				options=options,values=table.clone(values),multi=multi,popup=Popup})
+		end
 		local paging = self.paged
 		local searchable = options.search == true or (not chips and (paging or #values > 7))
 		local inset = paging and 32 or 0

@@ -14,7 +14,7 @@
 -- The optional "all" pass also loads StudioCoverage, StudioSubtabDrag,
 -- StudioSurfaceEffects, StudioPageHolders, StudioPresets, StudioPickerPopups,
 -- StudioInlineTabs, StudioCustomization, StudioSettingsReview, StudioWindowDrag, StudioMobileControls,
--- StudioPerformance, StudioHeaderStyles, StudioEditing and StudioControlInput from this script's parent.
+-- StudioRenderers, StudioPerformance, StudioHeaderStyles, StudioEditing and StudioControlInput from this script's parent.
 -- Keep the Studio client focused for VirtualInput during the full run.
 -- Pass a disposable main example factory as argument 13 for the example-specific
 -- performance and profile checks. It mounts the UI once with the supplied store.
@@ -491,6 +491,7 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 		-- An exhaustive pass can run once per batch, or with this single call.
 		if includeVariants=="all" then
 			if window then window:destroy() window=nil end
+			output.renderers=require(script.Parent.StudioRenderers)(module)
 			output.editing=require(script.Parent.StudioEditing)(module)
 			output.coverage=require(script.Parent.StudioCoverage)(module)
 			output.subtabDrag=require(script.Parent.StudioSubtabDrag)(module)

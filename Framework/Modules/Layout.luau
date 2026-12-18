@@ -24,7 +24,7 @@ function Layout.read(raw)
 		controlPadding=type(raw.controlPadding)=="table" and Spacing.controls(raw.controlPadding) or nil,
 		spacing=Spacing.read(raw.spacing),sectionSpacing=Spacing.sections(raw.sectionSpacing),
 		layoutMode=title(raw.layoutMode), styleMode=title(raw.styleMode),
-		sectionDock = preferences.sectionDock, paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
+		colorMotion=preferences.colorMotion, sectionDock = preferences.sectionDock, paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
 		uiScale = number(raw.uiScale, 65, 150),
 		dragSmoothing = number(raw.dragSmoothing, 30, 240),
 		width = number(raw.width, 460, 16384),
@@ -79,6 +79,7 @@ function Layout.read(raw)
 	if type(raw.panelVisible)=="boolean" then result.panelVisible=raw.panelVisible end
 	if type(raw.watermark) == "boolean" then result.watermark = raw.watermark end
 	if type(raw.showKeybinds) == "boolean" then result.showKeybinds = raw.showKeybinds end
+	if type(raw.colorPlayback)=="boolean" then result.colorPlayback=raw.colorPlayback end
 	if type(raw.livePreview) == "boolean" then result.livePreview = raw.livePreview end
 	if type(raw.smoothDragging) == "boolean" then result.smoothDragging = raw.smoothDragging end
 	if type(raw.collapsed) == "boolean" then result.collapsed = raw.collapsed end

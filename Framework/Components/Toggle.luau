@@ -41,12 +41,13 @@ function Toggle.create(window, section, options, family)
 	if index==nil and not options.style then index=window.types[style] end
 	if index==nil and family then index=1 end
 	Variants.check(style,index)
+	local renderer=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,style,View,"Toggle")
 	local Control = section:row(options, 22, "Toggle")
 	Control.type, Control.animation = index, Effects.resolve(window,options,index)
 	Control.addons = section.depth == 1 and groupsFor(options) or {}
 
 	Control.style = style
-	Control.view = View.mount(window, Control, options, Control.style)
+	Control.view = renderer.mount(window, Control, options, Control.style)
 	local function attachButton()
 		if not Control.more and #Control.addons > 0 then Control.view:more() end
 	end

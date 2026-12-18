@@ -28,4 +28,14 @@ Section:createPicker({
 	end,
 })
 
+-- Motion opens the keyframe editor. The base color is saved separately.
+Section:createColorPicker({
+	id = "preferences.pulse", text = "Pulse",
+	default = Color3.fromHex("87ABFF"),
+	motion = {
+		enabled = true, mode = "Oscillation", speed = 0.5,
+		keyframes = {Color3.fromHex("87ABFF"), Color3.fromHex("DC9DFF"), Color3.fromHex("72E1C1")},
+	},
+})
+
 Library:mount()

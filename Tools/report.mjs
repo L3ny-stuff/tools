@@ -6,11 +6,22 @@ const read=rel=>fs.readFileSync(new URL('../'+rel,import.meta.url),'utf8')
 const names=dir=>fs.readdirSync(new URL('../Examples/'+dir+'/',import.meta.url))
   .filter(f=>f.endsWith('.client.luau')).map(f=>f.split('.')[0]).sort()
 const data=JSON.parse(read('Documentation/Results/StudioSourceChecks.json'))
-const {benchmark:b,suites:s,examples,comparisons,interfaces,audit,visual}=data
+const {visual}=data
+const release=JSON.parse(read('Documentation/Results/StudioRendering.json'))
+const {version,benchmark:b,suites:s,examples,comparisons,interfaces,audit,generated}=release
+assert(release.baseline===JSON.parse(read('Documentation/Results/StudioPerformance.json')).version)
+assert(release.imageTests===31 && release.resolution.length===3)
+for(const check of release.resolution) assert(check.regions[0].pixels>0 && check.regions[0].meanMaxChannelError>=0)
+assert(release.resolution[2].grid==='shared' && release.resolution[2].gridPixels[0]===479)
+for(const run of [b.renderers,generated.renderer]){
+  assert(run.callbacks>=2 && run.painted>=3 && run.profileBytes>0 && run.sample1000Ms>=0)
+}
+assert(b.performance.recycled && b.performance.sectionRecycled && b.mainExample.workspaceRestored)
+assert(Object.values(s).every(run=>!run.failure))
 const equal=assert.deepEqual
 const timing=JSON.parse(read('Documentation/Results/StudioVisibility.json'))
 const current=JSON.parse(read('Documentation/Results/StudioPerformance.json'))
-const {version,performance:latestPerf}=current
+const {performance:latestPerf}=current
 equal(current.baseline,timing.version)
 equal(current.paired.map(run=>run.name),['Baseline','Next','Next','Baseline'])
 for(const run of current.paired){
@@ -103,9 +114,9 @@ const inputs=b.controlInput
 equal(Object.keys(inputs.failures),[])
 equal(new Set(inputs.passed).size,inputs.count)
 const methods=Array.from(read('Framework/Components/Section.luau').matchAll(/function Section:create(\w+)\(/g),m=>m[1])
-const special={Picker:'ColorPicker',Label:'Display',Divider:'Display',Paragraph:'Display',Progress:'Display'}
+const special={Control:'Renderer',Picker:'ColorPicker',Label:'Display',Divider:'Display',Paragraph:'Display',Progress:'Display'}
 for(const m of methods)assert(inputs.passed.includes(special[m]??m),'Add an input case for '+m)
-for(const m of ['SectionDock','SectionTabs','Touch','TouchDock','TouchGraph','MultiSelect'])assert(inputs.passed.includes(m),m)
+for(const m of ['ColorMotion','SectionDock','SectionTabs','Touch','TouchDock','TouchGraph','MultiSelect'])assert(inputs.passed.includes(m),m)
 assert(inputs.events>=inputs.count)
 for(const [group,expected] of [[examples,names('Components')],[comparisons,names('Comparisons')],[interfaces,['DesignShowcase','Gallery','MainExample']]]){
   equal(Object.keys(group).sort(),expected)
@@ -113,7 +124,7 @@ for(const [group,expected] of [[examples,names('Components')],[comparisons,names
 }
 equal(Object.keys(audit).sort(),names('Components'))
 assert(interfaces.MainExample.workspaceRestored,'Rerun the main example profile and motion-page checks')
-const perf=data.mainPerformance
+const perf=b.performance
 assert(perf.sectionRecycled && perf.recycled && perf.thirdTour<=perf.secondTour+10)
 equal(perf.pages,interfaces.MainExample.pages)
 equal(interfaces.MainExample.values,interfaces.MainExample.edited)
@@ -129,7 +140,7 @@ for(const [key,label] of Object.entries({values:'stored entries',mutated:'delibe
 }
 assert(visual.identical.pass && visual.identical.regions[0].changed===0)
 assert(!visual.different.pass && visual.different.regions.some(r=>!r.pass && r.changed>0))
-const {generated}=data
+assert(generated.input.count===inputs.count)
 equal(generated.input.passed.slice().sort(),inputs.passed.slice().sort())
 equal(Object.keys(generated.input.failures),[])
 equal(generated.edit.layouts,layouts.length)
@@ -141,8 +152,8 @@ equal(visual.edited.reference,visual.undo.reference)
 equal(visual.edited.actual,visual.undo.actual)
 assert(visual.undo.pass && visual.undo.ignored===0 && visual.undo.regions.every(r=>r.changed===0))
 const summary=read('Documentation/StudioResults.md')
-const {StudioEditing,StudioVisual}=current.suites
-for(const number of [current.input.count,current.input.events,StudioEditing.checks,current.classic.variants.count,StudioVisual.cases]){
+const StudioEditing=b.editing,StudioVisual=s.Visual
+for(const number of [inputs.count,inputs.events,StudioEditing.checks,b.variants.count,StudioVisual.cases]){
   assert(summary.includes(String(number)),number+' missing from results')
 }
-console.log('Verified '+version+' with '+size+' variants, '+current.input.count+' input cases, '+StudioEditing.checks+' editing checks and '+Object.keys(examples).length+' example profiles.')
+console.log('Verified '+version+' with '+size+' variants, '+inputs.count+' input cases, '+StudioEditing.checks+' editing checks and '+Object.keys(examples).length+' example profiles.')

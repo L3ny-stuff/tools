@@ -103,3 +103,7 @@ For each new issue, record the minimal reproduction, expected and observed outco
 Use [VirtualInput](https://create.roblox.com/docs/reference/engine/classes/VirtualInput) in a Studio client test harness. Set ScreenInsets to CoreUISafeInsets when using GuiObject.AbsolutePosition and AbsoluteSize. Wait for layout and focus changes before sending the next input. Verify the resulting state or callback. Release mouse buttons and touches even when an assertion fails. A simulated touch event does not validate device cutouts, soft keyboards or physical device performance.
 
 Screen captures may have different dimensions from the Studio viewport. Measure the actual output before comparing pixels. Use [frame comparison](VisualFidelity.md) on corresponding regions.
+
+## Playback lifecycle
+
+When adding a frame-driven color effect, check [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService#ReducedMotionEnabled), [events](https://create.roblox.com/docs/scripting/events) and [UI animation](https://create.roblox.com/docs/ui/animation). Verify reduced motion on the client, stop unused connections and separate sampling from profile writes. Use a scaled popup's measured bounds to test the entire input region.

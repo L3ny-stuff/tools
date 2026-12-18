@@ -248,3 +248,11 @@ If the user chooses ten theme presets, keep the authored design as Default, incl
 Use [visual verification](Tests/VisualFidelity.md) to compare matching captures for each important reference state. Inspect overlays, correct the responsible component and repeat. Record discrepancies and timing separately. Use Tests/StudioControlInput.luau in a focused Studio client for all supported input paths. Adapt targets when redesigning controls. Add cases for new families, retain negative tests and profile checks, and mark any unsupported case explicitly.
 
 Demonstrate each requested feature in the delivered example and provide a small direct usage example. Honor the agreed scope for optional pages. Exercise real inputs, verification after page recycling, reset, and a fresh profile restore. Keep testing tools separate from the shipped UI.
+
+## Views, animated colors and capture scale
+
+When a reference introduces a distinct look, keep the controller if its behavior fits. Replace its view hooks through `renderers` on the window or `renderer` on the row. Check the open menu, editing, keyboard and touch targets as well as the resting trigger. Use `Section:createControl` for a new boolean, number or string row. Return a handle, register cleanup and route edits through the same setter used for profile loading. Avoid a second hidden window to handle state.
+
+Inspect animated swatches separately from ordinary transitions. Match keyframe colors, opacity, sequence, speed, looping and the editor itself. Add `motion` only where it fits. A static theme color should not repaint the entire window on every frame. Test pause, cancel, reset, hidden windows, reduced motion and fresh-profile loading. Save the motion definition and exclude the current playback phase.
+
+Record the actual viewport and capture image dimensions. Compare matching UI crops at native resolution when possible. For different resolutions, declare both viewport mappings and compare on a shared grid. Keep a reference-grid result too. Record both changed pixels and mean color error, and inspect the difference images. Never choose a sampling mode or tolerance after the fact just to make a result pass.

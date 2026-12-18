@@ -196,3 +196,11 @@ Every user-facing DevKit feature should have a working path from the main exampl
 - For movable sections, assign stable IDs and show how to drag, float, return, lock and reset. Preserve the default library behavior unless the project opts in. Test moving a card with mouse and touch, then revisiting it after its page unloads.
 - For editors, test exact entry, dragging, validation, undo and redo, then exercise the actual data consumer. For example, plot edited points and append samples.
 - Save meaningful preferences and control values. Verify export, import, fresh autoload, and reset before and after a deferred page opens. Keep transient input and live sample buffers out of profiles unless the user requests persistent content. Follow the [main example regression](Documentation/Checks.md#main-example-regression).
+
+## Views, animated colors and capture scale
+
+When a reference introduces a distinct look, keep the controller if its behavior fits. Replace its view hooks through `renderers` on the window or `renderer` on the row. Check the open menu, editing, keyboard and touch targets as well as the resting trigger. Use `Section:createControl` for a new boolean, number or string row. Return a handle, register cleanup and route edits through the same setter used for profile loading. Avoid a second hidden window to handle state.
+
+Inspect animated swatches separately from ordinary transitions. Match keyframe colors, opacity, sequence, speed, looping and the editor itself. Add `motion` only where it fits. A static theme color should not repaint the entire window on every frame. Test pause, cancel, reset, hidden windows, reduced motion and fresh-profile loading. Save the motion definition and exclude the current playback phase.
+
+Record the actual viewport and capture image dimensions. Compare matching UI crops at native resolution when possible. For different resolutions, declare both viewport mappings and compare on a shared grid. Keep a reference-grid result too. Record both changed pixels and mean color error, and inspect the difference images. Never choose a sampling mode or tolerance after the fact just to make a result pass.

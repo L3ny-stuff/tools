@@ -354,6 +354,12 @@ try {
   const defaults=selectTypes(exampleSelection,catalog)
   assert.deepEqual(JSON.parse(read(path.join(exampleProject,'Selection.json'))),defaults)
   checkFeatureGuidance(exampleProject)
+  for (const file of ['src/Modules/Renderer.luau','src/Modules/ColorMotion.luau','src/Views/ColorMotion.luau','Tests/StudioRenderers.luau','Examples/Renderer.client.luau']) {
+    assert(fs.existsSync(path.join(exampleProject,file)),'Missing renderer or color motion file '+file)
+  }
+  assert(read(path.join(exampleProject,'Components.md')).includes('sampleColor'))
+  assert(read(path.join(exampleProject,'Tests/VisualFidelity.md')).includes('actualViewport'))
+  assert(read(path.join(exampleProject,'Tests/StudioControlInput.luau')).includes('case("ColorMotion"'))
   const projectDoc=path.join(exampleProject,'README.md')
   assert(read(path.join(exampleProject,'Tests/StudioCheck.luau')).includes('m:load("Check")'))
   assert(read(path.join(exampleProject,'Tests/README.md')).includes('p95'))
@@ -562,7 +568,7 @@ try {
   }
   for (const args of [cli('--components','--no-components'),cli('--themes','--no-themes'),cli('--no-settings','--themes'),cli('--settings','--no-settings'),cli('--profiles','--no-profiles'),cli('--mobile','--desktop-only'),cli('--mobile','--mobile'),cli('--picker-popup','12'),cli('--picker-popup','1.5'),cli('--gallery','--picker-popup','2'),cli('--only','Checkbox=0'),cli('--only','Button='+(catalog.Button.length+1)),cli('--only','Bad=1'),cli('--gallery','--only','Section=1'),[generate,'CON'],[generate,'../outside']]) run(args,false)
   for(const f of ['README.md','AGENTS.md','AI-GUIDE.md','CHANGELOG.md','Examples/README.md',...fs.readdirSync(path.join(root,'Documentation')).filter(f=>f.endsWith('.md')).map(f=>'Documentation/'+f)]) links(path.join(root,f))
-  for (const f of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','VisualFidelity.md','StudioControlInput.luau','StudioEditing.luau']) {
+  for (const f of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','VisualFidelity.md','StudioControlInput.luau','StudioRenderers.luau','StudioEditing.luau']) {
     assert(fs.existsSync(path.join(exampleProject,'Tests',f)),f+' missing from generated tests')
   }
   run([path.join(root,'Tools/compare.test.mjs')])

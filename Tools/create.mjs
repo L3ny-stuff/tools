@@ -262,7 +262,7 @@ fs.mkdirSync(target)
   const writeSample = (file, value) => fs.writeFileSync(path.join(target,file),adapt(value),{flag:'wx'})
   writeSample('src/MainExample.client.luau',entryScript(mainExample))
   fs.mkdirSync(path.join(target,'Tests'))
-  for(const file of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','StudioControlInput.luau','StudioEditing.luau','StudioVisibility.luau']){
+  for(const file of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','StudioControlInput.luau','StudioRenderers.luau','StudioEditing.luau','StudioVisibility.luau']){
     fs.copyFileSync(path.join(root,'Tools',file),path.join(target,'Tests',file))
   }
   fs.copyFileSync(path.join(root,'Documentation','VisualFidelity.md'),path.join(target,'Tests','VisualFidelity.md'))

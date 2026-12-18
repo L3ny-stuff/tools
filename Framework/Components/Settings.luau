@@ -203,6 +203,10 @@ local function palette(window, page)
 		end
 	end
 	local options = section(window, page, 2, "Color preferences")
+	window.playbackPicker=options:createToggle({
+		text="Play animated colors",state=window.colorPlayback,save=false,
+		callback=function(on) window:setColorPlayback(on) end,
+	})
 	window.previewPicker = options:createToggle({
 		text = "Live preview", state = window.livePreview, save = false,
 		callback = function(enabled) window:setLivePreview(enabled) end,

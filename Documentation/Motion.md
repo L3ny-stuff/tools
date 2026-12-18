@@ -87,3 +87,7 @@ Test rapid reversals, reopen during dismissal, focus loss, resize, hidden parent
 | Element and direction | Source times or missing state | Measured or inferred | Studio comparison and differences | Interruption and reduced motion |
 | --- | --- | --- | --- | --- |
 | | | | | |
+
+## Animated swatches
+
+Use `motion = true` for a static swatch with an optional Motion editor. Supply an enabled definition only if the design should play on launch. Compare the first frame, turning point, final frame and wrap. Verify the base color never changes during playback. Test editing a keyframe with transparency, canceling a live draft, pausing the window and reopening the profile on an unbuilt page. Confirm that repeated frames do not write a profile, refresh search results or rebuild the popup. Use a short, non-yielding onFrame callback for external previews.

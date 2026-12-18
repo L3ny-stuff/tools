@@ -1,4 +1,11 @@
-# Leny UI DevKit 1.8.3
+# Leny UI DevKit 1.9.0
+
+## 1.9.0
+
+- Added window and per-control view overrides, independent custom rows, and profile validation for custom values.
+- Added optional animated swatches with two to eight keyframes, per-key transparency, three playback modes, a global pause preference and one shared clock per window.
+- Added viewport-aware comparison, fractional pixel sampling and aspect-ratio checks.
+- Expanded direct examples, the main example, Studio input tests, benchmark coverage, generated projects and reference guidance.
 
 ## 1.8.3
 

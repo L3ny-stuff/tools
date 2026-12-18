@@ -1,6 +1,27 @@
-# Leny UI DevKit 1.8.3 · Studio results
+# Leny UI DevKit 1.9.0 · Studio results
 
-[Current measurements](Results/StudioPerformance.json) · [Feature audit](FeatureAudit.md) · [Run the checks](Checks.md)
+[Current run](Results/StudioRendering.json) · [Feature audit](FeatureAudit.md) · [Repeat the checks](Checks.md)
+
+## Renderer overrides, keyframes and capture scale
+
+Ran the shared library on a Studio Play client. The full StudioBenchmark call used three tabs, two pages per tab, twelve rows, two samples, deferred building, the left Sidebar and 64 list records. Additional tests covered generated source with a single selected design per family. These timings describe this run only.
+
+| Check | Observed result |
+| --- | --- |
+| Interaction | 44 cases and 84 actions with no recorded failures on the full and generated libraries. Mouse and simulated touch exercised both the badge and keyframe editor. |
+| Profiles | 66 component examples and 28 comparison scripts reopened from disposable stores. The main example restored all 2,075 saved values across 47 pages, including the deferred views. The gallery and showcase also reopened. |
+| Design coverage | 332 variants, 1,100 color picker combinations, 174 graph and docking checks and 189 geometry cases. All geometry cases aligned within one pixel. |
+| Window movement | 20 layouts, 20 presets and 160 simulated phone and tablet drag and resize cases. Additional control tests used virtual touch and synthetic viewport bounds. No physical-device claim is made. |
+| Color playback | Shared clock, pause, silent paint, teardown, invalid values, deferred restoration and a temporary picker passed. A thousand direct samples took about 0.15 ms in the full build. The scripted sample excludes rendering. |
+| Main example performance | For 21 observations, median search took 1,479 µs, navigation 903 µs and an accent change 177 µs. The full raw results include the tail timings. |
+
+### Comparison across resolutions
+
+All 31 synthetic comparison checks passed. The same 562 × 562 reference and 479 × 478 resampled Studio crop were also measured with a channel tolerance of 10. The nearest method flagged 20,098 of 315,844 reference pixels, adaptive interpolation flagged 21,455, and the 479 × 478 shared grid flagged 14,951 of 228,962 pixels. Mean maximum channel errors were 5.56, 5.41 and 4.98 respectively. The shared grid avoids enlarging the smaller capture. All three measurements exceed the 2% example gate, so this pair remains a known visual mismatch. The JPEG capture, fonts and thin edges affect it. Keep the geometry checks and native-size inspection separate.
+
+## Earlier measurements
+
+[Performance baseline](Results/StudioPerformance.json) · [Earlier source checks](Results/StudioSourceChecks.json)
 
 ## Theme editing, search and profiles in 1.8.3
 

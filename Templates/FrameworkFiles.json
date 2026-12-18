@@ -1,4 +1,7 @@
 [
+  "Modules/ColorMotion.luau",
+  "Views/ColorMotion.luau",
+  "Modules/Renderer.luau",
   "Components/Graph.luau",
   "Components/LineChart.luau",
   "Modules/SectionDock.luau",

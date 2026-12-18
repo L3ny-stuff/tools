@@ -12,11 +12,12 @@ function Button.create(self, options)
 	Validate.expect(type(options.callback)=="function","Button ["..tostring(options.text).."]","provide callback = function() ... end")
 	options=Variants.restore(self,options,"Button")
 	local index = Variants.get(self.window,options,"Button")
+	local renderer=require(script.Parent.Parent.Modules.Renderer).resolve(self.window,options,"Button",Skins)
 	local handle = self:row(options, self.window.design.ButtonHeight or Buttons.height, "Action")
 	handle.type,handle.animation = index, Effects.resolve(self.window,options,index)
 	handle.isButton = true
 	local UI = self.window.UI
-	local Background = Skins.button(UI,handle,options,index)
+	local Background = renderer.button(UI,handle,options,index)
 	local sectionWindow = self.window
 	function handle:press(...)
 		local args = table.pack(...)

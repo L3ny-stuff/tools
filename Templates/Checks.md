@@ -240,3 +240,7 @@ Follow [visual verification](VisualFidelity.md). Run `node Tests/compare.test.mj
 ### Main example and saved layout
 
 Check the path to every requested feature in the delivered example. Exercise the actual controls, gestures, reversal and reset. If cards move, test same-column and cross-column drops, floating, return and locks. Save while a previously moved page is unloaded. Reopen the profile in a fresh window and check stable positions and values. If a graph drives a chart, compare the changed points and sampled output after replotting. Separate transient actions from persistent preferences.
+
+## Custom views and animated colors
+
+Run `require(storage.StudioRenderers)(module)` on a disposable Play client. Use StudioControlInput with Renderer and ColorMotion to exercise mouse and touch. Record profile bytes, playback samples and cleanup. Repeat the comparison on a shared grid when the viewport differs from the saved image, then review raw dimensions and edge detail.

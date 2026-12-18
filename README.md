@@ -1,6 +1,8 @@
 # Leny UI DevKit
 
-**1.8.3 · Roblox Studio · Luau**
+**1.9.0 · Roblox Studio · Luau**
+
+Try **Components → Custom views** in the main example. [Override a renderer or animate a color](Documentation/Components.md#custom-views-and-color-playback) while keeping Leny’s profile and input handling. The [visual comparison tool](Documentation/VisualFidelity.md) can map live viewport coordinates to resampled captures.
 
 Use Leny UI in a Roblox experience or build an independent library from its source.
 
@@ -69,7 +71,7 @@ The first selected style in each family becomes its default. See [generator opti
 
 ## Try the examples
 
-Start with one model at a time. The [main example](Examples/LenyMainExample.rbxmx) includes Components, Variants, Profiles and Settings. To test a single control, import [LenyExamples.rbxmx](Examples/LenyExamples.rbxmx) and enable one of its **65** LocalScripts. Each component file shows a direct working example. The [optional comparisons](Examples/README.md#compare-designs-and-motion) live separately.
+Start with one model at a time. The [main example](Examples/LenyMainExample.rbxmx) includes Components, Variants, Profiles and Settings. To test a single control, import [LenyExamples.rbxmx](Examples/LenyExamples.rbxmx) and enable one of its **66** LocalScripts. Each component file shows a direct working example. The [optional comparisons](Examples/README.md#compare-designs-and-motion) live separately.
 
 In **Settings → General → Window**, choose a [scale](Documentation/Components.md#ui-scale) or type a percentage. Use **Settings → Appearance → Header** to change the subtab layout. Press **Ctrl+F** to search or **Ctrl+Shift+F** to filter the current page.
 

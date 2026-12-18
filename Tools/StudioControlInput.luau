@@ -111,6 +111,43 @@ return function(module,only)
 			end
 		end)
 	end
+	case("Renderer",function(s)
+		local c=s:createControl({text="Custom",default=false,render=function(ctx)
+			local target=ctx.ui:box(ctx.root,"Badge",0,0,ctx.ui:span(),22,"Control",4,"TextButton")
+			ctx:connect(target.Activated,function() ctx:set(not ctx.control:getValue()) end)
+			return {paint=function(_,v) target.Text=v and "On" or "Off" end}
+		end})
+		return function()
+			local badge=find(c.root,"Badge")
+			click(badge)
+			assert(c.value and badge.Text=="On","Custom renderer input")
+			action(pos(badge),nil,true)
+			assert(not c.value and badge.Text=="Off","Custom touch input")
+		end
+	end)
+	case("ColorMotion",function(s)
+		local c=s:createPicker({text="Pulse",motion=true,default=Color3.fromHex("336699")})
+		return function()
+			click(find(c.root,"Motion"))
+			local panel=w.overlays[1].Panel
+			click(button({root=panel.Enabled}))
+			assert(c:getMotion().enabled,"Playback checkbox")
+			action(pos(panel.Add),nil,true)
+			assert(#c:getMotion().keyframes==3,"Touch add")
+			local old=c:getMotion().keyframes[1].color
+			click(panel.Keyframes.Key1)
+			assert(#w.overlays==2,"Nested picker")
+			local edit=w.overlays[2].Panel
+			local field=find(edit,"SaturationValue")
+			action(pos(field,.8,.7),pos(field,.5,.15),true)
+			click(find(edit,"Apply Color"))
+			assert(c:getMotion().keyframes[1].color~=old and c:getColor()==old,"Keyframe edit")
+			click(panel:FindFirstChild("Remove"))
+			assert(#c:getMotion().keyframes==2,"Remove key")
+			click(panel.Reset)
+			assert(not c:getMotion().enabled and c:getMotion().keyframes[1].color==old,"Reset")
+		end
+	end)
 	case("ColorPicker",function(s)
 		local c=s:createPicker({text="Tint",default=Color3.fromHex("121212")})
 		return function()

@@ -187,3 +187,7 @@ Record state, timestamp, Studio capture, scale, crops, masks, thresholds, measur
 ## Automated controls
 
 List the cases tested with real pointer, keyboard and simulated touch input. Record failures, corrected behavior, fresh-window restores and any omissions. Separate display checks from interaction checks.
+
+## Rendering and motion
+
+Record the overridden hooks, controller behavior, edited keyframe sequence, activation, cancel and reset behavior, callback and cleanup counts, profile reload, timing and any input failures. For scaled captures, record the source and capture dimensions, viewport mappings, sampling mode, comparison grid and mean channel error as well as the percentage of changed pixels.

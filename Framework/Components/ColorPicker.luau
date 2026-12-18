@@ -2,9 +2,10 @@ local Effects = require(script.Parent.Parent.Modules.Effects)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local PickerLayout=require(script.Parent.Parent.Modules.PickerLayout)
 local Menu=PickerLayout.popup
-local Editor = require(script.Parent.Parent.Views.ColorPicker)
+local BaseEditor = require(script.Parent.Parent.Views.ColorPicker)
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local ColorPicker = {}
+local Motion=require(script.Parent.Parent.Modules.ColorMotion)
 local Popup = require(script.Parent.Popup)
 local Section = require(script.Parent.Section)
 local icon = require(script.Parent.Parent.Modules.Icons)
@@ -29,9 +30,11 @@ function ColorPicker.create(window, section, options)
 	if options.key then Validate.expect(typeof(Theme[options.key])=="Color3",options.text,"unknown color key "..tostring(options.key)) end
 	if options.default~=nil then Validate.expect(typeof(options.default)=="Color3",options.text,"default must be a Color3") end
 	options=Variants.restore(section,options,"ColorPicker")
+	local defaults=Motion.defaults(options)
 	local n = Variants.get(window,options,"ColorPicker")
 	local popupType=Menu.read(options.popupType,true)
 	local arrangement=options.pickerOrder and PickerLayout.read(options.pickerOrder,true)
+	local Editor=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"ColorPicker",BaseEditor)
 	local Control = section:row(options, 20, "ColorPicker")
 	Control.type,Control.animation=n,Effects.resolve(window,options,n)
 	Control.popupType=popupType
@@ -51,7 +54,7 @@ function ColorPicker.create(window, section, options)
 
 	-- UI references
 	local Row = Control.root
-	UI:caption(Row, "TextLabel", options.text, 0, 0, UI:span(40), 20)
+	UI:caption(Row, "TextLabel", options.text, 0, 0, UI:span(defaults and 108 or 40), 20)
 	local Swatch = UI:box(Row, "Swatch", UI:span(30), 2, 30, 16, nil, 4, "TextButton")
 	Editor.swatch(UI,Swatch,n)
 	Finishes.apply(UI,Swatch,"ColorPicker",Control.type)
@@ -67,7 +70,7 @@ function ColorPicker.create(window, section, options)
 	function Control:getTransparency() return alphaKey and Theme[alphaKey] or alpha end
 	UI:hover(Swatch, Swatch)
 	if key then Theme:bind(Swatch, {BackgroundColor3 = key}) else Swatch.BackgroundColor3 = initial end
-	function Control:getColor() return key and Theme[key] or Swatch.BackgroundColor3 end
+	function Control:getColor() return key and Theme[key] or (defaults and self.value) or Swatch.BackgroundColor3 end
 	function Control:set(color, transparency, silent)
 		Validate.expect(typeof(color)=="Color3",self.id..":set","expected Color3")
 		if transparency~=nil then Validate.number(transparency,self.id..".transparency") end
@@ -79,6 +82,7 @@ function ColorPicker.create(window, section, options)
 			if self.save then window.colorTransparency[self.id] = alpha end
 		end
 		self:commit(color, silent)
+		if self.refreshMotion then self:refreshMotion() end
 	end
 	if alphaKey then Theme:bind(Swatch, {BackgroundTransparency = alphaKey}) end
 	Control.value = Control:getColor()
@@ -92,6 +96,9 @@ function ColorPicker.create(window, section, options)
 
 	function Control:open(anchor)
 		local depth = self.inline and not anchor and 1 or section.depth
+		if Editor.open then
+			return Editor.open({window=window,control=self,anchor=anchor or Swatch,depth=depth,options=options,popup=Popup})
+		end
 		local height = Editor.height(n)
 		local trim = 172-height
 		local plan=Menu.plan(window,self.popupType or window.pickerPopupType,height)
@@ -118,7 +125,7 @@ function ColorPicker.create(window, section, options)
 		if plan.id==1 then Finishes.apply(UI,Panel,"ColorPicker",Control.type) end
 		local original = self:getColor()
 		local originalAlpha = alphaKey and Theme[alphaKey] or alpha
-		local draft = {depth = depth, key = key, alphaKey = alphaKey, color = original, alpha = originalAlpha}
+		local draft = {owner=self,depth = depth, key = key, alphaKey = alphaKey, color = original, alpha = originalAlpha}
 		local function preview(color, opacity)
 			if key then Theme:setTheme(key, color) else Swatch.BackgroundColor3 = color end
 			if alphaKey then Theme:setTheme(alphaKey, opacity) else Swatch.BackgroundTransparency = opacity end
@@ -127,6 +134,7 @@ function ColorPicker.create(window, section, options)
 			if window.colorDraft ~= draft then return end
 			window.colorDraft = nil
 			if draft.showing then preview(original, originalAlpha) end
+			if self.refreshMotion then self:refreshMotion() end
 		end
 		window.colorDraft = draft
 		local Title = UI:text(Panel, "Title", "Color Picker", 12, 10, 122, 20, "PrimaryTextColor", nil, nil, nil, "Section titles")
@@ -287,6 +295,21 @@ function ColorPicker.create(window, section, options)
 			end,
 		}
 		update()
+	end
+	if defaults then
+		local trigger=UI:box(Row,"Motion",UI:span(101),0,56,20,"Control",5,"TextButton")
+		UI:hover(trigger,trigger)
+		Control.motionLabel=UI:text(trigger,"Caption","Motion",0,0,56,20,"Muted",true,12,nil,"Buttons",true)
+		Motion.attach(window,Control,Swatch,defaults,options.onFrame)
+		if Control.save then
+			require(script.Parent.Parent.Modules.ViewState).bind(window,"colorMotion",Control.id,Row,
+				function() return Motion.encode(Control:getMotion()) end,
+				function(v) Control:setMotion(v or defaults) end)
+		end
+		function Control:openMotion(anchor)
+			return require(script.Parent.Parent.Views.ColorMotion).open(window,self,anchor or trigger,section.depth,Section,Popup)
+		end
+		trigger.Activated:Connect(function() Control:openMotion() end)
 	end
 	Swatch.Activated:Connect(function() Control:open() end)
 	return Control

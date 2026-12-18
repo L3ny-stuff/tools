@@ -139,6 +139,10 @@ Follow [visual verification](Tests/VisualFidelity.md). Compare corresponding PNG
 
 Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable. Follow [the standalone test](Tests/README.md#make-the-feature-reusable).
 
+### Custom rendering and animated colors
+
+See [renderer hooks and color playback](Components.md#custom-views-and-color-playback) before replacing a controller. Preserve stable IDs and callbacks. Start from a per-control view override for an existing interaction or use createControl for a new scalar control. Keep animated color state separate from the base color. Test editing, cancellation, pause, saving and cleanup with Tests/StudioRenderers.luau. When capture dimensions differ, use the viewport mappings, check the shared-resolution image and review fine edges at native size.
+
 ### Match the visible interface
 
 > [!WARNING]

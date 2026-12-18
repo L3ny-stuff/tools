@@ -321,7 +321,49 @@ local Notes = Tab:createSubTab({text = "Notes", group = "Workspace"})
 local Layout = Tab:createSubTab({text = "Layout", group = "Workspace"})
 ```
 
-### Creating controls directly
+### Custom views and color playback
+
+[Renderer example](../Examples/Components/Renderer.client.luau) · [Color picker example](../Examples/Components/ColorPicker.client.luau)
+
+Use a view override when the data model already fits. Set `renderers = {Button = {button = draw}}` on a window to change every button. Set `renderer = {button = draw}` on one button for a local override. Use `renderer = false` for the original view. Each override contains only the hooks it replaces. Hooks return the same objects as their counterparts under Views. A local hook takes precedence. No renderer is saved with a profile.
+
+| Family | Hooks and responsibilities |
+| --- | --- |
+| Button | `button(ui, row, options, index)` returns a GuiButton. The library connects activation, confirmation and callback. |
+| Toggle, Checkbox, Switch | `mount(window, row, options, style)` returns the Toggle view with paint and connect. Implement reserve, more, swatch and branch for those features. A family override takes precedence over Toggle. |
+| Slider, RangeSlider | Replace `track` or `field` from Views/Slider. Keep numeric bounds, snapping and input in the controller. |
+| Dropdown | Replace `mount` for the trigger or `open(context)` for the menu. Context supplies window, control, anchor, arrow, depth, options, values, multi and popup. Use `context.control:set(selection)` for validated edits. |
+| ColorPicker | Override `swatch`, `height`, `create` or `open(context)`. The latter receives window, control, anchor, depth, options and popup. Use `control:set(color, transparency)` to commit. |
+
+For a new value type in the UI, call `Section:createControl({text, id, default, height, render, validate, callback, save})`. The default must be a boolean, finite number or string. Height defaults to 24. A validator returns true for allowed values. The view factory receives root, window, control, options, ui and theme. Return a table with `view:paint(value, silent)` and optionally `:fit(width)` and `:destroy()`. Call `context:set(value)` on input. Bind external signals through `context:connect(signal, fn)` for cleanup. A normal handle exposes `:getValue()`, `:set(value, silent)` and `.value`. The callback receives the committed value and handle. Use a stable ID and set `save=false` for ephemeral controls.
+
+### Animated color picker
+
+```luau
+local Pulse = Section:createColorPicker({
+    id = "highlight", text = "Highlight",
+    default = Color3.fromHex("87ABFF"),
+    motion = {
+        enabled = true, mode = "Oscillation", speed = 0.5,
+        keyframes = {
+            Color3.fromHex("87ABFF"),
+            {color = Color3.fromHex("D894FF"), transparency = 0.25},
+        },
+    },
+    onFrame = function(color, transparency, picker)
+        -- Paint an external object here. Keep this callback short and non-yielding.
+    end,
+})
+```
+
+Omit `motion` for a static picker. Use `motion=true` to expose Motion with playback initially off. Motion uses two to eight evenly spaced keyframes. Each entry is a Color3 or a table with color and transparency from 0 to 1. Speed is 0.1 to 3 cycles per second. Linear restarts at the beginning. Oscillation eases forward and back. Rainbow follows the hue wheel with keyframe opacity. Theme-bound pickers use a static palette to avoid repainting a window every frame.
+
+- `Pulse:getColor()` and `:getTransparency()` return stored values. `:getCurrentColor()` returns the current color and transparency. `:sampleColor(phase)` samples a normalized phase between 0 and 1.
+- `:getMotion()` returns a copy. `:setMotion({speed = 1.2})` updates selected properties. `:setKeyframe(index, color, transparency)`, `:resetMotion()` and `:openMotion()` edit or open the sequence.
+- `Window:setColorPlayback(false)` pauses playback for the window. The construction option `colorPlayback` defaults to true. Hidden windows and reduced motion suspend playback. The ordinary color callback runs for committed edits. Playback frames do not trigger autosave.
+- Profiles keep the base color, per-key transparency, ordered frames, speed, mode, enabled state and window playback preference. The current phase, popup and selected key are temporary. Use `save=false` to exclude an individual picker.
+
+## Creating controls directly
 
 The `build` callback is optional. Create all your sections and controls directly before `Window:mount()` or mix direct declarations with deferred pages. See [Slider](../Examples/Components/Slider.client.luau) for direct calls and [Navigation](../Examples/Components/Navigation.client.luau) for both approaches in one window. The [main example](../Examples/MainExample.client.luau) shows how to declare controls directly.
 

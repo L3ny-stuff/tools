@@ -1,6 +1,6 @@
 <roblox version="4" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <External>null</External><External>nil</External>
-<Item class="LocalScript" referent="RBX00000000000000000000000000000064"><Properties><string name="Name">LenyMainExample</string><ProtectedString name="Source"><![CDATA[-- Main example for the full library. All callbacks affect this UI or print to Output.
+<Item class="LocalScript" referent="RBX00000000000000000000000000000067"><Properties><string name="Name">LenyMainExample</string><ProtectedString name="Source"><![CDATA[-- Main example for the full library. All callbacks affect this UI or print to Output.
 -- Place this LocalScript in StarterPlayerScripts and Leny.rbxmx in ReplicatedStorage.
 -- The bundled Studio model already includes the module. Run one example at a time.
 local module = script:FindFirstChild("Leny") or game:GetService("ReplicatedStorage"):WaitForChild("Leny")
@@ -41,6 +41,48 @@ local Window = UI.new({
 -- 1. Set up the navigation. General has no group. The other pages share headings.
 local Tab = Window:createTab({text = "Components", icon = "grid", category = "Library"})
 local Page = Tab:createSubTab({text = "General"})
+-- Reusable motion and view examples. A window definition needs no new layout.
+Tab:createSubTab({text = "Custom views", searchTerms = "renderers keyframes motion playback", build = function(page)
+	local Section = page:createSection({text = "Renderers", id = "custom.views"})
+	local colors = page:createSection({text = "Color animation", position = "Right", id = "custom.motion"})
+	Section:createControl({
+		id = "badge.active", text = "Status", default = false, height = 28,
+		render = function(context)
+			local badge = context.ui:box(context.root, "Badge", 0, 0, context.ui:span(), 28, "Control", 8, "TextButton")
+			local label = context.ui:text(badge, "Status", "", 0, 0, context.ui:span(), 28, "Muted", true)
+			context:connect(badge.Activated, function()
+				context:set(not context.control:getValue())
+			end)
+			return {
+				paint = function(_, active, silent)
+					label.Text = active and "Active" or "Paused"
+					context.theme:bind(label, {TextColor3 = active and "PrimaryColor" or "Muted"}, silent and 0 or 0.15)
+				end,
+			}
+		end,
+	})
+
+	-- Replace one view while keeping the standard button's press and callback logic.
+	Section:createButton({
+		text = "Send message",
+		renderer = {
+			button = function(ui, row, options)
+				local button = ui:box(row.root, "Send", 0, 0, ui:span(), row.height, "TabOnColor", 6, "TextButton")
+				ui:text(button, "Text", options.text, 0, 0, ui:span(), row.height, "PrimaryColor", true)
+				return button
+			end,
+		},
+		callback = function() Window:notify({text = "Message received"}) end,
+	})
+	local tint = colors:createPicker({
+		text = "Pulse", id = "demo.pulse", motion = {
+			enabled = false, mode = "Oscillation", speed = 0.5,
+			keyframes = {Color3.fromHex("87ABFF"), Color3.fromHex("DC9DFF"), Color3.fromHex("72E1C1")},
+		},
+	})
+	colors:createParagraph({text = "Choose Motion to enable playback. Select a keyframe to edit it. Use + or − to change the sequence."})
+	colors:createButton({text = "Reset animation", callback = function() tint:resetMotion() end})
+end})
 -- Two fixed tool cards keep the layout actions available while the four examples move.
 Tab:createSubTab({text = "Section layout", searchTerms = "drag rearrange dock float lock reset", build = function(page)
 	local layout = page:createSection({text = "Arrange sections", dockable = false})
@@ -212,9 +254,9 @@ Selection:createDisclosure({
 	},
 })
 
--- A standalone swatch uses the original Leny color picker.
+-- Click Motion beside Highlight to edit playback, speed and keyframes.
 Selection:createPicker({
-	id = "demo.highlight", text = "Highlight", default = Color3.fromRGB(131, 215, 201),
+	id = "demo.highlight", text = "Highlight", motion = true, default = Color3.fromRGB(131, 215, 201),
 	callback = function(color) print("Highlight", color:ToHex()) end,
 })
 
@@ -636,7 +678,7 @@ Window:mount()
 -- Profiles:clearAutoload()
 -- local json = Profiles:export("Evening")
 -- Profiles:import(json)                 -- requires an unused profile name
-]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000062"><Properties><string name="Name">Leny</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Components.Keybind)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000065"><Properties><string name="Name">Leny</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Components.Keybind)
 local Notification = require(script.Components.Notification)
 local Components = script.Components
 local Theme = require(script.Modules.Theme)
@@ -661,7 +703,7 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.8.3", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.9.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
 local SectionDock=require(script.Modules.SectionDock)
 Library.setSectionsLocked=SectionDock.setLocked
 Library.resetSectionLayout=SectionDock.reset
@@ -694,6 +736,7 @@ Library.exportDesign = DesignProfile.export
 function Library.new(options)
 	if options==nil then options={} end
 	Validate.window(options)
+	local renderers=require(script.Modules.Renderer).prepare(options.renderers)
 	local elements
 	-- Resolve design data before creating any rows. Load profile values after mounting.
 	options,elements=DesignProfile.read(options)
@@ -710,6 +753,7 @@ function Library.new(options)
 		end
 	end
 	local self = setmetatable({Flags = {}, dropdownPages = {}, dropdownModes = {}, colorTransparency = {}, notices = {}, overlays = {}, popupValues = {}}, Library)
+	self.renderers=renderers
 	self.design, self.layoutPolicy = Design.resolve(options)
 	self.designElements=elements
 	self.designSections=setmetatable({},{__mode="k"})
@@ -719,6 +763,7 @@ function Library.new(options)
 	self.copyText = options.copyText or (type(setclipboard) == "function" and setclipboard or nil)
 	self.themeKey = options.themeKey
 	self.livePreview = options.livePreview == true
+	self.colorPlayback=options.colorPlayback~=false
 	self.settingsTab = options.settingsTab ~= false
 	self.appearanceSettings = options.appearanceSettings == true
 	self.defaultPickerPopup=PickerLayout.popup.read(options.pickerPopupType,true) or PickerLayout.popup.default
@@ -758,6 +803,15 @@ end
 function Library:syncPickers(key, value)
 	for _, control in ipairs(self.pickers[key] or {}) do
 		if control.value ~= value then control:set(value, true) end
+	end
+end
+
+function Library:setColorPlayback(enabled)
+	assert(type(enabled)=="boolean","Expected true or false")
+	if self.colorPlayback~=enabled then
+		self.colorPlayback=enabled
+		if self.playbackPicker then self.playbackPicker:set(enabled,true) end
+		self.SaveManager:changed()
 	end
 end
 
@@ -866,6 +920,7 @@ end
 
 function Library:addControl(section, options)
 	local kind = options.kind
+	if kind=="Custom" then return section:createControl(options) end
 	if kind=="Segments" then return section:createSegments(options) end
 	if kind=="IconStrip" then return section:createIconStrip(options) end
 	if kind=="Graph" then return section:createGraph(options) end
@@ -1154,11 +1209,12 @@ function Button.create(self, options)
 	Validate.expect(type(options.callback)=="function","Button ["..tostring(options.text).."]","provide callback = function() ... end")
 	options=Variants.restore(self,options,"Button")
 	local index = Variants.get(self.window,options,"Button")
+	local renderer=require(script.Parent.Parent.Modules.Renderer).resolve(self.window,options,"Button",Skins)
 	local handle = self:row(options, self.window.design.ButtonHeight or Buttons.height, "Action")
 	handle.type,handle.animation = index, Effects.resolve(self.window,options,index)
 	handle.isButton = true
 	local UI = self.window.UI
-	local Background = Skins.button(UI,handle,options,index)
+	local Background = renderer.button(UI,handle,options,index)
 	local sectionWindow = self.window
 	function handle:press(...)
 		local args = table.pack(...)
@@ -1328,9 +1384,10 @@ return Checkbox
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local PickerLayout=require(script.Parent.Parent.Modules.PickerLayout)
 local Menu=PickerLayout.popup
-local Editor = require(script.Parent.Parent.Views.ColorPicker)
+local BaseEditor = require(script.Parent.Parent.Views.ColorPicker)
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local ColorPicker = {}
+local Motion=require(script.Parent.Parent.Modules.ColorMotion)
 local Popup = require(script.Parent.Popup)
 local Section = require(script.Parent.Section)
 local icon = require(script.Parent.Parent.Modules.Icons)
@@ -1355,9 +1412,11 @@ function ColorPicker.create(window, section, options)
 	if options.key then Validate.expect(typeof(Theme[options.key])=="Color3",options.text,"unknown color key "..tostring(options.key)) end
 	if options.default~=nil then Validate.expect(typeof(options.default)=="Color3",options.text,"default must be a Color3") end
 	options=Variants.restore(section,options,"ColorPicker")
+	local defaults=Motion.defaults(options)
 	local n = Variants.get(window,options,"ColorPicker")
 	local popupType=Menu.read(options.popupType,true)
 	local arrangement=options.pickerOrder and PickerLayout.read(options.pickerOrder,true)
+	local Editor=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"ColorPicker",BaseEditor)
 	local Control = section:row(options, 20, "ColorPicker")
 	Control.type,Control.animation=n,Effects.resolve(window,options,n)
 	Control.popupType=popupType
@@ -1377,7 +1436,7 @@ function ColorPicker.create(window, section, options)
 
 	-- UI references
 	local Row = Control.root
-	UI:caption(Row, "TextLabel", options.text, 0, 0, UI:span(40), 20)
+	UI:caption(Row, "TextLabel", options.text, 0, 0, UI:span(defaults and 108 or 40), 20)
 	local Swatch = UI:box(Row, "Swatch", UI:span(30), 2, 30, 16, nil, 4, "TextButton")
 	Editor.swatch(UI,Swatch,n)
 	Finishes.apply(UI,Swatch,"ColorPicker",Control.type)
@@ -1393,7 +1452,7 @@ function ColorPicker.create(window, section, options)
 	function Control:getTransparency() return alphaKey and Theme[alphaKey] or alpha end
 	UI:hover(Swatch, Swatch)
 	if key then Theme:bind(Swatch, {BackgroundColor3 = key}) else Swatch.BackgroundColor3 = initial end
-	function Control:getColor() return key and Theme[key] or Swatch.BackgroundColor3 end
+	function Control:getColor() return key and Theme[key] or (defaults and self.value) or Swatch.BackgroundColor3 end
 	function Control:set(color, transparency, silent)
 		Validate.expect(typeof(color)=="Color3",self.id..":set","expected Color3")
 		if transparency~=nil then Validate.number(transparency,self.id..".transparency") end
@@ -1405,6 +1464,7 @@ function ColorPicker.create(window, section, options)
 			if self.save then window.colorTransparency[self.id] = alpha end
 		end
 		self:commit(color, silent)
+		if self.refreshMotion then self:refreshMotion() end
 	end
 	if alphaKey then Theme:bind(Swatch, {BackgroundTransparency = alphaKey}) end
 	Control.value = Control:getColor()
@@ -1418,6 +1478,9 @@ function ColorPicker.create(window, section, options)
 
 	function Control:open(anchor)
 		local depth = self.inline and not anchor and 1 or section.depth
+		if Editor.open then
+			return Editor.open({window=window,control=self,anchor=anchor or Swatch,depth=depth,options=options,popup=Popup})
+		end
 		local height = Editor.height(n)
 		local trim = 172-height
 		local plan=Menu.plan(window,self.popupType or window.pickerPopupType,height)
@@ -1444,7 +1507,7 @@ function ColorPicker.create(window, section, options)
 		if plan.id==1 then Finishes.apply(UI,Panel,"ColorPicker",Control.type) end
 		local original = self:getColor()
 		local originalAlpha = alphaKey and Theme[alphaKey] or alpha
-		local draft = {depth = depth, key = key, alphaKey = alphaKey, color = original, alpha = originalAlpha}
+		local draft = {owner=self,depth = depth, key = key, alphaKey = alphaKey, color = original, alpha = originalAlpha}
 		local function preview(color, opacity)
 			if key then Theme:setTheme(key, color) else Swatch.BackgroundColor3 = color end
 			if alphaKey then Theme:setTheme(alphaKey, opacity) else Swatch.BackgroundTransparency = opacity end
@@ -1453,6 +1516,7 @@ function ColorPicker.create(window, section, options)
 			if window.colorDraft ~= draft then return end
 			window.colorDraft = nil
 			if draft.showing then preview(original, originalAlpha) end
+			if self.refreshMotion then self:refreshMotion() end
 		end
 		window.colorDraft = draft
 		local Title = UI:text(Panel, "Title", "Color Picker", 12, 10, 122, 20, "PrimaryTextColor", nil, nil, nil, "Section titles")
@@ -1613,6 +1677,21 @@ function ColorPicker.create(window, section, options)
 			end,
 		}
 		update()
+	end
+	if defaults then
+		local trigger=UI:box(Row,"Motion",UI:span(101),0,56,20,"Control",5,"TextButton")
+		UI:hover(trigger,trigger)
+		Control.motionLabel=UI:text(trigger,"Caption","Motion",0,0,56,20,"Muted",true,12,nil,"Buttons",true)
+		Motion.attach(window,Control,Swatch,defaults,options.onFrame)
+		if Control.save then
+			require(script.Parent.Parent.Modules.ViewState).bind(window,"colorMotion",Control.id,Row,
+				function() return Motion.encode(Control:getMotion()) end,
+				function(v) Control:setMotion(v or defaults) end)
+		end
+		function Control:openMotion(anchor)
+			return require(script.Parent.Parent.Views.ColorMotion).open(window,self,anchor or trigger,section.depth,Section,Popup)
+		end
+		trigger.Activated:Connect(function() Control:openMotion() end)
 	end
 	Swatch.Activated:Connect(function() Control:open() end)
 	return Control
@@ -2722,6 +2801,7 @@ function Dropdown.create(window, section, options, currentChoice)
 	local n=require(script.Parent.Parent.Views.Finishes).base("Dropdown",id)
 	local style = n and (n==7 and "Inline" or "Stacked") or options.style or window.design.DropdownStyle
 	local h = window.design.FieldHeight or 24
+	local renderer=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"Dropdown",require(script.Parent.Parent.Views.Dropdown))
 	local Control = section:row(options,style == "Stacked" and h+21 or h,"Dropdown")
 	Control.type,Control.animation = id, Effects.resolve(window,options,id)
 	local seconds = Effects.time(UI,Control.animation)
@@ -2755,7 +2835,7 @@ function Dropdown.create(window, section, options, currentChoice)
 		if self.panel and self.panel.Parent then self:open() end
 	end
 
-	local Box, TextButton, Arrow = require(script.Parent.Parent.Views.Dropdown).mount(UI, Control, section, options)
+	local Box, TextButton, Arrow = renderer.mount(UI, Control, section, options)
 
 	function Control:set(value, silent)
 		if self.readOnly then return false end
@@ -2808,6 +2888,10 @@ function Dropdown.create(window, section, options, currentChoice)
 			end
 		end
 		local depth = section.depth
+		if renderer.open then
+			return renderer.open({window=window,control=self,anchor=Box,arrow=Arrow,depth=depth,
+				options=options,values=table.clone(values),multi=multi,popup=Popup})
+		end
 		local paging = self.paged
 		local searchable = options.search == true or (not chips and (paging or #values > 7))
 		local inset = paging and 32 or 0
@@ -5427,7 +5511,7 @@ return Quick
 <Item class="ModuleScript" referent="RBX0000000000000000000000000000001f"><Properties><string name="Name">RangeSlider</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local Slider = require(script.Parent.Parent.Modules.SliderState)
-local View = require(script.Parent.Parent.Views.Slider)
+local BaseView = require(script.Parent.Parent.Views.Slider)
 local RangeSlider = {}
 
 function RangeSlider.create(window, section, options)
@@ -5440,6 +5524,7 @@ function RangeSlider.create(window, section, options)
 	n=require(script.Parent.Parent.Views.Finishes).base("RangeSlider",n)
 	options.style = n and (n==7 and "Meter" or n==8 and "Inline" or "Stacked") or options.style or window.design.RangeSliderStyle
 	local min, max = options.min or 0, options.max or 100
+	local View=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"RangeSlider",BaseView,"Slider")
 	local Control, Line, Fill, Drag, thumb = View.track(window, section, options, "RangeSlider")
 	local left, right = thumb("Low"), thumb("High")
 	local function change(index, n, animate)
@@ -5716,6 +5801,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			headingPlacement=self.allowAppearance and self.headingPlacement or nil,
 			plainSections=self.allowAppearance and self.plainSections or nil,
 			keepFont=self.allowAppearance and self.keepFont or nil,
+			colorMotion=ViewState.snapshot(self.viewState,"colorMotion"),colorPlayback=self.colorPlayback,
 			sectionDock = ViewState.snapshot(self.viewState,"sectionDock"),
 			sectionsLocked = self.sectionsLocked,
 			sectionTabs = ViewState.snapshot(self.viewState, "sectionTabs"),
@@ -5805,6 +5891,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 		if saved.keybinds or saved.showKeybinds ~= nil or saved.keysMinimized ~= nil then
 			Keybind.restore(self, saved.keybinds, saved.showKeybinds, saved.keysMinimized)
 		end
+		if saved.colorPlayback~=nil then self:setColorPlayback(saved.colorPlayback) end
 		if saved.livePreview ~= nil then self:setLivePreview(saved.livePreview) end
 		if saved.collapsed ~= nil then self:setSidebarCollapsed(saved.collapsed) end
 		if saved.pageAnimation then self:setPageAnimation(saved.pageAnimation) end
@@ -5818,7 +5905,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			self.statusPanel:setVisible(saved.panelVisible)
 		end
 		if saved.sectionsLocked~=nil then self:setSectionsLocked(saved.sectionsLocked) end
-		if saved.sectionDock or saved.sectionTabs or saved.tableSort or saved.paneScroll then
+		if saved.colorMotion or saved.sectionDock or saved.sectionTabs or saved.tableSort or saved.paneScroll then
 			ViewState.restore(self.viewState, saved)
 			self:layout()
 		end
@@ -7182,6 +7269,10 @@ function Section:createColorPicker(options)
 	return self:createPicker(options)
 end
 
+function Section:createControl(options)
+	return require(script.Parent.Parent.Modules.Renderer).control(self,options)
+end
+
 function Section:createPicker(options)
 	return require(script.Parent.ColorPicker).create(self.window, self, options)
 end
@@ -7428,6 +7519,10 @@ local function palette(window, page)
 		end
 	end
 	local options = section(window, page, 2, "Color preferences")
+	window.playbackPicker=options:createToggle({
+		text="Play animated colors",state=window.colorPlayback,save=false,
+		callback=function(on) window:setColorPlayback(on) end,
+	})
 	window.previewPicker = options:createToggle({
 		text = "Live preview", state = window.livePreview, save = false,
 		callback = function(enabled) window:setLivePreview(enabled) end,
@@ -7509,7 +7604,7 @@ return Settings
 <Item class="ModuleScript" referent="RBX00000000000000000000000000000025"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local State = require(script.Parent.Parent.Modules.SliderState)
-local View = require(script.Parent.Parent.Views.Slider)
+local BaseView = require(script.Parent.Parent.Views.Slider)
 local Slider = {}
 
 function Slider.create(window, section, options)
@@ -7522,6 +7617,7 @@ function Slider.create(window, section, options)
 	n=require(script.Parent.Parent.Views.Finishes).base("Slider",n)
 	options.style = n and (n==7 and "Meter" or n==8 and "Inline" or "Stacked") or options.style or window.design.SliderStyle
 	local min, max = options.min or 0, options.max or 100
+	local View=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,"Slider",BaseView)
 	local Control, Line, Fill, Drag, thumb = View.track(window, section, options, "Slider")
 	local move = thumb("Circle")
 	local display = View.field(window, Control.root, "Box", options,
@@ -7947,12 +8043,13 @@ function Toggle.create(window, section, options, family)
 	if index==nil and not options.style then index=window.types[style] end
 	if index==nil and family then index=1 end
 	Variants.check(style,index)
+	local renderer=require(script.Parent.Parent.Modules.Renderer).resolve(window,options,style,View,"Toggle")
 	local Control = section:row(options, 22, "Toggle")
 	Control.type, Control.animation = index, Effects.resolve(window,options,index)
 	Control.addons = section.depth == 1 and groupsFor(options) or {}
 
 	Control.style = style
-	Control.view = View.mount(window, Control, options, Control.style)
+	Control.view = renderer.mount(window, Control, options, Control.style)
 	local function attachButton()
 		if not Control.more and #Control.addons > 0 then Control.view:more() end
 	end
@@ -8455,6 +8552,10 @@ function Window.create(window, options)
 		table.clear(window.overlays)
 		Notification.clear(window)
 		Keybind.dispose(window)
+		require(script.Parent.Parent.Modules.ColorMotion).dispose(window)
+		for _,row in pairs(window.Flags) do
+			if row.releaseRenderer then row.releaseRenderer() end
+		end
 		UI.Motion:destroy()
 		window.Theme:destroy()
 		table.clear(window.Flags)
@@ -8486,7 +8587,7 @@ return table.freeze({dock = "Left", gap = 10, singleColumn = true, compact = tru
 return table.freeze({dock = "Left", gap = 12, threshold = 428})
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000050"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000036"><Properties><string name="Name">Appearance</string><ProtectedString name="Source"><![CDATA[-- Visual styles affect surfaces and typography. Navigation is chosen independently.
+<Item class="Folder" referent="RBX00000000000000000000000000000052"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000036"><Properties><string name="Name">Appearance</string><ProtectedString name="Source"><![CDATA[-- Visual styles affect surfaces and typography. Navigation is chosen independently.
 local Policy=require(script.Parent.LayoutPolicy)
 local Presets=require(script.Parent.Parent.Themes.Presets)
 local Validate=require(script.Parent.Validate)
@@ -9083,7 +9184,168 @@ end
 
 return Builder
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000038"><Properties><string name="Name">Design</string><ProtectedString name="Source"><![CDATA[-- Each window owns a frozen copy. Theme and profile changes stay independent
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000038"><Properties><string name="Name">ColorMotion</string><ProtectedString name="Source"><![CDATA[-- Serial state and sampling are independent of the picker window and editor.
+local RunService=game:GetService("RunService")
+local GuiService=game:GetService("GuiService")
+local Motion={}
+Motion.modes=table.freeze({"Linear","Oscillation","Rainbow"})
+
+local function bounded(n,a,b)
+	return type(n)=="number" and n>=a and n<=b
+end
+local function normalize(spec)
+	assert(type(spec)=="table","Expected a color motion table")
+	assert(type(spec.enabled)=="boolean","Expected enabled to be a boolean")
+	assert(table.find(Motion.modes,spec.mode),"Unknown color motion mode")
+	assert(bounded(spec.speed,.1,3),"Speed must be 0.1 to 3 cycles per second")
+	local keys=spec.keyframes
+	assert(type(keys)=="table" and #keys>=2 and #keys<=8,"Use two to eight color keyframes")
+	local out={}
+	for k in pairs(keys) do assert(bounded(k,1,#keys) and k%1==0,"Expected a keyframe list") end
+	for i=1,#keys do
+		local frame=keys[i]
+		if typeof(frame)=="Color3" then frame={color=frame} end
+		assert(type(frame)=="table","Expected a color keyframe")
+		local color=frame.color
+		if type(color)=="string" and color:match("^#%x%x%x%x%x%x$") then color=Color3.fromHex(color:sub(2)) end
+		assert(typeof(color)=="Color3","Expected Color3 or #RRGGBB")
+		local a=frame.transparency
+		if a==nil then a=0 end
+		assert(bounded(a,0,1),"Keyframe transparency must be 0 to 1")
+		out[i]={color=color,transparency=a}
+	end
+	return {enabled=spec.enabled,mode=spec.mode,speed=spec.speed,keyframes=out}
+end
+function Motion.encode(state)
+	local copy=normalize(state)
+	for _,f in ipairs(copy.keyframes) do f.color="#"..f.color:ToHex() end
+	return copy
+end
+function Motion.read(saved)
+	local ok,value=pcall(Motion.encode,saved)
+	if ok then return value end
+end
+local function merge(base,patch)
+	assert(type(patch)=="table","Expected color motion options")
+	local nextState=table.clone(base)
+	for k,v in pairs(patch) do
+		assert(base[k]~=nil,"Unknown color motion property "..tostring(k))
+		nextState[k]=v
+	end
+	return normalize(nextState)
+end
+function Motion.defaults(options)
+	if options.motion==nil or options.motion==false then return end
+	assert(not options.key,"Animated pickers require an independent color, not a theme key")
+	assert(options.onFrame==nil or type(options.onFrame)=="function","Expected an onFrame callback")
+	local base=options.default or Color3.new(1,1,1)
+	return merge({enabled=false,mode="Oscillation",speed=.5,keyframes={base,Color3.fromRGB(131,172,255)}},
+		options.motion==true and {} or options.motion)
+end
+local function sample(state,t)
+	local keys=state.keyframes
+	if state.mode=="Oscillation" then t=.5-.5*math.cos(t*math.pi*2) end
+	local index=t*(#keys-1)
+	local left=math.min(#keys-1,math.floor(index)+1)
+	local a,b=keys[left],keys[left+1]
+	local fraction=index-left+1
+	local color=state.mode=="Rainbow" and Color3.fromHSV(t,1,1) or a.color:Lerp(b.color,fraction)
+	return color,a.transparency+(b.transparency-a.transparency)*fraction
+end
+local function stop(window)
+	if window.colorClock then window.colorClock:Disconnect() window.colorClock=nil end
+end
+function Motion.dispose(window)
+	stop(window)
+	if window.colorPlayers then table.clear(window.colorPlayers) end
+end
+local function running(window,control,step)
+	local players=window.colorPlayers
+	players[control]=step
+	if not next(players) then stop(window) return end
+	if window.colorClock then return end
+	local elapsed=0
+	window.colorClock=RunService.Heartbeat:Connect(function(dt)
+		if window.destroyed then stop(window) return end
+		if not window.colorPlayback or window.hidden or not window.screenGui.Enabled or GuiService.ReducedMotionEnabled or window.UI.Motion.disabled then return end
+		elapsed+=dt
+		if elapsed<1/30 then return end
+		local seconds=elapsed
+		elapsed=0
+		for _,advance in pairs(players) do advance(seconds) end
+	end)
+end
+
+function Motion.attach(window,control,swatch,defaults,onFrame)
+	window.colorPlayers=window.colorPlayers or {}
+	local state=normalize(defaults)
+	local phase=0
+	local disposed=false
+	local current,alpha
+	local function paint(color,transparency)
+		current,alpha=color,transparency
+		local draft=window.colorDraft
+		if not (draft and draft.owner==control and draft.showing) then
+			swatch.BackgroundColor3=color
+			swatch.BackgroundTransparency=transparency
+		end
+	end
+	local function advance(dt)
+		if disposed or window.destroyed then return end
+		phase=(phase+dt*state.speed)%1
+		paint(sample(state,phase))
+		if onFrame then
+			local ok,message=pcall(onFrame,current,alpha,control)
+			if not ok then
+				warn("[Leny] Color callback "..control.id.." disabled: "..tostring(message))
+				onFrame=nil
+			end
+		end
+	end
+	function control:getCurrentColor() return current,alpha end
+	function control:getMotion() return normalize(state) end
+	function control:sampleColor(fraction)
+		assert(bounded(fraction,0,1),"Sample a phase from 0 to 1")
+		return sample(state,fraction)
+	end
+	function control:refreshMotion()
+		if state.enabled then paint(sample(state,phase))
+		else paint(self.value,self:getTransparency()) end
+	end
+	local function apply(nextState)
+		state=nextState
+		phase=0
+		running(window,control,state.enabled and advance or nil)
+		control:refreshMotion()
+		if control.motionLabel then
+			window.Theme:bind(control.motionLabel,{TextColor3=state.enabled and "PrimaryColor" or "Muted"})
+		end
+	end
+	function control:setMotion(patch)
+		assert(not disposed and not window.destroyed,"Picker has been released")
+		apply(merge(state,patch))
+		if self.save then window.SaveManager:changed() end
+	end
+	function control:setKeyframe(index,color,transparency)
+		assert(bounded(index,1,#state.keyframes) and index%1==0,"Unknown keyframe")
+		local frames=table.clone(state.keyframes)
+		frames[index]={color=color,transparency=transparency or frames[index].transparency}
+		self:setMotion({keyframes=frames})
+	end
+	function control:resetMotion() self:setMotion(defaults) end
+	local function release()
+		if disposed then return end
+		disposed=true
+		running(window,control,nil)
+	end
+	control.releaseMotion=release
+	control.root.Destroying:Connect(release)
+	if window.pageBuild then table.insert(window.pageBuild.undo,release) end
+	apply(state)
+end
+return Motion
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000039"><Properties><string name="Name">Design</string><ProtectedString name="Source"><![CDATA[-- Each window owns a frozen copy. Theme and profile changes stay independent
 -- of the geometry chosen by the author. Unset radii and fonts keep role defaults.
 local Validate = require(script.Parent.Validate)
 local Policy = require(script.Parent.LayoutPolicy)
@@ -9161,7 +9423,7 @@ end
 
 return table.freeze(Design)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000039"><Properties><string name="Name">DesignProfile</string><ProtectedString name="Source"><![CDATA[-- JSON contains data only. Application code recreates callbacks and registers
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003a"><Properties><string name="Name">DesignProfile</string><ProtectedString name="Source"><![CDATA[-- JSON contains data only. Application code recreates callbacks and registers
 -- named layout hooks before constructing the window.
 local Http = game:GetService("HttpService")
 local Effects = require(script.Parent.Effects)
@@ -9246,7 +9508,7 @@ function Profile.export(w)
 end
 return table.freeze(Profile)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003a"><Properties><string name="Name">Effects</string><ProtectedString name="Source"><![CDATA[-- Each effect owns only its feedback transform. Never move a hit target,
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003b"><Properties><string name="Name">Effects</string><ProtectedString name="Source"><![CDATA[-- Each effect owns only its feedback transform. Never move a hit target,
 -- re-run callbacks, or let stale completion handlers commit state.
 local Validate = require(script.Parent.Validate)
 local Effects = {}
@@ -9326,7 +9588,7 @@ function Effects.panel(ui,panel,n)
 end
 return table.freeze(Effects)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003b"><Properties><string name="Name">Fonts</string><ProtectedString name="Source"><![CDATA[-- Store readable names in profiles. Resolve the Roblox Font only when the choice changes.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003c"><Properties><string name="Name">Fonts</string><ProtectedString name="Source"><![CDATA[-- Store readable names in profiles. Resolve the Roblox Font only when the choice changes.
 local Fonts = {}
 Fonts.families = {"Montserrat", "Builder Sans", "Source Sans", "Roboto", "Roboto Mono"}
 Fonts.styles = {"Light", "Regular", "Medium", "Bold", "Italic", "Bold italic"}
@@ -9514,7 +9776,7 @@ end
 
 return Fonts
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003c"><Properties><string name="Name">Header</string><ProtectedString name="Source"><![CDATA[-- Display labels are separate from page keys, profile IDs and search terms.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003d"><Properties><string name="Name">Header</string><ProtectedString name="Source"><![CDATA[-- Display labels are separate from page keys, profile IDs and search terms.
 local Header={styles=require(script.Parent.PageTabs).names}
 local Policy=require(script.Parent.LayoutPolicy)
 local orders={"Title / Search / Configs","Title / Configs / Search","Search / Title / Configs",
@@ -9961,7 +10223,7 @@ function Header.editor(w,tab,pages)
 end
 return Header
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003d"><Properties><string name="Name">Icons</string><ProtectedString name="Source"><![CDATA[-- Small geometric glyphs. No uploaded image assets are required.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003e"><Properties><string name="Name">Icons</string><ProtectedString name="Source"><![CDATA[-- Small geometric glyphs. No uploaded image assets are required.
 local function draw(ui, parent, name, color)
 	local icon = ui:box(parent, "Icon", 0, 0, 20, 20)
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -10065,7 +10327,7 @@ local function draw(ui, parent, name, color)
 end
 return draw
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003e"><Properties><string name="Name">Layout</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003f"><Properties><string name="Name">Layout</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
 -- Optional Leny/1 section. Only copy known preferences from imported configs.
 local Fonts = require(script.Parent.Fonts)
 local Layout = {}
@@ -10091,7 +10353,7 @@ function Layout.read(raw)
 		controlPadding=type(raw.controlPadding)=="table" and Spacing.controls(raw.controlPadding) or nil,
 		spacing=Spacing.read(raw.spacing),sectionSpacing=Spacing.sections(raw.sectionSpacing),
 		layoutMode=title(raw.layoutMode), styleMode=title(raw.styleMode),
-		sectionDock = preferences.sectionDock, paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
+		colorMotion=preferences.colorMotion, sectionDock = preferences.sectionDock, paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
 		uiScale = number(raw.uiScale, 65, 150),
 		dragSmoothing = number(raw.dragSmoothing, 30, 240),
 		width = number(raw.width, 460, 16384),
@@ -10146,6 +10408,7 @@ function Layout.read(raw)
 	if type(raw.panelVisible)=="boolean" then result.panelVisible=raw.panelVisible end
 	if type(raw.watermark) == "boolean" then result.watermark = raw.watermark end
 	if type(raw.showKeybinds) == "boolean" then result.showKeybinds = raw.showKeybinds end
+	if type(raw.colorPlayback)=="boolean" then result.colorPlayback=raw.colorPlayback end
 	if type(raw.livePreview) == "boolean" then result.livePreview = raw.livePreview end
 	if type(raw.smoothDragging) == "boolean" then result.smoothDragging = raw.smoothDragging end
 	if type(raw.collapsed) == "boolean" then result.collapsed = raw.collapsed end
@@ -10181,7 +10444,7 @@ end
 
 return Layout
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003f"><Properties><string name="Name">LayoutPolicy</string><ProtectedString name="Source"><![CDATA[-- A policy owns navigation, wrapping, column ratio and gaps. Layouts are
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000040"><Properties><string name="Name">LayoutPolicy</string><ProtectedString name="Source"><![CDATA[-- A policy owns navigation, wrapping, column ratio and gaps. Layouts are
 -- registered per library module. Inline policies stay local to the window.
 local Validate = require(script.Parent.Validate)
 local layouts = script.Parent.Parent.Layouts
@@ -10276,7 +10539,7 @@ Policy.register("Frost", {dock="Left",gap=10,margin=10,threshold=410,minColumn=1
 Policy.register("Reader", {base="Minimal", dock="Top", gap=18, margin=22})
 return table.freeze(Policy)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000040"><Properties><string name="Name">LayoutPresets</string><ProtectedString name="Source"><![CDATA[-- A preset resolves into ordinary layout, header, typography, spacing and
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000041"><Properties><string name="Name">LayoutPresets</string><ProtectedString name="Source"><![CDATA[-- A preset resolves into ordinary layout, header, typography, spacing and
 -- theme fields. Profiles store the resolved values so custom edits survive.
 local recipes,names={},{}
 -- Primary navigation, secondary placement and divider hierarchy are
@@ -10380,7 +10643,7 @@ recipes.Compact=recipes.Fluent
 recipes.Split=recipes.Studio
 return table.freeze({names=table.freeze(names),recipes=table.freeze(recipes)})
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000041"><Properties><string name="Name">Motion</string><ProtectedString name="Source"><![CDATA[local Motion = {}
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000042"><Properties><string name="Name">Motion</string><ProtectedString name="Source"><![CDATA[local Motion = {}
 Motion.__index = Motion
 
 local GuiService = game:GetService("GuiService")
@@ -10624,7 +10887,7 @@ end
 
 return Motion
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000042"><Properties><string name="Name">PageFilter</string><ProtectedString name="Source"><![CDATA[-- A page filter changes layout only. It never mutates a control or builds another page.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000043"><Properties><string name="Name">PageFilter</string><ProtectedString name="Source"><![CDATA[-- A page filter changes layout only. It never mutates a control or builds another page.
 local PageFilter={}
 local offset=UDim2.fromOffset
 local icon=require(script.Parent.Icons)
@@ -10863,7 +11126,7 @@ function PageFilter.attach(w,Popup)
 end
 return PageFilter
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000043"><Properties><string name="Name">PageTabs</string><ProtectedString name="Source"><![CDATA[-- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000044"><Properties><string name="Name">PageTabs</string><ProtectedString name="Source"><![CDATA[-- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
 local Tabs={}
 Tabs.names=table.freeze({"Rounded","Segmented","Underline","Pills","Outline","Text only","Capsule","Raised","Dot","Inset","Solid","Dropdown","Fit labels","Short line","Center dot","Three dots","Split dash","Diamond","Tapered line","Micro line","Dot and line","Morse","Long and short","Slashes"})
 -- The dot and its configurable gap travel together when the row stretches.
@@ -11164,7 +11427,7 @@ function Tabs.row(w,button,label,active,heading)
 end
 return table.freeze(Tabs)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000044"><Properties><string name="Name">PickerLayout</string><ProtectedString name="Source"><![CDATA[-- A permutation keeps every control reachable. Individual pickers may
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000045"><Properties><string name="Name">PickerLayout</string><ProtectedString name="Source"><![CDATA[-- A permutation keeps every control reachable. Individual pickers may
 -- specify their own order. Otherwise the active window arrangement is used.
 local Picker={popup=require(script.Parent.Parent.Views.PickerPopup)}
 local names={"Standard","Code first","Actions first","Preview first","Compact tools"}
@@ -11285,7 +11548,7 @@ function Picker.editor(w,tab)
 end
 return Picker
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000045"><Properties><string name="Name">ProfileStore</string><ProtectedString name="Source"><![CDATA[-- A file-capable host uses Leny's settings folder. Studio can use LenyStorage.server.luau.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000046"><Properties><string name="Name">ProfileStore</string><ProtectedString name="Source"><![CDATA[-- A file-capable host uses Leny's settings folder. Studio can use LenyStorage.server.luau.
 local Store = {}
 local Http = game:GetService("HttpService")
 
@@ -11410,7 +11673,113 @@ end
 
 return Store
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000046"><Properties><string name="Name">SaveManager</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000047"><Properties><string name="Name">Renderer</string><ProtectedString name="Source"><![CDATA[-- Controllers own input semantics and saved data. A per-window view can replace
+-- individual drawing functions without mutating the shared module table.
+local Validate=require(script.Parent.Validate)
+local Renderer={}
+local methods={
+	Button={button=true}, Toggle={mount=true}, Switch={mount=true}, Checkbox={mount=true},
+	Slider={track=true,field=true}, RangeSlider={track=true,field=true},
+	Dropdown={mount=true,open=true}, ColorPicker={swatch=true,height=true,create=true,open=true},
+}
+local function checked(name,patch)
+	local supported=assert(methods[name],"Unknown renderer "..tostring(name))
+	assert(type(patch)=="table","Expected a renderer table for "..name)
+	for key,fn in pairs(patch) do
+		assert(supported[key] and type(fn)=="function","Invalid renderer hook "..name.."."..tostring(key))
+	end
+	return patch
+end
+function Renderer.prepare(renderers)
+	if renderers==nil then return nil end
+	assert(type(renderers)=="table","Expected a table of renderers")
+	local out={}
+	for name,patch in pairs(renderers) do out[name]=table.freeze(table.clone(checked(name,patch))) end
+	return table.freeze(out)
+end
+function Renderer.resolve(window,options,name,base,fallback)
+	if options.renderer==false then return base end
+	local views=window.renderers
+	local global=views and (views[name] or (fallback and views[fallback]))
+	local localView=options.renderer
+	if not global and localView==nil then return base end
+	local view=setmetatable({},{__index=base})
+	if global then for k,v in pairs(global) do view[k]=v end end
+	if localView~=nil then for k,v in pairs(checked(name,localView)) do view[k]=v end end
+	return view
+end
+
+-- Single-value controls can introduce a completely different view. The renderer
+-- receives a controller setter so pointer and keyboard edits take the same path.
+local function valid(value)
+	local kind=type(value)
+	return kind=="boolean" or kind=="string" or (kind=="number" and math.abs(value)<math.huge)
+end
+function Renderer.control(section,options)
+	Validate.options(options,"createControl",true)
+	local initial=options.default
+	assert(valid(initial),"Use a boolean, finite number or string default")
+	assert(type(options.render)=="function","Provide render(context)")
+	local height=Validate.number(options.height or 24,"height")
+	assert(height>0 and height<=4096,"Invalid row height")
+	local function validate(value)
+		assert(type(initial)==type(value) and valid(value),"Invalid value for "..options.text)
+		if options.validate then assert(options.validate(value),"Rejected value for "..options.text) end
+	end
+	validate(initial)
+	local window=section.window
+	local row=section:row(options,height,"Custom")
+	row.validateSelection=validate
+	local ctx={root=row.root,control=row,window=window,ui=window.UI,theme=window.Theme,options=options}
+	local view
+	local connections={}
+	local disposed=false
+	function ctx:connect(signal,callback)
+		assert(not disposed,"Renderer has been released")
+		local c=signal:Connect(callback)
+		table.insert(connections,c)
+		return c
+	end
+	function ctx:set(value,silent) row:set(value,silent) end
+	function row:set(value,silent)
+		assert(not disposed,"Renderer has been released")
+		validate(value)
+		view:paint(value,silent==true)
+		self:commit(value,silent)
+	end
+	function row:getValue() return self.value end
+	function row:fit(width) if view.fit then view:fit(width) end end
+	local function release()
+		if disposed then return end
+		disposed=true
+		for _,c in ipairs(connections) do c:Disconnect() end
+		table.clear(connections)
+		if type(view)=="table" and view.destroy then view:destroy() end
+	end
+	row.releaseRenderer=release
+	row.root.Destroying:Connect(release)
+	local ok,reason=pcall(function()
+		view=options.render(ctx)
+		assert(type(view)=="table" and type(view.paint)=="function","Return a view with paint(self, value, silent)")
+		row.view=view
+		row:set(initial,true)
+	end)
+	if not ok then
+		if not window.pageBuild then
+			window.Flags[row.id]=nil
+			local index=table.find(section.rows,row)
+			if index then table.remove(section.rows,index) end
+			if row.rule then row.rule:Destroy() end
+			row.root:Destroy()
+		end
+		release()
+		error(reason,0)
+	end
+	return row
+end
+return Renderer
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000048"><Properties><string name="Name">SaveManager</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
 local Layout = require(script.Parent.Layout)
 local Presets = require(script.Parent.Parent.Themes.Presets)
 local ProfileStore = require(script.Parent.ProfileStore)
@@ -11826,7 +12195,7 @@ end
 
 return Manager
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000047"><Properties><string name="Name">SectionDock</string><ProtectedString name="Source"><![CDATA[-- Layout state is kept separate from the declaration lists. Search, lazy page
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000049"><Properties><string name="Name">SectionDock</string><ProtectedString name="Source"><![CDATA[-- Layout state is kept separate from the declaration lists. Search, lazy page
 -- rollback and control IDs must not change when the user moves a section.
 local ViewState=require(script.Parent.ViewState)
 local Dock={}
@@ -12058,7 +12427,7 @@ function Dock.attach(w,page,s,config,side)
 end
 return Dock
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000048"><Properties><string name="Name">SliderState</string><ProtectedString name="Source"><![CDATA[local Slider = {}
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004a"><Properties><string name="Name">SliderState</string><ProtectedString name="Source"><![CDATA[local Slider = {}
 
 -- Quantize from the lower endpoint. Strip floating point artifacts before
 -- passing a value to a callback or serializing it.
@@ -12075,7 +12444,7 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000049"><Properties><string name="Name">Spacing</string><ProtectedString name="Source"><![CDATA[-- UI units, before UIScale. One set of limits is shared by the live editor,
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004b"><Properties><string name="Name">Spacing</string><ProtectedString name="Source"><![CDATA[-- UI units, before UIScale. One set of limits is shared by the live editor,
 -- programmatic overrides and the untrusted profile reader.
 local Spacing={}
 local Variants=require(script.Parent.Variants)
@@ -12335,7 +12704,7 @@ function Spacing.page(w,tab,options)
 end
 return table.freeze(Spacing)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004a"><Properties><string name="Name">SurfaceEffects</string><ProtectedString name="Source"><![CDATA[-- One registry per window. Each target shares its theme binding's cleanup
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004c"><Properties><string name="Name">SurfaceEffects</string><ProtectedString name="Source"><![CDATA[-- One registry per window. Each target shares its theme binding's cleanup
 -- connection. No extra UIShadow is allocated for an inactive tab or an off mode.
 local Surface={}
 Surface.__index=Surface
@@ -12732,7 +13101,7 @@ end
 
 return Surface
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004b"><Properties><string name="Name">Theme</string><ProtectedString name="Source"><![CDATA[local Theme = {}
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004d"><Properties><string name="Name">Theme</string><ProtectedString name="Source"><![CDATA[local Theme = {}
 Theme.__index = Theme
 
 local TweenService = game:GetService("TweenService")
@@ -12982,7 +13351,7 @@ end
 
 return Theme
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004c"><Properties><string name="Name">Utility</string><ProtectedString name="Source"><![CDATA[local Fonts = require(script.Parent.Fonts)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004e"><Properties><string name="Name">Utility</string><ProtectedString name="Source"><![CDATA[local Fonts = require(script.Parent.Fonts)
 local Motion = require(script.Parent.Motion)
 local Utility = {}
 Utility.__index = Utility
@@ -13142,7 +13511,7 @@ end
 
 return Utility
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004d"><Properties><string name="Name">Validate</string><ProtectedString name="Source"><![CDATA[--!strict
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004f"><Properties><string name="Name">Validate</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Errors describe the public operation and its flag. Run before creating UI
 -- instances so a corrected declaration can reuse the same identifier.
 local Validate = {}
@@ -13150,7 +13519,7 @@ type Fields = {[string]: unknown}
 -- Reuse the field lists across large pages. Construct failure details only for invalid values.
 local ids = {"id","flag"}
 local callbacks = {"callback","onMinimize","copyText","onKeybindsMinimized"}
-local switches = {"quickProfiles","searchShortcut","liveWatermark","chips","search","searchAll","inline","important","save","state","paged","multi","multiple","enabled","livePreview","smoothDragging","settingsTab","showKeybinds","keysMinimized","watermark","dockLocked","showDockLock"}
+local switches = {"colorPlayback","quickProfiles","searchShortcut","liveWatermark","chips","search","searchAll","inline","important","save","state","paged","multi","multiple","enabled","livePreview","smoothDragging","settingsTab","showKeybinds","keysMinimized","watermark","dockLocked","showDockLock"}
 
 function Validate.expect(ok: boolean, where: string, detail: string)
 	if not ok then error("[Leny] " .. where .. " — " .. detail, 3) end
@@ -13268,7 +13637,7 @@ end
 
 return table.freeze(Validate)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004e"><Properties><string name="Name">Variants</string><ProtectedString name="Source"><![CDATA[-- Index is a public, stable ID. Append new entries without renumbering existing ones.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000050"><Properties><string name="Name">Variants</string><ProtectedString name="Source"><![CDATA[-- Index is a public, stable ID. Append new entries without renumbering existing ones.
 local Validate = require(script.Parent.Validate)
 local catalog = {
 	Segments = table.freeze({"Inset", "Underline", "Pills", "Solid", "Outline", "Top line", "Hairline inset", "Frosted underline", "Halo pills", "Twin edge solid", "Bevel outline", "Soft tint top line", "Inset inset", "Edge fade underline", "Notched pills", "Two-tone solid"}),
@@ -13343,21 +13712,24 @@ end
 
 return table.freeze(Variants)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004f"><Properties><string name="Name">ViewState</string><ProtectedString name="Source"><![CDATA[-- Serializable view preferences are separate from control values. Keep entries
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000051"><Properties><string name="Name">ViewState</string><ProtectedString name="Source"><![CDATA[-- Serializable view preferences are separate from control values. Keep entries
 -- for pages that have not been constructed yet when taking a new snapshot.
 local ViewState = {}
+local ColorMotion=require(script.Parent.ColorMotion)
 
 function ViewState.new()
-	return {pending = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}, live = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}}
+	return {pending = {colorMotion={},sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}, live = {colorMotion={},sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}}
 end
 
 function ViewState.read(raw)
-	local result = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}
+	local result = {colorMotion={},sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}
 	for kind, entries in pairs(result) do
 		if type(raw[kind]) ~= "table" then continue end
 		for id, value in pairs(raw[kind]) do
 			if type(id) ~= "string" or #id > 512 then continue end
-			if kind=="sectionDock" then
+			if kind=="colorMotion" then
+				entries[id]=ColorMotion.read(value)
+			elseif kind=="sectionDock" then
 				if type(value)~="table" or (value.side~=1 and value.side~=2) or type(value.order)~="number" or value.order%1~=0 or value.order<1 or value.order>10000 then continue end
 				local p={side=value.side,order=value.order}
 				if type(value.x)=="number" and type(value.y)=="number" and value.x>=0 and value.x<=1 and value.y>=0 and value.y<=1 then p.x=value.x p.y=value.y end
@@ -13388,6 +13760,7 @@ function ViewState.bind(window, kind, id, instance, read, apply)
 	if window.pageBuild then table.insert(window.pageBuild.undo, detach) end
 	local saved = state.pending[kind][id]
 	if saved ~= nil then apply(saved) end
+	return detach
 end
 
 function ViewState.snapshot(state, kind)
@@ -13407,7 +13780,7 @@ end
 return ViewState
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000053"><Properties><string name="Name">Themes</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000051"><Properties><string name="Name">Default</string><ProtectedString name="Source"><![CDATA[-- Window is the base below the three independently tinted surfaces.
+<Item class="Folder" referent="RBX00000000000000000000000000000055"><Properties><string name="Name">Themes</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000053"><Properties><string name="Name">Default</string><ProtectedString name="Source"><![CDATA[-- Window is the base below the three independently tinted surfaces.
 local hex = Color3.fromHex
 return {
 	Preset = "Default",
@@ -13443,7 +13816,7 @@ return {
 	Shadows = true,
 }
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000052"><Properties><string name="Name">Presets</string><ProtectedString name="Source"><![CDATA[-- Presets change colors together. Opacity and shadow preferences stay independent.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000054"><Properties><string name="Name">Presets</string><ProtectedString name="Source"><![CDATA[-- Presets change colors together. Opacity and shadow preferences stay independent.
 local hex = Color3.fromHex
 local Presets = {}
 Presets.pages = {
@@ -13575,7 +13948,7 @@ end
 return Presets
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000061"><Properties><string name="Name">Views</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000054"><Properties><string name="Name">Collections</string><ProtectedString name="Source"><![CDATA[local Modules=script.Parent.Parent.Modules
+<Item class="Folder" referent="RBX00000000000000000000000000000064"><Properties><string name="Name">Views</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000056"><Properties><string name="Name">Collections</string><ProtectedString name="Source"><![CDATA[local Modules=script.Parent.Parent.Modules
 local icon=require(Modules.Icons)
 local Effects=require(Modules.Effects)
 local Validate=require(Modules.Validate)
@@ -13862,7 +14235,119 @@ end
 
 return C
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000055"><Properties><string name="Name">ColorPicker</string><ProtectedString name="Source"><![CDATA[-- Every editor feeds the same draft. Apply, live preview, transparency,
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000057"><Properties><string name="Name">ColorMotion</string><ProtectedString name="Source"><![CDATA[-- One popup per editor. Its temporary controls never enter a profile.
+local Motion=require(script.Parent.Parent.Modules.ColorMotion)
+local View={}
+function View.open(window,control,anchor,depth,Section,Popup)
+	local ui=window.UI
+	local panel=Popup.open(window,anchor,266,302,depth,"Section",nil,control.animation)
+	local group=setmetatable({window=window,root=panel,width=242,rows={},depth=depth+1,
+		id="ColorMotion/"..tostring(depth)},Section)
+	local top=42
+	local function add(method,options,unplaced)
+		options.save=false
+		options.renderer=false
+		local row=method(group,options)
+		window.Flags[row.id]=nil
+		if not unplaced then top=group:placePopupRow(row,top) end
+		return row
+	end
+	local function button(parent,name,text,x,y,width)
+		local target=ui:box(parent,name,x,y,width,25,"Control",6,"TextButton")
+		ui:text(target,"Caption",text,0,0,width,25,"SecondaryTextColor",true,12,nil,"Buttons",true)
+		ui:hover(target,target)
+		return target
+	end
+	ui:caption(panel,"Title","Color animation",12,10,166,21,"PrimaryTextColor",false,nil,"Section titles")
+	local reset=button(panel,"Reset","Reset",192,8,62)
+	local state=control:getMotion()
+	local enabled=add(group.createCheckbox,{text="Enabled",state=state.enabled,callback=function(v)
+		control:setMotion({enabled=v})
+	end})
+	local mode=add(group.createDropdown,{text="Mode",list=Motion.modes,default=state.mode,callback=function(v)
+		control:setMotion({mode=v})
+	end})
+	local speed=add(group.createSlider,{text="Speed",min=.1,max=3,step=.1,default=state.speed,suffix="x",callback=function(v)
+		control:setMotion({speed=v})
+	end})
+	local ribbon=ui:box(panel,"Gradient",12,top+1,242,14,"Handle",6)
+	ribbon.BackgroundTransparency=0
+	local gradient=ui:make("UIGradient",ribbon)
+	top+=25
+	ui:caption(panel,"Heading","Keyframes",12,top,151,25,"PrimaryTextColor")
+	local minus=button(panel,"Remove","−",191,top,29)
+	local plus=button(panel,"Add","+",225,top,29)
+	top+=32
+	local strip=ui:box(panel,"Keyframes",12,top,242,28)
+	local selected=1
+	local redraw
+	local key=add(group.createPicker,{text="Edit keyframe",id=group.id.."/Color",default=state.keyframes[1].color,
+		callback=function(value,handle)
+			control:setKeyframe(selected,value,handle:getTransparency())
+			redraw()
+		end},true)
+	key.root.Visible=false
+	redraw=function()
+		strip:ClearAllChildren()
+		local config=control:getMotion()
+		local frames=config.keyframes
+		local colors,alpha={},{}
+		local width=(242-5*(#frames-1))/#frames
+		plus.Interactable=#frames<8
+		minus.Interactable=#frames>2
+		plus.Caption.TextTransparency=plus.Interactable and 0 or .65
+		minus.Caption.TextTransparency=minus.Interactable and 0 or .65
+		for i,frame in ipairs(frames) do
+			local t=(i-1)/(#frames-1)
+			colors[i]=ColorSequenceKeypoint.new(t,frame.color)
+			alpha[i]=NumberSequenceKeypoint.new(t,frame.transparency)
+			local chip=ui:box(strip,"Key"..i,(i-1)*(width+5),0,width,26,nil,5,"TextButton")
+			chip.BackgroundColor3=frame.color
+			chip.BackgroundTransparency=frame.transparency
+			ui:outline(chip,i==selected and "PrimaryColor" or "Line")
+			chip.Activated:Connect(function()
+				selected=i
+				key:set(frame.color,frame.transparency,true)
+				key:open(chip)
+			end)
+		end
+		gradient.Color=ColorSequence.new(colors)
+		gradient.Transparency=NumberSequence.new(alpha)
+	end
+	plus.Activated:Connect(function()
+		local frames=control:getMotion().keyframes
+		if #frames==8 then return end
+		selected=math.min(selected,#frames-1)+1
+		local a,b=frames[selected-1],frames[selected]
+		table.insert(frames,selected,{color=a.color:Lerp(b.color,.5),transparency=(a.transparency+b.transparency)/2})
+		control:setMotion({keyframes=frames})
+		redraw()
+	end)
+	minus.Activated:Connect(function()
+		local frames=control:getMotion().keyframes
+		if #frames<=2 then return end
+		table.remove(frames,selected)
+		selected=math.min(selected,#frames)
+		control:setMotion({keyframes=frames})
+		redraw()
+	end)
+	reset.Activated:Connect(function()
+		control:resetMotion()
+		local defaults=control:getMotion()
+		enabled:set(defaults.enabled,true)
+		mode:set(defaults.mode,true)
+		speed:set(defaults.speed,true)
+		selected=1
+		redraw()
+	end)
+	redraw()
+	ui:caption(panel,"Hint","Select a swatch to edit its color.",12,top+32,242,20,"Muted")
+	Popup.place(window,panel,anchor,266,top+62)
+	return panel
+end
+return View
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000058"><Properties><string name="Name">ColorPicker</string><ProtectedString name="Source"><![CDATA[-- Every editor feeds the same draft. Apply, live preview, transparency,
 -- theme samples and cancel belong to the parent color picker.
 local View = {}
 local Skins = require(script.Parent.Skins)
@@ -14051,7 +14536,7 @@ function View.create(window,panel,n,original,marker,onChange,pick)
 end
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000056"><Properties><string name="Name">Curve</string><ProtectedString name="Source"><![CDATA[-- Interpolate normalized coordinates. Relative geometry follows column resizes
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000059"><Properties><string name="Name">Curve</string><ProtectedString name="Source"><![CDATA[-- Interpolate normalized coordinates. Relative geometry follows column resizes
 -- without rebuilding lines on every frame or subscribing to RenderStepped.
 local Effects=require(script.Parent.Parent.Modules.Effects)
 local Validate=require(script.Parent.Parent.Modules.Validate)
@@ -14183,7 +14668,7 @@ return function(window,row,o,count)
 	end
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000057"><Properties><string name="Name">Dropdown</string><ProtectedString name="Source"><![CDATA[local Skins = require(script.Parent.Parent.Views.Skins)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005a"><Properties><string name="Name">Dropdown</string><ProtectedString name="Source"><![CDATA[local Skins = require(script.Parent.Parent.Views.Skins)
 local icon = require(script.Parent.Parent.Modules.Icons)
 local View = {}
 
@@ -14222,7 +14707,7 @@ end
 
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000058"><Properties><string name="Name">Finishes</string><ProtectedString name="Source"><![CDATA[-- These ten treatments reuse a family's existing geometry, hit targets and
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005b"><Properties><string name="Name">Finishes</string><ProtectedString name="Source"><![CDATA[-- These ten treatments reuse a family's existing geometry, hit targets and
 -- value logic. Preserve the public ID for profiles and animation selection.
 local Finishes={}
 local sizes={Segments=6,IconStrip=6,Curve=6,ItemGrid=6,BarChart=6,BindTable=6,Checkbox=12,Switch=10,Slider=12,Dropdown=12,Button=12,Input=12,Progress=8,Section=20,Divider=6,ColorPicker=10,RangeSlider=12}
@@ -14306,7 +14791,7 @@ function Finishes.apply(ui,box,kind,id)
 end
 return table.freeze(Finishes)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000059"><Properties><string name="Name">Graph</string><ProtectedString name="Source"><![CDATA[-- Draw in the actual plot aspect ratio. Reuse nodes and line segments on drag.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005c"><Properties><string name="Name">Graph</string><ProtectedString name="Source"><![CDATA[-- Draw in the actual plot aspect ratio. Reuse nodes and line segments on drag.
 local off=UDim2.fromOffset
 local pos=UDim2.fromScale
 local center=Vector2.new(.5,.5)
@@ -14441,7 +14926,7 @@ return function(w,row,options)
 	return draw
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005a"><Properties><string name="Name">LineChart</string><ProtectedString name="Source"><![CDATA[local center=Vector2.new(.5,.5)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005d"><Properties><string name="Name">LineChart</string><ProtectedString name="Source"><![CDATA[local center=Vector2.new(.5,.5)
 local pos=UDim2.fromScale
 return function(w,row,o)
 	local ui=w.UI
@@ -14499,7 +14984,7 @@ return function(w,row,o)
 	return draw,marker
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005b"><Properties><string name="Name">Marks</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005e"><Properties><string name="Name">Marks</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Shape variants share the original toggle controller and hit targets.
 local Marks = {}
 local offset = UDim2.fromOffset
@@ -14585,7 +15070,7 @@ function Marks.switch(window,row,n)
 end
 return Marks
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005c"><Properties><string name="Name">PickerPopup</string><ProtectedString name="Source"><![CDATA[-- The trigger, color editor and surrounding menu have independent lifetimes.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005f"><Properties><string name="Name">PickerPopup</string><ProtectedString name="Source"><![CDATA[-- The trigger, color editor and surrounding menu have independent lifetimes.
 -- Compute the unscaled panel bounds first so Popup.open can fit and animate it.
 local View={}
 View.names=table.freeze({"Classic","Split","Compare","Quick palette","Tone ladder","Harmony","Hue ring","Channels","Vertical opacity","Compact","Text preview"})
@@ -14855,7 +15340,7 @@ function View.mount(w,panel,a,original,originalAlpha,editor,selectColor,change)
 end
 return table.freeze(View)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005d"><Properties><string name="Name">SideToolbar</string><ProtectedString name="Source"><![CDATA[-- A vertical rail can own its full height. The same search field, profile
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000060"><Properties><string name="Name">SideToolbar</string><ProtectedString name="Source"><![CDATA[-- A vertical rail can own its full height. The same search field, profile
 -- button and page selector move into the toolbar, so shortcuts and state survive.
 local icon=require(script.Parent.Parent.Modules.Icons)
 local Toolbar={}
@@ -14972,7 +15457,7 @@ function Toolbar.finish(w,ui)
 end
 return table.freeze(Toolbar)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005e"><Properties><string name="Name">Skins</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000061"><Properties><string name="Name">Skins</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Small decorations stay in the view. The original row still owns all input.
 local Skins = {}
 local icon = require(script.Parent.Parent.Modules.Icons)
@@ -15209,7 +15694,7 @@ function Skins.segments(ui,track,count,width,tilt,key)
 end
 return Skins
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005f"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000062"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Skins = require(script.Parent.Skins)
 local Slider = {}
 local offset = UDim2.fromOffset
@@ -15411,7 +15896,7 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000060"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000063"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Both presentations use one controller, including confirmation and add-ons.
 local icon = require(script.Parent.Parent.Modules.Icons)
 local View = {}

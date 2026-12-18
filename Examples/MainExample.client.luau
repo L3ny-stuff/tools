@@ -39,6 +39,48 @@ local Window = UI.new({
 -- 1. Set up the navigation. General has no group. The other pages share headings.
 local Tab = Window:createTab({text = "Components", icon = "grid", category = "Library"})
 local Page = Tab:createSubTab({text = "General"})
+-- Reusable motion and view examples. A window definition needs no new layout.
+Tab:createSubTab({text = "Custom views", searchTerms = "renderers keyframes motion playback", build = function(page)
+	local Section = page:createSection({text = "Renderers", id = "custom.views"})
+	local colors = page:createSection({text = "Color animation", position = "Right", id = "custom.motion"})
+	Section:createControl({
+		id = "badge.active", text = "Status", default = false, height = 28,
+		render = function(context)
+			local badge = context.ui:box(context.root, "Badge", 0, 0, context.ui:span(), 28, "Control", 8, "TextButton")
+			local label = context.ui:text(badge, "Status", "", 0, 0, context.ui:span(), 28, "Muted", true)
+			context:connect(badge.Activated, function()
+				context:set(not context.control:getValue())
+			end)
+			return {
+				paint = function(_, active, silent)
+					label.Text = active and "Active" or "Paused"
+					context.theme:bind(label, {TextColor3 = active and "PrimaryColor" or "Muted"}, silent and 0 or 0.15)
+				end,
+			}
+		end,
+	})
+
+	-- Replace one view while keeping the standard button's press and callback logic.
+	Section:createButton({
+		text = "Send message",
+		renderer = {
+			button = function(ui, row, options)
+				local button = ui:box(row.root, "Send", 0, 0, ui:span(), row.height, "TabOnColor", 6, "TextButton")
+				ui:text(button, "Text", options.text, 0, 0, ui:span(), row.height, "PrimaryColor", true)
+				return button
+			end,
+		},
+		callback = function() Window:notify({text = "Message received"}) end,
+	})
+	local tint = colors:createPicker({
+		text = "Pulse", id = "demo.pulse", motion = {
+			enabled = false, mode = "Oscillation", speed = 0.5,
+			keyframes = {Color3.fromHex("87ABFF"), Color3.fromHex("DC9DFF"), Color3.fromHex("72E1C1")},
+		},
+	})
+	colors:createParagraph({text = "Choose Motion to enable playback. Select a keyframe to edit it. Use + or − to change the sequence."})
+	colors:createButton({text = "Reset animation", callback = function() tint:resetMotion() end})
+end})
 -- Two fixed tool cards keep the layout actions available while the four examples move.
 Tab:createSubTab({text = "Section layout", searchTerms = "drag rearrange dock float lock reset", build = function(page)
 	local layout = page:createSection({text = "Arrange sections", dockable = false})
@@ -210,9 +252,9 @@ Selection:createDisclosure({
 	},
 })
 
--- A standalone swatch uses the original Leny color picker.
+-- Click Motion beside Highlight to edit playback, speed and keyframes.
 Selection:createPicker({
-	id = "demo.highlight", text = "Highlight", default = Color3.fromRGB(131, 215, 201),
+	id = "demo.highlight", text = "Highlight", motion = true, default = Color3.fromRGB(131, 215, 201),
 	callback = function(color) print("Highlight", color:ToHex()) end,
 })
 

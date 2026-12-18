@@ -23,6 +23,10 @@ Use the [fresh-window check](../Documentation/Checks.md#reopen-each-sample) for 
 
 Run [StudioMobileControls](../Tools/StudioMobileControls.luau) for a touch page with a checkbox, toggle, slider, range, dropdown, color picker, text field, button and scrolling list. Follow the [mobile test steps](../Documentation/Checks.md#mobile-control-test) to verify input and reload a disposable profile.
 
+## Custom views and animated colors
+
+In the main example, open **Components → Custom views**. Click the badge to change its saved state. Open **Motion** beside Pulse to enable playback. Click any keyframe to change its tint and transparency, then apply or cancel. Reset the sequence with Reset. In Settings, use **Color preferences → Play animated colors** to pause the window. The Classic layout and ordinary static swatches remain the defaults.
+
 ## Direct and deferred controls
 
 - **Direct** — [Slider](Components/Slider.client.luau) creates its section with `Tab:createSection(...)`, adds a slider and mounts the window. [TabsOnly](Components/TabsOnly.client.luau) shows multiple tabs without subtabs.
@@ -139,7 +143,8 @@ For smaller examples, import the following scripts with the library.
 | [Checkbox](Components/Checkbox.client.luau) | Click the label or mark and read the boolean in Output. |
 | [Switch](Components/Switch.client.luau) | Turn playback on or off and check Output. |
 | [Dropdown](Components/Dropdown.client.luau) | Select Low, Medium or High and check Output. |
-| [ColorPicker](Components/ColorPicker.client.luau) | Set a theme accent, then try the reordered color editor. |
+| [ColorPicker](Components/ColorPicker.client.luau) | Set an accent, reorder the editor and use Motion to edit the three-keyframe Pulse. |
+| [Renderer](Components/Renderer.client.luau) | Toggle the status badge and try a custom button view with a standard callback. |
 | [Button](Components/Button.client.luau) | Press Apply and check Output. |
 | [Input](Components/Input.client.luau) | Commit a display name before saving. The length limit applies to the entered value. |
 | [Slider](Components/Slider.client.luau) | Move Volume and check the value printed by its callback. |

@@ -1,6 +1,6 @@
 <roblox version="4" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <External>null</External><External>nil</External>
-<Item class="Script" referent="RBX00000000000000000000000000000063"><Properties><string name="Name">LenyStorage</string><ProtectedString name="Source"><![CDATA[-- Optional companion for a Roblox experience. Install in ServerScriptService.
+<Item class="Script" referent="RBX00000000000000000000000000000066"><Properties><string name="Name">LenyStorage</string><ProtectedString name="Source"><![CDATA[-- Optional companion for a Roblox experience. Install in ServerScriptService.
 -- Stores only the invoking player's settings. Never use UI preferences as game authority.
 local DataStoreService = game:GetService("DataStoreService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")

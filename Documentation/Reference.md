@@ -282,3 +282,11 @@ Match the active mark to the label width and the visual weight of the surroundin
 ## Compare a recorded state
 
 Follow [visual verification](VisualFidelity.md) before approval. Pair each reference timestamp with a Studio capture, save the crop specification and inspect the differences. Document remaining deviations, interaction results and animation timing. A missing reference state needs an explicit design decision and a Studio test.
+
+## Views, animated colors and capture scale
+
+When a reference introduces a distinct look, keep the controller if its behavior fits. Replace its view hooks through `renderers` on the window or `renderer` on the row. Check the open menu, editing, keyboard and touch targets as well as the resting trigger. Use `Section:createControl` for a new boolean, number or string row. Return a handle, register cleanup and route edits through the same setter used for profile loading. Avoid a second hidden window to handle state.
+
+Inspect animated swatches separately from ordinary transitions. Match keyframe colors, opacity, sequence, speed, looping and the editor itself. Add `motion` only where it fits. A static theme color should not repaint the entire window on every frame. Test pause, cancel, reset, hidden windows, reduced motion and fresh-profile loading. Save the motion definition and exclude the current playback phase.
+
+Record the actual viewport and capture image dimensions. Compare matching UI crops at native resolution when possible. For different resolutions, declare both viewport mappings and compare on a shared grid. Keep a reference-grid result too. Record both changed pixels and mean color error, and inspect the difference images. Never choose a sampling mode or tolerance after the fact just to make a result pass.

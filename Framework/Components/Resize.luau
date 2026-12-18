@@ -220,6 +220,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			headingPlacement=self.allowAppearance and self.headingPlacement or nil,
 			plainSections=self.allowAppearance and self.plainSections or nil,
 			keepFont=self.allowAppearance and self.keepFont or nil,
+			colorMotion=ViewState.snapshot(self.viewState,"colorMotion"),colorPlayback=self.colorPlayback,
 			sectionDock = ViewState.snapshot(self.viewState,"sectionDock"),
 			sectionsLocked = self.sectionsLocked,
 			sectionTabs = ViewState.snapshot(self.viewState, "sectionTabs"),
@@ -309,6 +310,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 		if saved.keybinds or saved.showKeybinds ~= nil or saved.keysMinimized ~= nil then
 			Keybind.restore(self, saved.keybinds, saved.showKeybinds, saved.keysMinimized)
 		end
+		if saved.colorPlayback~=nil then self:setColorPlayback(saved.colorPlayback) end
 		if saved.livePreview ~= nil then self:setLivePreview(saved.livePreview) end
 		if saved.collapsed ~= nil then self:setSidebarCollapsed(saved.collapsed) end
 		if saved.pageAnimation then self:setPageAnimation(saved.pageAnimation) end
@@ -322,7 +324,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			self.statusPanel:setVisible(saved.panelVisible)
 		end
 		if saved.sectionsLocked~=nil then self:setSectionsLocked(saved.sectionsLocked) end
-		if saved.sectionDock or saved.sectionTabs or saved.tableSort or saved.paneScroll then
+		if saved.colorMotion or saved.sectionDock or saved.sectionTabs or saved.tableSort or saved.paneScroll then
 			ViewState.restore(self.viewState, saved)
 			self:layout()
 		end

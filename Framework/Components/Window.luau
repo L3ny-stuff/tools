@@ -190,6 +190,10 @@ function Window.create(window, options)
 		table.clear(window.overlays)
 		Notification.clear(window)
 		Keybind.dispose(window)
+		require(script.Parent.Parent.Modules.ColorMotion).dispose(window)
+		for _,row in pairs(window.Flags) do
+			if row.releaseRenderer then row.releaseRenderer() end
+		end
 		UI.Motion:destroy()
 		window.Theme:destroy()
 		table.clear(window.Flags)
