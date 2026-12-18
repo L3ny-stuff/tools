@@ -54,6 +54,10 @@ local function edit(row)
 		row:set(Color3.fromHex("7755DD"), .26, true)
 	elseif k == "Input" or k == "TextArea" then
 		row:set("Studio check", true)
+	elseif k == "Graph" then
+		row:setEasing(1,row:getPoints()[1].style=="Linear" and "Sine" or "Linear",true)
+	elseif k == "LineChart" then
+		row:set(v>.5 and .25 or .75,true)
 	elseif k == "Curve" then
 		local points = table.clone(v)
 		points[1], points[#v] = v[#v], v[1]

@@ -552,6 +552,10 @@ try {
   }
   for (const args of [cli('--components','--no-components'),cli('--themes','--no-themes'),cli('--no-settings','--themes'),cli('--settings','--no-settings'),cli('--profiles','--no-profiles'),cli('--mobile','--desktop-only'),cli('--mobile','--mobile'),cli('--picker-popup','12'),cli('--picker-popup','1.5'),cli('--gallery','--picker-popup','2'),cli('--only','Checkbox=0'),cli('--only','Button='+(catalog.Button.length+1)),cli('--only','Bad=1'),cli('--gallery','--only','Section=1'),[generate,'CON'],[generate,'../outside']]) run(args,false)
   for(const f of ['README.md','AGENTS.md','AI-GUIDE.md','CHANGELOG.md','Examples/README.md',...fs.readdirSync(path.join(root,'Documentation')).filter(f=>f.endsWith('.md')).map(f=>'Documentation/'+f)]) links(path.join(root,f))
+  for (const f of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','VisualFidelity.md','StudioControlInput.luau','StudioEditing.luau']) {
+    assert(fs.existsSync(path.join(exampleProject,'Tests',f)),f+' missing from generated tests')
+  }
+  run([path.join(root,'Tools/compare.test.mjs')])
   run([path.join(root,'Tools/report.mjs')])
   console.log('Passed '+count+' build and report checks, 332 single selections, '+samples.length+' component examples, both setup workflows and documentation links.')
 } finally {

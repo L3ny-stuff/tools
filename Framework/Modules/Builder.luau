@@ -1,6 +1,7 @@
 -- The method-based API builds real sections and returns live control handles.
 local Validate = require(script.Parent.Validate)
 local Builder = {}
+local SectionDock=require(script.Parent.SectionDock)
 local Section = require(script.Parent.Parent.Components.Section)
 
 -- A first visit can fail after registering some IDs. Keep only this attempt's
@@ -149,6 +150,7 @@ function Builder.createTab(window, options)
 				id = config.id or id .. "/" .. config.text,
 			})
 			table.insert(self.columns[index], section)
+			SectionDock.attach(window,self,section,config,index)
 			return section
 		end
 

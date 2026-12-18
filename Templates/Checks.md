@@ -226,3 +226,7 @@ Create a fresh window with no demo overrides. Record its preferred dimensions, f
 
 - In the Studio benchmark, inspect `windowDrag.themes` for the number of distinct palette choices, random sample count, mean time in microseconds and profile restoration. Test Light and Midnight for readable buttons and toggle states. Reload a style whose underlying palette is outside the visible list.
 - Verify the standalone library handbook and AI guide. Open a fresh source ZIP and follow its installation and build steps. Check the supplied controls against both the API and the runnable examples. Include measured results and limitations in the project report.
+
+## Matched frames and automated input
+
+Follow [visual verification](VisualFidelity.md). Run `node Tests/compare.test.mjs`, then compare matching PNG frames with `node Tests/compare.mjs reference.png studio.png Tests/ReferenceSpec.json review`. Store outputs with the test evidence and document masks. Use StudioControlInput and StudioEditing as test-only ModuleScripts in a disposable Studio client. Pass the project ModuleScript to each. Inspect failures and run the relevant cases after a redesign. Use a case map for deliberately omitted components. Require an automated interaction for every control you ship. Test save and restore in a fresh window.

@@ -97,3 +97,9 @@ Studio testing exposed a resize callback that could run during teardown. Before 
 Identify the assumptions behind each changed feature. Vary the order and timing of two operations and try the least convenient combination of size, input, layout and saved state. For example, collapse navigation during a drag, load an older profile after reordering controls, type while a page builds, or destroy a window while a fit callback is queued. Include failed builders, rejected writes, duplicate IDs, text containing pattern characters and empty data.
 
 For each new issue, record the minimal reproduction, expected and observed outcomes, relevant Studio settings, fix and a repeatable regression check. Test the original case and a nearby variation. Update these notes when new findings change implementation guidance. Separate engine documentation from behavior observed on one client.
+
+## Studio input and rendered pixels
+
+Use [VirtualInput](https://create.roblox.com/docs/reference/engine/classes/VirtualInput) in a Studio client test harness. Set ScreenInsets to CoreUISafeInsets when using GuiObject.AbsolutePosition and AbsoluteSize. Wait for layout and focus changes before sending the next input. Verify the resulting state or callback. Release mouse buttons and touches even when an assertion fails. A simulated touch event does not validate device cutouts, soft keyboards or physical device performance.
+
+Screen captures may have different dimensions from the Studio viewport. Measure the actual output before comparing pixels. Use [frame comparison](VisualFidelity.md) on corresponding regions.

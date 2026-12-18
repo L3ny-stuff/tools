@@ -13,7 +13,9 @@
 -- case names to {layout = registeredNameOrPolicy, header = optionalHeader}.
 -- The optional "all" pass also loads StudioCoverage, StudioSubtabDrag,
 -- StudioSurfaceEffects, StudioPageHolders, StudioPresets, StudioPickerPopups,
--- StudioInlineTabs, StudioCustomization, StudioSettingsReview, StudioWindowDrag, StudioMobileControls, StudioPerformance and StudioHeaderStyles from this script's parent.
+-- StudioInlineTabs, StudioCustomization, StudioSettingsReview, StudioWindowDrag, StudioMobileControls,
+-- StudioPerformance, StudioHeaderStyles, StudioEditing and StudioControlInput from this script's parent.
+-- Keep the Studio client focused for VirtualInput during the full run.
 local function benchmarkFeatures(Library, options, time, frame, attach)
 	local results = {layout = options.layout, records = options.records}
 	local function measure(key, count, callback, prepare)
@@ -487,6 +489,7 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 		-- An exhaustive pass can run once per batch, or with this single call.
 		if includeVariants=="all" then
 			if window then window:destroy() window=nil end
+			output.editing=require(script.Parent.StudioEditing)(module)
 			output.coverage=require(script.Parent.StudioCoverage)(module)
 			output.subtabDrag=require(script.Parent.StudioSubtabDrag)(module)
 			output.effects=require(script.Parent.StudioSurfaceEffects)(module)
@@ -500,6 +503,8 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 			output.settingsReview=require(script.Parent.StudioSettingsReview)(module)
 			output.headerStyles=require(script.Parent.StudioHeaderStyles)(module)
 			output.performance=require(script.Parent.StudioPerformance)(module)
+			output.controlInput=require(script.Parent.StudioControlInput)(module)
+			assert(not next(output.controlInput.failures),game:GetService("HttpService"):JSONEncode(output.controlInput.failures))
 		end
 		return output
 	end

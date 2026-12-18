@@ -3,6 +3,7 @@ local Dock = require(script.Parent.Dock)
 local TabGroup = require(script.Parent.TabGroup)
 local Policy = require(script.Parent.Parent.Modules.LayoutPolicy)
 local Navigation = {}
+local SectionDock=require(script.Parent.Parent.Modules.SectionDock)
 local icon = require(script.Parent.Parent.Modules.Icons)
 local Popup = require(script.Parent.Popup)
 local Profiles = require(script.Parent.Profiles)
@@ -11,6 +12,7 @@ local offset = UDim2.fromOffset
 
 function Navigation.layout(window)
 	if not window.active then return end
+	SectionDock.begin(window)
 	window:updatePageFilter()
 	local query, bottom = window.searchExpanded and "" or window.query.Text:lower(), 0
 	if window.active.layout then window.active:layout(query) return end
@@ -23,7 +25,10 @@ function Navigation.layout(window)
 	local first, second = Policy.measure(policy, available, gap)
 	local heights = {1, 1}
 	local view=window.active
-	local split=policy.splitScroll==true and second~=nil and #view.columns[2]>0 and #view.columns[1]>0
+	local hasFloat=false
+	local columns=SectionDock.columns(view)
+	if view.dockSections then view.dockGeometry={margin=margin,first=first,second=second,gap=gap} end
+	local split=policy.splitScroll==true and second~=nil and #columns[2]>0 and #columns[1]>0
 	if split and not view.panes then
 		view.panes={}
 		for i=1,2 do
@@ -49,12 +54,14 @@ function Navigation.layout(window)
 			end
 		end
 	end
-	for col, sections in ipairs(window.active.columns) do
+	for col, sections in ipairs(columns) do
 		for index, section in ipairs(sections) do
+			if section.floating then SectionDock.layoutFloat(section,query,first) hasFloat=hasFloat or section.floatPane.Visible continue end
 			local side = 1
 			if second then
 				side = col
-				if policy.place then
+				if section.dockPage then side=col
+				elseif policy.place then
 					side = policy.place(section.id, col, index, heights[1], heights[2])
 					assert(side == 1 or side == 2, "layout.place must return 1 or 2")
 				elseif policy.balance then
@@ -70,7 +77,7 @@ function Navigation.layout(window)
 			end
 		end
 	end
-	window.empty.Visible = bottom == 0
+	window.empty.Visible = bottom == 0 and not hasFloat
 	if split then
 		for i,pane in ipairs(view.panes) do
 			pane.CanvasSize=offset(0,heights[i])
@@ -140,8 +147,10 @@ function Navigation.create(window, data)
 						window.SaveManager:restore(control)
 					end
 					table.insert(sections, section)
+					SectionDock.attach(window,state,section,spec,i)
 				end
 			end
+			if state.dockSections and not state.columns[2] then state.columns[2]={} end
 		end
 		local changed = window.active ~= pages[id]
 		window.active = pages[id]

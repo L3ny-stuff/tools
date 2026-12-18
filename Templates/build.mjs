@@ -87,7 +87,7 @@ if(pack || (!check && fs.existsSync(name+'-Source.zip'))) {
     if(fs.existsSync(file)) files.add(file)
   }
   for(const dir of ['Documentation','Tests','Previews']) if(fs.existsSync(dir)) {
-    for(const file of filesAt('.',dir)) if(/\.(?:luau|json|md|jpg|png)$/i.test(file)) files.add(file)
+    for(const file of filesAt('.',dir)) if(/\.(?:luau|json|md|jpg|png|mjs)$/i.test(file)) files.add(file)
   }
   bundle(name,[...files].sort())
 }

@@ -12,6 +12,7 @@ local UI = require(module)
 -- Filter > All types accepts several choices at once. Choose Done to keep them.
 -- A focused library sets its own defaults. Use its generated main example when copying rows.
 local Window = UI.new({
+	showSectionLock = true,
 	types = {
 		Checkbox = 1, Switch = 1, Slider = 1, RangeSlider = 1, Dropdown = 1,
 		Button = 1, Input = 1, Progress = 1, Section = 1, Divider = 1, ColorPicker = 1,
@@ -476,11 +477,15 @@ local function createCard(page,title,right)
 end
 
 Tools:createSubTab({text="Curve editor",group="Interactive",icon="camera",build=function(page)
-	local editor=createCard(page,"Response")
-	local details=createCard(page,"Sampling",true)
+	local editor=page:createSection({text="Response",dockable=true})
+	local details=page:createSection({text="Sampling",position="Right",dockable=true})
+	details:createGraph({text="Point editor",id="lab.points",points={{x=0,y=.12,style="Sine"},{x=.42,y=.85,style="Quad"},{x=1,y=.35}}})
 	local focus=details:createIconStrip({text="View",id="lab.view",items={
 		{id="grid",text="All"},{id="camera",text="Camera"},{id="video",text="Video"},
 		{id="eye",text="Display"},{id="cube",text="Model"},{id="sun",text="Lighting"},
+	}})
+	editor:createLineChart({text="Signal history",id="lab.history",series={
+		{name="Input",values={1,4,2,7,6,4,8,5}},{name="Output",values={2,3,3,5,5,6,6,7}},
 	}})
 	local curve=editor:createCurve({text="Response curve",id="lab.curve",min=-2,max=20,step=.1,suffix="°",
 		labels={"0","500 ms","1 s","1.5 s"},default={20,14,10,2,-1,1.6}})

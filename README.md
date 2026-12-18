@@ -1,6 +1,6 @@
 # Leny UI DevKit
 
-**1.7.2 · Roblox Studio · Luau**
+**1.8.0 · Roblox Studio · Luau**
 
 Use Leny UI in a Roblox experience or build an independent library from its source.
 
@@ -69,7 +69,7 @@ The first selected style in each family becomes its default. See [generator opti
 
 ## Try the examples
 
-Start with one model at a time. The [main example](Examples/LenyMainExample.rbxmx) includes Components, Variants, Profiles and Settings. To test a single control, import [LenyExamples.rbxmx](Examples/LenyExamples.rbxmx) and enable one of its **62** LocalScripts. Each component file shows a direct working example. The [optional comparisons](Examples/README.md#compare-designs-and-motion) live separately.
+Start with one model at a time. The [main example](Examples/LenyMainExample.rbxmx) includes Components, Variants, Profiles and Settings. To test a single control, import [LenyExamples.rbxmx](Examples/LenyExamples.rbxmx) and enable one of its **65** LocalScripts. Each component file shows a direct working example. The [optional comparisons](Examples/README.md#compare-designs-and-motion) live separately.
 
 In **Settings → General → Window**, choose a [scale](Documentation/Components.md#ui-scale) or type a percentage. Use **Settings → Appearance → Header** to change the subtab layout. Press **Ctrl+F** to search or **Ctrl+Shift+F** to filter the current page.
 
@@ -79,3 +79,9 @@ In **Settings → General → Window**, choose a [scale](Documentation/Component
 - [Interface design](Documentation/Designing.md) · [Design references](Documentation/Reference.md) · [Motion](Documentation/Motion.md) · [Roblox UI](Documentation/RobloxUI.md)
 - [Architecture](Documentation/Architecture.md) · [Data flow](Documentation/Flow.md) · [Packaging](Documentation/SourceDelivery.md)
 - [Test guide](Documentation/Checks.md) · [Studio results](Documentation/StudioResults.md) · [Feature audit](Documentation/FeatureAudit.md)
+
+## Editing and verification
+
+Use [movable sections, precise graphs and live line charts](Documentation/Components.md#editing-graphs-and-sections) in a new or existing window. Try **Interactive → Curve editor** in the main example or open the individual [examples](Examples/README.md#editing-and-docking). Existing sections and curves keep their defaults.
+
+For reference projects, follow [visual verification](Documentation/VisualFidelity.md) and [Studio interaction checks](Documentation/Checks.md#automated-control-input). Run `node Tools/compare.test.mjs` to test the image comparator without Studio.

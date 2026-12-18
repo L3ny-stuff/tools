@@ -97,6 +97,10 @@ local function general(window, page)
 	local display = section(window, page, 2, "Window")
 	display:createScalePicker({style="Dropdown"})
 	display:createDockPicker()
+	if window.showSectionLock or window.sectionDocking or window.dockCards then
+		window.sectionLockControl=display:createToggle({text="Lock section positions",id="Settings/Sections/Locked",state=window.sectionsLocked,save=false,callback=function(v) window:setSectionsLocked(v) end})
+		display:createButton({text="Reset section positions",id="Settings/Sections/Reset",callback=function() window:resetSectionLayout() end})
+	end
 	if window.showDockLock then
 		display:createDockLock({id="Settings/Window/Lock dock",text="Lock tabs and subtabs"})
 	end

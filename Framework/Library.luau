@@ -23,7 +23,10 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.7.2", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.8.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local SectionDock=require(script.Modules.SectionDock)
+Library.setSectionsLocked=SectionDock.setLocked
+Library.resetSectionLayout=SectionDock.reset
 local SurfaceEffects=require(script.Modules.SurfaceEffects)
 Library.setSurfaceEffects,Library.getSurfaceEffects=SurfaceEffects.set,SurfaceEffects.get
 local Header=require(script.Modules.Header)
@@ -95,6 +98,9 @@ function Library.new(options)
 	self.UI = Utility.new(self.Theme)
 	self.UI.surfaces=SurfaceEffects.new(self.Theme,options.surfaceEffects)
 	self.UI.design = self.design
+	self.sectionDocking=options.sectionDocking==true
+	self.showSectionLock=options.showSectionLock==true
+	self.sectionsLocked=options.sectionsLocked==true
 	self.viewState = require(script.Modules.ViewState).new()
 	Fonts.apply(self, options.font or "Builder Sans", options.fontStyle or "Regular", options.labelFonts)
 	self.defaultFont, self.defaultStyle = self.font, self.fontStyle
@@ -224,6 +230,8 @@ function Library:addControl(section, options)
 	local kind = options.kind
 	if kind=="Segments" then return section:createSegments(options) end
 	if kind=="IconStrip" then return section:createIconStrip(options) end
+	if kind=="Graph" then return section:createGraph(options) end
+	if kind=="LineChart" then return section:createLineChart(options) end
 	if kind=="Curve" then return section:createCurve(options) end
 	if kind=="ItemGrid" then return section:createItemGrid(options) end
 	if kind=="BarChart" then return section:createBarChart(options) end

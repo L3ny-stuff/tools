@@ -1,4 +1,12 @@
-# Leny UI DevKit 1.7.2
+# Leny UI DevKit 1.8.0
+
+## 1.8.0
+
+- Added a PNG comparison utility with crop regions, masks, difference bounds, a visual overlay and a machine-readable report. Generated projects include the same tool and review workflow.
+- Added opt-in section docking, floating, position locks, reset and saved placement while retaining the default Classic layout.
+- Added the free-position graph editor, live multi-series line charts, direct examples and graph editing in the main example.
+- Added Studio virtual input cases and benchmark checks for data validation, layout restoration, cleanup and performance.
+- Replaced obsolete release measurements and duplicate benchmark notes with current Studio results. Kept the prior simulator evidence clearly labeled.
 
 ## 1.7.2
 

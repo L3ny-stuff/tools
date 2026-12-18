@@ -119,3 +119,9 @@ In the main example and gallery, the same constructors populate the normal famil
 ## Source validation
 
 [Source files and packaging](SourceDelivery.md) describes the project manifest, module references, source index and archive. The generator compares the framework with `Templates/FrameworkFiles.json` before creating a project. Register new framework files there when adding to the kit.
+
+## Editing and layout ownership
+
+[SectionDock](../Framework/Modules/SectionDock.luau) computes display order separately from the authored page columns. This preserves lazy build retries and lookup IDs. [ViewState](../Framework/Modules/ViewState.luau) binds validated placements by stable ID. Navigation computes the available width and scroll containers before layout. A floating section uses a scroll container and keeps its controls. Fixed and movable siblings share the same underlying declarations.
+
+[Graph](../Framework/Components/Graph.luau) validates ordered points, stores each as a compact string in the existing profile format and owns the undo stacks. The [graph view](../Framework/Views/Graph.luau) pools line segments, handles the precision fields and converts pointer coordinates to the graph range. [LineChart](../Framework/Components/LineChart.luau) bounds sample history separately from the saved cursor. Its [view](../Framework/Views/LineChart.luau) redraws on data or size changes. Neither control needs a frame loop.

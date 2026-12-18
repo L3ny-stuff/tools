@@ -161,7 +161,7 @@ Profiles use the `Leny/1` format. Keep control IDs, section tab names and table 
 
 ## Run one example
 
-The [examples folder](../Examples/README.md) contains 62 direct LocalScripts. Import [LenyExamples.rbxmx](../Examples/LenyExamples.rbxmx) into **StarterPlayerScripts**. Enable **Checkbox**, press Play and click the label. Check Output for the new value. To test save and load, stop Play, disable **Checkbox** and enable **Profiles**. Run one example at a time.
+The [examples folder](../Examples/README.md) contains 65 direct LocalScripts. Import [LenyExamples.rbxmx](../Examples/LenyExamples.rbxmx) into **StarterPlayerScripts**. Enable **Checkbox**, press Play and click the label. Check Output for the new value. To test save and load, stop Play, disable **Checkbox** and enable **Profiles**. Run one example at a time.
 
 For a generated project, open its `Examples/README.md` and run `node build.mjs --examples` in the project root. Import `MyUIExamples.rbxmx` to try the project-specific scripts together with their own module. The generator removes unselected numeric examples and keeps shared API demonstrations. The runtime module contains no example LocalScripts.
 
@@ -190,3 +190,7 @@ See [Source files and packaging](SourceDelivery.md) for the complete project str
 ## Library handbooks and themes
 
 Read the generated `Documentation/README.md` and `AI-GUIDE.md` before extending a project. With `--themes` the example includes Default, Light, Midnight and seven unique random choices. The list is written once at creation. See [project delivery](SourceDelivery.md#deliver-a-documented-library).
+
+## Edit a graph or rearrange sections
+
+Use the [editor examples](../Examples/README.md#editing-and-docking). Start with Graph for exact X and Y entry, LineChart for live data or SectionDock for movable sections. The main example places the new controls on the Curve editor page. Check the [API](Components.md#editing-graphs-and-sections) for save behavior.

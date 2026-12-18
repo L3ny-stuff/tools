@@ -13,4 +13,9 @@ local Section = Tab:createSection({text = "Curve editors"})
 
 Section:createCurve({id = "demo.Curve", text = "Curve editors"})
 
+Section:createCurve({
+	id = "demo.free", text = "Move both axes", advanced = true,
+	default = {0, 0.85, 0.4, 1},
+})
+
 Library:mount()

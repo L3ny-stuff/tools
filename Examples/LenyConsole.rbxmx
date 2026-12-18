@@ -1,6 +1,6 @@
 <roblox version="4" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <External>null</External><External>nil</External>
-<Item class="LocalScript" referent="RBX00000000000000000000000000000060"><Properties><string name="Name">LenyConsole</string><ProtectedString name="Source"><![CDATA[-- Interactive console. Drag a curve point, choose a finish, then save with the folder icon.
+<Item class="LocalScript" referent="RBX00000000000000000000000000000065"><Properties><string name="Name">LenyConsole</string><ProtectedString name="Source"><![CDATA[-- Interactive console. Drag a curve point, choose a finish, then save with the folder icon.
 -- This standalone window uses the focused console layout and a session store.
 local Leny = require(script:FindFirstChild("Leny")
 	or script.Parent:FindFirstChild("Leny")
@@ -186,7 +186,7 @@ local Profiles = Library:createProfiles({text = "Profiles"})
 Library:mount()
 -- Seed only a new store. A returning user may already have an active profile.
 if not Profiles.storageError and #Profiles:list() == 0 then Profiles:save("Studio") end
-]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX0000000000000000000000000000005d"><Properties><string name="Name">Leny</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Components.Keybind)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000062"><Properties><string name="Name">Leny</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Components.Keybind)
 local Notification = require(script.Components.Notification)
 local Components = script.Components
 local Theme = require(script.Modules.Theme)
@@ -211,7 +211,10 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.7.2", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.8.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local SectionDock=require(script.Modules.SectionDock)
+Library.setSectionsLocked=SectionDock.setLocked
+Library.resetSectionLayout=SectionDock.reset
 local SurfaceEffects=require(script.Modules.SurfaceEffects)
 Library.setSurfaceEffects,Library.getSurfaceEffects=SurfaceEffects.set,SurfaceEffects.get
 local Header=require(script.Modules.Header)
@@ -283,6 +286,9 @@ function Library.new(options)
 	self.UI = Utility.new(self.Theme)
 	self.UI.surfaces=SurfaceEffects.new(self.Theme,options.surfaceEffects)
 	self.UI.design = self.design
+	self.sectionDocking=options.sectionDocking==true
+	self.showSectionLock=options.showSectionLock==true
+	self.sectionsLocked=options.sectionsLocked==true
 	self.viewState = require(script.Modules.ViewState).new()
 	Fonts.apply(self, options.font or "Builder Sans", options.fontStyle or "Regular", options.labelFonts)
 	self.defaultFont, self.defaultStyle = self.font, self.fontStyle
@@ -412,6 +418,8 @@ function Library:addControl(section, options)
 	local kind = options.kind
 	if kind=="Segments" then return section:createSegments(options) end
 	if kind=="IconStrip" then return section:createIconStrip(options) end
+	if kind=="Graph" then return section:createGraph(options) end
+	if kind=="LineChart" then return section:createLineChart(options) end
 	if kind=="Curve" then return section:createCurve(options) end
 	if kind=="ItemGrid" then return section:createItemGrid(options) end
 	if kind=="BarChart" then return section:createBarChart(options) end
@@ -454,7 +462,7 @@ function Library:destroy()
 end
 
 return Library
-]]></ProtectedString></Properties><Item class="Folder" referent="RBX0000000000000000000000000000002d"><Properties><string name="Name">Components</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000001"><Properties><string name="Name">Addons</string><ProtectedString name="Source"><![CDATA[-- Construct each toggle's controls once. Only their floating panel is temporary.
+]]></ProtectedString></Properties><Item class="Folder" referent="RBX0000000000000000000000000000002f"><Properties><string name="Name">Components</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000001"><Properties><string name="Name">Addons</string><ProtectedString name="Source"><![CDATA[-- Construct each toggle's controls once. Only their floating panel is temporary.
 -- A closed add-on keeps its flag, default, save value and callback.
 local Section = require(script.Parent.Section)
 local Popup = require(script.Parent.Popup)
@@ -2668,7 +2676,137 @@ end
 
 return Dropdown
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000000d"><Properties><string name="Name">Hint</string><ProtectedString name="Source"><![CDATA[-- One optional hover explanation at a time, with a fallback for narrow windows.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000000d"><Properties><string name="Name">Graph</string><ProtectedString name="Source"><![CDATA[-- Free-position editor. The compact string representation fits Leny/1's
+-- existing list format. Public methods and callbacks use independent points.
+local Validate=require(script.Parent.Parent.Modules.Validate)
+local Snap=require(script.Parent.Parent.Modules.SliderState).snap
+local View=require(script.Parent.Parent.Views.Graph)
+local TweenService=game:GetService("TweenService")
+local Graph={styles={"Linear","Sine","Quad","Cubic","Quart","Quint","Back","Bounce","Circular","Elastic","Exponential","Step"}}
+local function clone(points)
+	local t={}
+	for i,p in ipairs(points) do t[i]=table.clone(p) end
+	return t
+end
+local function encode(points)
+	local t={}
+	for i,p in ipairs(points) do t[i]=string.format("%.17g|%.17g|%s",p.x,p.y,p.style) end
+	return t
+end
+function Graph.create(w,s,o)
+	Validate.options(o,"Graph",true)
+	local lo,hi=Validate.number(o.min or 0,o.text),Validate.number(o.max or 1,o.text)
+	assert(hi>lo,"Graph max must exceed min")
+	if o.step then assert(Validate.number(o.step,o.text)>0,"Step must be positive") end
+	local function parse(data)
+		assert(type(data)=="table" and #data>=2 and #data<=16,"Use 2 to 16 points")
+		for key in pairs(data) do assert(type(key)=="number" and key%1==0 and key>=1 and key<=#data,"Dense point list required") end
+		local points={}
+		for i=1,#data do
+			local point=data[i]
+			if type(point)=="string" then
+				local x,y,style=point:match("^([^|]+)|([^|]+)|(%a+)$")
+				point={x=tonumber(x),y=tonumber(y),style=style}
+			elseif type(point)=="number" then point={x=(i-1)/(#data-1),y=point} end
+			assert(type(point)=="table","Invalid point")
+			local p={x=Validate.number(point.x,o.text),y=Validate.number(point.y,o.text),style=point.style or "Linear"}
+			assert(p.x>=0 and p.x<=1 and p.y>=lo and p.y<=hi and table.find(Graph.styles,p.style),"Invalid graph coordinates or easing")
+			if o.step then p.y=Snap(p.y,lo,hi,o.step) end
+			assert(i==1 or p.x-points[i-1].x>=.000099,"X coordinates must increase")
+			points[i]=p
+		end
+		assert(points[1].x==0 and points[#points].x==1,"Anchor the first and last points at 0 and 1")
+		return points
+	end
+	local points=parse(o.points or o.default or {lo,(lo+hi)/2,hi})
+	local config=table.clone(o)
+	if o.callback then config.callback=function(_,control) o.callback(control:getPoints(),control) end end
+	local row=s:row(config,230,"Graph")
+	local undo,redo={},{}
+	local draw
+	row.index=1 row.min=lo row.max=hi row.styles=Graph.styles
+	row.validateSelection=parse
+	function row:getPoints() return clone(points) end
+	row.getValue=row.getPoints
+	function row:sample(x)
+		x=math.clamp(Validate.number(x,o.text),0,1)
+		for i=2,#points do
+			local b,a=points[i],points[i-1]
+			if x<=b.x then
+				local t=(x-a.x)/(b.x-a.x)
+				local f=if a.style=="Step" then (if t>=1 then 1 else 0) else TweenService:GetValue(t,Enum.EasingStyle[a.style],Enum.EasingDirection.InOut)
+				return math.clamp(a.y+(b.y-a.y)*f,lo,hi)
+			end
+		end
+		return points[#points].y
+	end
+	local function push(stack)
+		if #stack>=32 then table.remove(stack,1) end
+		table.insert(stack,points)
+	end
+	local function publish(nextPoints,silent)
+		points=nextPoints row.index=math.clamp(row.index,1,#points)
+		draw(points) row:commit(encode(points),silent)
+	end
+	function row:set(data,silent)
+		local nextPoints=parse(data)
+		if w.restoring then table.clear(undo) table.clear(redo)
+		elseif not self.gesture then push(undo) table.clear(redo) end
+		publish(nextPoints,silent)
+	end
+	row.setPoints=row.set
+	function row:setPoint(i,x,y,silent)
+		local list=self:getPoints()
+		local p=assert(list[i],"Invalid point")
+		p.x=x p.y=y self:set(list,silent)
+	end
+	function row:setEasing(i,style,silent)
+		assert(i>=1 and i<#points,"Select an outgoing segment")
+		local list=self:getPoints() list[i].style=style self:set(list,silent)
+	end
+	function row:addPoint(x,y,silent)
+		assert(#points<16,"Point limit reached")
+		local list=self:getPoints()
+		local idx=2
+		while idx<#list and list[idx].x<x do idx+=1 end
+		table.insert(list,idx,{x=x,y=y or self:sample(x),style=list[idx-1].style})
+		local data=parse(list) self.index=idx self:set(data,silent)
+	end
+	function row:removePoint(i,silent)
+		assert(i>1 and i<#points and i%1==0,"Endpoints are fixed")
+		local data=self:getPoints() table.remove(data,i) self.index=i-1 self:set(data,silent)
+	end
+	function row:undo()
+		if #undo==0 then return false end
+		push(redo) publish(table.remove(undo)) return true
+	end
+	function row:redo()
+		if #redo==0 then return false end
+		push(undo) publish(table.remove(redo)) return true
+	end
+	function row:beginGesture(index)
+		self.index=index self.gesture=points draw(points)
+	end
+	function row:endGesture(commit)
+		local start=self.gesture self.gesture=nil
+		if not start then return end
+		if not commit then publish(start) return end
+		if start~=points then
+			if #undo>=32 then table.remove(undo,1) end
+			table.insert(undo,start) table.clear(redo)
+		end
+	end
+	function row:setExpanded(on)
+		self.expanded=on==true self.height=self.expanded and 348 or 230
+		self.owner.layoutHeight=nil draw(points) w:layout()
+	end
+	draw=View(w,row,o)
+	publish(points,true)
+	return row
+end
+return Graph
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000000e"><Properties><string name="Name">Hint</string><ProtectedString name="Source"><![CDATA[-- One optional hover explanation at a time, with a fallback for narrow windows.
 local Hint = {}
 function Hint.attach(window,control,text)
 	local UI, trigger = window.UI,control.root
@@ -2716,7 +2854,7 @@ function Hint.attach(window,control,text)
 end
 return Hint
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000000e"><Properties><string name="Name">IconStrip</string><ProtectedString name="Source"><![CDATA[-- IconStrip presentation and bounds. Shared state and callbacks are handled by Interactive.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000000f"><Properties><string name="Name">IconStrip</string><ProtectedString name="Source"><![CDATA[-- IconStrip presentation and bounds. Shared state and callbacks are handled by Interactive.
 local Interactive = require(script.Parent.Interactive)
 local IconStrip = {}
 local spec = table.freeze({kind = "IconStrip", height = 63, limit = 12})
@@ -2727,7 +2865,7 @@ end
 
 return IconStrip
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000000f"><Properties><string name="Name">Input</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000010"><Properties><string name="Name">Input</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local Skins = require(script.Parent.Parent.Views.Skins)
 local Validate = require(script.Parent.Parent.Modules.Validate)
@@ -2783,7 +2921,7 @@ end
 
 return Input
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000010"><Properties><string name="Name">Interactive</string><ProtectedString name="Source"><![CDATA[-- A single source of truth for the controls with custom drawing surfaces.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000011"><Properties><string name="Name">Interactive</string><ProtectedString name="Source"><![CDATA[-- A single source of truth for the controls with custom drawing surfaces.
 -- Names are presentation. Stable item IDs are the only values in a profile.
 local Modules = script.Parent.Parent.Modules
 local Validate = require(Modules.Validate)
@@ -2896,7 +3034,7 @@ end
 
 return Interactive
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000011"><Properties><string name="Name">ItemGrid</string><ProtectedString name="Source"><![CDATA[-- ItemGrid presentation and bounds. Shared state and callbacks are handled by Interactive.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000012"><Properties><string name="Name">ItemGrid</string><ProtectedString name="Source"><![CDATA[-- ItemGrid presentation and bounds. Shared state and callbacks are handled by Interactive.
 local Interactive = require(script.Parent.Interactive)
 local ItemGrid = {}
 local spec = table.freeze({kind = "ItemGrid", height = 350, limit = 500})
@@ -2907,7 +3045,7 @@ end
 
 return ItemGrid
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000012"><Properties><string name="Name">Keybind</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000013"><Properties><string name="Name">Keybind</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 -- One keyboard listener per window. Key names and enabled states are saved by ID.
 local Keybind = {}
 local Popup = require(script.Parent.Popup)
@@ -3197,7 +3335,7 @@ end
 
 return Keybind
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000013"><Properties><string name="Name">KeybindPanel</string><ProtectedString name="Source"><![CDATA[-- The list can be hidden, or reduced to its draggable header. Neither changes a binding.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000014"><Properties><string name="Name">KeybindPanel</string><ProtectedString name="Source"><![CDATA[-- The list can be hidden, or reduced to its draggable header. Neither changes a binding.
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local Panel = {}
 local width, header = 188, 34
@@ -3314,7 +3452,7 @@ end
 
 return Panel
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000014"><Properties><string name="Name">Label</string><ProtectedString name="Source"><![CDATA[local TextService = game:GetService("TextService")
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000015"><Properties><string name="Name">Label</string><ProtectedString name="Source"><![CDATA[local TextService = game:GetService("TextService")
 local Label = {}
 
 -- Measure at the rendered width. Fractional UI scales can move a word onto
@@ -3377,7 +3515,76 @@ end
 
 return Label
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000015"><Properties><string name="Name">ListBox</string><ProtectedString name="Source"><![CDATA[-- Search is transient. Only the stable first-column value enters a profile.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000016"><Properties><string name="Name">LineChart</string><ProtectedString name="Source"><![CDATA[-- Sample data belongs to the application. Profiles remember the cursor only.
+local Validate=require(script.Parent.Parent.Modules.Validate)
+local View=require(script.Parent.Parent.Views.LineChart)
+local Chart={}
+function Chart.create(window,section,options)
+	Validate.options(options,"LineChart",true)
+	local series={}
+	local n
+	local limit=options.limit or 64
+	assert(type(limit)=="number" and limit%1==0 and limit>=2 and limit<=256,"Use a history limit from 2 to 256")
+	local function checked(data)
+		assert(type(data)=="table" and #data>=1 and #data<=4,"Supply 1 to 4 lines")
+		local values={}
+		for i=1,#data do
+			local item=data[i]
+			Validate.text(item.name,options.text)
+			assert(not item.color or typeof(item.color)=="Color3","Expected Color3")
+			local list=item.values
+			assert(type(list)=="table" and #list>=2 and #list<=limit and #list==#data[1].values,"Use equal series lengths")
+			local copy={}
+			for j=1,#list do copy[j]=Validate.number(list[j],item.name) end
+			values[i]={name=item.name,values=copy,color=item.color}
+		end
+		return values
+	end
+	local function valid(x)
+		assert(Validate.number(x,options.text)>=0 and x<=1,"Cursor range is 0 to 1")
+	end
+	local cursor=options.default or 1
+	valid(cursor)
+	series=checked(options.series)
+	n=#series[1].values
+	local row=section:row(options,220,"LineChart")
+	row.validateSelection=valid
+	local draw,marker=View(window,row,options)
+	function row:getValue() return self.value end
+	function row:sample(x)
+		valid(x)
+		local k=1+x*(n-1)
+		local i=math.min(n-1,math.floor(k))
+		local output={}
+		for j,item in ipairs(series) do
+			local v=item.values
+			output[j]=v[i]+(k-i)*(v[i+1]-v[i])
+		end
+		return output
+	end
+	function row:set(x,silent)
+		valid(x) cursor=x marker(x,self:sample(x)) self:commit(x,silent)
+	end
+	function row:setSeries(data)
+		series=checked(data) n=#series[1].values
+		draw(series) marker(cursor,self:sample(cursor))
+	end
+	function row:append(values)
+		assert(type(values)=="table" and #values==#series,"Supply one value per line")
+		for i=1,#series do Validate.number(values[i],options.text) end
+		for i,item in ipairs(series) do
+			if n==limit then table.remove(item.values,1) end
+			table.insert(item.values,values[i])
+		end
+		n=math.min(limit,n+1)
+		draw(series) marker(cursor,self:sample(cursor))
+	end
+	draw(series) row:set(cursor,true)
+	return row
+end
+return Chart
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000017"><Properties><string name="Name">ListBox</string><ProtectedString name="Source"><![CDATA[-- Search is transient. Only the stable first-column value enters a profile.
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local ListBox = {}
 local offset = UDim2.fromOffset
@@ -3558,11 +3765,12 @@ end
 
 return ListBox
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000016"><Properties><string name="Name">Navigation</string><ProtectedString name="Source"><![CDATA[local PageMotion = require(script.Parent.PageMotion)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000018"><Properties><string name="Name">Navigation</string><ProtectedString name="Source"><![CDATA[local PageMotion = require(script.Parent.PageMotion)
 local Dock = require(script.Parent.Dock)
 local TabGroup = require(script.Parent.TabGroup)
 local Policy = require(script.Parent.Parent.Modules.LayoutPolicy)
 local Navigation = {}
+local SectionDock=require(script.Parent.Parent.Modules.SectionDock)
 local icon = require(script.Parent.Parent.Modules.Icons)
 local Popup = require(script.Parent.Popup)
 local Profiles = require(script.Parent.Profiles)
@@ -3571,6 +3779,7 @@ local offset = UDim2.fromOffset
 
 function Navigation.layout(window)
 	if not window.active then return end
+	SectionDock.begin(window)
 	window:updatePageFilter()
 	local query, bottom = window.searchExpanded and "" or window.query.Text:lower(), 0
 	if window.active.layout then window.active:layout(query) return end
@@ -3583,7 +3792,10 @@ function Navigation.layout(window)
 	local first, second = Policy.measure(policy, available, gap)
 	local heights = {1, 1}
 	local view=window.active
-	local split=policy.splitScroll==true and second~=nil and #view.columns[2]>0 and #view.columns[1]>0
+	local hasFloat=false
+	local columns=SectionDock.columns(view)
+	if view.dockSections then view.dockGeometry={margin=margin,first=first,second=second,gap=gap} end
+	local split=policy.splitScroll==true and second~=nil and #columns[2]>0 and #columns[1]>0
 	if split and not view.panes then
 		view.panes={}
 		for i=1,2 do
@@ -3609,12 +3821,14 @@ function Navigation.layout(window)
 			end
 		end
 	end
-	for col, sections in ipairs(window.active.columns) do
+	for col, sections in ipairs(columns) do
 		for index, section in ipairs(sections) do
+			if section.floating then SectionDock.layoutFloat(section,query,first) hasFloat=hasFloat or section.floatPane.Visible continue end
 			local side = 1
 			if second then
 				side = col
-				if policy.place then
+				if section.dockPage then side=col
+				elseif policy.place then
 					side = policy.place(section.id, col, index, heights[1], heights[2])
 					assert(side == 1 or side == 2, "layout.place must return 1 or 2")
 				elseif policy.balance then
@@ -3630,7 +3844,7 @@ function Navigation.layout(window)
 			end
 		end
 	end
-	window.empty.Visible = bottom == 0
+	window.empty.Visible = bottom == 0 and not hasFloat
 	if split then
 		for i,pane in ipairs(view.panes) do
 			pane.CanvasSize=offset(0,heights[i])
@@ -3700,8 +3914,10 @@ function Navigation.create(window, data)
 						window.SaveManager:restore(control)
 					end
 					table.insert(sections, section)
+					SectionDock.attach(window,state,section,spec,i)
 				end
 			end
+			if state.dockSections and not state.columns[2] then state.columns[2]={} end
 		end
 		local changed = window.active ~= pages[id]
 		window.active = pages[id]
@@ -3939,7 +4155,7 @@ end
 
 return Navigation
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000017"><Properties><string name="Name">Notification</string><ProtectedString name="Source"><![CDATA[-- A short stack for one window. Repeated changes to a slider reuse its toast.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000019"><Properties><string name="Name">Notification</string><ProtectedString name="Source"><![CDATA[-- A short stack for one window. Repeated changes to a slider reuse its toast.
 local Notification = {}
 local offset = UDim2.fromOffset
 
@@ -4041,7 +4257,7 @@ end
 
 return Notification
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000018"><Properties><string name="Name">PageMotion</string><ProtectedString name="Source"><![CDATA[-- Page transitions affect the incoming content only. The rail and window stay still.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000001a"><Properties><string name="Name">PageMotion</string><ProtectedString name="Source"><![CDATA[-- Page transitions affect the incoming content only. The rail and window stay still.
 local PageMotion = {}
 PageMotion.styles = {"Vertical", "Horizontal", "Fade", "Zoom", "Spring", "Instant", "Adaptive", "Lift", "Glide"}
 local offset = UDim2.fromOffset
@@ -4125,7 +4341,7 @@ end
 
 return PageMotion
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000019"><Properties><string name="Name">Popup</string><ProtectedString name="Source"><![CDATA[local Popup = {}
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000001b"><Properties><string name="Name">Popup</string><ProtectedString name="Source"><![CDATA[local Popup = {}
 local Section = require(script.Parent.Section)
 local offset = UDim2.fromOffset
 
@@ -4338,7 +4554,7 @@ end
 
 return Popup
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000001a"><Properties><string name="Name">Profiles</string><ProtectedString name="Source"><![CDATA[-- A single, full-width page. Filtering reuses the search in the title bar.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000001c"><Properties><string name="Name">Profiles</string><ProtectedString name="Source"><![CDATA[-- A single, full-width page. Filtering reuses the search in the title bar.
 local Profiles = {}
 local offset = UDim2.fromOffset
 
@@ -4542,7 +4758,7 @@ end
 
 return Profiles
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000001b"><Properties><string name="Name">Progress</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000001d"><Properties><string name="Name">Progress</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local Skins = require(script.Parent.Parent.Views.Skins)
 -- Display-only percentage. Profiles store the source control instead.
@@ -4611,7 +4827,7 @@ end
 
 return Progress
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000001c"><Properties><string name="Name">QuickProfiles</string><ProtectedString name="Source"><![CDATA[-- Compact profile operations delegate to the same validated manager as Profiles.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000001e"><Properties><string name="Name">QuickProfiles</string><ProtectedString name="Source"><![CDATA[-- Compact profile operations delegate to the same validated manager as Profiles.
 local Popup=require(script.Parent.Popup)
 local Quick={}
 function Quick.open(w,anchor)
@@ -4692,7 +4908,7 @@ function Quick.open(w,anchor)
 end
 return Quick
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000001d"><Properties><string name="Name">RangeSlider</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000001f"><Properties><string name="Name">RangeSlider</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local Slider = require(script.Parent.Parent.Modules.SliderState)
 local View = require(script.Parent.Parent.Views.Slider)
@@ -4762,7 +4978,7 @@ end
 
 return RangeSlider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000001e"><Properties><string name="Name">Resize</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Keybind)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000020"><Properties><string name="Name">Resize</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Keybind)
 local Fonts = require(script.Parent.Parent.Modules.Fonts)
 -- The window moves in screen pixels. Sizes inside the UIScale use UI units.
 local Resize = {}
@@ -4983,6 +5199,8 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			headingPlacement=self.allowAppearance and self.headingPlacement or nil,
 			plainSections=self.allowAppearance and self.plainSections or nil,
 			keepFont=self.allowAppearance and self.keepFont or nil,
+			sectionDock = ViewState.snapshot(self.viewState,"sectionDock"),
+			sectionsLocked = self.sectionsLocked,
 			sectionTabs = ViewState.snapshot(self.viewState, "sectionTabs"),
 			panelX=self.panelX, panelY=self.panelY, panelVisible=self.panelVisible,
 			paneScroll=ViewState.snapshot(self.viewState,"paneScroll"),
@@ -5082,7 +5300,8 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			self.panelX,self.panelY=saved.panelX or self.panelX,saved.panelY or self.panelY
 			self.statusPanel:setVisible(saved.panelVisible)
 		end
-		if saved.sectionTabs or saved.tableSort or saved.paneScroll then
+		if saved.sectionsLocked~=nil then self:setSectionsLocked(saved.sectionsLocked) end
+		if saved.sectionDock or saved.sectionTabs or saved.tableSort or saved.paneScroll then
 			ViewState.restore(self.viewState, saved)
 			self:layout()
 		end
@@ -5096,6 +5315,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 		if not ok then error(reason, 0) end
 	end
 	function window:resetLayout()
+		if self.dockCards then self:resetSectionLayout() end
 		self:applyLayout(defaults)
 	end
 
@@ -5213,7 +5433,7 @@ end
 
 return Resize
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000001f"><Properties><string name="Name">Search</string><ProtectedString name="Source"><![CDATA[-- Window-local search drawer. Share one index across scope changes and recycle result rows.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000021"><Properties><string name="Name">Search</string><ProtectedString name="Source"><![CDATA[-- Window-local search drawer. Share one index across scope changes and recycle result rows.
 -- Reading the index must never run a deferred builder or apply a control value.
 local Search={}
 local icon=require(script.Parent.Parent.Modules.Icons)
@@ -5735,7 +5955,7 @@ function Search.create(w,bar)
 end
 return Search
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000020"><Properties><string name="Name">Section</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000022"><Properties><string name="Name">Section</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local Skins = require(script.Parent.Parent.Views.Skins)
 local Notification = require(script.Parent.Notification)
@@ -5813,7 +6033,7 @@ function Section.create(window, parent, options)
 		end
 		table.clear(decorations)
 		local clip=Title.Parent
-		clip.Position,clip.Size=UDim2.fromOffset(padding,7),UDim2.new(1,-2*padding,0,20)
+		clip.Position,clip.Size=UDim2.fromOffset(padding,7),UDim2.new(1,-2*padding-(self.grip and 22 or 0),0,20)
 		Title.TextXAlignment=Enum.TextXAlignment.Left
 		window.Theme:bind(Title,{TextColor3="PrimaryTextColor"})
 		window.Theme:bind(Root,{BackgroundColor3="Section",BackgroundTransparency="SectionTransparency"})
@@ -6113,7 +6333,16 @@ function Section:createIconStrip(options)
 	return require(script.Parent.IconStrip).create(self.window,self,options)
 end
 
+function Section:createLineChart(options)
+	return require(script.Parent.LineChart).create(self.window,self,options)
+end
+
+function Section:createGraph(options)
+	return require(script.Parent.Graph).create(self.window,self,options)
+end
+
 function Section:createCurve(options)
+	if options and options.advanced then return self:createGraph(options) end
 	return require(script.Parent.Curve).create(self.window,self,options)
 end
 
@@ -6450,7 +6679,7 @@ end
 
 return Section
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000021"><Properties><string name="Name">Segments</string><ProtectedString name="Source"><![CDATA[-- Segments presentation and bounds. Shared state and callbacks are handled by Interactive.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000023"><Properties><string name="Name">Segments</string><ProtectedString name="Source"><![CDATA[-- Segments presentation and bounds. Shared state and callbacks are handled by Interactive.
 local Interactive = require(script.Parent.Interactive)
 local Segments = {}
 local spec = table.freeze({kind = "Segments", height = 57, limit = 8})
@@ -6461,7 +6690,7 @@ end
 
 return Segments
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000022"><Properties><string name="Name">Settings</string><ProtectedString name="Source"><![CDATA[-- The built-in tab uses the same section constructors as a developer's own pages.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000024"><Properties><string name="Name">Settings</string><ProtectedString name="Source"><![CDATA[-- The built-in tab uses the same section constructors as a developer's own pages.
 -- Keep IDs independent of page captions so existing profiles still apply.
 local Section = require(script.Parent.Section)
 local Settings = {}
@@ -6560,6 +6789,10 @@ local function general(window, page)
 	local display = section(window, page, 2, "Window")
 	display:createScalePicker({style="Dropdown"})
 	display:createDockPicker()
+	if window.showSectionLock or window.sectionDocking or window.dockCards then
+		window.sectionLockControl=display:createToggle({text="Lock section positions",id="Settings/Sections/Locked",state=window.sectionsLocked,save=false,callback=function(v) window:setSectionsLocked(v) end})
+		display:createButton({text="Reset section positions",id="Settings/Sections/Reset",callback=function() window:resetSectionLayout() end})
+	end
 	if window.showDockLock then
 		display:createDockLock({id="Settings/Window/Lock dock",text="Lock tabs and subtabs"})
 	end
@@ -6740,7 +6973,7 @@ end
 
 return Settings
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000023"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000025"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 local Variants = require(script.Parent.Parent.Modules.Variants)
 local State = require(script.Parent.Parent.Modules.SliderState)
 local View = require(script.Parent.Parent.Views.Slider)
@@ -6798,7 +7031,7 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000024"><Properties><string name="Name">StatusPanel</string><ProtectedString name="Source"><![CDATA[-- Optional, draggable, read-only list. The client supplies the data.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000026"><Properties><string name="Name">StatusPanel</string><ProtectedString name="Source"><![CDATA[-- Optional, draggable, read-only list. The client supplies the data.
 local Validate=require(script.Parent.Parent.Modules.Validate)
 local StatusPanel={}
 function StatusPanel.create(window,options)
@@ -6852,7 +7085,7 @@ function StatusPanel.create(window,options)
 end
 return StatusPanel
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000025"><Properties><string name="Name">SubtabDrag</string><ProtectedString name="Source"><![CDATA[-- Subtabs can move independently of the icon rail. Only the grip captures
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000027"><Properties><string name="Name">SubtabDrag</string><ProtectedString name="Source"><![CDATA[-- Subtabs can move independently of the icon rail. Only the grip captures
 -- input, so scrolling and selecting items remain native to the list.
 local Popup=require(script.Parent.Popup)
 local Drag={}
@@ -6979,7 +7212,7 @@ function Drag.attach(w,ui)
 end
 return Drag
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000026"><Properties><string name="Name">Switch</string><ProtectedString name="Source"><![CDATA[-- Explicit Switch constructor. Toggle owns the shared value, callbacks and add-ons.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000028"><Properties><string name="Name">Switch</string><ProtectedString name="Source"><![CDATA[-- Explicit Switch constructor. Toggle owns the shared value, callbacks and add-ons.
 local Toggle = require(script.Parent.Toggle)
 local Switch = {}
 
@@ -6989,7 +7222,7 @@ end
 
 return Switch
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000027"><Properties><string name="Name">TabGroup</string><ProtectedString name="Source"><![CDATA[-- A named group shares its page callbacks between the side list and the
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000029"><Properties><string name="Name">TabGroup</string><ProtectedString name="Source"><![CDATA[-- A named group shares its page callbacks between the side list and the
 -- horizontal menu. Opening a menu never changes the saved folded state.
 local Dock = require(script.Parent.Dock)
 local Popup = require(script.Parent.Popup)
@@ -7091,7 +7324,7 @@ end
 
 return TabGroup
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000028"><Properties><string name="Name">TextArea</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000002a"><Properties><string name="Name">TextArea</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 -- Editable multiline content. A profile keeps the user's text, never focus or caret state.
 local TextArea = {}
 
@@ -7138,7 +7371,7 @@ end
 
 return TextArea
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000029"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000002b"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local Toggle = {}
 local Variants = require(script.Parent.Parent.Modules.Variants)
@@ -7271,7 +7504,7 @@ end
 
 return Toggle
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000002a"><Properties><string name="Name">Visibility</string><ProtectedString name="Source"><![CDATA[-- Move the entire UI, including a detached dock. Screen notifications stay in the viewport.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000002c"><Properties><string name="Name">Visibility</string><ProtectedString name="Source"><![CDATA[-- Move the entire UI, including a detached dock. Screen notifications stay in the viewport.
 local Visibility = {}
 local Popup = require(script.Parent.Popup)
 local Keybind = require(script.Parent.Keybind)
@@ -7373,7 +7606,7 @@ end
 
 return Visibility
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000002b"><Properties><string name="Name">Watermark</string><ProtectedString name="Source"><![CDATA[-- An optional independent overlay. Keep normalized coordinates so a saved
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000002d"><Properties><string name="Name">Watermark</string><ProtectedString name="Source"><![CDATA[-- An optional independent overlay. Keep normalized coordinates so a saved
 -- position survives resolution changes. The developer supplies the caption.
 local Validate = require(script.Parent.Parent.Modules.Validate)
 local Watermark = {}
@@ -7440,7 +7673,7 @@ end
 
 return Watermark
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000002c"><Properties><string name="Name">Window</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Keybind)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000002e"><Properties><string name="Name">Window</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Keybind)
 local Dock = require(script.Parent.Dock)
 local Window = {}
 local Input = game:GetService("UserInputService")
@@ -7635,25 +7868,25 @@ end
 return Window
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000033"><Properties><string name="Name">Layouts</string></Properties><Item class="ModuleScript" referent="RBX0000000000000000000000000000002e"><Properties><string name="Name">Dashboard</string><ProtectedString name="Source"><![CDATA[-- Keep navigation below the cards and put the next visible card into the
+<Item class="Folder" referent="RBX00000000000000000000000000000035"><Properties><string name="Name">Layouts</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000030"><Properties><string name="Name">Dashboard</string><ProtectedString name="Source"><![CDATA[-- Keep navigation below the cards and put the next visible card into the
 -- shorter column. The source order and flag identities never change.
 return table.freeze({dock = "Bottom", gap = 10, threshold = 426, balance = true})
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000002f"><Properties><string name="Name">Floating</string><ProtectedString name="Source"><![CDATA[-- Leave space beside the window for the detached navigation when possible.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000031"><Properties><string name="Name">Floating</string><ProtectedString name="Source"><![CDATA[-- Leave space beside the window for the detached navigation when possible.
 -- Small screens fall back to a regular dock so the panel cannot cover the page.
 return table.freeze({dock = "Outside", gap = 12, threshold = 428, centerWithDock = true})
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000030"><Properties><string name="Name">Horizontal</string><ProtectedString name="Source"><![CDATA[-- Put both navigation strips above the page and use the full content width.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000032"><Properties><string name="Name">Horizontal</string><ProtectedString name="Source"><![CDATA[-- Put both navigation strips above the page and use the full content width.
 return table.freeze({dock = "Top", gap = 12, threshold = 428})
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000031"><Properties><string name="Name">Minimal</string><ProtectedString name="Source"><![CDATA[-- A single reading column without a breadcrumb or redundant page selector.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000033"><Properties><string name="Name">Minimal</string><ProtectedString name="Source"><![CDATA[-- A single reading column without a breadcrumb or redundant page selector.
 return table.freeze({dock = "Left", gap = 10, singleColumn = true, compact = true})
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000032"><Properties><string name="Name">Sidebar</string><ProtectedString name="Source"><![CDATA[-- Leny's original two-column layout. Keep authored column order at every size.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000034"><Properties><string name="Name">Sidebar</string><ProtectedString name="Source"><![CDATA[-- Leny's original two-column layout. Keep authored column order at every size.
 return table.freeze({dock = "Left", gap = 12, threshold = 428})
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX0000000000000000000000000000004d"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000034"><Properties><string name="Name">Appearance</string><ProtectedString name="Source"><![CDATA[-- Visual styles affect surfaces and typography. Navigation is chosen independently.
+<Item class="Folder" referent="RBX00000000000000000000000000000050"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000036"><Properties><string name="Name">Appearance</string><ProtectedString name="Source"><![CDATA[-- Visual styles affect surfaces and typography. Navigation is chosen independently.
 local Policy=require(script.Parent.LayoutPolicy)
 local Presets=require(script.Parent.Parent.Themes.Presets)
 local Validate=require(script.Parent.Validate)
@@ -8043,9 +8276,10 @@ function Appearance.motionPage(w,tab)
 	end})
 end
 return Appearance]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000035"><Properties><string name="Name">Builder</string><ProtectedString name="Source"><![CDATA[-- The method-based API builds real sections and returns live control handles.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000037"><Properties><string name="Name">Builder</string><ProtectedString name="Source"><![CDATA[-- The method-based API builds real sections and returns live control handles.
 local Validate = require(script.Parent.Validate)
 local Builder = {}
+local SectionDock=require(script.Parent.SectionDock)
 local Section = require(script.Parent.Parent.Components.Section)
 
 -- A first visit can fail after registering some IDs. Keep only this attempt's
@@ -8194,6 +8428,7 @@ function Builder.createTab(window, options)
 				id = config.id or id .. "/" .. config.text,
 			})
 			table.insert(self.columns[index], section)
+			SectionDock.attach(window,self,section,config,index)
 			return section
 		end
 
@@ -8245,7 +8480,7 @@ end
 
 return Builder
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000036"><Properties><string name="Name">Design</string><ProtectedString name="Source"><![CDATA[-- Each window owns a frozen copy. Theme and profile changes stay independent
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000038"><Properties><string name="Name">Design</string><ProtectedString name="Source"><![CDATA[-- Each window owns a frozen copy. Theme and profile changes stay independent
 -- of the geometry chosen by the author. Unset radii and fonts keep role defaults.
 local Validate = require(script.Parent.Validate)
 local Policy = require(script.Parent.LayoutPolicy)
@@ -8323,7 +8558,7 @@ end
 
 return table.freeze(Design)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000037"><Properties><string name="Name">DesignProfile</string><ProtectedString name="Source"><![CDATA[-- JSON contains data only. Application code recreates callbacks and registers
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000039"><Properties><string name="Name">DesignProfile</string><ProtectedString name="Source"><![CDATA[-- JSON contains data only. Application code recreates callbacks and registers
 -- named layout hooks before constructing the window.
 local Http = game:GetService("HttpService")
 local Effects = require(script.Parent.Effects)
@@ -8408,7 +8643,7 @@ function Profile.export(w)
 end
 return table.freeze(Profile)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000038"><Properties><string name="Name">Effects</string><ProtectedString name="Source"><![CDATA[-- Each effect owns only its feedback transform. Never move a hit target,
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003a"><Properties><string name="Name">Effects</string><ProtectedString name="Source"><![CDATA[-- Each effect owns only its feedback transform. Never move a hit target,
 -- re-run callbacks, or let stale completion handlers commit state.
 local Validate = require(script.Parent.Validate)
 local Effects = {}
@@ -8488,7 +8723,7 @@ function Effects.panel(ui,panel,n)
 end
 return table.freeze(Effects)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000039"><Properties><string name="Name">Fonts</string><ProtectedString name="Source"><![CDATA[-- Store readable names in profiles. Resolve the Roblox Font only when the choice changes.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003b"><Properties><string name="Name">Fonts</string><ProtectedString name="Source"><![CDATA[-- Store readable names in profiles. Resolve the Roblox Font only when the choice changes.
 local Fonts = {}
 Fonts.families = {"Montserrat", "Builder Sans", "Source Sans", "Roboto", "Roboto Mono"}
 Fonts.styles = {"Light", "Regular", "Medium", "Bold", "Italic", "Bold italic"}
@@ -8676,7 +8911,7 @@ end
 
 return Fonts
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003a"><Properties><string name="Name">Header</string><ProtectedString name="Source"><![CDATA[-- Display labels are separate from page keys, profile IDs and search terms.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003c"><Properties><string name="Name">Header</string><ProtectedString name="Source"><![CDATA[-- Display labels are separate from page keys, profile IDs and search terms.
 local Header={styles=require(script.Parent.PageTabs).names}
 local Policy=require(script.Parent.LayoutPolicy)
 local orders={"Title / Search / Configs","Title / Configs / Search","Search / Title / Configs",
@@ -9123,7 +9358,7 @@ function Header.editor(w,tab,pages)
 end
 return Header
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003b"><Properties><string name="Name">Icons</string><ProtectedString name="Source"><![CDATA[-- Small geometric glyphs. No uploaded image assets are required.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003d"><Properties><string name="Name">Icons</string><ProtectedString name="Source"><![CDATA[-- Small geometric glyphs. No uploaded image assets are required.
 local function draw(ui, parent, name, color)
 	local icon = ui:box(parent, "Icon", 0, 0, 20, 20)
 	icon.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -9227,7 +9462,7 @@ local function draw(ui, parent, name, color)
 end
 return draw
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003c"><Properties><string name="Name">Layout</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003e"><Properties><string name="Name">Layout</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
 -- Optional Leny/1 section. Only copy known preferences from imported configs.
 local Fonts = require(script.Parent.Fonts)
 local Layout = {}
@@ -9253,7 +9488,7 @@ function Layout.read(raw)
 		controlPadding=type(raw.controlPadding)=="table" and Spacing.controls(raw.controlPadding) or nil,
 		spacing=Spacing.read(raw.spacing),sectionSpacing=Spacing.sections(raw.sectionSpacing),
 		layoutMode=title(raw.layoutMode), styleMode=title(raw.styleMode),
-		paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
+		sectionDock = preferences.sectionDock, paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
 		uiScale = number(raw.uiScale, 65, 150),
 		dragSmoothing = number(raw.dragSmoothing, 30, 240),
 		width = number(raw.width, 460, 16384),
@@ -9297,6 +9532,7 @@ function Layout.read(raw)
 	if table.find({"Left","Right","Top","Bottom","Outside"} , raw.dock) then result.dock = raw.dock end
 	if type(raw.keybinds) == "table" then result.keybinds = Keybind.copy(raw.keybinds) end
 	if type(raw.keysMinimized) == "boolean" then result.keysMinimized = raw.keysMinimized end
+	if type(raw.sectionsLocked)=="boolean" then result.sectionsLocked=raw.sectionsLocked end
 	if type(raw.dockLocked) == "boolean" then result.dockLocked = raw.dockLocked end
 	result.feedback,result.popupMotion=title(raw.feedback),title(raw.popupMotion)
 	result.presetScope=title(raw.presetScope)
@@ -9342,7 +9578,7 @@ end
 
 return Layout
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003d"><Properties><string name="Name">LayoutPolicy</string><ProtectedString name="Source"><![CDATA[-- A policy owns navigation, wrapping, column ratio and gaps. Layouts are
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000003f"><Properties><string name="Name">LayoutPolicy</string><ProtectedString name="Source"><![CDATA[-- A policy owns navigation, wrapping, column ratio and gaps. Layouts are
 -- registered per library module. Inline policies stay local to the window.
 local Validate = require(script.Parent.Validate)
 local layouts = script.Parent.Parent.Layouts
@@ -9437,7 +9673,7 @@ Policy.register("Frost", {dock="Left",gap=10,margin=10,threshold=410,minColumn=1
 Policy.register("Reader", {base="Minimal", dock="Top", gap=18, margin=22})
 return table.freeze(Policy)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003e"><Properties><string name="Name">LayoutPresets</string><ProtectedString name="Source"><![CDATA[-- A preset resolves into ordinary layout, header, typography, spacing and
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000040"><Properties><string name="Name">LayoutPresets</string><ProtectedString name="Source"><![CDATA[-- A preset resolves into ordinary layout, header, typography, spacing and
 -- theme fields. Profiles store the resolved values so custom edits survive.
 local recipes,names={},{}
 -- Primary navigation, secondary placement and divider hierarchy are
@@ -9541,7 +9777,7 @@ recipes.Compact=recipes.Fluent
 recipes.Split=recipes.Studio
 return table.freeze({names=table.freeze(names),recipes=table.freeze(recipes)})
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000003f"><Properties><string name="Name">Motion</string><ProtectedString name="Source"><![CDATA[local Motion = {}
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000041"><Properties><string name="Name">Motion</string><ProtectedString name="Source"><![CDATA[local Motion = {}
 Motion.__index = Motion
 
 local GuiService = game:GetService("GuiService")
@@ -9785,7 +10021,7 @@ end
 
 return Motion
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000040"><Properties><string name="Name">PageFilter</string><ProtectedString name="Source"><![CDATA[-- A page filter changes layout only. It never mutates a control or builds another page.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000042"><Properties><string name="Name">PageFilter</string><ProtectedString name="Source"><![CDATA[-- A page filter changes layout only. It never mutates a control or builds another page.
 local PageFilter={}
 local offset=UDim2.fromOffset
 local icon=require(script.Parent.Icons)
@@ -10024,7 +10260,7 @@ function PageFilter.attach(w,Popup)
 end
 return PageFilter
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000041"><Properties><string name="Name">PageTabs</string><ProtectedString name="Source"><![CDATA[-- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000043"><Properties><string name="Name">PageTabs</string><ProtectedString name="Source"><![CDATA[-- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
 local Tabs={}
 Tabs.names=table.freeze({"Rounded","Segmented","Underline","Pills","Outline","Text only","Capsule","Raised","Dot","Inset","Solid","Dropdown","Fit labels","Short line","Center dot","Three dots","Split dash","Diamond","Tapered line","Micro line","Dot and line","Morse","Long and short","Slashes"})
 -- The dot and its configurable gap travel together when the row stretches.
@@ -10325,7 +10561,7 @@ function Tabs.row(w,button,label,active,heading)
 end
 return table.freeze(Tabs)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000042"><Properties><string name="Name">PickerLayout</string><ProtectedString name="Source"><![CDATA[-- A permutation keeps every control reachable. Individual pickers may
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000044"><Properties><string name="Name">PickerLayout</string><ProtectedString name="Source"><![CDATA[-- A permutation keeps every control reachable. Individual pickers may
 -- specify their own order. Otherwise the active window arrangement is used.
 local Picker={popup=require(script.Parent.Parent.Views.PickerPopup)}
 local names={"Standard","Code first","Actions first","Preview first","Compact tools"}
@@ -10446,7 +10682,7 @@ function Picker.editor(w,tab)
 end
 return Picker
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000043"><Properties><string name="Name">ProfileStore</string><ProtectedString name="Source"><![CDATA[-- A file-capable host uses Leny's settings folder. Studio can use LenyStorage.server.luau.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000045"><Properties><string name="Name">ProfileStore</string><ProtectedString name="Source"><![CDATA[-- A file-capable host uses Leny's settings folder. Studio can use LenyStorage.server.luau.
 local Store = {}
 local Http = game:GetService("HttpService")
 
@@ -10571,7 +10807,7 @@ end
 
 return Store
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000044"><Properties><string name="Name">SaveManager</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000046"><Properties><string name="Name">SaveManager</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
 local Layout = require(script.Parent.Layout)
 local Presets = require(script.Parent.Parent.Themes.Presets)
 local ProfileStore = require(script.Parent.ProfileStore)
@@ -10987,7 +11223,221 @@ end
 
 return Manager
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000045"><Properties><string name="Name">SliderState</string><ProtectedString name="Source"><![CDATA[local Slider = {}
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000047"><Properties><string name="Name">SectionDock</string><ProtectedString name="Source"><![CDATA[-- Layout state is kept separate from the declaration lists. Search, lazy page
+-- rollback and control IDs must not change when the user moves a section.
+local ViewState=require(script.Parent.ViewState)
+local Dock={}
+local off=UDim2.fromOffset
+local function finite(v) return type(v)=="number" and math.abs(v)<math.huge end
+function Dock.columns(view)
+	if not view.dockSections then return view.columns end
+	if view.arranged then return view.arranged end
+	local result={{},{}}
+	for side,column in ipairs(view.columns) do
+		for _,s in ipairs(column) do
+			table.insert(result[s.dockSide or side],s)
+		end
+	end
+	for _,column in ipairs(result) do
+		table.sort(column,function(a,b)
+			if not a.grip or not b.grip then
+				if a.grip then return false end
+				if b.grip then return true end
+				return a.declaredIndex<b.declaredIndex
+			end
+			if a.dockOrder==b.dockOrder then return a.id>b.id end
+			return a.dockOrder>b.dockOrder
+		end)
+		-- Fixed sections fill the unclaimed positions in declaration order.
+		local movable={}
+		while column[#column] and column[#column].grip do table.insert(movable,table.remove(column)) end
+		for _,s in ipairs(movable) do table.insert(column,math.min(s.dockOrder,#column+1),s) end
+	end
+	view.arranged=result
+	return result
+end
+local function apply(s,value)
+	s.dockSide=value and value.side or s.declaredSide
+	s.dockOrder=value and value.order or s.declaredIndex
+	s.floating=value and value.x and Vector2.new(value.x,value.y) or nil
+	s.dockPage.arranged=nil
+	if not s.floating then
+		s.root.Parent=s.dockPage.root
+		if s.floatPane then s.floatPane.Visible=false end
+	end
+end
+local function read(s)
+	return {side=s.dockSide,order=s.dockOrder,x=s.floating and s.floating.X,y=s.floating and s.floating.Y}
+end
+local function notify(s)
+	local w=s.window
+	if w.active==s.dockPage then w:layout() end
+	if not w.restoring then w.SaveManager:changed() end
+end
+local function place(s,side,index)
+	local view=s.dockPage
+	side=if side=="Left" then 1 elseif side=="Right" then 2 else side
+	assert(side==1 or side==2,"Use Left or Right")
+	local cols=Dock.columns(view)
+	local n=#cols[side]+(s.dockSide==side and 0 or 1)
+	index=index or n
+	assert(finite(index) and index%1==0 and index>=1 and index<=n,"Invalid section index")
+	local list=cols[s.dockSide]
+	table.remove(list,assert(table.find(list,s)))
+	table.insert(cols[side],index,s)
+	for i,col in ipairs(cols) do
+		for j,card in ipairs(col) do card.dockSide=i card.dockOrder=j end
+	end
+	apply(s,{side=side,order=index})
+	notify(s)
+end
+function Dock.layoutFloat(s,query,width)
+	local w=s.window
+	local pane=s.floatPane
+	if not pane then
+		pane=w.UI:box(w.root,"FloatingSection",0,0,0,0,"Section",8,"ScrollingFrame")
+		pane.ZIndex=8 pane.Active=true pane.ScrollBarThickness=3 pane.ClipsDescendants=true
+		w.UI:outline(pane,"Divider")
+		s.floatPane=pane
+	end
+	s.root.Parent=pane
+	local scale=w.scale.Scale
+	local viewport=w.root.Parent
+	local space=viewport.AbsoluteSize/scale
+	local width=math.min(math.clamp(width,236,370),math.max(1,space.X-12))
+	local height=s:layout(query,width-6)
+	s.root.Position=off(3,2)
+	local h=math.min(height+5,math.max(1,space.Y-12))
+	local origin=(viewport.AbsolutePosition-w.root.AbsolutePosition)/scale
+	pane.Position=off(origin.X+(space.X-width)*s.floating.X,origin.Y+(space.Y-h)*s.floating.Y)
+	pane.Size=off(width,h) pane.CanvasSize=off(0,height+5)
+	pane.Visible=height>0 and w.active==s.dockPage
+end
+function Dock.begin(w)
+	if not w.dockCards then return end
+	for _,s in pairs(w.dockCards) do
+		if s.floatPane and (s.dockPage~=w.active or not s.floating) then s.floatPane.Visible=false end
+	end
+end
+function Dock.setLocked(w,locked)
+	assert(type(locked)=="boolean","Expected a boolean")
+	if w.drag and w.drag.section then w:stopDrag(false) end
+	w.sectionsLocked=locked
+	for _,s in pairs(w.dockCards or {}) do s.grip.Visible=not locked end
+	if w.sectionLockControl then w.sectionLockControl:set(locked,true) end
+	if w.mounted then w.SaveManager:changed() end
+end
+function Dock.reset(w)
+	for _,s in pairs(w.dockCards or {}) do apply(s,nil) end
+	table.clear(w.viewState.pending.sectionDock)
+	w:layout() w.SaveManager:changed()
+end
+local function target(s,point)
+	local w=s.window
+	local view=s.dockPage
+	local content=w.content
+	local p=Vector2.new(point.X,point.Y)-content.AbsolutePosition
+	local size=content.AbsoluteSize
+	if p.X<0 or p.Y<0 or p.X>size.X or p.Y>size.Y then return end
+	local geo=view.dockGeometry
+	local scale=w.scale.Scale
+	local side=geo.second and p.X/scale>=geo.margin+geo.first+geo.gap/2 and 2 or 1
+	local row,y=1,content.AbsolutePosition.Y+2
+	local cols=Dock.columns(view)
+	for i,card in ipairs(cols[side]) do
+		local obj=card.root
+		if card~=s and not card.floating and obj.Visible then
+			if point.Y<obj.AbsolutePosition.Y+obj.AbsoluteSize.Y/2 then
+				y=obj.AbsolutePosition.Y-geo.gap*scale*.5
+				break
+			end
+			row=i+1 y=obj.AbsolutePosition.Y+obj.AbsoluteSize.Y+geo.gap*scale*.5
+		end
+	end
+	if side==s.dockSide and row>table.find(cols[side],s) then row-=1 end
+	return side,row,math.clamp(y,content.AbsolutePosition.Y+1,content.AbsolutePosition.Y+size.Y-1)
+end
+function Dock.attach(w,page,s,config,side)
+	s.declaredSide=side s.declaredIndex=#page.columns[side]
+	page.arranged=nil
+	if config.dockable==false or (not w.sectionDocking and config.dockable~=true) then return end
+	assert(type(s.id)=="string" and #s.id<=512 and not (w.dockCards and w.dockCards[s.id]),"Provide a unique, stable ID for each movable section")
+	page.dockSections=true s.dockPage=page
+	w.dockCards=w.dockCards or {} w.dockCards[s.id]=s
+	s.dock=place
+	function s:float(x,y)
+		assert(finite(x) and finite(y),"Expected normalized viewport coordinates")
+		self.floating=Vector2.new(math.clamp(x,0,1),math.clamp(y,0,1))
+		notify(self)
+	end
+	function s:placement() return read(self) end
+	function s:resetDock() place(self,self.declaredSide,math.min(self.declaredIndex,#Dock.columns(page)[self.declaredSide]+(self.dockSide==self.declaredSide and 0 or 1))) end
+	local function detach()
+		if w.dockCards[s.id]==s then w.dockCards[s.id]=nil end
+		if s.floatPane then s.floatPane:Destroy() end
+		page.arranged=nil
+	end
+	s.root.Destroying:Connect(detach)
+	if w.pageBuild then table.insert(w.pageBuild.undo,detach) end
+	apply(s,nil)
+	if config.save~=false then
+		ViewState.bind(w,"sectionDock",s.id,s.root,function() return read(s) end,function(value) apply(s,value) end)
+	end
+	local ui=w.UI
+	local grip=ui:box(s.root,"MoveSection",ui:span(27),4,24,24,nil,nil,"TextButton")
+	grip.ZIndex=10 grip.Visible=not w.sectionsLocked s.grip=grip
+	if s.tabViews then
+		for _,tab in pairs(s.tabViews) do
+			local button=tab.button
+			local pos,size=button.Position,button.Size
+			button.Position=UDim2.new(pos.X.Scale,pos.X.Offset-26*pos.X.Scale,0,pos.Y.Offset)
+			button.Size=UDim2.new(size.X.Scale,size.X.Offset-26*size.X.Scale,0,size.Y.Offset)
+		end
+	else
+		local clip=s.title.Parent
+		clip.Size=clip.Size-UDim2.fromOffset(22,0)
+	end
+	for i=0,5 do ui:box(grip,"Dot",8+5*(i%2),6+5*math.floor(i/2),3,3,"Muted",2) end
+	local ghost,sideAt,indexAt,position
+	ui:drag(w,grip,function(p,start)
+		w.drag.section=s
+		if (p-start).Magnitude<4 and not ghost then return end
+		if not ghost then
+			ghost=ui:box(w.root,"SectionDrop",0,0,0,0,"PrimaryColor",3)
+			ghost.ZIndex=45
+		end
+		local y
+		sideAt,indexAt,y=target(s,p)
+		position=Vector2.new(p.X,p.Y)
+		local root=w.root.AbsolutePosition
+		local scale=w.scale.Scale
+		if sideAt then
+			local geo=page.dockGeometry
+			local x=geo.margin+(sideAt==2 and geo.first+geo.gap or 0)
+			ghost.Position=off((w.content.AbsolutePosition.X-root.X)/scale+x,(y-root.Y)/scale)
+			ghost.Size=off(sideAt==1 and geo.first or geo.second,3)
+			ghost.BackgroundTransparency=0
+		else
+			ghost.Position=off((p.X-root.X)/scale-130,(p.Y-root.Y)/scale-12)
+			ghost.Size=off(146,24) ghost.BackgroundTransparency=.45
+		end
+	end,function() return not w.sectionsLocked and w.active==page end,function(release)
+		if not ghost then return end
+		ghost:Destroy() ghost=nil
+		if not release or w.active~=page or w.sectionsLocked then return end
+		if sideAt then place(s,sideAt,indexAt) else
+			local screen=w.root.Parent
+			local pos=position-screen.AbsolutePosition
+			local scale=w.scale.Scale
+			local width=math.clamp(page.dockGeometry.first,236,370)*scale
+			s:float((pos.X-width+15*scale)/math.max(1,screen.AbsoluteSize.X-width),(pos.Y-14*scale)/math.max(1,screen.AbsoluteSize.Y-s.root.AbsoluteSize.Y-5*scale))
+		end
+	end)
+	grip.MouseButton2Click:Connect(function() if not w.sectionsLocked then s:resetDock() end end)
+end
+return Dock
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000048"><Properties><string name="Name">SliderState</string><ProtectedString name="Source"><![CDATA[local Slider = {}
 
 -- Quantize from the lower endpoint. Strip floating point artifacts before
 -- passing a value to a callback or serializing it.
@@ -11004,7 +11454,7 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000046"><Properties><string name="Name">Spacing</string><ProtectedString name="Source"><![CDATA[-- UI units, before UIScale. One set of limits is shared by the live editor,
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000049"><Properties><string name="Name">Spacing</string><ProtectedString name="Source"><![CDATA[-- UI units, before UIScale. One set of limits is shared by the live editor,
 -- programmatic overrides and the untrusted profile reader.
 local Spacing={}
 local Variants=require(script.Parent.Variants)
@@ -11264,7 +11714,7 @@ function Spacing.page(w,tab,options)
 end
 return table.freeze(Spacing)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000047"><Properties><string name="Name">SurfaceEffects</string><ProtectedString name="Source"><![CDATA[-- One registry per window. Each target shares its theme binding's cleanup
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004a"><Properties><string name="Name">SurfaceEffects</string><ProtectedString name="Source"><![CDATA[-- One registry per window. Each target shares its theme binding's cleanup
 -- connection. No extra UIShadow is allocated for an inactive tab or an off mode.
 local Surface={}
 Surface.__index=Surface
@@ -11661,7 +12111,7 @@ end
 
 return Surface
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000048"><Properties><string name="Name">Theme</string><ProtectedString name="Source"><![CDATA[local Theme = {}
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004b"><Properties><string name="Name">Theme</string><ProtectedString name="Source"><![CDATA[local Theme = {}
 Theme.__index = Theme
 
 local TweenService = game:GetService("TweenService")
@@ -11856,7 +12306,7 @@ end
 
 return Theme
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000049"><Properties><string name="Name">Utility</string><ProtectedString name="Source"><![CDATA[local Fonts = require(script.Parent.Fonts)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004c"><Properties><string name="Name">Utility</string><ProtectedString name="Source"><![CDATA[local Fonts = require(script.Parent.Fonts)
 local Motion = require(script.Parent.Motion)
 local Utility = {}
 Utility.__index = Utility
@@ -12016,7 +12466,7 @@ end
 
 return Utility
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004a"><Properties><string name="Name">Validate</string><ProtectedString name="Source"><![CDATA[--!strict
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004d"><Properties><string name="Name">Validate</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Errors describe the public operation and its flag. Run before creating UI
 -- instances so a corrected declaration can reuse the same identifier.
 local Validate = {}
@@ -12142,7 +12592,7 @@ end
 
 return table.freeze(Validate)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004b"><Properties><string name="Name">Variants</string><ProtectedString name="Source"><![CDATA[-- Index is a public, stable ID. Append new entries without renumbering existing ones.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004e"><Properties><string name="Name">Variants</string><ProtectedString name="Source"><![CDATA[-- Index is a public, stable ID. Append new entries without renumbering existing ones.
 local Validate = require(script.Parent.Validate)
 local catalog = {
 	Segments = table.freeze({"Inset", "Underline", "Pills", "Solid", "Outline", "Top line", "Hairline inset", "Frosted underline", "Halo pills", "Twin edge solid", "Bevel outline", "Soft tint top line", "Inset inset", "Edge fade underline", "Notched pills", "Two-tone solid"}),
@@ -12217,21 +12667,26 @@ end
 
 return table.freeze(Variants)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004c"><Properties><string name="Name">ViewState</string><ProtectedString name="Source"><![CDATA[-- Serializable view preferences are separate from control values. Keep entries
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004f"><Properties><string name="Name">ViewState</string><ProtectedString name="Source"><![CDATA[-- Serializable view preferences are separate from control values. Keep entries
 -- for pages that have not been constructed yet when taking a new snapshot.
 local ViewState = {}
 
 function ViewState.new()
-	return {pending = {sectionTabs = {}, tableSort = {}, paneScroll = {}}, live = {sectionTabs = {}, tableSort = {}, paneScroll = {}}}
+	return {pending = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}, live = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}}
 end
 
 function ViewState.read(raw)
-	local result = {sectionTabs = {}, tableSort = {}, paneScroll = {}}
+	local result = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}
 	for kind, entries in pairs(result) do
 		if type(raw[kind]) ~= "table" then continue end
 		for id, value in pairs(raw[kind]) do
 			if type(id) ~= "string" or #id > 512 then continue end
-			if kind=="paneScroll" then
+			if kind=="sectionDock" then
+				if type(value)~="table" or (value.side~=1 and value.side~=2) or type(value.order)~="number" or value.order%1~=0 or value.order<1 or value.order>10000 then continue end
+				local p={side=value.side,order=value.order}
+				if type(value.x)=="number" and type(value.y)=="number" and value.x>=0 and value.x<=1 and value.y>=0 and value.y<=1 then p.x=value.x p.y=value.y end
+				entries[id]=p
+			elseif kind=="paneScroll" then
 				if type(value)=="number" and value>=0 and value<=1000000 then entries[id]=value end
 			elseif kind == "sectionTabs" then
 				if type(value) == "string" and #value <= 512 then entries[id] = value end
@@ -12276,7 +12731,7 @@ end
 return ViewState
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000050"><Properties><string name="Name">Themes</string></Properties><Item class="ModuleScript" referent="RBX0000000000000000000000000000004e"><Properties><string name="Name">Default</string><ProtectedString name="Source"><![CDATA[-- Window is the base below the three independently tinted surfaces.
+<Item class="Folder" referent="RBX00000000000000000000000000000053"><Properties><string name="Name">Themes</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000051"><Properties><string name="Name">Default</string><ProtectedString name="Source"><![CDATA[-- Window is the base below the three independently tinted surfaces.
 local hex = Color3.fromHex
 return {
 	Preset = "Default",
@@ -12312,7 +12767,7 @@ return {
 	Shadows = true,
 }
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004f"><Properties><string name="Name">Presets</string><ProtectedString name="Source"><![CDATA[-- Presets change colors together. Opacity and shadow preferences stay independent.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000052"><Properties><string name="Name">Presets</string><ProtectedString name="Source"><![CDATA[-- Presets change colors together. Opacity and shadow preferences stay independent.
 local hex = Color3.fromHex
 local Presets = {}
 Presets.pages = {
@@ -12444,7 +12899,7 @@ end
 return Presets
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX0000000000000000000000000000005c"><Properties><string name="Name">Views</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000051"><Properties><string name="Name">Collections</string><ProtectedString name="Source"><![CDATA[local Modules=script.Parent.Parent.Modules
+<Item class="Folder" referent="RBX00000000000000000000000000000061"><Properties><string name="Name">Views</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000054"><Properties><string name="Name">Collections</string><ProtectedString name="Source"><![CDATA[local Modules=script.Parent.Parent.Modules
 local icon=require(Modules.Icons)
 local Effects=require(Modules.Effects)
 local Validate=require(Modules.Validate)
@@ -12725,7 +13180,7 @@ end
 
 return C
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000052"><Properties><string name="Name">ColorPicker</string><ProtectedString name="Source"><![CDATA[-- Every editor feeds the same draft. Apply, live preview, transparency,
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000055"><Properties><string name="Name">ColorPicker</string><ProtectedString name="Source"><![CDATA[-- Every editor feeds the same draft. Apply, live preview, transparency,
 -- theme samples and cancel belong to the parent color picker.
 local View = {}
 local Skins = require(script.Parent.Skins)
@@ -12914,7 +13369,7 @@ function View.create(window,panel,n,original,marker,onChange,pick)
 end
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000053"><Properties><string name="Name">Curve</string><ProtectedString name="Source"><![CDATA[-- Interpolate normalized coordinates. Relative geometry follows column resizes
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000056"><Properties><string name="Name">Curve</string><ProtectedString name="Source"><![CDATA[-- Interpolate normalized coordinates. Relative geometry follows column resizes
 -- without rebuilding lines on every frame or subscribing to RenderStepped.
 local Effects=require(script.Parent.Parent.Modules.Effects)
 local Validate=require(script.Parent.Parent.Modules.Validate)
@@ -13046,7 +13501,7 @@ return function(window,row,o,count)
 	end
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000054"><Properties><string name="Name">Dropdown</string><ProtectedString name="Source"><![CDATA[local Skins = require(script.Parent.Parent.Views.Skins)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000057"><Properties><string name="Name">Dropdown</string><ProtectedString name="Source"><![CDATA[local Skins = require(script.Parent.Parent.Views.Skins)
 local icon = require(script.Parent.Parent.Modules.Icons)
 local View = {}
 
@@ -13085,7 +13540,7 @@ end
 
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000055"><Properties><string name="Name">Finishes</string><ProtectedString name="Source"><![CDATA[-- These ten treatments reuse a family's existing geometry, hit targets and
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000058"><Properties><string name="Name">Finishes</string><ProtectedString name="Source"><![CDATA[-- These ten treatments reuse a family's existing geometry, hit targets and
 -- value logic. Preserve the public ID for profiles and animation selection.
 local Finishes={}
 local sizes={Segments=6,IconStrip=6,Curve=6,ItemGrid=6,BarChart=6,BindTable=6,Checkbox=12,Switch=10,Slider=12,Dropdown=12,Button=12,Input=12,Progress=8,Section=20,Divider=6,ColorPicker=10,RangeSlider=12}
@@ -13169,7 +13624,200 @@ function Finishes.apply(ui,box,kind,id)
 end
 return table.freeze(Finishes)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000056"><Properties><string name="Name">Marks</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000059"><Properties><string name="Name">Graph</string><ProtectedString name="Source"><![CDATA[-- Draw in the actual plot aspect ratio. Reuse nodes and line segments on drag.
+local off=UDim2.fromOffset
+local pos=UDim2.fromScale
+local center=Vector2.new(.5,.5)
+return function(w,row,options)
+	local ui=w.UI
+	local root=row.root
+	local title=ui:text(root,"Caption",options.text,0,0,ui:span(28),22,"SecondaryTextColor",false,12,nil,"Controls",true)
+	local expand=ui:text(root,"Expand","+",ui:span(24),0,24,22,"PrimaryColor",true,15,"TextButton")
+	local plot=ui:box(root,"Graph",10,31,ui:span(20),120,"Control",7)
+	local cursor=ui:box(plot,"Cursor",0,0,1,120,"Muted")
+	cursor.Visible=false cursor.ZIndex=3
+	for i=1,3 do
+		local x=ui:box(plot,"Vertical",0,0,1,1,"Divider")
+		x.Position=pos(i/4,0) x.Size=UDim2.new(0,1,1,0)
+		local y=ui:box(plot,"Horizontal",0,0,ui:span(),1,"Divider")
+		y.Position=pos(0,i/4)
+	end
+	local lines,dots={},{}
+	local tools=ui:box(root,"Tools",0,162,ui:span(),65)
+	local function action(name,text,col,count,y,handler)
+		local b=ui:text(tools,name,text,0,y,0,26,"PrimaryTextColor",true,12,"TextButton","Buttons",true)
+		b.Position=UDim2.new(col/count,2,0,y) b.Size=UDim2.new(1/count,-4,0,26)
+		ui.Theme:bind(b,{BackgroundColor3="Control"}) b.BackgroundTransparency=0
+		ui:make("UICorner",b,{CornerRadius=UDim.new(0,5)})
+		b.Activated:Connect(handler)
+		return b
+	end
+	local points,draw
+	local function insert()
+		if #points==16 then return end
+		local i=math.min(row.index,#points-1)
+		if points[i+1].x-points[i].x<.0002 then return end
+		row:addPoint((points[i].x+points[i+1].x)/2)
+	end
+	local style=action("Easing","Linear",0,3,0,function()
+		local i=math.min(row.index,#points-1)
+		row:setEasing(i,row.styles[table.find(row.styles,points[i].style)%#row.styles+1])
+	end)
+	local function field(axis,col)
+		local box=ui:text(tools,axis,"",0,0,0,26,"PrimaryTextColor",true,12,"TextBox","Values",true)
+		box.Position=UDim2.new(col/3,3,0,0) box.Size=UDim2.new(1/3,-6,0,26)
+		ui:outline(box,"Divider") ui:make("UICorner",box,{CornerRadius=UDim.new(0,5)})
+		box.Focused:Connect(function() box.Text=tostring(points[row.index][axis]) end)
+		box.FocusLost:Connect(function()
+			local v=tonumber(box.Text)
+			local p=points[row.index]
+			if v then
+				local ok=pcall(row.setPoint,row,row.index,axis=="x" and v or p.x,axis=="y" and v or p.y)
+				if ok then return end
+			end
+			draw(points)
+		end)
+		return box
+	end
+	local xBox,yBox=field("x",1),field("y",2)
+	local add=action("Add","+",0,4,32,insert)
+	local remove=action("RemovePoint","−",1,4,32,function()
+		if row.index>1 and row.index<#points then row:removePoint(row.index) end
+	end)
+	action("Undo","Undo",2,4,32,function() row:undo() end)
+	action("Redo","Redo",3,4,32,function() row:redo() end)
+	expand.Activated:Connect(function() row:setExpanded(not row.expanded) end)
+	local function pointer(p)
+		local x,y=ui:ratio(plot,p)
+		cursor.Visible=true cursor.Position=pos(x,0)
+		title.Text=string.format("%s   %.3g • %.4g%s",options.text,x,row:sample(x),options.suffix or "")
+		return x,row.max-y*(row.max-row.min)
+	end
+	plot.MouseMoved:Connect(function(x,y) pointer(Vector2.new(x,y)) end)
+	plot.MouseLeave:Connect(function() cursor.Visible=false title.Text=options.text end)
+	local function point(i)
+		local hit=ui:box(plot,"Point"..i,0,0,21,21,nil,nil,"TextButton")
+		hit.AnchorPoint=center hit.ZIndex=4
+		local dot=ui:box(hit,"Dot",5,5,11,11,"Control",10)
+		ui:outline(dot,"PrimaryColor").Thickness=2
+		local origin
+		ui:drag(w,hit,function(p,start)
+			if not origin then origin=start row:beginGesture(i) end
+			if (p-origin).Magnitude<2 then return end
+			local x,y=pointer(p)
+			if i==1 then x=0 elseif i==#points then x=1
+			else
+				local left,right=points[i-1].x+.0001,points[i+1].x-.0001
+				x=if left>right then points[i].x else math.clamp(x,left,right)
+			end
+			row:setPoint(i,x,y)
+		end,nil,function(release)
+			origin=nil row:endGesture(release~=nil and release~=false)
+			cursor.Visible=false title.Text=options.text
+		end)
+		return hit
+	end
+	draw=function(data)
+		points=data
+		local h=row.expanded and 238 or 120
+		plot.Size=UDim2.new(1,-20,0,h) tools.Position=off(0,h+42)
+		expand.Text=row.expanded and "−" or "+" cursor.Size=off(1,h)
+		local selected=data[row.index]
+		style.Text=data[math.min(#data-1,row.index)].style
+		if not xBox:IsFocused() then xBox.Text=string.format("X %.4g",selected.x) end
+		if not yBox:IsFocused() then yBox.Text=string.format("Y %.4g",selected.y) end
+		remove.TextTransparency=(row.index==1 or row.index==#data) and .65 or 0
+		add.TextTransparency=#data==16 and .65 or 0
+		local function y(v) return (row.max-v)/(row.max-row.min) end
+		local ratio=math.max(plot.AbsoluteSize.Y,1)/math.max(plot.AbsoluteSize.X,1)
+		local n=0
+		for i,p in ipairs(data) do
+			local hit=dots[i] or point(i) dots[i]=hit
+			hit.Visible=true hit.Position=pos(p.x,y(p.y))
+			hit.Dot.BackgroundTransparency=i==row.index and 0 or .4
+			hit.Dot.UIStroke.Thickness=i==row.index and 3 or 1.5
+			if i==1 then continue end
+			local a=data[i-1]
+			local count=if a.style=="Linear" then 1 elseif a.style=="Step" then 2 else math.max(5,math.ceil((p.x-a.x)*80))
+			local x0,y0=a.x,y(a.y)
+			for j=1,count do
+				local x=if a.style=="Step" or j==count then p.x else a.x+(p.x-a.x)*j/count
+				local ny=if a.style=="Step" and j==1 then y0 else y(row:sample(x))
+				n+=1
+				local l=lines[n] or ui:box(plot,"Segment",0,0,1,2,"PrimaryColor")
+				lines[n]=l l.Visible=true l.AnchorPoint=center l.ZIndex=2
+				local dx,dy=x-x0,(ny-y0)*ratio
+				l.Position=pos((x0+x)/2,(y0+ny)/2)
+				l.Size=UDim2.new(math.sqrt(dx*dx+dy*dy),1,0,2) l.Rotation=math.deg(math.atan2(dy,dx))
+				x0,y0=x,ny
+			end
+		end
+		for i=n+1,#lines do lines[i].Visible=false end
+		for i=#data+1,#dots do dots[i].Visible=false end
+	end
+	plot:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() if plot.Parent and points then draw(points) end end)
+	return draw
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005a"><Properties><string name="Name">LineChart</string><ProtectedString name="Source"><![CDATA[local center=Vector2.new(.5,.5)
+local pos=UDim2.fromScale
+return function(w,row,o)
+	local ui=w.UI
+	local title=ui:text(row.root,"Caption",o.text,0,0,ui:span(),22,"PrimaryTextColor",false,12)
+	local plot=ui:box(row.root,"Plot",6,29,ui:span(12),132,"Control",7)
+	for i=1,3 do ui:box(plot,"Tick",0,33*i,ui:span(),1,"Divider") end
+	local head=ui:box(plot,"Marker",0,0,1,132,"PrimaryTextColor") head.ZIndex=4
+	local pool,labels,series={},{},{}
+	local colors={Color3.fromHex("60CBA0"),Color3.fromHex("E7AB51"),Color3.fromHex("BC93EC")}
+	local function draw(data)
+		series=data
+		local low,high=math.huge,-math.huge
+		for _,line in ipairs(data) do
+			for _,v in ipairs(line.values) do low=math.min(low,v) high=math.max(high,v) end
+		end
+		local function y(v) return high==low and .5 or .95-.90*(v-low)/(high-low) end
+		local ratio=math.max(1,plot.AbsoluteSize.Y)/math.max(1,plot.AbsoluteSize.X)
+		local total=0
+		for i,line in ipairs(data) do
+			local color=line.color or colors[i-1]
+			local label=labels[i] or ui:text(row.root,"Line"..i,"",0,0,0,22,"PrimaryColor",false,11,nil,"Values",true)
+			label.Position=UDim2.new((i-1)%2*.5,3,0,166+23*math.floor((i-1)/2))
+			label.Size=UDim2.new(.5,-6,0,22) label.Visible=true labels[i]=label
+			if color then ui.Theme:unbind(label,"TextColor3") label.TextColor3=color else ui.Theme:bind(label,{TextColor3="PrimaryColor"}) end
+			local v=line.values
+			local dx=1/(#v-1)
+			for j=2,#v do
+				total+=1
+				local a,b=y(v[j-1]),y(v[j])
+				local dy=(b-a)*ratio
+				local l=pool[total] or ui:box(plot,"Trace",0,0,0,2,"PrimaryColor")
+				l.Visible=true l.AnchorPoint=center l.ZIndex=2
+				if l:GetAttribute("Series")~=i or l:GetAttribute("Tint")~=color then
+					if color then ui.Theme:unbind(l,"BackgroundColor3") l.BackgroundColor3=color else ui.Theme:bind(l,{BackgroundColor3="PrimaryColor"}) end
+					l:SetAttribute("Series",i) l:SetAttribute("Tint",color)
+				end
+				l.Position=pos((j-1.5)*dx,(a+b)/2)
+				l.Size=UDim2.new(math.sqrt(dx*dx+dy*dy),1,0,2)
+				l.Rotation=math.deg(math.atan2(dy,dx)) pool[total]=l
+			end
+		end
+		for i=total+1,#pool do pool[i].Visible=false end
+		for i=#data+1,#labels do labels[i].Visible=false end
+	end
+	local function marker(x,values)
+		head.Position=pos(x,0)
+		title.Text=string.format("%s   ·   %.1f%%",o.text,x*100)
+		for i,v in ipairs(values) do labels[i].Text=string.format("%s   %.4g%s",series[i].name,v,o.suffix or "") end
+	end
+	ui:drag(w,plot,function(p)
+		local x=ui:ratio(plot,p)
+		row:set(x)
+	end)
+	plot:GetPropertyChangedSignal("AbsoluteSize"):Connect(function() if plot.Parent and #series>0 then draw(series) end end)
+	return draw,marker
+end
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005b"><Properties><string name="Name">Marks</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Shape variants share the original toggle controller and hit targets.
 local Marks = {}
 local offset = UDim2.fromOffset
@@ -13255,7 +13903,7 @@ function Marks.switch(window,row,n)
 end
 return Marks
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000057"><Properties><string name="Name">PickerPopup</string><ProtectedString name="Source"><![CDATA[-- The trigger, color editor and surrounding menu have independent lifetimes.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005c"><Properties><string name="Name">PickerPopup</string><ProtectedString name="Source"><![CDATA[-- The trigger, color editor and surrounding menu have independent lifetimes.
 -- Compute the unscaled panel bounds first so Popup.open can fit and animate it.
 local View={}
 View.names=table.freeze({"Classic","Split","Compare","Quick palette","Tone ladder","Harmony","Hue ring","Channels","Vertical opacity","Compact","Text preview"})
@@ -13525,7 +14173,7 @@ function View.mount(w,panel,a,original,originalAlpha,editor,selectColor,change)
 end
 return table.freeze(View)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000058"><Properties><string name="Name">SideToolbar</string><ProtectedString name="Source"><![CDATA[-- A vertical rail can own its full height. The same search field, profile
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005d"><Properties><string name="Name">SideToolbar</string><ProtectedString name="Source"><![CDATA[-- A vertical rail can own its full height. The same search field, profile
 -- button and page selector move into the toolbar, so shortcuts and state survive.
 local icon=require(script.Parent.Parent.Modules.Icons)
 local Toolbar={}
@@ -13642,7 +14290,7 @@ function Toolbar.finish(w,ui)
 end
 return table.freeze(Toolbar)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000059"><Properties><string name="Name">Skins</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005e"><Properties><string name="Name">Skins</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Small decorations stay in the view. The original row still owns all input.
 local Skins = {}
 local icon = require(script.Parent.Parent.Modules.Icons)
@@ -13879,7 +14527,7 @@ function Skins.segments(ui,track,count,width,tilt,key)
 end
 return Skins
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005a"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005f"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Skins = require(script.Parent.Skins)
 local Slider = {}
 local offset = UDim2.fromOffset
@@ -14081,7 +14729,7 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005b"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000060"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Both presentations use one controller, including confirmation and add-ons.
 local icon = require(script.Parent.Parent.Modules.Icons)
 local View = {}

@@ -29,6 +29,10 @@ return function(window,adapter)
 			local before=row.value
 			if type(value)=="boolean" and type(row.value)=="boolean" then
 				row:set(not value,true)
+			elseif row.kind=="Graph" then
+				row:setEasing(1,row:getPoints()[1].style=="Sine" and "Linear" or "Sine",true)
+			elseif row.kind=="LineChart" then
+				row:set(row.value>.5 and .2 or .8,true)
 			elseif row.kind=="Slider" and type(value)=="number" then
 				row:set(value==0 and 100 or 0,true)
 			elseif row.kind=="RangeSlider" and type(value)=="table" then

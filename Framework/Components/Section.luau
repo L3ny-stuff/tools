@@ -76,7 +76,7 @@ function Section.create(window, parent, options)
 		end
 		table.clear(decorations)
 		local clip=Title.Parent
-		clip.Position,clip.Size=UDim2.fromOffset(padding,7),UDim2.new(1,-2*padding,0,20)
+		clip.Position,clip.Size=UDim2.fromOffset(padding,7),UDim2.new(1,-2*padding-(self.grip and 22 or 0),0,20)
 		Title.TextXAlignment=Enum.TextXAlignment.Left
 		window.Theme:bind(Title,{TextColor3="PrimaryTextColor"})
 		window.Theme:bind(Root,{BackgroundColor3="Section",BackgroundTransparency="SectionTransparency"})
@@ -376,7 +376,16 @@ function Section:createIconStrip(options)
 	return require(script.Parent.IconStrip).create(self.window,self,options)
 end
 
+function Section:createLineChart(options)
+	return require(script.Parent.LineChart).create(self.window,self,options)
+end
+
+function Section:createGraph(options)
+	return require(script.Parent.Graph).create(self.window,self,options)
+end
+
 function Section:createCurve(options)
+	if options and options.advanced then return self:createGraph(options) end
 	return require(script.Parent.Curve).create(self.window,self,options)
 end
 

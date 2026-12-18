@@ -1,0 +1,7 @@
+{
+  "tolerance": 10,
+  "maxChanged": 0.02,
+  "resize": false,
+  "ignore": [],
+  "regions": []
+}

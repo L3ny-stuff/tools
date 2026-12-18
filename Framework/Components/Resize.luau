@@ -219,6 +219,8 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			headingPlacement=self.allowAppearance and self.headingPlacement or nil,
 			plainSections=self.allowAppearance and self.plainSections or nil,
 			keepFont=self.allowAppearance and self.keepFont or nil,
+			sectionDock = ViewState.snapshot(self.viewState,"sectionDock"),
+			sectionsLocked = self.sectionsLocked,
 			sectionTabs = ViewState.snapshot(self.viewState, "sectionTabs"),
 			panelX=self.panelX, panelY=self.panelY, panelVisible=self.panelVisible,
 			paneScroll=ViewState.snapshot(self.viewState,"paneScroll"),
@@ -318,7 +320,8 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			self.panelX,self.panelY=saved.panelX or self.panelX,saved.panelY or self.panelY
 			self.statusPanel:setVisible(saved.panelVisible)
 		end
-		if saved.sectionTabs or saved.tableSort or saved.paneScroll then
+		if saved.sectionsLocked~=nil then self:setSectionsLocked(saved.sectionsLocked) end
+		if saved.sectionDock or saved.sectionTabs or saved.tableSort or saved.paneScroll then
 			ViewState.restore(self.viewState, saved)
 			self:layout()
 		end
@@ -332,6 +335,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 		if not ok then error(reason, 0) end
 	end
 	function window:resetLayout()
+		if self.dockCards then self:resetSectionLayout() end
 		self:applyLayout(defaults)
 	end
 

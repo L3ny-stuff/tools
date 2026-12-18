@@ -1,2466 +1,20 @@
 {
-  "version": "1.7.2",
-  "session": "Windows Studio Play client, disposable in-memory storage, keyboard and mouse",
-  "tests": {
-    "Examples": {
-      "Addons": {
-        "mutated": 1,
-        "temporary": 9,
-        "values": 2,
-        "profiles": 1
-      },
-      "Animations": {
-        "mutated": 2,
-        "temporary": 0,
-        "values": 2,
-        "profiles": 1
-      },
-      "Appearance": {
-        "mutated": 0,
-        "temporary": 61,
-        "values": 0,
-        "profiles": 1
-      },
-      "BarChart": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "BindTable": {
-        "mutated": 0,
-        "temporary": 3,
-        "values": 0,
-        "profiles": 1
-      },
-      "Button": {
-        "mutated": 0,
-        "temporary": 1,
-        "values": 0,
-        "profiles": 1
-      },
-      "Buttons": {
-        "mutated": 1,
-        "temporary": 16,
-        "values": 1,
-        "profiles": 1
-      },
-      "Checkbox": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "ChipDropdown": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "ColorPicker": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Confirmation": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Console": {
-        "mutated": 0,
-        "temporary": 7,
-        "values": 2,
-        "profiles": 1
-      },
-      "Curve": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "DataTable": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "DecimalSlider": {
-        "mutated": 3,
-        "temporary": 0,
-        "values": 3,
-        "profiles": 1
-      },
-      "DesignProfile": {
-        "mutated": 2,
-        "temporary": 4,
-        "values": 2,
-        "profiles": 1
-      },
-      "Disclosure": {
-        "mutated": 0,
-        "temporary": 1,
-        "values": 2,
-        "profiles": 1
-      },
-      "Divider": {
-        "mutated": 0,
-        "temporary": 3,
-        "values": 0,
-        "profiles": 1
-      },
-      "Dock": {
-        "mutated": 0,
-        "temporary": 4,
-        "values": 0,
-        "profiles": 1
-      },
-      "DockLock": {
-        "mutated": 0,
-        "temporary": 4,
-        "values": 0,
-        "profiles": 1
-      },
-      "Dropdown": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "FontPicker": {
-        "mutated": 0,
-        "temporary": 5,
-        "values": 0,
-        "profiles": 1
-      },
-      "IconStrip": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Input": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "ItemGrid": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Keybind": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "KeybindPanel": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "Label": {
-        "mutated": 0,
-        "temporary": 1,
-        "values": 0,
-        "profiles": 1
-      },
-      "LayoutPolicy": {
-        "mutated": 2,
-        "temporary": 0,
-        "values": 3,
-        "profiles": 1
-      },
-      "ListBox": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Navigation": {
-        "mutated": 2,
-        "temporary": 3,
-        "values": 2,
-        "profiles": 1
-      },
-      "Notification": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "NotificationPicker": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "Onyx": {
-        "mutated": 28,
-        "temporary": 4,
-        "values": 41,
-        "profiles": 1
-      },
-      "PageHolders": {
-        "mutated": 2,
-        "temporary": 30,
-        "values": 2,
-        "profiles": 1
-      },
-      "PageMotion": {
-        "mutated": 0,
-        "temporary": 3,
-        "values": 0,
-        "profiles": 1
-      },
-      "PagedDropdown": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Paragraph": {
-        "mutated": 0,
-        "temporary": 4,
-        "values": 0,
-        "profiles": 1
-      },
-      "Popup": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 3,
-        "profiles": 1
-      },
-      "Profiles": {
-        "mutated": 1,
-        "temporary": 1,
-        "values": 1,
-        "profiles": 1
-      },
-      "Progress": {
-        "mutated": 1,
-        "temporary": 1,
-        "values": 1,
-        "profiles": 1
-      },
-      "RangeSlider": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Resize": {
-        "mutated": 0,
-        "temporary": 6,
-        "values": 0,
-        "profiles": 1
-      },
-      "ScalePicker": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "Search": {
-        "mutated": 7,
-        "temporary": 2,
-        "values": 7,
-        "profiles": 1
-      },
-      "Section": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "SectionTabs": {
-        "mutated": 2,
-        "temporary": 0,
-        "values": 2,
-        "profiles": 1
-      },
-      "Segments": {
-        "mutated": 0,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "Settings": {
-        "mutated": 1,
-        "temporary": 2,
-        "values": 1,
-        "profiles": 1
-      },
-      "Slider": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "SurfaceEffects": {
-        "mutated": 5,
-        "temporary": 8,
-        "values": 6,
-        "profiles": 1
-      },
-      "Switch": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 1,
-        "profiles": 1
-      },
-      "TabsOnly": {
-        "mutated": 3,
-        "temporary": 1,
-        "values": 3,
-        "profiles": 1
-      },
-      "TextArea": {
-        "mutated": 0,
-        "temporary": 1,
-        "values": 1,
-        "profiles": 1
-      },
-      "ThemePicker": {
-        "mutated": 0,
-        "temporary": 5,
-        "values": 0,
-        "profiles": 1
-      },
-      "Toggle": {
-        "mutated": 1,
-        "temporary": 0,
-        "values": 2,
-        "profiles": 1
-      },
-      "ToggleGroup": {
-        "mutated": 3,
-        "temporary": 0,
-        "values": 3,
-        "profiles": 1
-      },
-      "Tokens": {
-        "mutated": 2,
-        "temporary": 1,
-        "values": 2,
-        "profiles": 1
-      },
-      "VariantDefaults": {
-        "mutated": 22,
-        "temporary": 22,
-        "values": 22,
-        "profiles": 1
-      },
-      "Visibility": {
-        "mutated": 0,
-        "temporary": 2,
-        "values": 0,
-        "profiles": 1
-      },
-      "Watermark": {
-        "mutated": 1,
-        "temporary": 1,
-        "values": 1,
-        "profiles": 1
-      },
-      "Window": {
-        "mutated": 0,
-        "temporary": 1,
-        "values": 0,
-        "profiles": 1
-      }
-    },
-    "Regression": [
-      "Retry and saved flags",
-      "Interrupted restoration",
-      "Immediate dropdown",
-      "Deferred dropdown",
-      "Popup wrapping",
-      "Reopen temporary menu"
-    ],
-    "DesignRegression": [
-      "Classic defaults",
-      "Per-window design",
-      "Tabbed groups and callback counts",
-      "Decimal tracks and display",
-      "Search, sort, input and profile",
-      "Invalid declarations leave no flags",
-      "Dock lock and restoration",
-      "Failed builder restores view preferences",
-      "Layout Floating",
-      "Layout Horizontal",
-      "Layout Sidebar",
-      "Layout Minimal",
-      "Layout Dashboard"
-    ],
-    "Persistence": "Fresh windows, autoload, deferred pages, failed writes, guarded locks and profile management passed",
-    "Interactive": {
-      "fonts": 35,
-      "backgrounds": 9,
-      "sections": 10,
-      "autoSave": true,
-      "rejected": 7,
-      "profile": true,
-      "combinations": 700
-    },
-    "LayoutPersistence": {
-      "aligned": true,
-      "shown": 10,
-      "legacy": true,
-      "hidden": 10,
-      "layouts": 20
-    },
-    "Variants": {
-      "restored": true,
-      "designBytes": 18050,
-      "profileBytes": 24829,
-      "editable": 230,
-      "variants": 302,
-      "panels": 42
-    },
-    "Coverage": {
-      "us": {
-        "pickerCombinations": 4894,
-        "subtabLayouts": 3393,
-        "watermark": 81,
-        "surfaceTransparency": 101,
-        "spacing": 362,
-        "settingsPages": 15743,
-        "panel": 383,
-        "headerLabels": 203,
-        "headerOrder": 84,
-        "fullRestore": 19291,
-        "feedback": 3261,
-        "holder": 110,
-        "bindingFilter": 1663,
-        "sectionPadding": 97,
-        "shortcut": 136,
-        "style": 18572,
-        "sectionAlignment": 2957,
-        "tabInsets": 231,
-        "tabRadius": 175,
-        "dockSize": 363,
-        "configVisibility": 2792
-      },
-      "count": {
-        "pickerCombinations": 100,
-        "subtabLayouts": 40,
-        "watermark": 4,
-        "surfaceTransparency": 9,
-        "spacing": 6,
-        "settingsPages": 10,
-        "panel": 4,
-        "headerLabels": 4,
-        "headerOrder": 6,
-        "fullRestore": 1,
-        "feedback": 8,
-        "holder": 5,
-        "bindingFilter": 6,
-        "sectionPadding": 6,
-        "shortcut": 4,
-        "style": 35,
-        "sectionAlignment": 20,
-        "tabInsets": 4,
-        "tabRadius": 4,
-        "dockSize": 4,
-        "configVisibility": 12
-      },
-      "designBytes": 7922,
-      "profileBytes": 11071,
-      "restorePassed": true
-    },
-    "SubtabDrag": {
-      "dockUs": 664,
-      "pageUs": 714,
-      "pinned": true,
-      "standalone": true,
-      "autoReload": true,
-      "roundTrips": 41,
-      "legacy": true,
-      "rejected": 80,
-      "original": true,
-      "layouts": 20
-    },
-    "Visual": {
-      "maxEdgeError": 0.0698699951171875,
-      "sections": 5670,
-      "aligned": 189,
-      "rows": 42336,
-      "cases": 189,
-      "panels": 378
-    },
-    "Search": {
-      "Console": {
-        "instancesInList": 12,
-        "callbacks": 0,
-        "rows": 32,
-        "scopes": 4,
-        "motionReversal": true,
-        "elementChecks": 7,
-        "builders": 1,
-        "multiSelect": true,
-        "viewportChecks": 9,
-        "pageFilter": true,
-        "closeMotion": true
-      },
-      "Sidebar": {
-        "instancesInList": 12,
-        "callbacks": 0,
-        "rows": 32,
-        "scopes": 4,
-        "motionReversal": true,
-        "elementChecks": 7,
-        "builders": 1,
-        "multiSelect": true,
-        "viewportChecks": 9,
-        "pageFilter": true,
-        "closeMotion": true
-      }
-    },
-    "Tabs": {
-      "profile": true,
-      "roundTrips": 40,
-      "layouts": 20,
-      "rejected": 80,
-      "grips": 203,
-      "mixed": 40
-    },
-    "SectionFilter": {
-      "layouts": 20,
-      "checks": 60
-    },
-    "Presets": {
-      "onyx": true,
-      "restores": 20,
-      "choices": 20,
-      "locked": true,
-      "fullHeight": 5,
-      "sizes": 60
-    },
-    "FeatureRunner": {
-      "metrics": {
-        "p95Ms": 0.14689999989059288,
-        "samplesMs": [
-          0.12930000048072543,
-          0.14689999989059288,
-          0.13129999933880754,
-          0.10970000039378647,
-          0.13419999959296547
-        ],
-        "medianMs": 0.13129999933880754,
-        "instancesAfter": 344,
-        "instancesBefore": 344
-      },
-      "passed": true,
-      "default": true,
-      "negative": true
-    },
-    "Comparison": {
-      "previous": [
-        1570,
-        1221,
-        928,
-        1549,
-        1235,
-        1383,
-        1400,
-        1195,
-        1428,
-        888,
-        1292,
-        1358
-      ],
-      "current": [
-        1549,
-        1660,
-        1416,
-        1412,
-        895,
-        1255,
-        1072,
-        934,
-        1362,
-        1078,
-        1642,
-        1584
-      ],
-      "version": "1.7.2",
-      "baselineVersion": "1.7.1"
-    },
-    "SurfaceEffects": {
-      "legacy": true,
-      "defaults": {
-        "offset": 6,
-        "heightOnly": {
-          "height": 540,
-          "blur": 26,
-          "width": 840
-        },
-        "blur": 26,
-        "returned": true,
-        "opacity": 64,
-        "width": 840,
-        "custom": true,
-        "height": 660,
-        "spread": 4,
-        "widthOnly": {
-          "height": 660,
-          "blur": 26,
-          "width": 720
-        }
-      },
-      "groups": 14,
-      "invalid": 6,
-      "classic": true,
-      "modes": 56,
-      "stable": true,
-      "restores": 3
-    },
-    "PageHolders": {
-      "dropdown": true,
-      "styles": 13,
-      "restores": 13,
-      "docks": 13
-    },
-    "MotionExamples": {
-      "Animations": {
-        "menus": 294,
-        "snippets": 0,
-        "replays": 84,
-        "pages": 8,
-        "entries": 2002
-      },
-      "BarChart": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 8,
-        "pages": 9,
-        "entries": 128
-      },
-      "BindTable": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 8,
-        "pages": 9,
-        "entries": 128
-      },
-      "Button": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "Buttons": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "Checkbox": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 8,
-        "pages": 9,
-        "entries": 176
-      },
-      "ChipDropdown": {
-        "menus": 176,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "ColorPicker": {
-        "menus": 160,
-        "popupMenus": 88,
-        "snippets": 160,
-        "replays": 0,
-        "pages": 10,
-        "entries": 160
-      },
-      "Curve": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 8,
-        "pages": 9,
-        "entries": 128
-      },
-      "DecimalSlider": {
-        "menus": 0,
-        "snippets": 352,
-        "replays": 16,
-        "pages": 9,
-        "entries": 352
-      },
-      "Divider": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 7,
-        "pages": 9,
-        "entries": 128
-      },
-      "Dropdown": {
-        "menus": 176,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "FontPicker": {
-        "menus": 176,
-        "snippets": 352,
-        "replays": 0,
-        "pages": 9,
-        "entries": 352
-      },
-      "IconStrip": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 8,
-        "pages": 9,
-        "entries": 128
-      },
-      "Input": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "ItemGrid": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 8,
-        "pages": 9,
-        "entries": 128
-      },
-      "PagedDropdown": {
-        "menus": 176,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "Progress": {
-        "menus": 0,
-        "snippets": 144,
-        "replays": 8,
-        "pages": 9,
-        "entries": 144
-      },
-      "RangeSlider": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 8,
-        "pages": 9,
-        "entries": 176
-      },
-      "ScalePicker": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 0,
-        "pages": 9,
-        "entries": 176
-      },
-      "Section": {
-        "menus": 0,
-        "snippets": 0,
-        "replays": 210,
-        "pages": 9,
-        "entries": 240
-      },
-      "SectionTabs": {
-        "menus": 0,
-        "snippets": 0,
-        "replays": 210,
-        "pages": 9,
-        "entries": 240
-      },
-      "Segments": {
-        "menus": 0,
-        "snippets": 128,
-        "replays": 8,
-        "pages": 9,
-        "entries": 128
-      },
-      "Slider": {
-        "menus": 0,
-        "snippets": 176,
-        "replays": 8,
-        "pages": 9,
-        "entries": 176
-      },
-      "Switch": {
-        "menus": 0,
-        "snippets": 160,
-        "replays": 8,
-        "pages": 9,
-        "entries": 160
-      },
-      "ThemePicker": {
-        "menus": 336,
-        "snippets": 336,
-        "replays": 0,
-        "pages": 9,
-        "entries": 336
-      },
-      "Toggle": {
-        "menus": 0,
-        "snippets": 336,
-        "replays": 16,
-        "pages": 9,
-        "entries": 336
-      },
-      "ToggleGroup": {
-        "menus": 0,
-        "snippets": 336,
-        "replays": 16,
-        "pages": 9,
-        "entries": 336
-      }
-    },
-    "MainGallery": {
-      "replays": 70,
-      "pages": 31,
-      "motionControls": 2002
-    },
-    "FocusedBuild": {
-      "profile": true,
-      "defaults": 17,
-      "popups": 2,
-      "popupType": 7
-    },
-    "AllIntegration": {
-      "profiles": 20,
-      "settings": true,
-      "coverage": true,
-      "subtabs": 41,
-      "holders": 13,
-      "effects": 56,
-      "presets": 20,
-      "variants": 332,
-      "restore": true,
-      "menus": 11,
-      "inline": 60,
-      "grouped": true,
-      "windowDrag": true
-    },
-    "Installed": {
-      "entries": 250,
-      "diff": [],
-      "client": {
-        "enabled": 0,
-        "version": "1.7.2",
-        "visible": true,
-        "tests": false,
-        "examples": 62,
-        "main": true
-      }
-    },
-    "PickerPopups": {
-      "small": 33,
-      "menus": 1100,
-      "design": true,
-      "invalid": 6,
-      "layouts": 11,
-      "profiles": 11
-    },
-    "HeaderStyles": {
-      "profile": true,
-      "lines": 4,
-      "grouped": true,
-      "layouts": 20,
-      "headings": 6,
-      "corners": 5,
-      "positions": 59
-    },
-    "InlineTabs": {
-      "styles": 13,
-      "compact": 3,
-      "short": 217,
-      "profile": true,
-      "long": 765,
-      "alignments": 24,
-      "larger": 229,
-      "drops": 60,
-      "layouts": 20
-    },
-    "SettingsReview": {
-      "cleanup": {
-        "registries": true,
-        "timers": true,
-        "holdReleases": 1,
-        "repeated": true
-      },
-      "columns": true,
-      "windowValues": 6,
-      "docked": 4,
-      "destroyUI": {
-        "singlePrompt": true,
-        "cancel": true,
-        "isolated": true,
-        "profile": true
-      },
-      "sidebarValues": 6,
-      "profile": true,
-      "iconRail": "20252B",
-      "tabList": "1A1D21",
-      "footer": true,
-      "legacy": true,
-      "invalid": 9,
-      "compact": true
-    },
-    "Customization": {
-      "profile": true,
-      "headerDrops": 40,
-      "classic": true,
-      "shortcuts": 18,
-      "padding": 4,
-      "layouts": 20,
-      "profiles": 20
-    },
-    "Construction": {
-      "direct": {
-        "revisit": [
-          253,
-          129,
-          298,
-          215,
-          208,
-          171
-        ],
-        "initialInstances": 766,
-        "mount": [
-          27052,
-          25590,
-          30321,
-          26582,
-          31386,
-          26619
-        ],
-        "open": [
-          312,
-          309,
-          233,
-          339,
-          291,
-          269
-        ],
-        "finalInstances": 766
-      },
-      "pairs": 6,
-      "deferred": {
-        "revisit": [
-          164,
-          200,
-          160,
-          181,
-          221,
-          171
-        ],
-        "initialInstances": 328,
-        "mount": [
-          11639,
-          14184,
-          15834,
-          11120,
-          11879,
-          12292
-        ],
-        "open": [
-          16046,
-          25642,
-          16177,
-          24823,
-          16276,
-          19301
-        ],
-        "finalInstances": 766
-      },
-      "sliders": 24
-    },
-    "ExampleInstallations": {
-      "identical": 62,
-      "focused": {
-        "Checkbox": 16,
-        "Dropdown": 1,
-        "Divider": 16,
-        "Section": 16,
-        "Toggle": 16,
-        "ColorPicker": 16,
-        "Animations": 42,
-        "Slider": 16
-      },
-      "startup": {
-        "Addons": {
-          "standaloneUs": 23321,
-          "folderUs": 18189,
-          "standaloneInstances": 438,
-          "folderInstances": 438
-        },
-        "Animations": {
-          "standaloneUs": 23957,
-          "folderUs": 24777,
-          "standaloneInstances": 573,
-          "folderInstances": 573
-        },
-        "Appearance": {
-          "standaloneUs": 43488,
-          "folderUs": 42344,
-          "standaloneInstances": 871,
-          "folderInstances": 871
-        },
-        "BarChart": {
-          "standaloneUs": 166270,
-          "folderUs": 187469,
-          "standaloneInstances": 3921,
-          "folderInstances": 3921
-        },
-        "BindTable": {
-          "standaloneUs": 421562,
-          "folderUs": 465396,
-          "standaloneInstances": 7201,
-          "folderInstances": 7201
-        },
-        "Button": {
-          "standaloneUs": 116930,
-          "folderUs": 120996,
-          "standaloneInstances": 2502,
-          "folderInstances": 2502
-        },
-        "Buttons": {
-          "standaloneUs": 268058,
-          "folderUs": 243678,
-          "standaloneInstances": 5039,
-          "folderInstances": 5039
-        },
-        "Checkbox": {
-          "standaloneUs": 124361,
-          "folderUs": 164516,
-          "standaloneInstances": 3724,
-          "folderInstances": 3724
-        },
-        "ChipDropdown": {
-          "standaloneUs": 182943,
-          "folderUs": 165813,
-          "standaloneInstances": 4101,
-          "folderInstances": 4101
-        },
-        "ColorPicker": {
-          "standaloneUs": 146517,
-          "folderUs": 136863,
-          "standaloneInstances": 3084,
-          "folderInstances": 3084
-        },
-        "Confirmation": {
-          "standaloneUs": 12650,
-          "folderUs": 12824,
-          "standaloneInstances": 371,
-          "folderInstances": 371
-        },
-        "Console": {
-          "standaloneUs": 34212,
-          "folderUs": 37283,
-          "standaloneInstances": 1018,
-          "folderInstances": 1018
-        },
-        "Curve": {
-          "standaloneUs": 724852,
-          "folderUs": 722833,
-          "standaloneInstances": 29410,
-          "folderInstances": 29410
-        },
-        "DataTable": {
-          "standaloneUs": 20190,
-          "folderUs": 15235,
-          "standaloneInstances": 402,
-          "folderInstances": 402
-        },
-        "DecimalSlider": {
-          "standaloneUs": 417003,
-          "folderUs": 429144,
-          "standaloneInstances": 10707,
-          "folderInstances": 10707
-        },
-        "DesignProfile": {
-          "standaloneUs": 15489,
-          "folderUs": 17162,
-          "standaloneInstances": 345,
-          "folderInstances": 345
-        },
-        "Disclosure": {
-          "standaloneUs": 15139,
-          "folderUs": 15114,
-          "standaloneInstances": 401,
-          "folderInstances": 401
-        },
-        "Divider": {
-          "standaloneUs": 101231,
-          "folderUs": 108068,
-          "standaloneInstances": 3099,
-          "folderInstances": 3099
-        },
-        "Dock": {
-          "standaloneUs": 14070,
-          "folderUs": 13483,
-          "standaloneInstances": 387,
-          "folderInstances": 387
-        },
-        "DockLock": {
-          "standaloneUs": 14131,
-          "folderUs": 12016,
-          "standaloneInstances": 392,
-          "folderInstances": 392
-        },
-        "Dropdown": {
-          "standaloneUs": 158851,
-          "folderUs": 158915,
-          "standaloneInstances": 4115,
-          "folderInstances": 4115
-        },
-        "FontPicker": {
-          "standaloneUs": 393668,
-          "folderUs": 352228,
-          "standaloneInstances": 8354,
-          "folderInstances": 8354
-        },
-        "IconStrip": {
-          "standaloneUs": 375959,
-          "folderUs": 372082,
-          "standaloneInstances": 16534,
-          "folderInstances": 16534
-        },
-        "Input": {
-          "standaloneUs": 141101,
-          "folderUs": 133672,
-          "standaloneInstances": 2927,
-          "folderInstances": 2927
-        },
-        "ItemGrid": {
-          "standaloneUs": 647960,
-          "folderUs": 646809,
-          "standaloneInstances": 16001,
-          "folderInstances": 16001
-        },
-        "Keybind": {
-          "standaloneUs": 12769,
-          "folderUs": 12082,
-          "standaloneInstances": 381,
-          "folderInstances": 381
-        },
-        "KeybindPanel": {
-          "standaloneUs": 14722,
-          "folderUs": 12236,
-          "standaloneInstances": 373,
-          "folderInstances": 373
-        },
-        "Label": {
-          "standaloneUs": 15309,
-          "folderUs": 10786,
-          "standaloneInstances": 363,
-          "folderInstances": 363
-        },
-        "LayoutPolicy": {
-          "standaloneUs": 12397,
-          "folderUs": 12274,
-          "standaloneInstances": 343,
-          "folderInstances": 343
-        },
-        "ListBox": {
-          "standaloneUs": 13269,
-          "folderUs": 14360,
-          "standaloneInstances": 387,
-          "folderInstances": 387
-        },
-        "Navigation": {
-          "standaloneUs": 20442,
-          "folderUs": 17958,
-          "standaloneInstances": 519,
-          "folderInstances": 519
-        },
-        "Notification": {
-          "standaloneUs": 17384,
-          "folderUs": 13726,
-          "standaloneInstances": 373,
-          "folderInstances": 373
-        },
-        "NotificationPicker": {
-          "standaloneUs": 12490,
-          "folderUs": 12675,
-          "standaloneInstances": 380,
-          "folderInstances": 380
-        },
-        "Onyx": {
-          "standaloneUs": 54093,
-          "folderUs": 54175,
-          "standaloneInstances": 1391,
-          "folderInstances": 1391
-        },
-        "PagedDropdown": {
-          "standaloneUs": 168459,
-          "folderUs": 160247,
-          "standaloneInstances": 4101,
-          "folderInstances": 4101
-        },
-        "PageHolders": {
-          "standaloneUs": 20164,
-          "folderUs": 22844,
-          "standaloneInstances": 527,
-          "folderInstances": 527
-        },
-        "PageMotion": {
-          "standaloneUs": 20050,
-          "folderUs": 11911,
-          "standaloneInstances": 387,
-          "folderInstances": 387
-        },
-        "Paragraph": {
-          "standaloneUs": 14482,
-          "folderUs": 16947,
-          "standaloneInstances": 383,
-          "folderInstances": 383
-        },
-        "Popup": {
-          "standaloneUs": 15101,
-          "folderUs": 14349,
-          "standaloneInstances": 412,
-          "folderInstances": 412
-        },
-        "Profiles": {
-          "standaloneUs": 12896,
-          "folderUs": 11412,
-          "standaloneInstances": 377,
-          "folderInstances": 377
-        },
-        "Progress": {
-          "standaloneUs": 125704,
-          "folderUs": 140368,
-          "standaloneInstances": 3938,
-          "folderInstances": 3938
-        },
-        "RangeSlider": {
-          "standaloneUs": 209029,
-          "folderUs": 221580,
-          "standaloneInstances": 6410,
-          "folderInstances": 6410
-        },
-        "Resize": {
-          "standaloneUs": 13197,
-          "folderUs": 14113,
-          "standaloneInstances": 394,
-          "folderInstances": 394
-        },
-        "ScalePicker": {
-          "standaloneUs": 179926,
-          "folderUs": 180328,
-          "standaloneInstances": 4617,
-          "folderInstances": 4617
-        },
-        "Search": {
-          "standaloneUs": 17361,
-          "folderUs": 16902,
-          "standaloneInstances": 537,
-          "folderInstances": 537
-        },
-        "Section": {
-          "standaloneUs": 204363,
-          "folderUs": 182222,
-          "standaloneInstances": 4635,
-          "folderInstances": 4635
-        },
-        "SectionTabs": {
-          "standaloneUs": 479708,
-          "folderUs": 491895,
-          "standaloneInstances": 9247,
-          "folderInstances": 9247
-        },
-        "Segments": {
-          "standaloneUs": 206739,
-          "folderUs": 199010,
-          "standaloneInstances": 3892,
-          "folderInstances": 3892
-        },
-        "Settings": {
-          "standaloneUs": 12880,
-          "folderUs": 11923,
-          "standaloneInstances": 374,
-          "folderInstances": 374
-        },
-        "Slider": {
-          "standaloneUs": 180018,
-          "folderUs": 170511,
-          "standaloneInstances": 4735,
-          "folderInstances": 4735
-        },
-        "SurfaceEffects": {
-          "standaloneUs": 17744,
-          "folderUs": 23346,
-          "standaloneInstances": 474,
-          "folderInstances": 474
-        },
-        "Switch": {
-          "standaloneUs": 143538,
-          "folderUs": 127997,
-          "standaloneInstances": 3272,
-          "folderInstances": 3272
-        },
-        "TabsOnly": {
-          "standaloneUs": 15622,
-          "folderUs": 14098,
-          "standaloneInstances": 406,
-          "folderInstances": 406
-        },
-        "TextArea": {
-          "standaloneUs": 15380,
-          "folderUs": 12257,
-          "standaloneInstances": 374,
-          "folderInstances": 374
-        },
-        "ThemePicker": {
-          "standaloneUs": 272264,
-          "folderUs": 276831,
-          "standaloneInstances": 6133,
-          "folderInstances": 6133
-        },
-        "Toggle": {
-          "standaloneUs": 284627,
-          "folderUs": 267183,
-          "standaloneInstances": 6701,
-          "folderInstances": 6701
-        },
-        "ToggleGroup": {
-          "standaloneUs": 438656,
-          "folderUs": 418922,
-          "standaloneInstances": 11773,
-          "folderInstances": 11773
-        },
-        "Tokens": {
-          "standaloneUs": 14557,
-          "folderUs": 16674,
-          "standaloneInstances": 355,
-          "folderInstances": 355
-        },
-        "VariantDefaults": {
-          "standaloneUs": 30176,
-          "folderUs": 32450,
-          "standaloneInstances": 760,
-          "folderInstances": 760
-        },
-        "Visibility": {
-          "standaloneUs": 12233,
-          "folderUs": 12108,
-          "standaloneInstances": 380,
-          "folderInstances": 380
-        },
-        "Watermark": {
-          "standaloneUs": 14334,
-          "folderUs": 14512,
-          "standaloneInstances": 378,
-          "folderInstances": 378
-        },
-        "Window": {
-          "standaloneUs": 13764,
-          "folderUs": 11799,
-          "standaloneInstances": 366,
-          "folderInstances": 366
-        }
-      }
-    },
-    "WindowDrag": {
-      "byLayout": {
-        "Reader": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Onyx": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Floating": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Bookends": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Frost": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Minimal": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Sidebar": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Slate": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Dusk": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Navigator": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Inspector": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Shelf": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Jade": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Cobalt": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Workbench": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Console": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Crossbar": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Horizontal": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Ribbon": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Dashboard": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        }
-      },
-      "protected": 5,
-      "presets": 20,
-      "layouts": 20,
-      "restored": true,
-      "custom": 2,
-      "input": "Simulated handlers",
-      "byCustom": {
-        "Registered": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Inline": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        }
-      },
-      "byPreset": {
-        "Reader": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Onyx": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Jade": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Cupertino": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Fluent": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Workspace": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Minimal": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Material": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Slate": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Dusk": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Navigator": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Inspector": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Classic": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Shelf": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Toolbar": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Palette": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Studio": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Cobalt": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Dashboard": {
-          "normal": {
-            "target": "DockTitle",
-            "dy": 12,
-            "dx": 24
-          },
-          "compactTitle": true,
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        },
-        "Ribbon": {
-          "normal": {
-            "target": "TitleBar",
-            "dy": 12,
-            "dx": 24
-          },
-          "compact": {
-            "target": "MoveWindow",
-            "dy": -12,
-            "dx": -24
-          }
-        }
-      },
-      "docked": 10,
-      "mouse": {
-        "presets": {
-          "Classic": [
-            36,
-            20
-          ],
-          "Fluent": [
-            -36,
-            -20
-          ],
-          "Studio": [
-            36,
-            20
-          ],
-          "Inspector": [
-            -36,
-            -20
-          ],
-          "Ribbon": [
-            36,
-            20
-          ],
-          "Material": [
-            -36,
-            -20
-          ],
-          "Reader": [
-            36,
-            20
-          ],
-          "Cupertino": [
-            -36,
-            -20
-          ],
-          "Dashboard": [
-            36,
-            20
-          ],
-          "Workspace": [
-            -36,
-            -20
-          ],
-          "Minimal": [
-            36,
-            20
-          ],
-          "Toolbar": [
-            -36,
-            -20
-          ],
-          "Palette": [
-            36,
-            20
-          ],
-          "Shelf": [
-            -36,
-            -20
-          ],
-          "Navigator": [
-            36,
-            20
-          ],
-          "Onyx": [
-            -36,
-            -20
-          ],
-          "Cobalt": [
-            36,
-            20
-          ],
-          "Jade": [
-            -36,
-            -20
-          ],
-          "Slate": [
-            36,
-            20
-          ],
-          "Dusk": [
-            -36,
-            -20
-          ]
-        },
-        "additional": {
-          "compactClassic": {
-            "target": "grip",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              1061,
-              815
-            ]
-          },
-          "compactOnyx": {
-            "target": "title",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              785.5,
-              310.5
-            ]
-          },
-          "compactHeader": {
-            "target": "crumb",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              891.5,
-              323.5
-            ]
-          },
-          "scaledDock": {
-            "target": "title",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              782.375,
-              282.625
-            ]
-          },
-          "scaledTop": {
-            "target": "title",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              1155.5,
-              418.875
-            ]
-          },
-          "noSubtabs": {
-            "target": "title",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              905,
-              359.5
-            ]
-          },
-          "selected": {
-            "target": "tabs",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              1364.49,
-              381
-            ]
-          },
-          "horizontal": {
-            "target": "title",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              947,
-              428
-            ]
-          },
-          "detached": {
-            "target": "title",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              1248,
-              396.5
-            ]
-          },
-          "pinned": {
-            "target": "dock",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              1008.5,
-              419
-            ]
-          },
-          "breadcrumb": {
-            "target": "crumb",
-            "shift": [
-              28,
-              12
-            ],
-            "xy": [
-              1214.5,
-              458.5
-            ]
-          }
-        },
-        "protected": {
-          "slider": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 760,
-              "drag": false,
-              "open": false,
-              "slider": 75
-            }
-          },
-          "selector": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 760,
-              "drag": false,
-              "open": true,
-              "slider": 75
-            }
-          },
-          "sub": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 760,
-              "drag": false,
-              "open": false,
-              "slider": 75
-            }
-          },
-          "icon": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 760,
-              "drag": false,
-              "open": true,
-              "slider": 75
-            }
-          },
-          "config": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 760,
-              "drag": false,
-              "open": false,
-              "slider": 75
-            }
-          },
-          "filter": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 760,
-              "drag": false,
-              "open": true,
-              "slider": 75
-            }
-          },
-          "corner": {
-            "delta": [
-              0,
-              0
-            ],
-            "detail": {
-              "width": 776,
-              "drag": false,
-              "open": false,
-              "slider": 75
-            }
-          }
-        },
-        "smooth": [
-          52,
-          28
-        ],
-        "restoreError": 0,
-        "layouts": {
-          "Sidebar": [
-            36,
-            20
-          ],
-          "Console": [
-            -36,
-            -20
-          ],
-          "Horizontal": [
-            36,
-            20
-          ],
-          "Floating": [
-            -36,
-            -20
-          ],
-          "Minimal": [
-            36,
-            20
-          ],
-          "Dashboard": [
-            -36,
-            -20
-          ],
-          "Inspector": [
-            36,
-            20
-          ],
-          "Workbench": [
-            -36,
-            -20
-          ],
-          "Reader": [
-            36,
-            20
-          ],
-          "Frost": [
-            -36,
-            -20
-          ],
-          "Ribbon": [
-            36,
-            20
-          ],
-          "Crossbar": [
-            -36,
-            -20
-          ],
-          "Shelf": [
-            36,
-            20
-          ],
-          "Bookends": [
-            -36,
-            -20
-          ],
-          "Navigator": [
-            36,
-            20
-          ],
-          "Onyx": [
-            -36,
-            -20
-          ],
-          "Cobalt": [
-            36,
-            20
-          ],
-          "Jade": [
-            -36,
-            -20
-          ],
-          "Slate": [
-            36,
-            20
-          ],
-          "Dusk": [
-            -36,
-            -20
-          ]
-        },
-        "custom": {
-          "Registered": [
-            36,
-            20
-          ],
-          "Inline": [
-            -36,
-            -20
-          ]
-        }
-      },
-      "projectCases": {
-        "Registered": {
-          "layout": "WorkspaceTest",
-          "registeredPolicy": {
-            "base": "Sidebar",
-            "margin": 16,
-            "gap": 10
-          },
-          "header": {
-            "titlePlacement": "Tab holder"
-          }
-        },
-        "Inline": {
-          "layout": {
-            "base": "Horizontal",
-            "gap": 8
-          },
-          "header": {
-            "titlePlacement": "Tab holder"
-          }
-        }
-      },
-      "generated": {
-        "selection": "Checkbox=4",
-        "passed": true,
-        "rounds": 3,
-        "layouts": 20,
-        "presets": 20,
-        "custom": 2,
-        "restored": true
-      },
-      "negative": {
-        "previousRejected": "Preset Fluent",
-        "unknownRejected": "Custom Missing"
-      }
-    },
-    "DestroyUI": {
-      "views": {
-        "standard": {
-          "id": "Settings/Keybinds/Destroy UI",
-          "checks": {
-            "mutated": 1,
-            "temporary": 2,
-            "values": 1,
-            "profiles": 1
-          },
-          "cancel": {
-            "visible": true,
-            "saved": true,
-            "keys": true,
-            "other": true,
-            "flags": true,
-            "dialog": false
-          },
-          "confirm": {
-            "visible": false,
-            "saved": true,
-            "keys": false,
-            "other": true,
-            "flags": false,
-            "dialog": false
-          }
-        },
-        "expanded": {
-          "id": "Settings/Keybinds/Destroy UI",
-          "checks": {
-            "mutated": 1,
-            "temporary": 2,
-            "values": 1,
-            "profiles": 1
-          },
-          "cancel": {
-            "visible": true,
-            "saved": true,
-            "keys": true,
-            "other": true,
-            "flags": true,
-            "dialog": false
-          },
-          "confirm": {
-            "visible": false,
-            "saved": true,
-            "keys": false,
-            "other": true,
-            "flags": false,
-            "dialog": false
-          }
-        },
-        "custom": {
-          "id": "Preferences/Display/Appearance/Destroy UI",
-          "checks": {
-            "mutated": 1,
-            "temporary": 4,
-            "values": 1,
-            "profiles": 1
-          },
-          "cancel": {
-            "visible": true,
-            "saved": true,
-            "keys": false,
-            "other": true,
-            "flags": true,
-            "dialog": false
-          },
-          "confirm": {
-            "visible": false,
-            "saved": true,
-            "keys": false,
-            "other": true,
-            "flags": false,
-            "dialog": false
-          }
-        }
-      },
-      "persistence": {
-        "hideRestored": true,
-        "queuedSaveCancelled": true,
-        "writes": 0,
-        "profileReloaded": true,
-        "reopened": true
-      },
-      "stress": {
-        "iconRailRestored": true,
-        "openDropdown": 6,
-        "tabListRestored": true,
-        "external": 3,
-        "liveWatermark": true,
-        "explicit": 3
-      },
-      "mainExample": {
-        "cancel": {
-          "visible": true,
-          "keys": true,
-          "other": true,
-          "flags": true,
-          "dialog": false
-        },
-        "confirm": {
-          "visible": false,
-          "removed": true,
-          "keys": false,
-          "other": true,
-          "flags": false,
-          "dialog": false
-        }
-      }
-    },
-    "IndicatorReview": {
+  "version": "1.8.0",
+  "environment": "Roblox Studio desktop Play client. Disposable QA modules, virtual mouse, keyboard and touch, isolated memory storage.",
+  "workload": [
+    3,
+    3,
+    12,
+    3,
+    true,
+    "Left",
+    100,
+    "Sidebar",
+    120,
+    "all"
+  ],
+  "benchmark": {
+    "holders": {
       "docks": 24,
       "restores": 24,
       "groups": {
@@ -2485,7 +39,202 @@
       "dropdown": true,
       "styles": 24
     },
-    "InteractionReview": {
+    "directSearch": 2,
+    "instances": 1683,
+    "pageMulti": "44,45,43",
+    "initialInstances": 483,
+    "searchResults": 27,
+    "coverage": {
+      "us": {
+        "pickerCombinations": 2653,
+        "subtabLayouts": 2984,
+        "watermark": 77,
+        "surfaceTransparency": 123,
+        "spacing": 441,
+        "settingsPages": 8227,
+        "panel": 462,
+        "headerLabels": 138,
+        "headerOrder": 40,
+        "fullRestore": 13464,
+        "feedback": 2235,
+        "holder": 198,
+        "bindingFilter": 1149,
+        "sectionPadding": 112,
+        "shortcut": 47,
+        "style": 23443,
+        "sectionAlignment": 2023,
+        "tabInsets": 192,
+        "tabRadius": 116,
+        "dockSize": 216,
+        "configVisibility": 1367
+      },
+      "count": {
+        "pickerCombinations": 100,
+        "subtabLayouts": 40,
+        "watermark": 4,
+        "surfaceTransparency": 9,
+        "spacing": 6,
+        "settingsPages": 10,
+        "panel": 4,
+        "headerLabels": 4,
+        "headerOrder": 6,
+        "fullRestore": 1,
+        "feedback": 8,
+        "holder": 6,
+        "bindingFilter": 6,
+        "sectionPadding": 6,
+        "shortcut": 4,
+        "style": 35,
+        "sectionAlignment": 20,
+        "tabInsets": 4,
+        "tabRadius": 4,
+        "dockSize": 4,
+        "configVisibility": 12
+      },
+      "designBytes": 8511,
+      "profileBytes": 11805,
+      "restorePassed": true
+    },
+    "pageFilter": "70,55,56",
+    "firstOpen": 3796,
+    "selectedPage": true,
+    "variants": {
+      "checkbox": "40,22,24",
+      "exportDesign": "272,186,233",
+      "restorePassed": true,
+      "mount": 206838,
+      "layout": "Sidebar",
+      "instances": 11041,
+      "picker": "2798,2655,2659",
+      "count": 332,
+      "restore": "4178,2970,3512",
+      "profileBytes": 25430,
+      "menu": "1278,1141,1598",
+      "pickerPopup": "2891,2729,2765",
+      "slider": "29,4,4"
+    },
+    "controlInput": {
+      "count": 42,
+      "failures": [],
+      "passed": [
+        "Checkbox",
+        "Toggle",
+        "Switch",
+        "Slider",
+        "RangeSlider",
+        "Input",
+        "TextArea",
+        "Dropdown",
+        "ListBox",
+        "DataTable",
+        "ColorPicker",
+        "Segments",
+        "IconStrip",
+        "BarChart",
+        "ItemGrid",
+        "LineChart",
+        "Curve",
+        "Graph",
+        "SectionDock",
+        "Keybind",
+        "BindTable",
+        "Disclosure",
+        "Button",
+        "Buttons",
+        "ButtonColumn",
+        "ButtonColumns",
+        "ButtonRows",
+        "Display",
+        "DockPicker",
+        "FontPicker",
+        "ThemePicker",
+        "AnimationPicker",
+        "PageAnimationPicker",
+        "NotificationPicker",
+        "ScalePicker",
+        "DockLock",
+        "KeybindList",
+        "SectionTabs",
+        "MultiSelect",
+        "TouchDock",
+        "TouchGraph",
+        "Touch"
+      ],
+      "events": 74
+    },
+    "searchScope": "123,122,123",
+    "performance": {
+      "d8": {
+        "min": 1258,
+        "max": 2026,
+        "nodes": 62,
+        "median": 1503,
+        "n": 11
+      },
+      "picker": {
+        "min": 494,
+        "max": 830,
+        "nodes": 84,
+        "median": 651,
+        "n": 11
+      },
+      "scrollChecks": 8,
+      "d80": {
+        "min": 1300,
+        "max": 1605,
+        "nodes": 62,
+        "median": 1435,
+        "n": 11
+      },
+      "paged240": {
+        "min": 2218,
+        "max": 2850,
+        "nodes": 119,
+        "median": 2533,
+        "n": 11
+      },
+      "d240": {
+        "min": 1335,
+        "max": 3033,
+        "nodes": 62,
+        "median": 1456,
+        "n": 11
+      },
+      "theme": {
+        "min": 2293,
+        "max": 3517,
+        "nodes": 109,
+        "median": 2526,
+        "n": 11
+      },
+      "pickerReopens": 11
+    },
+    "features": {
+      "listFilter": "189,194,229",
+      "dockLock": "89,99,93",
+      "decimal": "5,7,6",
+      "progress": "7,4,5",
+      "watermark": "16,13,16",
+      "instances": 1707,
+      "tableSort": "387,341,351",
+      "selection": "18,13,22",
+      "initialInstances": 460,
+      "sectionTab": "51,45,60",
+      "restorePassed": true,
+      "layout": "Sidebar",
+      "load": "1354,1510,1559",
+      "profileBytes": 1753,
+      "records": 120,
+      "snapshot": "32,29,36",
+      "decimalRange": "135,68,70",
+      "tableFilter": "319,247,247",
+      "input": "13,11,13",
+      "mount": 10833,
+      "openBrowser": 34074,
+      "branch": "30,28,30"
+    },
+    "layoutPreset": "2674,2755,3731",
+    "settingsReview": {
       "cleanup": {
         "registries": true,
         "timers": true,
@@ -2520,1754 +269,3945 @@
       "invalid": 9,
       "compact": true
     },
-    "DirectProject": {
-      "options": [
-        "--only",
-        "Checkbox=12,1;Switch=1;Section=2;Slider=3;ColorPicker=4;Dropdown=3",
-        "--settings",
-        "--themes",
-        "--profiles",
-        "--components",
-        "--desktop-only"
-      ],
-      "examples": {
-        "Addons": {
-          "mutated": 1,
-          "temporary": 9,
-          "values": 2,
-          "profiles": 1
+    "load": "1337,1322,1297",
+    "slider": "26,25,25",
+    "tab": "116,119,94",
+    "mobileControls": {
+      "input": "Programmatic",
+      "views": {
+        "phoneLandscape": {
+          "choice": "Night",
+          "color": "f07837",
+          "high": 70,
+          "presses": 1,
+          "low": 35,
+          "input": "Mobile",
+          "toggle": true,
+          "scroll": 80,
+          "check": true,
+          "touches": [],
+          "stable": true,
+          "slider": 72
         },
-        "Animations": {
-          "mutated": 2,
-          "temporary": 0,
-          "values": 2,
-          "profiles": 1
+        "phonePortrait": {
+          "choice": "Night",
+          "color": "f07837",
+          "high": 70,
+          "presses": 1,
+          "low": 35,
+          "input": "Mobile",
+          "toggle": true,
+          "scroll": 80,
+          "check": true,
+          "touches": [],
+          "stable": true,
+          "slider": 72
         },
-        "Appearance": {
-          "mutated": 0,
-          "temporary": 28,
-          "values": 0,
-          "profiles": 1
+        "tabletPortrait": {
+          "choice": "Night",
+          "color": "f07837",
+          "high": 70,
+          "presses": 1,
+          "low": 35,
+          "input": "Mobile",
+          "toggle": true,
+          "scroll": 80,
+          "check": true,
+          "touches": [],
+          "stable": true,
+          "slider": 72
         },
-        "BarChart": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "BindTable": {
-          "mutated": 0,
-          "temporary": 3,
-          "values": 0,
-          "profiles": 1
-        },
-        "Button": {
-          "mutated": 0,
-          "temporary": 1,
-          "values": 0,
-          "profiles": 1
-        },
-        "Buttons": {
-          "mutated": 1,
-          "temporary": 16,
-          "values": 1,
-          "profiles": 1
-        },
-        "Checkbox": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "ChipDropdown": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "ColorPicker": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Confirmation": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Console": {
-          "mutated": 0,
-          "temporary": 7,
-          "values": 2,
-          "profiles": 1
-        },
-        "Curve": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "DataTable": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "DecimalSlider": {
-          "mutated": 3,
-          "temporary": 0,
-          "values": 3,
-          "profiles": 1
-        },
-        "DesignProfile": {
-          "mutated": 2,
-          "temporary": 4,
-          "values": 2,
-          "profiles": 1
-        },
-        "Disclosure": {
-          "mutated": 0,
-          "temporary": 1,
-          "values": 2,
-          "profiles": 1
-        },
-        "Divider": {
-          "mutated": 0,
-          "temporary": 3,
-          "values": 0,
-          "profiles": 1
-        },
-        "Dock": {
-          "mutated": 0,
-          "temporary": 4,
-          "values": 0,
-          "profiles": 1
-        },
-        "DockLock": {
-          "mutated": 0,
-          "temporary": 4,
-          "values": 0,
-          "profiles": 1
-        },
-        "Dropdown": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "FontPicker": {
-          "mutated": 0,
-          "temporary": 5,
-          "values": 0,
-          "profiles": 1
-        },
-        "IconStrip": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Input": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "ItemGrid": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Keybind": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "KeybindPanel": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "Label": {
-          "mutated": 0,
-          "temporary": 1,
-          "values": 0,
-          "profiles": 1
-        },
-        "LayoutPolicy": {
-          "mutated": 2,
-          "temporary": 0,
-          "values": 3,
-          "profiles": 1
-        },
-        "ListBox": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Navigation": {
-          "mutated": 2,
-          "temporary": 3,
-          "values": 2,
-          "profiles": 1
-        },
-        "Notification": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "NotificationPicker": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "PageHolders": {
-          "mutated": 2,
-          "temporary": 30,
-          "values": 2,
-          "profiles": 1
-        },
-        "PageMotion": {
-          "mutated": 0,
-          "temporary": 3,
-          "values": 0,
-          "profiles": 1
-        },
-        "PagedDropdown": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Paragraph": {
-          "mutated": 0,
-          "temporary": 4,
-          "values": 0,
-          "profiles": 1
-        },
-        "Popup": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 3,
-          "profiles": 1
-        },
-        "Profiles": {
-          "mutated": 1,
-          "temporary": 1,
-          "values": 1,
-          "profiles": 1
-        },
-        "Progress": {
-          "mutated": 1,
-          "temporary": 1,
-          "values": 1,
-          "profiles": 1
-        },
-        "RangeSlider": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Resize": {
-          "mutated": 0,
-          "temporary": 6,
-          "values": 0,
-          "profiles": 1
-        },
-        "ScalePicker": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "Search": {
-          "mutated": 7,
-          "temporary": 2,
-          "values": 7,
-          "profiles": 1
-        },
-        "Section": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "SectionTabs": {
-          "mutated": 2,
-          "temporary": 0,
-          "values": 2,
-          "profiles": 1
-        },
-        "Segments": {
-          "mutated": 0,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "Settings": {
-          "mutated": 1,
-          "temporary": 2,
-          "values": 1,
-          "profiles": 1
-        },
-        "Slider": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "SurfaceEffects": {
-          "mutated": 5,
-          "temporary": 8,
-          "values": 6,
-          "profiles": 1
-        },
-        "Switch": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 1,
-          "profiles": 1
-        },
-        "TabsOnly": {
-          "mutated": 3,
-          "temporary": 1,
-          "values": 3,
-          "profiles": 1
-        },
-        "TextArea": {
-          "mutated": 0,
-          "temporary": 1,
-          "values": 1,
-          "profiles": 1
-        },
-        "ThemePicker": {
-          "mutated": 0,
-          "temporary": 5,
-          "values": 0,
-          "profiles": 1
-        },
-        "Toggle": {
-          "mutated": 1,
-          "temporary": 0,
-          "values": 2,
-          "profiles": 1
-        },
-        "ToggleGroup": {
-          "mutated": 3,
-          "temporary": 0,
-          "values": 3,
-          "profiles": 1
-        },
-        "Tokens": {
-          "mutated": 2,
-          "temporary": 1,
-          "values": 2,
-          "profiles": 1
-        },
-        "VariantDefaults": {
-          "mutated": 2,
-          "temporary": 12,
-          "values": 2,
-          "profiles": 1
-        },
-        "Visibility": {
-          "mutated": 0,
-          "temporary": 2,
-          "values": 0,
-          "profiles": 1
-        },
-        "Watermark": {
-          "mutated": 1,
-          "temporary": 1,
-          "values": 1,
-          "profiles": 1
-        },
-        "Window": {
-          "mutated": 0,
-          "temporary": 1,
-          "values": 0,
-          "profiles": 1
+        "tabletLandscape": {
+          "choice": "Night",
+          "color": "f07837",
+          "high": 70,
+          "presses": 1,
+          "low": 35,
+          "input": "Mobile",
+          "toggle": true,
+          "scroll": 80,
+          "check": true,
+          "touches": [],
+          "stable": true,
+          "slider": 72
         }
       }
     },
-    "SampleSweep": {
-      "direct": {
-        "Addons": {
-          "bytes": 1515,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 9
-        },
-        "Animations": {
-          "bytes": 1530,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Appearance": {
-          "bytes": 10673,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "designs": 98,
-          "pending": 0,
-          "pages": 10,
-          "temporary": 255
-        },
-        "BarChart": {
-          "bytes": 1512,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "BindTable": {
-          "bytes": 1629,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 3
-        },
-        "Button": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        },
-        "Buttons": {
-          "bytes": 1608,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 16
-        },
-        "Checkbox": {
-          "bytes": 1517,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "ChipDropdown": {
-          "bytes": 1509,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "ColorPicker": {
-          "bytes": 1548,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Confirmation": {
-          "bytes": 1518,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Console": {
-          "bytes": 4146,
-          "edited": 5,
-          "values": 5,
-          "reopened": true,
-          "pending": 3,
-          "pages": 15,
-          "temporary": 272
-        },
-        "Curve": {
-          "bytes": 1533,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "DataTable": {
-          "bytes": 1545,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "DecimalSlider": {
-          "bytes": 1545,
-          "edited": 3,
-          "values": 3,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "DesignProfile": {
-          "bytes": 2084,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "designs": 5,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 4
-        },
-        "Disclosure": {
-          "bytes": 1526,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        },
-        "Divider": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 3
-        },
-        "Dock": {
-          "bytes": 1625,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 4,
-          "temporary": 43
-        },
-        "DockLock": {
-          "bytes": 1624,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 4,
-          "temporary": 43
-        },
-        "Dropdown": {
-          "bytes": 1514,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "FontPicker": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 5
-        },
-        "IconStrip": {
-          "bytes": 1515,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Input": {
-          "bytes": 1523,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "ItemGrid": {
-          "bytes": 1514,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Keybind": {
-          "bytes": 1567,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
-        },
-        "KeybindPanel": {
-          "bytes": 1556,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
-        },
-        "Label": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        },
-        "LayoutPolicy": {
-          "bytes": 1880,
-          "edited": 3,
-          "values": 3,
-          "reopened": true,
-          "designs": 0,
-          "pending": 0,
-          "pages": 2,
-          "temporary": 0
-        },
-        "ListBox": {
-          "bytes": 1515,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Navigation": {
-          "bytes": 2616,
-          "edited": 3,
-          "values": 3,
-          "reopened": true,
-          "pending": 0,
-          "pages": 8,
-          "temporary": 42
-        },
-        "Notification": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
-        },
-        "NotificationPicker": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
+    "pageSliders": 3,
+    "windowDrag": {
+      "dockLock": true,
+      "pageTransitions": 9,
+      "layouts": 20,
+      "subtabFontSize": 16,
+      "themes": {
+        "restored": true,
+        "fontRestored": true,
+        "count": 60,
+        "randomMeanUs": 304,
+        "legacyRestored": true,
+        "randomSamples": 10
+      },
+      "byCustom": [],
+      "toolbarGaps": {
+        "direct": 12,
+        "returnToInline": 12,
+        "noDivider": 12,
+        "inline": 12
+      },
+      "iconGaps": [
+        0,
+        4,
+        20
+      ],
+      "byLayout": {
+        "Reader": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
         },
         "Onyx": {
-          "bytes": 13788,
-          "edited": 41,
-          "values": 41,
-          "reopened": true,
-          "designs": 135,
-          "pending": 0,
-          "pages": 17,
-          "temporary": 258
-        },
-        "PageHolders": {
-          "bytes": 10921,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "designs": 100,
-          "pending": 0,
-          "pages": 13,
-          "temporary": 284
-        },
-        "PageMotion": {
-          "bytes": 2518,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 5,
-          "temporary": 42
-        },
-        "PagedDropdown": {
-          "bytes": 1526,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Paragraph": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 4
-        },
-        "Popup": {
-          "bytes": 1627,
-          "edited": 3,
-          "values": 3,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Profiles": {
-          "bytes": 2804,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "designs": 12,
-          "pending": 0,
-          "pages": 4,
-          "temporary": 40
-        },
-        "Progress": {
-          "bytes": 1510,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        },
-        "RangeSlider": {
-          "bytes": 1513,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Resize": {
-          "bytes": 1624,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 4,
-          "temporary": 45
-        },
-        "ScalePicker": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
-        },
-        "Search": {
-          "bytes": 1797,
-          "edited": 7,
-          "values": 7,
-          "reopened": true,
-          "pending": 0,
-          "pages": 6,
-          "temporary": 42
-        },
-        "Section": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
-        },
-        "SectionTabs": {
-          "bytes": 1577,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Segments": {
-          "bytes": 1514,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Settings": {
-          "bytes": 1661,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 4,
-          "temporary": 41
-        },
-        "Slider": {
-          "bytes": 1508,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "SurfaceEffects": {
-          "bytes": 11435,
-          "edited": 6,
-          "values": 6,
-          "reopened": true,
-          "designs": 101,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 262
-        },
-        "Switch": {
-          "bytes": 1511,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "TabsOnly": {
-          "bytes": 2437,
-          "edited": 3,
-          "values": 3,
-          "reopened": true,
-          "pending": 0,
-          "pages": 3,
-          "temporary": 1
-        },
-        "TextArea": {
-          "bytes": 1521,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        },
-        "ThemePicker": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 5
-        },
-        "Toggle": {
-          "bytes": 1611,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "ToggleGroup": {
-          "bytes": 1545,
-          "edited": 3,
-          "values": 3,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 0
-        },
-        "Tokens": {
-          "bytes": 1559,
-          "edited": 2,
-          "values": 2,
-          "reopened": true,
-          "pending": 0,
-          "pages": 2,
-          "temporary": 1
-        },
-        "VariantDefaults": {
-          "bytes": 2135,
-          "edited": 22,
-          "values": 22,
-          "reopened": true,
-          "pending": 0,
-          "pages": 2,
-          "temporary": 22
-        },
-        "Visibility": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 2
-        },
-        "Watermark": {
-          "bytes": 1523,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        },
-        "Window": {
-          "bytes": 1493,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 1,
-          "temporary": 1
-        }
-      },
-      "comparisons": {
-        "Animations": {
-          "bytes": 56196,
-          "edited": 1617,
-          "values": 1617,
-          "reopened": true,
-          "pending": 1380,
-          "pages": 9,
-          "temporary": 611
-        },
-        "BarChart": {
-          "bytes": 4820,
-          "edited": 129,
-          "values": 129,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "BindTable": {
-          "bytes": 1762,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 205
-        },
-        "Button": {
-          "bytes": 1625,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 241
-        },
-        "Buttons": {
-          "bytes": 1740,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 784
-        },
-        "Checkbox": {
-          "bytes": 6289,
-          "edited": 177,
-          "values": 177,
-          "reopened": true,
-          "pending": 0,
-          "pages": 10,
-          "temporary": 32
-        },
-        "ChipDropdown": {
-          "bytes": 5860,
-          "edited": 177,
-          "values": 177,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 64
-        },
-        "ColorPicker": {
-          "bytes": 46337,
-          "edited": 249,
-          "values": 249,
-          "reopened": true,
-          "designs": 368,
-          "pending": 0,
-          "pages": 21,
-          "temporary": 279
-        },
-        "Curve": {
-          "bytes": 7529,
-          "edited": 129,
-          "values": 129,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "DecimalSlider": {
-          "bytes": 10641,
-          "edited": 355,
-          "values": 355,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 104
-        },
-        "Divider": {
-          "bytes": 1625,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 330
-        },
-        "Dropdown": {
-          "bytes": 7325,
-          "edited": 178,
-          "values": 178,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 64
-        },
-        "FontPicker": {
-          "bytes": 1625,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 445
-        },
-        "IconStrip": {
-          "bytes": 5207,
-          "edited": 129,
-          "values": 129,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "Input": {
-          "bytes": 7457,
-          "edited": 177,
-          "values": 177,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 64
-        },
-        "ItemGrid": {
-          "bytes": 5078,
-          "edited": 129,
-          "values": 129,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "PagedDropdown": {
-          "bytes": 10622,
-          "edited": 177,
-          "values": 177,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 64
-        },
-        "Progress": {
-          "bytes": 1642,
-          "edited": 1,
-          "values": 1,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 361
-        },
-        "RangeSlider": {
-          "bytes": 7271,
-          "edited": 177,
-          "values": 177,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "ScalePicker": {
-          "bytes": 1625,
-          "edited": 0,
-          "values": 0,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 242
-        },
-        "Section": {
-          "bytes": 2695,
-          "edited": 30,
-          "values": 30,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 252
-        },
-        "SectionTabs": {
-          "bytes": 10007,
-          "edited": 32,
-          "values": 32,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 730
-        },
-        "Segments": {
-          "bytes": 5078,
-          "edited": 129,
-          "values": 129,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "Slider": {
-          "bytes": 5391,
-          "edited": 180,
-          "values": 180,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 72
-        },
-        "Switch": {
-          "bytes": 5445,
-          "edited": 161,
-          "values": 161,
-          "reopened": true,
-          "pending": 0,
-          "pages": 10,
-          "temporary": 32
-        },
-        "ThemePicker": {
-          "bytes": 11702,
-          "edited": 161,
-          "values": 161,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 269
-        },
-        "Toggle": {
-          "bytes": 10335,
-          "edited": 338,
-          "values": 338,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 104
-        },
-        "ToggleGroup": {
-          "bytes": 10331,
-          "edited": 339,
-          "values": 339,
-          "reopened": true,
-          "pending": 0,
-          "pages": 12,
-          "temporary": 440
-        }
-      },
-      "interfaces": {
-        "DesignShowcase": {
-          "bytes": 2280,
-          "edited": 18,
-          "values": 18,
-          "reopened": true,
-          "pending": 0,
-          "pages": 5,
-          "temporary": 46
-        },
-        "Gallery": {
-          "bytes": 73009,
-          "temporary": 716,
-          "values": 2061,
-          "pending": 1568,
-          "designs": 2879,
-          "edited": 2061,
-          "reopened": true,
-          "pages": 28,
-          "lightweight": true
-        },
-        "MainExample": {
-          "bytes": 72232,
-          "temporary": 1031,
-          "values": 2063,
-          "pending": 1821,
-          "designs": 3213,
-          "edited": 2063,
-          "reopened": true,
-          "pages": 45,
-          "lightweight": true
-        }
-      },
-      "persistence": {
-        "importLimitKiB": 512,
-        "exportModes": true,
-        "autoSaveTriggers": 19,
-        "fresh": true,
-        "coalescedWrites": 1,
-        "deferred": true,
-        "rejectedWrite": true
-      },
-      "regressions": {
-        "StudioConstruction": true,
-        "StudioDesignRegression": true,
-        "StudioInteractive": true,
-        "StudioLayoutPersistence": true,
-        "StudioPageFilter": true,
-        "StudioPersistence": true,
-        "StudioRegression": true,
-        "StudioSearch": true,
-        "StudioTabs": true,
-        "StudioVariants": true,
-        "StudioVisual": true
-      },
-      "actions": {
-        "buttonsAndAddons": 3,
-        "snapshotMouse": [
-          {
-            "level": 76,
-            "enabled": false,
-            "readout": 76,
-            "profiles": 1
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
           },
-          {
-            "level": 53,
-            "enabled": true,
-            "readout": 53,
-            "profiles": 1
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
           }
-        ]
+        },
+        "Floating": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Bookends": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Frost": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Minimal": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Sidebar": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Slate": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Dusk": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Navigator": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Inspector": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Shelf": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Jade": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Cobalt": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Workbench": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Console": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Crossbar": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Horizontal": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Ribbon": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Dashboard": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        }
+      },
+      "presets": 20,
+      "docked": 10,
+      "restored": true,
+      "mobile": {
+        "restored": true,
+        "titleBounds": true,
+        "input": "Simulated handlers",
+        "viewports": {
+          "phoneLandscape": [
+            750,
+            323
+          ],
+          "phonePortrait": [
+            390,
+            736
+          ],
+          "tabletLandscape": [
+            1024,
+            710
+          ],
+          "tabletPortrait": [
+            768,
+            966
+          ]
+        },
+        "cases": 160,
+        "scaled": true
+      },
+      "smoothDragging": true,
+      "input": "Simulated handlers",
+      "protected": 5,
+      "byPreset": {
+        "Reader": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Onyx": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Jade": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Cupertino": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Fluent": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Workspace": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Minimal": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Material": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Slate": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Dusk": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Navigator": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Inspector": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Classic": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Shelf": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Toolbar": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Palette": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Studio": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Cobalt": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Dashboard": {
+          "normal": {
+            "target": "DockTitle",
+            "dy": 12,
+            "dx": 24
+          },
+          "compactTitle": true,
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        },
+        "Ribbon": {
+          "normal": {
+            "target": "TitleBar",
+            "dy": 12,
+            "dx": 24
+          },
+          "mobile": {
+            "phoneLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "phonePortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "DockTitle",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletLandscape": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            },
+            "tabletPortrait": {
+              "dx": 4,
+              "dy": 2,
+              "resizeX": -32,
+              "target": "TitleBar",
+              "resizeY": -16,
+              "grip": -4
+            }
+          },
+          "compact": {
+            "target": "MoveWindow",
+            "dy": -12,
+            "dx": -24
+          }
+        }
+      },
+      "custom": 0
+    },
+    "mount": 14513,
+    "lastPage": true,
+    "customization": {
+      "profile": true,
+      "headerDrops": 40,
+      "classic": true,
+      "shortcuts": 18,
+      "padding": 4,
+      "layouts": 20,
+      "profiles": 20
+    },
+    "inlineTabs": {
+      "styles": 24,
+      "compact": 3,
+      "short": 230,
+      "profile": true,
+      "markAnchor": true,
+      "arrows": true,
+      "long": 765,
+      "alignments": 24,
+      "larger": 251,
+      "drops": 60,
+      "layouts": 20
+    },
+    "pickerPopups": {
+      "small": 33,
+      "menus": 1100,
+      "design": true,
+      "invalid": 6,
+      "layouts": 11,
+      "profiles": 11
+    },
+    "presets": {
+      "onyx": true,
+      "restores": 20,
+      "fullHeight": 5,
+      "menu": {
+        "layouts": 10,
+        "styles": 10,
+        "presets": 10
+      },
+      "locked": true,
+      "choices": 20,
+      "sizes": 60,
+      "buttonGaps": {
+        "y": 8,
+        "x": 8
+      },
+      "classicRestored": true
+    },
+    "theme": "1276,1115,1099",
+    "snapshot": "42,34,31",
+    "editing": {
+      "us": {
+        "append": 45.16,
+        "sectionMove": 10.19,
+        "sample": 0.27,
+        "graphEdit": 108.98
+      },
+      "bytes": 3125,
+      "layouts": 20,
+      "checks": 174
+    },
+    "headerStyles": {
+      "lines": 4,
+      "layouts": 20,
+      "settingsCompact": 214,
+      "corners": 5,
+      "profile": true,
+      "settingsWide": 819,
+      "grouped": true,
+      "positions": 59,
+      "headings": 6
+    },
+    "lastRail": true,
+    "searchInstances": 90,
+    "pageCombined": 6,
+    "page": "48,76,172",
+    "lastControl": true,
+    "subtabDrag": {
+      "dockUs": 564,
+      "pageUs": 691,
+      "pinned": true,
+      "standalone": true,
+      "autoReload": true,
+      "roundTrips": 41,
+      "legacy": true,
+      "rejected": 80,
+      "original": true,
+      "layouts": 20
+    },
+    "font": "302,239,230",
+    "menuInstances": 109,
+    "selectedRail": true,
+    "effects": {
+      "defaults": {
+        "offset": 6,
+        "heightOnly": {
+          "height": 540,
+          "blur": 26,
+          "width": 840
+        },
+        "blur": 26,
+        "returned": true,
+        "opacity": 64,
+        "width": 840,
+        "custom": true,
+        "height": 660,
+        "spread": 4,
+        "widthOnly": {
+          "height": 660,
+          "blur": 26,
+          "width": 720
+        }
+      },
+      "restores": 3,
+      "invalid": 6,
+      "classic": true,
+      "sectionShadow": {
+        "isolated": true,
+        "samples": 20,
+        "meanUs": 46
+      },
+      "palettes": {
+        "minContrast": 4.83,
+        "count": 60,
+        "dark": 38,
+        "restores": 60,
+        "meanUs": 901,
+        "light": 22
+      },
+      "legacy": true,
+      "modes": 56,
+      "stable": true,
+      "groups": 14
+    },
+    "directTab": "52,55,131",
+    "dropdown": "2871,3004,2800",
+    "interactive": {
+      "restore": "3017,3008,3224",
+      "glowOpacity": "33,40,33",
+      "restorePassed": true,
+      "layoutOnly": "1442,1371,1416",
+      "compactHeader": "57,77,57",
+      "sidebarIdentity": "82,85,101",
+      "instances": 789,
+      "windowEffects": "5,5,5",
+      "barUpdate": "13,12,12",
+      "effects": "418,517,452",
+      "spacing": "173,176,147",
+      "pageStyle": "170,184,200",
+      "background": "4,4,4",
+      "columnFilter": "212,188,173",
+      "controlPadding": "30,20,24",
+      "pickerPopupType": "0,0,0",
+      "gridFilter": "915,779,737",
+      "motion": "75,88,63",
+      "inlineHeader": "548,620,501",
+      "pickerOrder": "2,2,2",
+      "pageAlignment": "57,75,72",
+      "holder": "117,122,120",
+      "curve": "288,318,313",
+      "header": "607,502,529",
+      "mount": 15046,
+      "style": "1243,1269,1264",
+      "sectionTitles": "217,208,207",
+      "buttonColumns": "1,1,1",
+      "flyout": "1474,1462,1319",
+      "geometry": "675,961,752",
+      "selectors": "19,18,16"
+    },
+    "filter": "24,56,24",
+    "searchElement": "76,93,81",
+    "globalSearch": "1860,1017,147",
+    "layout": "4,3,3",
+    "searchMulti": "97,95,77"
+  },
+  "suites": {
+    "Regression": [
+      "Retry and saved flags",
+      "Interrupted restoration",
+      "Immediate dropdown",
+      "Deferred dropdown",
+      "Popup wrapping",
+      "Reopen temporary menu"
+    ],
+    "DesignRegression": [
+      "Classic defaults",
+      "Per-window design",
+      "Tabbed groups and callback counts",
+      "Decimal tracks and display",
+      "Search, sort, input and profile",
+      "Invalid declarations leave no flags",
+      "Dock lock and restoration",
+      "Failed builder restores view preferences",
+      "Layout Floating",
+      "Layout Horizontal",
+      "Layout Sidebar",
+      "Layout Minimal",
+      "Layout Dashboard"
+    ],
+    "Variants": {
+      "restored": true,
+      "designBytes": 18050,
+      "profileBytes": 24851,
+      "editable": 230,
+      "variants": 302,
+      "panels": 42
+    },
+    "Persistence": {
+      "importLimitKiB": 512,
+      "exportModes": true,
+      "autoSaveTriggers": 19,
+      "fresh": true,
+      "coalescedWrites": 1,
+      "deferred": true,
+      "rejectedWrite": true
+    },
+    "LayoutPersistence": {
+      "aligned": true,
+      "shown": 10,
+      "legacy": true,
+      "hidden": 10,
+      "layouts": 20
+    },
+    "Visual": {
+      "maxEdgeError": 0.1045379638671875,
+      "sections": 5670,
+      "aligned": 189,
+      "rows": 42336,
+      "cases": 189,
+      "panels": 378
+    },
+    "Construction": {
+      "direct": {
+        "revisit": [
+          132,
+          110,
+          287,
+          99,
+          146,
+          125
+        ],
+        "initialInstances": 766,
+        "mount": [
+          26689,
+          19321,
+          22664,
+          17180,
+          16882,
+          16265
+        ],
+        "open": [
+          356,
+          181,
+          251,
+          174,
+          247,
+          209
+        ],
+        "finalInstances": 766
+      },
+      "pairs": 6,
+      "deferred": {
+        "revisit": [
+          108,
+          132,
+          108,
+          103,
+          95,
+          99
+        ],
+        "initialInstances": 328,
+        "mount": [
+          8734,
+          6880,
+          8046,
+          7762,
+          8549,
+          6473
+        ],
+        "open": [
+          14742,
+          13056,
+          12108,
+          12185,
+          14051,
+          9544
+        ],
+        "finalInstances": 766
+      },
+      "sliders": 24
+    },
+    "Tabs": {
+      "profile": true,
+      "roundTrips": 40,
+      "layouts": 20,
+      "rejected": 80,
+      "grips": 203,
+      "mixed": 40
+    },
+    "Search": {
+      "Console": {
+        "instancesInList": 12,
+        "callbacks": 0,
+        "rows": 32,
+        "scopes": 4,
+        "motionReversal": true,
+        "elementChecks": 7,
+        "builders": 1,
+        "multiSelect": true,
+        "viewportChecks": 9,
+        "pageFilter": true,
+        "closeMotion": true
+      },
+      "Sidebar": {
+        "instancesInList": 12,
+        "callbacks": 0,
+        "rows": 32,
+        "scopes": 4,
+        "motionReversal": true,
+        "elementChecks": 7,
+        "builders": 1,
+        "multiSelect": true,
+        "viewportChecks": 9,
+        "pageFilter": true,
+        "closeMotion": true
       }
     },
-    "Performance": {
-      "baseline": {
-        "d80": {
-          "min": 39312,
-          "max": 47438,
-          "nodes": 422,
-          "median": 42171,
-          "n": 11
-        },
-        "FullLoad": {
-          "min": 62046,
-          "docks": 3,
-          "max": 77044,
-          "layouts": 8,
-          "median": 69601,
-          "n": 11
-        },
-        "StartValuesOnly": {
-          "min": 477,
-          "max": 775,
-          "bytes": 10454,
-          "median": 590,
-          "n": 11
-        },
-        "FullValuesOnly": {
-          "min": 3216,
-          "max": 4208,
-          "bytes": 65529,
-          "median": 3563,
-          "n": 11
-        },
-        "paged240": {
-          "min": 11899,
-          "max": 18380,
-          "nodes": 199,
-          "median": 14527,
-          "n": 11
-        },
-        "StartSave": {
-          "min": 468,
-          "median": 575,
-          "max": 667,
-          "n": 11
-        },
-        "StartLoad": {
-          "min": 4592,
-          "docks": 3,
-          "max": 7153,
-          "layouts": 6,
-          "median": 5279,
-          "n": 11
-        },
-        "d8": {
-          "min": 4039,
-          "max": 8993,
-          "nodes": 62,
-          "median": 5344,
-          "n": 11
-        },
-        "picker": {
-          "min": 2988,
-          "max": 4354,
-          "nodes": 84,
-          "median": 3356,
-          "n": 11
-        },
-        "FullSnapshot": {
-          "min": 1493,
-          "bytes": 286073,
-          "values": 2058,
-          "nodes": 109286,
-          "max": 2950,
-          "flags": 3111,
-          "median": 1665,
-          "n": 11
-        },
-        "FullSave": {
-          "min": 4244,
-          "median": 5438,
-          "max": 6498,
-          "n": 11
-        },
-        "pages": 45,
-        "d240": {
-          "min": 96202,
-          "max": 121487,
-          "nodes": 1222,
-          "median": 102751,
-          "n": 11
-        },
-        "theme": {
-          "min": 6260,
-          "max": 7403,
-          "nodes": 114,
-          "median": 6918,
-          "n": 11
-        },
-        "StartSnapshot": {
-          "min": 224,
-          "bytes": 41838,
-          "values": 237,
-          "nodes": 6305,
-          "max": 277,
-          "flags": 403,
-          "median": 239,
-          "n": 11
-        }
-      },
-      "release": {
-        "FullSave": {
-          "min": 1057,
-          "median": 1181,
-          "max": 1560,
-          "n": 11
-        },
-        "paged240": {
-          "min": 4728,
-          "max": 5352,
-          "nodes": 119,
-          "median": 4874,
-          "n": 11
-        },
-        "StartSave": {
-          "min": 201,
-          "median": 219,
-          "max": 307,
-          "n": 11
-        },
-        "picker": {
-          "min": 848,
-          "max": 1402,
-          "nodes": 84,
-          "median": 907,
-          "n": 11
-        },
-        "archived": 1660,
-        "theme": {
-          "min": 4433,
-          "max": 5137,
-          "nodes": 114,
-          "median": 4941,
-          "n": 11
-        },
-        "pickerReopens": 11,
-        "FullLoad": {
-          "min": 18611,
-          "docks": 3,
-          "max": 27331,
-          "layouts": 5,
-          "median": 23883,
-          "n": 11
-        },
-        "recycled": true,
-        "thirdTour": 45582,
-        "StartLoad": {
-          "min": 3753,
-          "docks": 3,
-          "max": 4330,
-          "layouts": 3,
-          "median": 4135,
-          "n": 11
-        },
-        "d8": {
-          "min": 2563,
-          "max": 3719,
-          "nodes": 62,
-          "median": 2853,
-          "n": 11
-        },
-        "FullSnapshot": {
-          "bytes": 65527,
-          "values": 2058,
-          "max": 564,
-          "flags": 1451,
-          "designBytes": 286073,
-          "median": 481,
-          "min": 464,
-          "nodes": 45430,
-          "n": 11
-        },
-        "scrollChecks": 8,
-        "d80": {
-          "min": 2447,
-          "max": 3286,
-          "nodes": 62,
-          "median": 2686,
-          "n": 11
-        },
-        "pages": 45,
-        "secondTour": 45582,
-        "d240": {
-          "min": 2423,
-          "max": 4248,
-          "nodes": 62,
-          "median": 2760,
-          "n": 11
-        },
-        "StartSnapshot": {
-          "bytes": 10453,
-          "values": 237,
-          "max": 239,
-          "flags": 403,
-          "designBytes": 41838,
-          "median": 165,
-          "min": 123,
-          "nodes": 6305,
-          "n": 11
-        }
-      },
-      "unit": "microseconds",
-      "warmups": 2,
-      "manual": {
-        "selected": [
-          "Choice 001",
-          "Choice 123",
-          "Choice 240"
-        ],
-        "color": "99fabc",
-        "initial": "nil",
-        "withDesign": "LenyDesign/1",
-        "final": "nil"
-      }
+    "PageFilter": {
+      "layouts": 20,
+      "checks": 60
     }
   },
-  "benchmarks": [
-    {
-      "args": [
-        2,
-        30,
-        16,
-        5,
-        true,
-        null,
-        100,
-        "Sidebar",
-        100,
-        true
-      ],
-      "result": {
-        "directSearch": 2,
-        "instances": 12712,
-        "pageMulti": "88,86,106,113,130",
-        "globalSearch": "1155,1044,1100,1372,1423",
-        "searchResults": 240,
-        "pageFilter": "311,233,328,187,312",
-        "firstOpen": 13797,
-        "selectedPage": true,
-        "variants": {
-          "checkbox": "36,32,30,23,27",
-          "exportDesign": "194,230,203,224,206",
-          "restorePassed": true,
-          "mount": 419787,
-          "layout": "Sidebar",
-          "instances": 11043,
-          "picker": "5620,5960,6081,5990,6065",
-          "count": 332,
-          "restore": "6011,6171,5527,4670,5218",
-          "profileBytes": 25408,
-          "menu": "3259,2787,2822,2895,2825",
-          "pickerPopup": "6804,5874,5344,5186,4926",
-          "slider": "34,7,5,5,4"
-        },
-        "searchScope": "302,281,342,327,259",
-        "features": {
-          "listFilter": "175,177,239,183,154",
-          "dockLock": "149,164,178,229,165",
-          "decimal": "6,5,5,7,5",
-          "progress": "4,3,4,3,4",
-          "watermark": "85,93,86,102,77",
-          "instances": 1509,
-          "tableSort": "382,370,465,384,366",
-          "selection": "14,17,18,14,17",
-          "initialInstances": 462,
-          "sectionTab": "43,52,51,46,45",
-          "restorePassed": true,
-          "layout": "Sidebar",
-          "load": "1622,2210,1582,1838,1620",
-          "profileBytes": 1731,
-          "records": 100,
-          "snapshot": "30,48,41,39,34",
-          "decimalRange": "144,147,145,134,177",
-          "tableFilter": "258,269,269,252,256",
-          "input": "17,14,13,13,11",
-          "mount": 20458,
-          "openBrowser": 87243,
-          "branch": "27,27,32,38,26"
-        },
-        "load": "11942,8595,11915,8639,8290",
-        "slider": "28,34,36,35,48",
-        "tab": "332,319,406,277,263",
-        "pageSliders": 4,
-        "searchElement": "219,204,205,208,212",
-        "pageCombined": 8,
-        "layoutPreset": "2224,2126,2673,2788,2368",
-        "lastRail": true,
-        "searchInstances": 90,
-        "snapshot": "174,118,134,132,133",
-        "font": "1748,1776,1891,2162,1797",
-        "lastControl": true,
-        "mount": 36402,
-        "lastPage": true,
-        "menuInstances": 109,
-        "page": "265,205,230,254,243",
-        "layout": "3,5,5,4,4",
-        "directTab": "113,122,117,139,115",
-        "dropdown": "8105,6314,7672,6431,6721",
-        "interactive": {
-          "restore": "4128,3283,2912,3509,2857",
-          "glowOpacity": "23,37,34,24,29",
-          "restorePassed": true,
-          "layoutOnly": "2550,2041,2140,2554,3219",
-          "compactHeader": "64,63,56,98,61",
-          "sidebarIdentity": "96,79,109,79,96",
-          "instances": 788,
-          "windowEffects": "5,8,5,4,5",
-          "barUpdate": "75,82,83,78,74",
-          "effects": "490,449,416,468,451",
-          "spacing": "149,141,129,153,158",
-          "pageStyle": "133,140,151,134,140",
-          "background": "4,4,4,4,4",
-          "columnFilter": "143,161,166,140,168",
-          "controlPadding": "30,23,19,23,20",
-          "pickerPopupType": "0,0,0,0,0",
-          "gridFilter": "1225,1103,1497,1220,1205",
-          "motion": "68,70,72,63,73",
-          "inlineHeader": "648,609,625,548,591",
-          "pickerOrder": "2,2,2,2,2",
-          "pageAlignment": "52,59,54,51,53",
-          "holder": "91,93,105,111,96",
-          "curve": "291,296,307,306,295",
-          "header": "495,496,452,500,550",
-          "mount": 27837,
-          "style": "1074,1320,1177,1108,1069",
-          "sectionTitles": "351,369,425,332,398",
-          "buttonColumns": "1,1,1,1,1",
-          "flyout": "3790,3537,2757,3172,2713",
-          "geometry": "920,1426,1476,1433,1535",
-          "selectors": "104,67,67,68,63"
-        },
-        "filter": "32,32,32,31,31",
-        "initialInstances": 676,
-        "theme": "9478,9674,8960,8717,7956",
-        "selectedRail": true,
-        "searchMulti": "278,266,384,468,353"
-      }
+  "examples": {
+    "ChipDropdown": {
+      "bytes": 1531,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
     },
-    {
-      "args": [
-        2,
-        4,
-        120,
-        5,
-        false,
-        null,
-        125,
-        "Horizontal",
-        100,
-        true
-      ],
-      "result": {
-        "directSearch": 2,
-        "instances": 12316,
-        "pageMulti": "395,383,448,410,510",
-        "globalSearch": "1038,1053,1014,1131,1544",
-        "searchResults": 240,
-        "pageFilter": "698,616,638,547,528",
-        "selectedPage": true,
-        "variants": {
-          "checkbox": "45,32,21,18,22",
-          "exportDesign": "247,194,184,189,191",
-          "restorePassed": true,
-          "mount": 311586,
-          "layout": "Horizontal",
-          "instances": 11043,
-          "picker": "5069,5473,5212,5248,5302",
-          "count": 332,
-          "restore": "5603,5398,5107,5209,5642",
-          "profileBytes": 25410,
-          "menu": "3061,2915,2659,2801,2749",
-          "pickerPopup": "5110,5590,5138,4752,4883",
-          "slider": "28,4,4,4,4"
-        },
-        "searchScope": "286,304,333,385,412",
-        "features": {
-          "listFilter": "178,158,156,184,186",
-          "dockLock": "173,210,145,139,137",
-          "decimal": "5,7,5,5,4",
-          "progress": "3,4,4,4,3",
-          "watermark": "94,87,85,71,86",
-          "instances": 1509,
-          "tableSort": "396,427,419,553,465",
-          "selection": "19,18,15,15,16",
-          "initialInstances": 1509,
-          "sectionTab": "46,47,51,65,53",
-          "restorePassed": true,
-          "layout": "Horizontal",
-          "load": "2209,2638,2132,2106,2148",
-          "profileBytes": 1730,
-          "records": 100,
-          "snapshot": "33,31,38,26,29",
-          "decimalRange": "160,188,180,167,187",
-          "tableFilter": "216,209,218,248,249",
-          "input": "14,14,13,14,13",
-          "mount": 115721,
-          "openBrowser": 346,
-          "branch": "37,32,31,26,26"
-        },
-        "load": "11063,12845,10870,12087,9408",
-        "slider": "26,29,29,24,24",
-        "tab": "223,210,213,215,285",
-        "pageSliders": 30,
-        "searchElement": "220,235,241,276,225",
-        "pageCombined": 60,
-        "layoutPreset": "2438,2301,2611,2878,2578",
-        "theme": "10027,9198,8297,8257,12322",
-        "searchInstances": 90,
-        "snapshot": "148,139,180,147,236",
-        "page": "176,138,198,154,281",
-        "lastControl": true,
-        "mount": 621968,
-        "lastPage": true,
-        "menuInstances": 109,
-        "selectedRail": true,
-        "layout": "7,13,7,7,8",
-        "directTab": "132,113,103,109,100",
-        "dropdown": "7187,8429,9101,10674,7875",
-        "interactive": {
-          "restore": "2877,3200,2944,2981,2972",
-          "glowOpacity": "24,24,30,24,30",
-          "restorePassed": true,
-          "layoutOnly": "2439,2571,2219,2345,2504",
-          "compactHeader": "55,56,55,68,55",
-          "sidebarIdentity": "74,77,85,77,77",
-          "instances": 788,
-          "windowEffects": "4,5,6,4,4",
-          "barUpdate": "62,66,68,59,100",
-          "effects": "435,481,456,433,441",
-          "spacing": "127,250,136,126,147",
-          "pageStyle": "133,127,137,126,125",
-          "background": "4,4,4,4,4",
-          "columnFilter": "193,141,215,157,168",
-          "controlPadding": "26,20,19,24,23",
-          "pickerPopupType": "0,0,0,0,0",
-          "gridFilter": "1336,1482,1222,1199,1207",
-          "motion": "58,57,69,58,63",
-          "inlineHeader": "637,600,720,599,598",
-          "pickerOrder": "2,2,2,2,2",
-          "pageAlignment": "63,52,63,61,62",
-          "holder": "171,92,112,120,103",
-          "curve": "315,299,311,296,357",
-          "header": "521,493,436,467,493",
-          "mount": 27820,
-          "style": "1072,1061,1136,1107,1071",
-          "sectionTitles": "520,363,462,388,386",
-          "buttonColumns": "1,1,1,1,1",
-          "flyout": "2543,2863,2696,2871,2933",
-          "geometry": "972,1601,1634,1576,1382",
-          "selectors": "70,60,62,81,67"
-        },
-        "filter": "267,214,248,262,275",
-        "initialInstances": 12316,
-        "font": "2400,2122,1807,2007,1789",
-        "lastRail": true,
-        "searchMulti": "323,213,266,219,319"
-      }
+    "Disclosure": {
+      "bytes": 1548,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Navigation": {
+      "bytes": 2638,
+      "edited": 3,
+      "values": 3,
+      "reopened": true,
+      "pending": 0,
+      "pages": 8,
+      "temporary": 42
+    },
+    "Confirmation": {
+      "bytes": 1540,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "SurfaceEffects": {
+      "bytes": 11980,
+      "edited": 6,
+      "values": 6,
+      "reopened": true,
+      "designs": 105,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 252
+    },
+    "ScalePicker": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "SectionTabs": {
+      "bytes": 1599,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "TextArea": {
+      "bytes": 1543,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Profiles": {
+      "bytes": 2826,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "designs": 12,
+      "pending": 0,
+      "pages": 4,
+      "temporary": 40
+    },
+    "ItemGrid": {
+      "bytes": 1536,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Search": {
+      "bytes": 1819,
+      "edited": 7,
+      "values": 7,
+      "reopened": true,
+      "pending": 0,
+      "pages": 6,
+      "temporary": 42
+    },
+    "KeybindPanel": {
+      "bytes": 1578,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "DockLock": {
+      "bytes": 1646,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 4,
+      "temporary": 43
+    },
+    "VariantDefaults": {
+      "bytes": 2157,
+      "edited": 22,
+      "values": 22,
+      "reopened": true,
+      "pending": 0,
+      "pages": 2,
+      "temporary": 22
+    },
+    "IconStrip": {
+      "bytes": 1537,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "LayoutPolicy": {
+      "bytes": 1902,
+      "edited": 3,
+      "values": 3,
+      "reopened": true,
+      "designs": 0,
+      "pending": 0,
+      "pages": 2,
+      "temporary": 0
+    },
+    "Paragraph": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 4
+    },
+    "Button": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Graph": {
+      "bytes": 1587,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Dock": {
+      "bytes": 1647,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 4,
+      "temporary": 43
+    },
+    "Curve": {
+      "bytes": 1691,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "RangeSlider": {
+      "bytes": 1535,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Popup": {
+      "bytes": 1649,
+      "edited": 3,
+      "values": 3,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "PagedDropdown": {
+      "bytes": 1548,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "ThemePicker": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 5
+    },
+    "Visibility": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "Divider": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 3
+    },
+    "Label": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Animations": {
+      "bytes": 1552,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "FontPicker": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 5
+    },
+    "Notification": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "Settings": {
+      "bytes": 1683,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 4,
+      "temporary": 41
+    },
+    "Section": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "Resize": {
+      "bytes": 1647,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 4,
+      "temporary": 45
+    },
+    "NotificationPicker": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "Buttons": {
+      "bytes": 1630,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 16
+    },
+    "ColorPicker": {
+      "bytes": 1570,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "PageMotion": {
+      "bytes": 2540,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 5,
+      "temporary": 42
+    },
+    "DataTable": {
+      "bytes": 1567,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Input": {
+      "bytes": 1545,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "ListBox": {
+      "bytes": 1537,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Onyx": {
+      "bytes": 14101,
+      "edited": 41,
+      "values": 41,
+      "reopened": true,
+      "designs": 139,
+      "pending": 0,
+      "pages": 17,
+      "temporary": 248
+    },
+    "ToggleGroup": {
+      "bytes": 1567,
+      "edited": 3,
+      "values": 3,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Progress": {
+      "bytes": 1532,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Watermark": {
+      "bytes": 1545,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "PageHolders": {
+      "bytes": 11234,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "designs": 104,
+      "pending": 0,
+      "pages": 13,
+      "temporary": 274
+    },
+    "TabsOnly": {
+      "bytes": 2459,
+      "edited": 3,
+      "values": 3,
+      "reopened": true,
+      "pending": 0,
+      "pages": 3,
+      "temporary": 1
+    },
+    "Tokens": {
+      "bytes": 1581,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 2,
+      "temporary": 1
+    },
+    "SectionDock": {
+      "bytes": 1743,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 3,
+      "temporary": 45
+    },
+    "Checkbox": {
+      "bytes": 1539,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "LineChart": {
+      "bytes": 1532,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Appearance": {
+      "bytes": 10986,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "designs": 102,
+      "pending": 0,
+      "pages": 10,
+      "temporary": 245
+    },
+    "Keybind": {
+      "bytes": 1589,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 2
+    },
+    "Console": {
+      "bytes": 4168,
+      "edited": 5,
+      "values": 5,
+      "reopened": true,
+      "pending": 3,
+      "pages": 15,
+      "temporary": 262
+    },
+    "DesignProfile": {
+      "bytes": 2106,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "designs": 5,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 4
+    },
+    "BarChart": {
+      "bytes": 1534,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Window": {
+      "bytes": 1515,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 1
+    },
+    "Segments": {
+      "bytes": 1536,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Addons": {
+      "bytes": 1537,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 9
+    },
+    "Dropdown": {
+      "bytes": 1536,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Toggle": {
+      "bytes": 1633,
+      "edited": 2,
+      "values": 2,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "DecimalSlider": {
+      "bytes": 1567,
+      "edited": 3,
+      "values": 3,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "BindTable": {
+      "bytes": 1651,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 3
+    },
+    "Switch": {
+      "bytes": 1533,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
+    },
+    "Slider": {
+      "bytes": 1530,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 1,
+      "temporary": 0
     }
-  ],
-  "carriedForward": {
-    "1.7.1": [
-      "FeatureRunner",
-      "FocusedBuild",
-      "MainGallery",
-      "ExampleInstallations.focused"
-    ]
+  },
+  "comparisons": {
+    "BindTable": {
+      "bytes": 1784,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 205
+    },
+    "Divider": {
+      "bytes": 1647,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 330
+    },
+    "ToggleGroup": {
+      "bytes": 10353,
+      "edited": 339,
+      "values": 339,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 440
+    },
+    "Animations": {
+      "bytes": 56218,
+      "edited": 1617,
+      "values": 1617,
+      "reopened": true,
+      "pending": 1380,
+      "pages": 9,
+      "temporary": 611
+    },
+    "FontPicker": {
+      "bytes": 1647,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 445
+    },
+    "IconStrip": {
+      "bytes": 5229,
+      "edited": 129,
+      "values": 129,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    },
+    "BarChart": {
+      "bytes": 4842,
+      "edited": 129,
+      "values": 129,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    },
+    "ScalePicker": {
+      "bytes": 1647,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 242
+    },
+    "Button": {
+      "bytes": 1647,
+      "edited": 0,
+      "values": 0,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 241
+    },
+    "Toggle": {
+      "bytes": 10357,
+      "edited": 338,
+      "values": 338,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 104
+    },
+    "Progress": {
+      "bytes": 1664,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 361
+    },
+    "Switch": {
+      "bytes": 5467,
+      "edited": 161,
+      "values": 161,
+      "reopened": true,
+      "pending": 0,
+      "pages": 10,
+      "temporary": 32
+    },
+    "Checkbox": {
+      "bytes": 6311,
+      "edited": 177,
+      "values": 177,
+      "reopened": true,
+      "pending": 0,
+      "pages": 10,
+      "temporary": 32
+    },
+    "Dropdown": {
+      "bytes": 7347,
+      "edited": 178,
+      "values": 178,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 64
+    },
+    "Segments": {
+      "bytes": 5100,
+      "edited": 129,
+      "values": 129,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    },
+    "Buttons": {
+      "bytes": 1762,
+      "edited": 1,
+      "values": 1,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 784
+    },
+    "SectionTabs": {
+      "bytes": 10029,
+      "edited": 32,
+      "values": 32,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 730
+    },
+    "ColorPicker": {
+      "bytes": 46650,
+      "edited": 249,
+      "values": 249,
+      "reopened": true,
+      "designs": 372,
+      "pending": 0,
+      "pages": 21,
+      "temporary": 269
+    },
+    "DecimalSlider": {
+      "bytes": 10663,
+      "edited": 355,
+      "values": 355,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 104
+    },
+    "Curve": {
+      "bytes": 7551,
+      "edited": 129,
+      "values": 129,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    },
+    "RangeSlider": {
+      "bytes": 7293,
+      "edited": 177,
+      "values": 177,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    },
+    "ItemGrid": {
+      "bytes": 5100,
+      "edited": 129,
+      "values": 129,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    },
+    "PagedDropdown": {
+      "bytes": 10644,
+      "edited": 177,
+      "values": 177,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 64
+    },
+    "Section": {
+      "bytes": 2717,
+      "edited": 30,
+      "values": 30,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 252
+    },
+    "Input": {
+      "bytes": 7479,
+      "edited": 177,
+      "values": 177,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 64
+    },
+    "ThemePicker": {
+      "bytes": 11724,
+      "edited": 161,
+      "values": 161,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 269
+    },
+    "ChipDropdown": {
+      "bytes": 5882,
+      "edited": 177,
+      "values": 177,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 64
+    },
+    "Slider": {
+      "bytes": 5413,
+      "edited": 180,
+      "values": 180,
+      "reopened": true,
+      "pending": 0,
+      "pages": 12,
+      "temporary": 72
+    }
+  },
+  "interfaces": {
+    "DesignShowcase": {
+      "bytes": 2302,
+      "edited": 18,
+      "values": 18,
+      "reopened": true,
+      "pending": 0,
+      "pages": 5,
+      "temporary": 46
+    },
+    "Gallery": {
+      "bytes": 73031,
+      "temporary": 716,
+      "values": 2061,
+      "pending": 1568,
+      "designs": 2879,
+      "edited": 2061,
+      "reopened": true,
+      "pages": 28,
+      "lightweight": true
+    },
+    "MainExample": {
+      "bytes": 72506,
+      "temporary": 1023,
+      "values": 2065,
+      "pending": 1823,
+      "designs": 3211,
+      "edited": 2065,
+      "reopened": true,
+      "pages": 45,
+      "lightweight": true
+    }
+  },
+  "audit": {
+    "ChipDropdown": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Disclosure": {
+      "mutated": 0,
+      "temporary": 1,
+      "values": 2,
+      "profiles": 1
+    },
+    "Navigation": {
+      "mutated": 2,
+      "temporary": 3,
+      "values": 2,
+      "profiles": 1
+    },
+    "Confirmation": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "SurfaceEffects": {
+      "mutated": 5,
+      "temporary": 8,
+      "values": 6,
+      "profiles": 1
+    },
+    "ScalePicker": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "SectionTabs": {
+      "mutated": 2,
+      "temporary": 0,
+      "values": 2,
+      "profiles": 1
+    },
+    "TextArea": {
+      "mutated": 0,
+      "temporary": 1,
+      "values": 1,
+      "profiles": 1
+    },
+    "Profiles": {
+      "mutated": 1,
+      "temporary": 1,
+      "values": 1,
+      "profiles": 1
+    },
+    "ItemGrid": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Search": {
+      "mutated": 7,
+      "temporary": 2,
+      "values": 7,
+      "profiles": 1
+    },
+    "KeybindPanel": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "DockLock": {
+      "mutated": 0,
+      "temporary": 4,
+      "values": 0,
+      "profiles": 1
+    },
+    "VariantDefaults": {
+      "mutated": 22,
+      "temporary": 22,
+      "values": 22,
+      "profiles": 1
+    },
+    "IconStrip": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "LayoutPolicy": {
+      "mutated": 2,
+      "temporary": 0,
+      "values": 3,
+      "profiles": 1
+    },
+    "Paragraph": {
+      "mutated": 0,
+      "temporary": 4,
+      "values": 0,
+      "profiles": 1
+    },
+    "Button": {
+      "mutated": 0,
+      "temporary": 1,
+      "values": 0,
+      "profiles": 1
+    },
+    "Graph": {
+      "mutated": 1,
+      "temporary": 1,
+      "values": 1,
+      "profiles": 1
+    },
+    "Dock": {
+      "mutated": 0,
+      "temporary": 4,
+      "values": 0,
+      "profiles": 1
+    },
+    "Curve": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 2,
+      "profiles": 1
+    },
+    "RangeSlider": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Popup": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 3,
+      "profiles": 1
+    },
+    "PagedDropdown": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "ThemePicker": {
+      "mutated": 0,
+      "temporary": 5,
+      "values": 0,
+      "profiles": 1
+    },
+    "Visibility": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "Divider": {
+      "mutated": 0,
+      "temporary": 3,
+      "values": 0,
+      "profiles": 1
+    },
+    "Label": {
+      "mutated": 0,
+      "temporary": 1,
+      "values": 0,
+      "profiles": 1
+    },
+    "Animations": {
+      "mutated": 2,
+      "temporary": 0,
+      "values": 2,
+      "profiles": 1
+    },
+    "FontPicker": {
+      "mutated": 0,
+      "temporary": 5,
+      "values": 0,
+      "profiles": 1
+    },
+    "Notification": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "Settings": {
+      "mutated": 1,
+      "temporary": 2,
+      "values": 1,
+      "profiles": 1
+    },
+    "Section": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "Resize": {
+      "mutated": 0,
+      "temporary": 6,
+      "values": 0,
+      "profiles": 1
+    },
+    "NotificationPicker": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "Buttons": {
+      "mutated": 1,
+      "temporary": 16,
+      "values": 1,
+      "profiles": 1
+    },
+    "ColorPicker": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "PageMotion": {
+      "mutated": 0,
+      "temporary": 3,
+      "values": 0,
+      "profiles": 1
+    },
+    "DataTable": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Input": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "ListBox": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Onyx": {
+      "mutated": 28,
+      "temporary": 4,
+      "values": 41,
+      "profiles": 1
+    },
+    "ToggleGroup": {
+      "mutated": 3,
+      "temporary": 0,
+      "values": 3,
+      "profiles": 1
+    },
+    "Progress": {
+      "mutated": 1,
+      "temporary": 1,
+      "values": 1,
+      "profiles": 1
+    },
+    "Watermark": {
+      "mutated": 1,
+      "temporary": 1,
+      "values": 1,
+      "profiles": 1
+    },
+    "PageHolders": {
+      "mutated": 2,
+      "temporary": 30,
+      "values": 2,
+      "profiles": 1
+    },
+    "TabsOnly": {
+      "mutated": 3,
+      "temporary": 1,
+      "values": 3,
+      "profiles": 1
+    },
+    "Tokens": {
+      "mutated": 2,
+      "temporary": 1,
+      "values": 2,
+      "profiles": 1
+    },
+    "SectionDock": {
+      "mutated": 1,
+      "temporary": 4,
+      "values": 1,
+      "profiles": 1
+    },
+    "Checkbox": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "LineChart": {
+      "mutated": 1,
+      "temporary": 1,
+      "values": 1,
+      "profiles": 1
+    },
+    "Appearance": {
+      "mutated": 0,
+      "temporary": 46,
+      "values": 0,
+      "profiles": 1
+    },
+    "Keybind": {
+      "mutated": 0,
+      "temporary": 2,
+      "values": 0,
+      "profiles": 1
+    },
+    "Console": {
+      "mutated": 0,
+      "temporary": 7,
+      "values": 2,
+      "profiles": 1
+    },
+    "DesignProfile": {
+      "mutated": 2,
+      "temporary": 4,
+      "values": 2,
+      "profiles": 1
+    },
+    "BarChart": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Window": {
+      "mutated": 0,
+      "temporary": 1,
+      "values": 0,
+      "profiles": 1
+    },
+    "Segments": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Addons": {
+      "mutated": 1,
+      "temporary": 9,
+      "values": 2,
+      "profiles": 1
+    },
+    "Dropdown": {
+      "mutated": 0,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Toggle": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 2,
+      "profiles": 1
+    },
+    "DecimalSlider": {
+      "mutated": 3,
+      "temporary": 0,
+      "values": 3,
+      "profiles": 1
+    },
+    "BindTable": {
+      "mutated": 0,
+      "temporary": 3,
+      "values": 0,
+      "profiles": 1
+    },
+    "Switch": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    },
+    "Slider": {
+      "mutated": 1,
+      "temporary": 0,
+      "values": 1,
+      "profiles": 1
+    }
+  },
+  "declarative": true,
+  "visual": {
+    "identical": {
+      "pass": true,
+      "reference": [
+        0,
+        0,
+        1920,
+        997
+      ],
+      "actual": [
+        0,
+        0,
+        1920,
+        997
+      ],
+      "resized": false,
+      "ignored": 0,
+      "regions": [
+        {
+          "name": "Full crop",
+          "box": [
+            0,
+            0,
+            1920,
+            997
+          ],
+          "tolerance": 10,
+          "maxChanged": 0.02,
+          "pixels": 1914240,
+          "changed": 0,
+          "bounds": null,
+          "changedFraction": 0,
+          "meanMaxChannelError": 0,
+          "pass": true
+        }
+      ]
+    },
+    "different": {
+      "pass": false,
+      "reference": [
+        568,
+        202,
+        305,
+        341
+      ],
+      "actual": [
+        788,
+        268,
+        346,
+        387
+      ],
+      "resized": true,
+      "ignored": 45602,
+      "regions": [
+        {
+          "name": "Full crop",
+          "box": [
+            0,
+            0,
+            305,
+            341
+          ],
+          "tolerance": 14,
+          "maxChanged": 0.03,
+          "pixels": 58403,
+          "changed": 13365,
+          "bounds": [
+            0,
+            0,
+            304,
+            340
+          ],
+          "changedFraction": 0.22884098419601734,
+          "meanMaxChannelError": 19.282656712840094,
+          "pass": false
+        },
+        {
+          "name": "Navigation",
+          "box": [
+            5,
+            20,
+            295,
+            14
+          ],
+          "tolerance": 14,
+          "maxChanged": 0.03,
+          "pixels": 4130,
+          "changed": 436,
+          "bounds": [
+            26,
+            23,
+            299,
+            33
+          ],
+          "changedFraction": 0.10556900726392252,
+          "meanMaxChannelError": 8.238498789346247,
+          "pass": false
+        },
+        {
+          "name": "Right column",
+          "box": [
+            155,
+            39,
+            140,
+            284
+          ],
+          "tolerance": 14,
+          "maxChanged": 0.03,
+          "pixels": 39760,
+          "changed": 10808,
+          "bounds": [
+            157,
+            41,
+            294,
+            322
+          ],
+          "changedFraction": 0.271830985915493,
+          "meanMaxChannelError": 23.861594567404428,
+          "pass": false
+        }
+      ]
+    },
+    "edited": {
+      "pass": false,
+      "reference": [
+        642,
+        350,
+        686,
+        248
+      ],
+      "actual": [
+        642,
+        350,
+        686,
+        248
+      ],
+      "resized": false,
+      "ignored": 0,
+      "regions": [
+        {
+          "name": "Full crop",
+          "box": [
+            0,
+            0,
+            686,
+            248
+          ],
+          "tolerance": 12,
+          "maxChanged": 0.001,
+          "pixels": 170128,
+          "changed": 2849,
+          "bounds": [
+            31,
+            68,
+            313,
+            161
+          ],
+          "changedFraction": 0.01674621461487821,
+          "meanMaxChannelError": 2.3271536725289192,
+          "pass": false
+        },
+        {
+          "name": "Graph",
+          "box": [
+            9,
+            52,
+            315,
+            126
+          ],
+          "tolerance": 12,
+          "maxChanged": 0.001,
+          "pixels": 39690,
+          "changed": 2849,
+          "bounds": [
+            31,
+            68,
+            313,
+            161
+          ],
+          "changedFraction": 0.07178130511463844,
+          "meanMaxChannelError": 9.972134038800705,
+          "pass": false
+        },
+        {
+          "name": "Chart",
+          "box": [
+            355,
+            52,
+            322,
+            126
+          ],
+          "tolerance": 12,
+          "maxChanged": 0.001,
+          "pixels": 40572,
+          "changed": 0,
+          "bounds": null,
+          "changedFraction": 0,
+          "meanMaxChannelError": 0,
+          "pass": true
+        }
+      ]
+    },
+    "undo": {
+      "pass": true,
+      "reference": [
+        642,
+        350,
+        686,
+        248
+      ],
+      "actual": [
+        642,
+        350,
+        686,
+        248
+      ],
+      "resized": false,
+      "ignored": 0,
+      "regions": [
+        {
+          "name": "Full crop",
+          "box": [
+            0,
+            0,
+            686,
+            248
+          ],
+          "tolerance": 12,
+          "maxChanged": 0.001,
+          "pixels": 170128,
+          "changed": 0,
+          "bounds": null,
+          "changedFraction": 0,
+          "meanMaxChannelError": 0.0006348161384369416,
+          "pass": true
+        },
+        {
+          "name": "Graph",
+          "box": [
+            9,
+            52,
+            315,
+            126
+          ],
+          "tolerance": 12,
+          "maxChanged": 0.001,
+          "pixels": 39690,
+          "changed": 0,
+          "bounds": null,
+          "changedFraction": 0,
+          "meanMaxChannelError": 0,
+          "pass": true
+        },
+        {
+          "name": "Chart",
+          "box": [
+            355,
+            52,
+            322,
+            126
+          ],
+          "tolerance": 12,
+          "maxChanged": 0.001,
+          "pixels": 40572,
+          "changed": 0,
+          "bounds": null,
+          "changedFraction": 0,
+          "meanMaxChannelError": 0,
+          "pass": true
+        }
+      ]
+    }
+  },
+  "generated": {
+    "configuration": "Desktop, Settings, theme presets, Profiles, Components, default single designs",
+    "input": {
+      "count": 42,
+      "failures": [],
+      "passed": [
+        "Checkbox",
+        "Toggle",
+        "Switch",
+        "Slider",
+        "RangeSlider",
+        "Input",
+        "TextArea",
+        "Dropdown",
+        "ListBox",
+        "DataTable",
+        "ColorPicker",
+        "Segments",
+        "IconStrip",
+        "BarChart",
+        "ItemGrid",
+        "LineChart",
+        "Curve",
+        "Graph",
+        "SectionDock",
+        "Keybind",
+        "BindTable",
+        "Disclosure",
+        "Button",
+        "Buttons",
+        "ButtonColumn",
+        "ButtonColumns",
+        "ButtonRows",
+        "Display",
+        "DockPicker",
+        "FontPicker",
+        "ThemePicker",
+        "AnimationPicker",
+        "PageAnimationPicker",
+        "NotificationPicker",
+        "ScalePicker",
+        "DockLock",
+        "KeybindList",
+        "SectionTabs",
+        "MultiSelect",
+        "TouchDock",
+        "TouchGraph",
+        "Touch"
+      ],
+      "events": 74
+    },
+    "edit": {
+      "us": {
+        "append": 46.24,
+        "sectionMove": 12.06,
+        "sample": 0.27,
+        "graphEdit": 115.23
+      },
+      "bytes": 6641,
+      "layouts": 20,
+      "checks": 174
+    }
   }
 }

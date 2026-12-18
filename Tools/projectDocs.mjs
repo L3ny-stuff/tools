@@ -124,7 +124,7 @@ The first command rebuilds models, source indexes and the shareable archive. The
   page('Checks','release checks',`## Before shipping
 
 1. Rebuild and run the [Studio runner](../Tests/StudioCheck.luau) with the [test instructions](../Tests/README.md). Exercise the actual project workload as well as the library baseline. Record sample counts, timings, errors and retests in [Results](../Tests/Results.md).
-2. Compare screenshots at normal and narrow widths. Inspect the toolbar gap, card edges, text clipping, icon spacing and both states of the Appearance strip. Test rapid page changes and reduced motion.
+2. Follow [visual verification](../Tests/VisualFidelity.md). Compare screenshots at normal and narrow widths. Inspect the toolbar gap, card edges, text clipping, icon spacing and both states of the Appearance strip. Test rapid page changes and reduced motion.
 3. Drag and resize in every supported layout. Check dock locks, keyboard input and focus after closing menus. ${scope.mobile==='included'?'Test phones and tablets in both orientations, distinguishing simulation from hardware.':scope.mobile==='excluded'?'This project targets desktop.':'Confirm device scope before claiming support.'}
 4. Test [profile restoration](Profiles.md) across windows, including a failed import. ${listed?'Apply all ten palettes and check Default, Light, Midnight and repeated random choices.':''}
 5. Check cleanup with a queued save, held key and notification. Cancel any destruction prompt, then confirm it. Reopen the saved profile in a new window and check that no stale callbacks run.
@@ -134,6 +134,8 @@ Follow the [feature checklist](../Tests/README.md#when-a-feature-changes) whenev
   write('AI-GUIDE.md',`# Working on ${name} with AI
 
 Read [the project instructions](AGENTS.md), [project scope](Documentation/README.md) and [source index](Sources.md) first. Confirm unresolved choices. Preserve this project's visual identity and public IDs.
+
+Follow [visual verification](Tests/VisualFidelity.md). Compare corresponding PNG frames before and after corrections. Check masks, overlays and timestamps, and document any unmatched states. Adapt the interaction cases in Tests/StudioControlInput.luau to the finished control geometry and test every included control in a disposable Studio client.
 
 Expose every new feature through the public library API. A developer must be able to use it from a fresh LocalScript without loading the demo, copying its UI tree or reading private flags. Follow the existing constructor or option pattern, return the usual control handle and document defaults, callbacks, setters and saved state where applicable. Follow [the standalone test](Tests/README.md#make-the-feature-reusable).
 

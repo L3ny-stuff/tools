@@ -3,16 +3,21 @@
 local ViewState = {}
 
 function ViewState.new()
-	return {pending = {sectionTabs = {}, tableSort = {}, paneScroll = {}}, live = {sectionTabs = {}, tableSort = {}, paneScroll = {}}}
+	return {pending = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}, live = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}}
 end
 
 function ViewState.read(raw)
-	local result = {sectionTabs = {}, tableSort = {}, paneScroll = {}}
+	local result = {sectionDock = {}, sectionTabs = {}, tableSort = {}, paneScroll = {}}
 	for kind, entries in pairs(result) do
 		if type(raw[kind]) ~= "table" then continue end
 		for id, value in pairs(raw[kind]) do
 			if type(id) ~= "string" or #id > 512 then continue end
-			if kind=="paneScroll" then
+			if kind=="sectionDock" then
+				if type(value)~="table" or (value.side~=1 and value.side~=2) or type(value.order)~="number" or value.order%1~=0 or value.order<1 or value.order>10000 then continue end
+				local p={side=value.side,order=value.order}
+				if type(value.x)=="number" and type(value.y)=="number" and value.x>=0 and value.x<=1 and value.y>=0 and value.y<=1 then p.x=value.x p.y=value.y end
+				entries[id]=p
+			elseif kind=="paneScroll" then
 				if type(value)=="number" and value>=0 and value<=1000000 then entries[id]=value end
 			elseif kind == "sectionTabs" then
 				if type(value) == "string" and #value <= 512 then entries[id] = value end

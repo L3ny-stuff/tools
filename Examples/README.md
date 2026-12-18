@@ -46,7 +46,7 @@ Drag the **six-dot grip** above the subtab list into the page. Drag it from the 
 
 ## Try a single component
 
-Import [LenyExamples.rbxmx](LenyExamples.rbxmx) into **StarterPlayer → StarterPlayerScripts**. Expand **LenyExamples**. The folder contains the library and 62 disabled LocalScripts. Enable one script and press **Play**. Stop Play before changing scripts. Disable other examples to avoid overlapping windows and shortcuts.
+Import [LenyExamples.rbxmx](LenyExamples.rbxmx) into **StarterPlayer → StarterPlayerScripts**. Expand **LenyExamples**. The folder contains the library and 65 disabled LocalScripts. Enable one script and press **Play**. Stop Play before changing scripts. Disable other examples to avoid overlapping windows and shortcuts.
 
 To run a file directly, put [Leny.rbxmx](../Leny.rbxmx) in **ReplicatedStorage** and copy one script from [Components](Components) into a LocalScript in **StarterPlayerScripts**.
 
@@ -101,6 +101,14 @@ See the [component API](../Documentation/Components.md), [test guide](../Documen
 In the full kit, start with **PageHolders** for the 24 page styles, Left, Center and Right alignment, and the shared title row and **SurfaceEffects** to apply a shadow or glow to one control family. Try a theme change and reload a saved profile. **Appearance** exposes the same settings in the main window. The individual component scripts use the enabled IDs in the source library, so a focused project can keep its own defaults.
 
 ## Component index
+
+### Editing and docking
+
+| Example | Exercise |
+| --- | --- |
+| [Graph](Components/Graph.client.luau) | Drag, enter exact coordinates, change easing and undo. |
+| [LineChart](Components/LineChart.client.luau) | Scrub the cursor and append paired samples. |
+| [SectionDock](Components/SectionDock.client.luau) | Drag the grip, move between columns, float, lock in Settings and reset. |
 
 ### Design and behavior
 

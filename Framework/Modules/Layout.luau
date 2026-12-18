@@ -24,7 +24,7 @@ function Layout.read(raw)
 		controlPadding=type(raw.controlPadding)=="table" and Spacing.controls(raw.controlPadding) or nil,
 		spacing=Spacing.read(raw.spacing),sectionSpacing=Spacing.sections(raw.sectionSpacing),
 		layoutMode=title(raw.layoutMode), styleMode=title(raw.styleMode),
-		paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
+		sectionDock = preferences.sectionDock, paneScroll = preferences.paneScroll, sectionTabs = preferences.sectionTabs, tableSort = preferences.tableSort,
 		uiScale = number(raw.uiScale, 65, 150),
 		dragSmoothing = number(raw.dragSmoothing, 30, 240),
 		width = number(raw.width, 460, 16384),
@@ -68,6 +68,7 @@ function Layout.read(raw)
 	if table.find({"Left","Right","Top","Bottom","Outside"} , raw.dock) then result.dock = raw.dock end
 	if type(raw.keybinds) == "table" then result.keybinds = Keybind.copy(raw.keybinds) end
 	if type(raw.keysMinimized) == "boolean" then result.keysMinimized = raw.keysMinimized end
+	if type(raw.sectionsLocked)=="boolean" then result.sectionsLocked=raw.sectionsLocked end
 	if type(raw.dockLocked) == "boolean" then result.dockLocked = raw.dockLocked end
 	result.feedback,result.popupMotion=title(raw.feedback),title(raw.popupMotion)
 	result.presetScope=title(raw.presetScope)

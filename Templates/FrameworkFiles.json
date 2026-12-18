@@ -1,4 +1,9 @@
 [
+  "Components/Graph.luau",
+  "Components/LineChart.luau",
+  "Modules/SectionDock.luau",
+  "Views/Graph.luau",
+  "Views/LineChart.luau",
   "Components/Addons.luau",
   "Components/BarChart.luau",
   "Components/BindTable.luau",

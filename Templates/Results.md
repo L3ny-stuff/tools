@@ -171,3 +171,11 @@ List the Studio Output interval checked, client and server warnings, unexpected 
 ## Remaining differences and limitations
 
 Record any substitutions, assumptions, warnings, regressions, unavailable providers and untested devices. Identify the final package checked.
+
+## Reference comparisons
+
+Record state, timestamp, Studio capture, scale, crops, masks, thresholds, measured pixel changes, manual findings, revisions and remaining deviations. Attach both review outputs. For missing frames record the unverified state and reason.
+
+## Automated controls
+
+List the cases tested with real pointer, keyboard and simulated touch input. Record failures, corrected behavior, fresh-window restores and any omissions. Separate display checks from interaction checks.

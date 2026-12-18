@@ -278,3 +278,7 @@ If the user chooses ten theme presets, keep the authored design as Default, incl
 ## Navigation details
 
 Match the active mark to the label width and the visual weight of the surrounding controls. Choose a short line, a centered dot, three dots, a split dash, a diamond or a tapered rule for a quieter header. Measure the first visible letter after applying the actual font. A left-aligned mark should start under that letter, including dropdown triggers and labels with icons. Test overflow arrows at both ends and confirm they disappear after a resize. Keep branding optional. Without a logo, let the text use the available space and check its drag target. Use the user's own image asset when one is supplied.
+
+## Compare a recorded state
+
+Follow [visual verification](VisualFidelity.md) before approval. Pair each reference timestamp with a Studio capture, save the crop specification and inspect the differences. Document remaining deviations, interaction results and animation timing. A missing reference state needs an explicit design decision and a Studio test.

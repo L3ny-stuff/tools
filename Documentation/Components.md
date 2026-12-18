@@ -27,6 +27,27 @@ slider:set(75)
 
 Run one LocalScript at a time. For a single page, create a tab, call `Tab:createSection(...)`, then add the control. The sample ends with `Library:mount()`. If you already have a window and a section, copy only the relevant declaration and callback. The examples use the library beside the script or in ReplicatedStorage.
 
+## Editing graphs and sections
+
+### Movable sections
+
+Set `sectionDocking = true` on a window or `dockable = true` on a single page section. Both are opt-in. Set `dockable = false` for fixed cards. Use unique section IDs across pages. For a deferred opt-in section, use `showSectionLock = true` on the window to expose Settings controls before opening its page.
+
+- Drag the grip between columns or into a different position. The insertion marker previews the drop. Drag outside the content to float. Right-click the grip to return to the declared position.
+- `section:dock("Right", 1)` inserts at a one-based index. Omit the index to append. Logical left and right columns share one rendered column on narrow screens.
+- `section:float(.8, .2)` uses fractions of the available viewport travel. `section:placement()` returns side, order and optional x and y. Call `section:resetDock()` for a single card.
+- `Library:setSectionsLocked(true)` hides the grip. Programmatic changes remain available. `Library:resetSectionLayout()` restores the declared order. Profiles store placement, visibility of the grips and order. Use `save = false` on a section to omit its own placement. The controls retain their independent save options.
+
+### Graphs
+
+`Section:createGraph(options)` and `Section:createCurve({advanced = true, ...})` share the editable graph. The original curve still accepts a numeric list and supports the existing fixed horizontal positions. In the editor, provide 2 to 16 records in `points`, each with x, y and an optional outgoing style. Or provide an evenly spaced numeric `default`. Use normalized ascending X from 0 to 1 with fixed horizontal endpoints. Y uses min, max and an optional positive step. The defaults span 0 to 1.
+
+Drag a point to move it, click the style to cycle easing, or type X and Y. The last point controls the preceding segment's easing selector. The upper plus expands the plot. The lower plus adds a midpoint and the minus removes an interior point. Undo and redo retain 32 edits in memory. A drag creates one history entry.
+
+`graph:getPoints()` returns an independent list. `setPoints(points)`, `setPoint(i,x,y)`, `addPoint(x,y)`, `removePoint(i)` and `setEasing(i,style)` accept an optional final silent flag. Use `sample(x)`, `setExpanded(boolean)`, `undo()` and `redo()` for playback and editing. Styles are Linear, Sine, Quad, Cubic, Quart, Quint, Back, Bounce, Circular, Elastic, Exponential and Step. Callbacks receive a copy and the control. Positions and easing survive a profile reload. Expansion, selection and undo history are transient.
+
+`Section:createLineChart({text = "History", series = ...})` accepts one to four lines with a name, optional Color3 and equal-length numeric values. Set limit from 2 to 256, default 64. `chart:append(values)` appends one sample per line and expires the oldest. `chart:setSeries(data)` replaces the dataset. Drag the cursor or call `chart:set(x)` with a normalized position. `chart:sample(x)` interpolates each line. Profiles restore the cursor. The application owns the sample history.
+
 ## Component index
 
 | API | Reference script | Implementation |
@@ -1084,6 +1105,9 @@ A blank Baseplate uses session storage by default. The optional storage Script r
 | --- | --- |
 | [Segments](../Examples/Components/Segments.client.luau) | Select Near, Mid or Far and watch the active selection move. |
 | [IconStrip](../Examples/Components/IconStrip.client.luau) | Choose an icon or replay the selection movement. |
+| [Graph](../Examples/Components/Graph.client.luau) | Edit points and sample eased segments. |
+| [LineChart](../Examples/Components/LineChart.client.luau) | Append samples and move the shared cursor. |
+| [SectionDock](../Examples/Components/SectionDock.client.luau) | Rearrange, float and reset sections. |
 | [Curve](../Examples/Components/Curve.client.luau) | Drag the handles, then replay a change to the whole curve. |
 | [ItemGrid](../Examples/Components/ItemGrid.client.luau) | Search finishes, change pages and replay a tile selection. |
 | [BarChart](../Examples/Components/BarChart.client.luau) | Select a bar, then replay a data update. Profiles store the selected ID. |
