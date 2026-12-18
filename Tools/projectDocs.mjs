@@ -160,6 +160,8 @@ Review open controls as carefully as closed controls. Check dropdown lists, nest
 
 See the [visual checks](AGENTS.md#inspect-ui-backgrounds-and-open-controls).
 
+[Optimize layout and theme switching](Tests/Motion.md#optimize-layout-and-theme-switching) in place. Reuse controls, skip unchanged values, cancel interrupted tweens and apply pending colors before a hidden page appears. [Measure rapid changes and the first return](Tests/README.md#layout-and-theme-switching) for the transitions this project supports. Keep the requested layout scope.
+
 [Optimize window animations](Tests/Motion.md#optimize-hide-and-show-animations) while preserving the intended timing. Keep inactive pages outside the moving window, slide the root directly and bound the fade or zoom surface. [Measure each supported style](Tests/README.md#hide-and-show-timing) on a fresh page, after a full tour and on the busiest page. Record the results in the project report.
 
 For each change, update the implementation, a runnable example, the [handbook](Documentation/README.md), [API](Components.md) and [benchmark](Tests/README.md). Keep the guide accurate for the selected controls and device scope. Check [Roblox UI behavior](Tests/RobloxUI.md), [motion](Tests/Motion.md), [profile restoration](Documentation/Profiles.md) and [release checks](Documentation/Checks.md). Record measurements and limitations in [Results](Tests/Results.md). Rebuild and inspect the packaged source before delivery.`)

@@ -6,11 +6,11 @@
 
 ## Search, theme changes and profile loads
 
-The [1.8.3 client checks](Results/StudioPerformance.json) cover color binding changes across pages, search after a rename, result isolation, repeated profile callbacks, selection changes and chart data updates. Cached search text and pending visual updates belong to the session. Profiles still store the palette and control preferences.
+The [current performance checks](Results/StudioRendering.json) exercise color changes on visible and hidden pages, search after a rename, independent results, repeated profile loads and chart updates. Hidden pages apply pending colors on their first return. Profiles store the palette and control preferences. Cached search text and pending updates stay in memory. See the [paired 1.8.3 benchmark](Results/StudioPerformance.json) for the original timing comparison.
 
 ## Visibility
 
-The seven hide styles use the same preference and shortcuts. The animation choice survives a profile load. The open or hidden state, tween progress and temporary render surface are session-only. [Visibility measurements](Results/StudioVisibility.json) cover fresh, fully visited and long scrolling pages. The earlier release audit below remains the baseline for unchanged features.
+The seven hide styles use the same preference and shortcuts. The animation choice survives a profile load. The open or hidden state, tween progress and temporary render surface are session-only. [Visibility measurements](Results/StudioVisibility.json) cover fresh, fully visited and long scrolling pages. The [current results](StudioResults.md) distinguish the latest checks from earlier timing comparisons.
 
 ## What survives a reload
 
@@ -18,6 +18,7 @@ The seven hide styles use the same preference and shortcuts. The animation choic
 | --- | --- | --- |
 | Input controls | Toggle state, ranges, selected IDs, committed color and opacity, text | Menus, pointer capture, focus, uncommitted drafts |
 | Editor | Point X and Y, easing per segment | Selection, expansion, undo and redo |
+| Custom views and color motion | Validated custom values, keyframes, transparency, playback mode and pause preference | Renderer connections, current playback position and unsaved changes |
 | Live chart | Normalized cursor | Streamed samples and labels |
 | Section layout | Stable IDs, side, order, normalized floating position, locks and tab selection | Drag handles, insertion preview, in-progress drag |
 | Navigation | Scale, dock, saved page state and supported appearance preferences | Filter queries, hover, transition progress |
@@ -37,7 +38,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 
 ## Per-example results
 
-[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 66 direct examples. The component checks recorded 140 stored entries, 106 deliberate value changes and 221 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) covered fresh-window restoration for all samples in the 1.9.0 run. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
+[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 66 direct examples. The independent export and import checks recorded 140 stored entries, 106 deliberate value changes and 221 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) separately changed values and reopened each [example and comparison](StudioResults.md#example-and-comparison-checks) in a fresh window. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
 
 | Example | Saved entries | Changed | Temporary |
 | --- | ---: | ---: | ---: |

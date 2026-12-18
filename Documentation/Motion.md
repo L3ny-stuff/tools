@@ -66,6 +66,21 @@ Prefer one shared motion implementation. In Roblox, review [TweenService](https:
 
 Choose a consistent tempo by watching related controls in the reference. Use small, purposeful changes in emphasis. Coordinate the thumb, track, icon and text so they feel like a single action. Try at least two timings for a new motion pattern at normal speed. Keep the one that feels immediate, settles cleanly and lets the next interaction begin without a wait. Reverse from the current visual state. Avoid bounce on routine actions, large travel, flashing surfaces, delayed input and unrelated movement. Keep decorative animation away from reading and editing. Check the completed sequence in context, including close, cancel, rapid repetition and reduced motion.
 
+## Optimize layout and theme switching
+
+Apply these steps to the changes the project supports. A single-layout library can use the same approach for a theme editor or a responsive header. Keep its existing scope.
+
+1. **Update the mounted window in place.** Resolve the new layout, spacing and style together. Reuse page roots, controls, IDs, handles and connections. Apply the result in one style pass and reflow affected sections. A layout-only change should leave colors, font choices and effects alone.
+2. **Track which properties use each theme color.** Record page ownership when binding a control. On a color change, update the window frame, visible overlays and active page. For each hidden page, remember only the affected color keys. Keep inactive pages outside the moving window. Before revealing a page, apply the latest values once without tweening, then clear its pending keys. Build unopened pages with the current theme.
+3. **Skip redundant work.** Ignore unchanged theme values. Restyle labels only when their font role changes. Keep measured bounds unless the text, font, size or available width changes. Skip a tween if the property already matches its target.
+4. **Let the last choice win.** Disconnect the previous completion handler and cancel its tween before starting a replacement from the current visual value. Cancel old work even when the new value applies instantly. Respect reduced motion and release bindings and pending updates on destruction.
+
+### Check rapid switches and first return
+
+Open a second page, edit a control and scroll down. Leave it and switch quickly from A to B and back to A before the transition ends. Then select B and reopen the second page. Its first visible frame should show B with the edit and scroll position intact. Check for stale colors, repeated callbacks, clipped labels and extra connections. Repeat with reduced motion and after restoring a profile. Where supported, open a previously unbuilt page and check it too.
+
+Measure the switch and the first return separately, both just after launch and after visiting every page. Use the same device, viewport, scale and control count. Record sample counts, median and p95 for synchronous work and frame intervals separately. Compare the same workload before and after. Check that a faster switch did not move the delay to the next page visit.
+
 ## Optimize hide and show animations
 
 Keep the timing, easing and travel the design calls for. First compare the same page immediately after launch and after visiting every page. If the second run is slower, count the descendants of the moving window in both runs. Check whether it still carries previously visited pages. Measure frame intervals separately from the time spent in `setVisible`.

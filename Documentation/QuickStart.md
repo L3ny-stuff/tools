@@ -161,7 +161,7 @@ Profiles use the `Leny/1` format. Keep control IDs, section tab names and table 
 
 ## Run one example
 
-The [examples folder](../Examples/README.md) contains 66 direct LocalScripts. Import [LenyExamples.rbxmx](../Examples/LenyExamples.rbxmx) into **StarterPlayerScripts**. Enable **Checkbox**, press Play and click the label. Check Output for the new value. To test save and load, stop Play, disable **Checkbox** and enable **Profiles**. Run one example at a time.
+The [examples folder](../Examples/README.md) contains 66 direct LocalScripts, all disabled on import. Use the [component index](../Examples/README.md#component-index) to pick one. Import [LenyExamples.rbxmx](../Examples/LenyExamples.rbxmx) into **StarterPlayerScripts**. Enable **Checkbox**, press Play and click the label. Check Output for the new value. To test save and load, stop Play, disable **Checkbox** and enable **Profiles**. Run one example at a time.
 
 For a generated project, open its `Examples/README.md` and run `node build.mjs --examples` in the project root. Import `MyUIExamples.rbxmx` to try the project-specific scripts together with their own module. The generator removes unselected numeric examples and keeps shared API demonstrations. The runtime module contains no example LocalScripts.
 

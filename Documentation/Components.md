@@ -160,7 +160,7 @@ The [design resolver](../Framework/Modules/Design.luau) checks names and bounds 
 | `SliderStyle` | Stacked | Inline, Stacked, Classic, Meter |
 | `RangeSliderStyle` | Stacked | Same four styles |
 | `DropdownStyle` | Inline | Inline, Stacked |
-| `NavigationStyle` | Sidebar | Sidebar, Horizontal, Floating, Minimal, Dashboard, Inspector, Workbench, Console, Ribbon, Crossbar, Shelf, Bookends, Frost, Reader, Navigator, Onyx or a registered name |
+| `NavigationStyle` | Sidebar | Use a name from `Leny.layouts` or a registered layout. Settings lists the subset in `Leny.appearanceChoices.layouts`. |
 
 Choose a [built-in layout](Variants.md#layouts) or register a [layout policy](../Framework/Layouts). `layout` overrides `design.NavigationStyle`. An explicit `dock` chooses the starting edge. Sidebar preserves the authored columns. Horizontal places navigation at the top. Floating starts outside the window and fits back inside when space is tight. Minimal uses one column, omits the breadcrumb and suppresses redundant navigation on single-page tabs. Dashboard starts at the bottom and places the next section in the shorter column.
 
@@ -1288,7 +1288,7 @@ These are the base defaults. Profiles store the choices under `layout.header`. S
 
 Set **Sidebar height** to **Full height** to apply a grouped left rail, tab-holder title and header subtabs with the page caption hidden. The current theme stays in place. **Standard** uses the separate header geometry. **Auto** follows the selected layout. The grouped **Sidebar width** accepts 140–224 px. **Automatic sidebar width** restores adaptive sizing. A pinned dock retains its placement. A narrow view can temporarily reduce the width or use the normal header. A custom layout policy can specify `railRatio` from 0.16 to 0.30 for its preferred share of the window.
 
-Choose **Navigator** or set **Header → Tab labels → Grouped** for a labeled side rail. Give adjacent tabs the same `category` for one shared heading. The optional `indent=true` offsets the row. Both are presentation options and leave page IDs and callbacks intact. Vertical rails use the expanded layout where space allows. Compact screens fall back to the usual controls.
+For a labeled side rail, set **Header → Grouped sidebar → Tab labels** to **Grouped**. To apply the complete Navigator preset, call `Window:setLayoutPreset("Navigator")`. Give adjacent tabs the same `category` for one shared heading. The optional `indent=true` offsets the row. Both are presentation options and leave page IDs and callbacks intact. Vertical rails use the expanded layout where space allows. Compact screens fall back to the usual controls.
 
 ```luau
 Window:setHeader({

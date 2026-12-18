@@ -9,7 +9,8 @@ const data=JSON.parse(read('Documentation/Results/StudioSourceChecks.json'))
 const {visual}=data
 const release=JSON.parse(read('Documentation/Results/StudioRendering.json'))
 const {version,benchmark:b,suites:s,examples,comparisons,interfaces,audit,generated}=release
-assert(release.baseline===JSON.parse(read('Documentation/Results/StudioPerformance.json')).version)
+const baseline=JSON.parse(read('Documentation/Results/StudioPerformance.json'))
+assert(release.baseline===baseline.version)
 assert(release.imageTests===31 && release.resolution.length===3)
 for(const check of release.resolution) assert(check.regions[0].pixels>0 && check.regions[0].meanMaxChannelError>=0)
 assert(release.resolution[2].grid==='shared' && release.resolution[2].gridPixels[0]===479)
@@ -20,27 +21,28 @@ assert(b.performance.recycled && b.performance.sectionRecycled && b.mainExample.
 assert(Object.values(s).every(run=>!run.failure))
 const equal=assert.deepEqual
 const timing=JSON.parse(read('Documentation/Results/StudioVisibility.json'))
-const current=JSON.parse(read('Documentation/Results/StudioPerformance.json'))
-const {performance:latestPerf}=current
-equal(current.baseline,timing.version)
-equal(current.paired.map(run=>run.name),['Baseline','Next','Next','Baseline'])
-for(const run of current.paired){
+equal(baseline.baseline,timing.version)
+equal(baseline.paired.map(run=>run.name),['Baseline','Next','Next','Baseline'])
+for(const run of baseline.paired){
   for(const key of ['lookup','accent','apply','save','nav']){
     assert(run[key].med>0 && run[key].p95>=run[key].med)
   }
 }
-for(const key of ['FullLookup','FullAccent','FullNavigation']){
-  equal(latestPerf[key].n,21)
-  assert(latestPerf[key].p95>=latestPerf[key].median && latestPerf[key].median>0)
+for(const run of [baseline.performance,b.performance]){
+  for(const key of ['FullLookup','FullAccent','FullNavigation']){
+    equal(run[key].n,21)
+    assert(run[key].p95>=run[key].median && run[key].median>0)
+  }
+  assert(run.liveBindings.search && run.liveBindings.colorChanges===12 && run.liveBindings.restored===5)
+  assert(run.recycled && run.sectionRecycled && run.FullLookup.entries>0)
+  assert(run.thirdTour<=run.secondTour+10 && run.firstReturnUs>0)
+  equal(run.visibility.reversals,timing.performance.visibility.reversals)
 }
-assert(latestPerf.liveBindings.search && latestPerf.liveBindings.colorChanges===12 && latestPerf.liveBindings.restored===5)
-assert(latestPerf.recycled && latestPerf.sectionRecycled && current.sweep.workspaceRestored)
-assert(latestPerf.thirdTour<=latestPerf.secondTour+10 && latestPerf.FullLookup.entries>0)
-assert(current.classic.variants.restorePassed && current.classic.variants.count===timing.classic.variants.count)
-assert(Object.values(current.suites).every(test=>!test.failure))
-equal(current.input.failures.length,0)
-equal(current.input.count,current.input.passed.length)
-equal(latestPerf.visibility.reversals,timing.performance.visibility.reversals)
+assert(baseline.sweep.workspaceRestored)
+assert(baseline.classic.variants.restorePassed && baseline.classic.variants.count===timing.classic.variants.count)
+assert(Object.values(baseline.suites).every(test=>!test.failure))
+equal(baseline.input.failures.length,0)
+equal(baseline.input.count,baseline.input.passed.length)
 equal(timing.baseline,data.version)
 const styles=JSON.parse(read('Framework/Components/Visibility.luau').match(/Visibility\.styles = (\{[^}]+\})/)[1].replace('{','[').replace('}',']'))
 for(const [name,pair] of Object.entries(timing.runs)){
@@ -125,7 +127,6 @@ for(const [group,expected] of [[examples,names('Components')],[comparisons,names
 equal(Object.keys(audit).sort(),names('Components'))
 assert(interfaces.MainExample.workspaceRestored,'Rerun the main example profile and motion-page checks')
 const perf=b.performance
-assert(perf.sectionRecycled && perf.recycled && perf.thirdTour<=perf.secondTour+10)
 equal(perf.pages,interfaces.MainExample.pages)
 equal(interfaces.MainExample.values,interfaces.MainExample.edited)
 assert(read('Tools/StudioBenchmark.luau').includes('output.mainExample.workspaceRestored'))
@@ -141,6 +142,7 @@ for(const [key,label] of Object.entries({values:'stored entries',mutated:'delibe
 assert(visual.identical.pass && visual.identical.regions[0].changed===0)
 assert(!visual.different.pass && visual.different.regions.some(r=>!r.pass && r.changed>0))
 assert(generated.input.count===inputs.count)
+equal(generated.input.events,inputs.events)
 equal(generated.input.passed.slice().sort(),inputs.passed.slice().sort())
 equal(Object.keys(generated.input.failures),[])
 equal(generated.edit.layouts,layouts.length)
@@ -152,6 +154,25 @@ equal(visual.edited.reference,visual.undo.reference)
 equal(visual.edited.actual,visual.undo.actual)
 assert(visual.undo.pass && visual.undo.ignored===0 && visual.undo.regions.every(r=>r.changed===0))
 const summary=read('Documentation/StudioResults.md')
+const checks=read('Documentation/Checks.md')
+for(const suite of ['Search','PageFilter','Tabs']){
+  assert(s[suite] && checks.includes('](../Tools/Studio'+suite+'.luau)'),suite+' needs a result and instructions')
+}
+const totals=(label,groups)=>{
+  const records=groups.flatMap(group=>Object.values(group))
+  const fields=['pages','values','edited'].map(key=>records.reduce((sum,entry)=>sum+entry[key],0))
+  const row=[label,records.length,...fields.map(n=>n.toLocaleString('en-US'))]
+  assert(summary.includes('| '+row.join(' | ')+' |'),'Update Studio results for '+label)
+}
+totals('Component examples',[examples])
+totals('Comparison scripts',[comparisons])
+totals('Main example, gallery and showcase',[interfaces])
+totals('Total',[examples,comparisons,interfaces])
+for(const [name,samples] of [['Full preset on two short pages',b.layoutPreset],['Layout only on the interactive window',b.interactive.layoutOnly]]){
+  const means=samples.split(',').map(Number)
+  assert(means.every(n=>n>0 && Number.isFinite(n)))
+  assert(summary.includes('| '+name+' | '+means.map(n=>n.toLocaleString('en-US')).join(' | ')+' |'),'Update '+name)
+}
 const StudioEditing=b.editing,StudioVisual=s.Visual
 for(const number of [inputs.count,inputs.events,StudioEditing.checks,b.variants.count,StudioVisual.cases]){
   assert(summary.includes(String(number)),number+' missing from results')

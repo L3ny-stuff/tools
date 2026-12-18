@@ -36,7 +36,7 @@ Try **Workspace → Layout**, change **Spacing**, visit **Notes** and return. Sw
 
 ## Layout and picker examples
 
-Choose **Navigator** under **Settings → Appearance → Layout & style** in the main example for a grouped rail. [Navigation](Components/Navigation.client.luau) shows how to provide the rail initials, subtitle, category labels and indented rows. [PageHolders](Components/PageHolders.client.luau) includes a dropdown selector and a holder that fits the visible labels. [ColorPicker](Components/ColorPicker.client.luau) shows a theme color and a reordered editor. [Compare picker designs](Comparisons/ColorPicker.client.luau) to explore all popup styles and animations.
+For a grouped rail, choose **Onyx** in **Settings → Appearance → Layout & style**. To keep the current preset, open **Appearance → Header → Grouped sidebar** and set **Tab labels** to **Grouped**. The additional Navigator preset is available through `Window:setLayoutPreset("Navigator")`. [Navigation](Components/Navigation.client.luau) shows how to provide the rail initials, subtitle, category labels and indented rows. [PageHolders](Components/PageHolders.client.luau) includes a dropdown selector and a holder that fits the visible labels. [ColorPicker](Components/ColorPicker.client.luau) shows a theme color and a reordered editor. [Compare picker designs](Comparisons/ColorPicker.client.luau) to explore all popup styles and animations.
 
 ## Personalize the main window
 
@@ -50,7 +50,7 @@ Drag the **six-dot grip** above the subtab list into the page. Drag it from the 
 
 ## Try a single component
 
-Import [LenyExamples.rbxmx](LenyExamples.rbxmx) into **StarterPlayer → StarterPlayerScripts**. Expand **LenyExamples**. The folder contains the library and 65 disabled LocalScripts. Enable one script and press **Play**. Stop Play before changing scripts. Disable other examples to avoid overlapping windows and shortcuts.
+Import [LenyExamples.rbxmx](LenyExamples.rbxmx) into **StarterPlayer → StarterPlayerScripts**. Expand **LenyExamples**. The folder contains the library and 66 disabled LocalScripts. Enable one script and press **Play**. Stop Play before changing scripts. Disable other examples to avoid overlapping windows and shortcuts.
 
 To run a file directly, put [Leny.rbxmx](../Leny.rbxmx) in **ReplicatedStorage** and copy one script from [Components](Components) into a LocalScript in **StarterPlayerScripts**.
 
@@ -77,7 +77,7 @@ The [short animation example](Components/Animations.client.luau) applies Spring 
 
 | Studio model | Source | Try this |
 | --- | --- | --- |
-| [Main window](LenyMainExample.rbxmx) | [MainExample](MainExample.client.luau) | Start on **General** with type 1 defaults. Choose **Actions → Browse variants** to try all 332 choices, seven motion settings and twenty layouts. |
+| [Main window](LenyMainExample.rbxmx) | [MainExample](MainExample.client.luau) | Start on **General** with type 1 defaults. Choose **Actions → Browse variants** to compare 332 designs and seven motion settings. Open **Settings → Appearance → Layout & style** for the ten preset buttons. |
 | [Gallery](LenyGallery.rbxmx) | [Gallery](Gallery.client.luau) | Open every color editor, compare dropdowns and switch the layout without losing the current controls. |
 | [Design showcase](LenyDesignShowcase.rbxmx) | [DesignShowcase](DesignShowcase.client.luau) | Try a playback mixer, grouped buttons, a sortable table and a live progress display. |
 

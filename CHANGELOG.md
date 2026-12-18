@@ -6,6 +6,7 @@
 - Added optional animated swatches with two to eight keyframes, per-key transparency, three playback modes, a global pause preference and one shared clock per window.
 - Added viewport-aware comparison, fractional pixel sampling and aspect-ratio checks.
 - Expanded direct examples, the main example, Studio input tests, benchmark coverage, generated projects and reference guidance.
+- Updated the AI guide and generated projects with layout switching and first-return checks. Corrected the Settings paths, example inventory and benchmark instructions.
 
 ## 1.8.3
 

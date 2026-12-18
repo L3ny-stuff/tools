@@ -121,6 +121,8 @@ Choose a consistent tempo by watching related controls in the reference. Use sma
 
 Follow the [window animation guide](Tests/Motion.md#optimize-hide-and-show-animations). Keep inactive pages outside the moving window. Run the [visibility benchmark](Tests/README.md#hide-and-show-timing) before and after visiting every page.
 
+For live appearance changes, [optimize layout and theme switching](Tests/Motion.md#optimize-layout-and-theme-switching) and [check rapid switches and the first return](Tests/README.md#layout-and-theme-switching). Keep the same controls and connections. Test only the choices this project exposes.
+
 Use the [motion review](Tests/Motion.md). Inspect each transition in both directions, compare intermediate frames and timings in Studio, and test interruption and reduced motion. Add subtle matching animations for states the reference omits. Record inferred choices separately from measured behavior. Preserve intentionally instant changes.
 
 ## Plan for mobile before building

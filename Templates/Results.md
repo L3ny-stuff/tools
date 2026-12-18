@@ -154,6 +154,14 @@ Use the [Studio runner](StudioCheck.luau). Link the raw measurements and specify
 | Typical | | | | | |
 | Dense | | | | | |
 
+### Layout and theme switching
+
+Use the [switching check](README.md#layout-and-theme-switching). Record fresh and fully visited windows separately. Include the device, viewport and scale. Mark unsupported cases and missing measurements explicitly.
+
+| Change and workload | Samples | Switch median / p95 ms | First return median / p95 ms | Frame interval median / p95 ms | Final style, state and callbacks |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
 ### Window visibility
 
 Use the [hide and show test](README.md#hide-and-show-timing). Record one row per supported style and workload. Include a fresh page, the same page after a full tour and the busiest page. Note the viewport, scale, motion settings and untested cases. Record any clipping, stale input, scroll or profile regressions.

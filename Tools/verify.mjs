@@ -144,7 +144,13 @@ function checkFeatureGuidance(dir,kit=false) {
   for(const target of ['AGENTS.md','AI-GUIDE.md']){
     assert(file(target).includes(']('+motionGuide+'#optimize-hide-and-show-animations)'),target+' missing visibility guidance')
     assert(file(target).includes(']('+checklist+'#hide-and-show-timing)'),target+' missing visibility benchmark')
+    assert(file(target).includes(']('+motionGuide+'#optimize-layout-and-theme-switching)'),target+' missing switching guidance')
+    assert(file(target).includes(']('+checklist+'#layout-and-theme-switching)'),target+' missing switching checks')
   }
+  assert(file(motionGuide).includes('## Optimize layout and theme switching'))
+  assert(file(motionGuide).includes('### Check rapid switches and first return'))
+  assert(checks.includes('### Layout and theme switching') && checks.includes('](Motion.md#check-rapid-switches-and-first-return)'))
+  if(!kit) assert(file('Tests/Results.md').includes('### Layout and theme switching'))
   assert(file(motionGuide).includes('## Optimize hide and show animations'))
   assert(file(checklist).includes('### Hide and show timing'))
   if(!kit) assert.equal(file('Tests/StudioVisibility.luau'),read(path.join(root,'Tools/StudioVisibility.luau')))
@@ -233,6 +239,8 @@ try {
   }
   const sampleDesigns = {}
   const comparisons=fs.readdirSync(path.join(root,'Examples','Comparisons')).filter(f=>f.endsWith('.client.luau'))
+  assert(index.includes(samples.length+' disabled LocalScripts'),'Update the component count in Examples/README.md')
+  assert(index.includes(comparisons.length+' [comparison scripts]'),'Update the comparison count in Examples/README.md')
   assert(comparisons.every(f=>samples.includes(f)), 'Each comparison needs a direct example')
   function checkDirect(file,src) {
     assert(!helpers.test(src) && !/_Preview|-- Design and animation examples\.|\b\w+Types = \{|\bSnippets\b|\bReplay all\b/.test(src),file+' contains comparison code')
@@ -292,6 +300,8 @@ try {
       assert(model.includes(cdata(read(path.join(folder,file)))),name+' differs from '+file+' — run Tools/rebuild.mjs')
     if(name.includes('MainExample')) assert(model.includes(cdata(mainSource)),'Rebuild the main example from its current source')
     if(name.endsWith('/LenyExamples.rbxmx')) {
+      assert.equal(model.match(/<Item class="LocalScript"/g)?.length,samples.length,'Unexpected bundled example count')
+      assert.equal(model.match(/<bool name="Disabled">true<\/bool>/g)?.length,samples.length,'Disable each bundled example')
       for(const file of samples) assert(model.includes(cdata(read(path.join(root,'Examples','Components',file)))),
         file+' differs from the bundled example — run Tools/rebuild.mjs')
     }
@@ -307,9 +317,14 @@ try {
   assert(choices.length===20 && choices[0][1]==='Classic')
   assert.equal(new Set(choices.map(m=>m[1])).size,choices.length)
   assert.equal(new Set(choices.map(m=>m[2])).size,choices.length)
+  // The first table is the Settings menu in display order. The second is API-only.
+  const menu=JSON.parse('['+appearance.match(/local menuPresets=\{([^}]+)\}/)[1]+']')
+  const presetTables=api.split('| Preset | Navigation and content | Style |').slice(1).map(part=>
+    part.split(/\r?\n\r?\n/)[0].trim().split(/\r?\n/).slice(1).map(row=>row.split('|')[1].trim()))
+  assert.deepEqual(presetTables[0],menu,'Settings preset table must match the visible buttons')
+  assert.deepEqual(presetTables.flat().sort(),choices.map(m=>m[1]).sort(),'Check API-only presets')
   for(const [,name,layout,style] of choices) {
     assert(appearance.includes('"'+layout+'"') && appearance.includes('{"'+style+'"'),name)
-    assert(api.includes('| '+name+' |'),'Document the '+name+' layout preset')
   }
   assert(appearance.includes('appearance.layout') && appearance.includes('appearance.style'))
   assert(read(path.join(folder,'Components/Window.luau')).includes('icon(UI,b,"folder"'))

@@ -249,7 +249,21 @@ end
 
 Expect six classic checks, thirteen design checks and a restart result. The design suite resizes an in-game viewport for each layout at 65%, 100% and 150%. Test actual touch input separately on a device or simulator. The persistence suite creates five windows using one in-memory JSON provider. It rejects one write deliberately and checks that the old profile survives. Run a separate integration test for a production provider.
 
+### Search, filtering and tabs
+
+Run these three standalone suites separately from the full benchmark. Place each ModuleScript beside `Leny` in ReplicatedStorage and call `require(test)(library)` from a Play client, using the corresponding ModuleScript for `test` and the Leny ModuleScript for `library`.
+
+- [StudioSearch](../Tools/StudioSearch.luau) checks global search, multiple element filters, list reuse, closing and reversing animations on Sidebar and Console.
+- [StudioPageFilter](../Tools/StudioPageFilter.luau) exercises editable page filters on every layout, including independent scroll areas.
+- [StudioTabs](../Tools/StudioTabs.luau) tests direct and nested pages, hidden subtab controls, invalid combinations and profile restoration.
+
 ## Performance and recycling
+
+### Layout and theme switching
+
+Run the [rapid switch and first return check](Motion.md#check-rapid-switches-and-first-return) on a disposable window. Check that a full preset applies its colors and typography and that **Layout only** preserves both. Confirm an existing control handle still works and its callback fires once per edit.
+
+Use [StudioBenchmark](../Tools/StudioBenchmark.luau) for `layoutPreset` and `layoutOnly`. Each sample reports mean synchronous microseconds per call. The fixtures differ, so compare each workload with its own baseline. Use [StudioPerformance](../Tools/StudioPerformance.luau) with the main example for `FullAccent` and `firstReturnUs`. The latter measures one round trip after palette edits. Collect repeated first returns and frame intervals separately for a full preset change.
 
 ### Hide and show timing
 
@@ -263,6 +277,7 @@ For a focused run on an isolated, mounted window, wait for page animations to fi
 - Check that each show restores the original position, focus behavior and interaction. Interrupt a hide with Right Shift or Show UI. Switch styles, resize, change scale and destroy during a transition. Look for stale layers, displaced controls, stuck shortcuts or clipped floating sections.
 - Scroll both columns quickly, filter, float and redock a section, then revisit a recycled page. Check empty spaces at each viewport edge, saved edits, search results and dragged or focused controls. Verify touch recovery on a phone before reporting mobile results.
 
+### Menu and page recycling
 
 Run [StudioPerformance](../Tools/StudioPerformance.luau) with `require(test)(Leny)` on a Play client. The full StudioBenchmark run includes this menu workload. To add the gallery tour, pass a second argument, a function accepting an isolated profile adapter and returning the mounted [MainExample](../Examples/MainExample.client.luau) window. See [the sample factory](#reopen-each-sample). Give the test window a unique name. Keep the full library available to the example.
 
@@ -275,7 +290,7 @@ Run [StudioPerformance](../Tools/StudioPerformance.luau) with `require(test)(Len
 
 ## Studio benchmark
 
-In a blank place, insert the generated library ModuleScript in **ReplicatedStorage** as `Leny`. Copy [StudioBenchmark.luau](../Tools/StudioBenchmark.luau) into a second ModuleScript there named `StudioBenchmark`. Run this LocalScript in **StarterPlayerScripts** during Play. Each run uses an isolated memory store. The classic and feature windows run one at a time and are destroyed after measurement.
+Use the full [Leny module](../Leny.rbxmx) for the catalog benchmark. For a generated library with selected designs, use its own `Tests/StudioCheck.luau` and [project checklist](../Templates/Checks.md). In a blank place, put `Leny` and [StudioBenchmark](../Tools/StudioBenchmark.luau) in **ReplicatedStorage** as ModuleScripts. Run this LocalScript in **StarterPlayerScripts** during Play. Each run uses an isolated memory store.
 
 ```luau
 local storage = game:GetService("ReplicatedStorage")
@@ -288,7 +303,24 @@ for _, onDemand in ipairs({false, true}) do
 end
 ```
 
-The first window runs the classic workload. A second window measures the feature workload. The ninth argument defaults to `"Sidebar"`. Pass `false` to skip the second window for a baseline comparison. Pass nil as the dock to use the chosen layout's initial edge. An explicit dock and scale affect both windows. Pass true as argument eleven for a third window measuring all registered designs. A fourth window measures curves, selectors, grids, graphs, independent style and layout switching, spacing, headers, holder resizing, color editor order, motion, background changes, profile menus and restoration. Pass `"all"` in place of `true` to include the [coverage sweep](../Tools/StudioCoverage.luau), [subtab drops](../Tools/StudioSubtabDrag.luau), [surface effects](../Tools/StudioSurfaceEffects.luau), [page holders](../Tools/StudioPageHolders.luau), [presets](../Tools/StudioPresets.luau), [picker popups](../Tools/StudioPickerPopups.luau), [inline tabs](../Tools/StudioInlineTabs.luau), [header styles](../Tools/StudioHeaderStyles.luau), [Settings and button columns](../Tools/StudioSettingsReview.luau), [window movement](../Tools/StudioWindowDrag.luau), [mobile controls](../Tools/StudioMobileControls.luau), [customization](../Tools/StudioCustomization.luau), [performance](../Tools/StudioPerformance.luau), [editing](../Tools/StudioEditing.luau) and [input](../Tools/StudioControlInput.luau). Include [renderer and playback tests](../Tools/StudioRenderers.luau). Place all sixteen ModuleScripts beside StudioBenchmark with their original names. The additional results appear in `renderers`, `coverage`, `subtabDrag`, `effects`, `holders`, `presets`, `pickerPopups`, `inlineTabs`, `headerStyles`, `settingsReview`, `windowDrag`, `mobileControls`, `customization`, `performance`, `editing` and `controlInput`. The interactive workload times `compactHeader`, `controlPadding`, `layoutOnly`, `buttonColumns`, `columnFilter`, `windowEffects`, `sectionTitles`, `effects`, `glowOpacity`, `pageStyle`, `pageAlignment`, `inlineHeader` and `pickerPopupType` and checks their restoration. When batching different layouts, run the full suite once separately. Record the sample count alongside each set of timings. The tenth argument sets the number of records in each list. Use an integer of at least two. The default is 100. Use at least two tabs and two pages per tab, a positive sample count and a row count divisible by four, starting at four.
+Use at least two tabs, two pages per tab, a positive sample count and a row count divisible by four, starting at four. An explicit dock and scale affect both the classic and feature windows. Pass `nil` for the dock to use each layout's initial edge.
+
+| Argument | Effect |
+| --- | --- |
+| 9 · Layout | Defaults to `"Sidebar"`. Pass `false` to skip the feature window. |
+| 10 · Records | Items per list. Use an integer of at least two. Defaults to 100. |
+| 11 · Coverage | Omit for ordinary timings. Pass `true` for the variant, interactive and direct-tab windows, including `interactive.layoutOnly` and `layoutPreset`. Pass `"all"` to add the suites below. |
+| 12 · Project layouts | Optional custom layout map for [window movement](#verify-window-dragging-in-every-layout) in the full run. |
+| 13 · Main example | Optional [sample factory](#reopen-each-sample) for the full run. Add [StudioSampleSweep](../Tools/StudioSampleSweep.luau) for this path and [StudioVisibility](../Tools/StudioVisibility.luau) for hide and show timings. |
+
+For `"all"`, put these ModuleScripts beside StudioBenchmark under their original names. Run the full suite once per batch and keep the client focused for input tests.
+
+| Coverage | Required ModuleScripts |
+| --- | --- |
+| Navigation | [StudioSubtabDrag](../Tools/StudioSubtabDrag.luau), [StudioPageHolders](../Tools/StudioPageHolders.luau), [StudioInlineTabs](../Tools/StudioInlineTabs.luau), [StudioHeaderStyles](../Tools/StudioHeaderStyles.luau) |
+| Appearance | [StudioSurfaceEffects](../Tools/StudioSurfaceEffects.luau), [StudioPresets](../Tools/StudioPresets.luau), [StudioPickerPopups](../Tools/StudioPickerPopups.luau), [StudioCustomization](../Tools/StudioCustomization.luau) |
+| Interaction | [StudioControlInput](../Tools/StudioControlInput.luau), [StudioWindowDrag](../Tools/StudioWindowDrag.luau), [StudioMobileControls](../Tools/StudioMobileControls.luau), [StudioEditing](../Tools/StudioEditing.luau) |
+| Rendering and checks | [StudioRenderers](../Tools/StudioRenderers.luau), [StudioCoverage](../Tools/StudioCoverage.luau), [StudioSettingsReview](../Tools/StudioSettingsReview.luau), [StudioPerformance](../Tools/StudioPerformance.luau) |
 
 To compare layouts at a fixed size, keep the first three local declarations above and replace the first loop with this one.
 

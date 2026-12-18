@@ -19,6 +19,43 @@ Ran the shared library on a Studio Play client. The full StudioBenchmark call us
 
 All 31 synthetic comparison checks passed. The same 562 × 562 reference and 479 × 478 resampled Studio crop were also measured with a channel tolerance of 10. The nearest method flagged 20,098 of 315,844 reference pixels, adaptive interpolation flagged 21,455, and the 479 × 478 shared grid flagged 14,951 of 228,962 pixels. Mean maximum channel errors were 5.56, 5.41 and 4.98 respectively. The shared grid avoids enlarging the smaller capture. All three measurements exceed the 2% example gate, so this pair remains a known visual mismatch. The JPEG capture, fonts and thin edges affect it. Keep the geometry checks and native-size inspection separate.
 
+## Example and comparison checks
+
+The [1.9.0 sweep](Results/StudioRendering.json) saved each sample, changed its values and reopened it in a fresh window. The [per-control audit](FeatureAudit.md#per-example-results) measures individual exports separately.
+
+| Group | Scripts | Pages | Saved entries | Changed values |
+| --- | ---: | ---: | ---: | ---: |
+| Component examples | 66 | 166 | 144 | 144 |
+| Comparison scripts | 28 | 338 | 5,172 | 5,172 |
+| Main example, gallery and showcase | 3 | 80 | 4,154 | 4,154 |
+| Total | 97 | 584 | 9,470 | 9,470 |
+
+## Performance and recycling
+
+The 1.9.0 run measured the synchronous cost of [layout and theme switching](Checks.md#layout-and-theme-switching). Each value below is the mean time per call within one batch. The two workloads use different windows. Neither includes the time to render the next frame.
+
+| Workload | Batch 1 (µs) | Batch 2 (µs) |
+| --- | ---: | ---: |
+| Full preset on two short pages | 2,790 | 2,759 |
+| Layout only on the interactive window | 1,624 | 1,653 |
+
+The first round trip from General to Section layout and back after accent edits took 2,406 µs. This single observation measures a return after color edits. Full preset return times and frame intervals were not recorded. The second and third tours each ended with 49,209 descendants.
+
+The editing benchmark warms up each operation three times and measures 50 calls. The 1.9.0 means were 15.90 µs to reorder a section, 108.08 µs to move and redraw a graph point, 0.26 µs to sample a curve and 38.98 µs to append a pair of chart samples. The editor profile occupied 3,116 bytes.
+
+## Direct and deferred creation
+
+[StudioConstruction](../Tools/StudioConstruction.luau) ran six pairs with 24 sliders in 1.9.0. Deferred creation moved most of the second page's cost to its first visit. Both windows ended with 768 descendants. Times are medians in milliseconds.
+
+| Creation | Initial descendants | Mount | First visit | Revisit |
+| --- | ---: | ---: | ---: | ---: |
+| Direct | 768 | 14.733 | 1.003 | 0.859 |
+| Deferred | 330 | 6.113 | 10.393 | 0.838 |
+
+## Generated library
+
+The generated 1.9.0 project with one design per family passed 44 input cases, 84 actions and 174 editing checks. The run also exercised the custom renderer, animated color playback and profile restoration. See the `generated` records in the [current run](Results/StudioRendering.json).
+
 ## Earlier measurements
 
 [Performance baseline](Results/StudioPerformance.json) · [Earlier source checks](Results/StudioSourceChecks.json)
@@ -78,46 +115,17 @@ The 1.8.1 desktop Play client used temporary modules and isolated profile stores
 
 The input suite sent virtual mouse and keyboard events to mounted controls. It also sent touch input to drag a slider, tap a toggle, move sections, drag and resize the window and edit a graph. Separate handler checks covered 160 simulated mobile layout cases. This run did not test physical phones, on-screen keyboards or published DataStore access. [Earlier simulator results](Results/StudioMobileChecks.json) are retained as historical evidence for device-specific behavior.
 
-## Performance and recycling
-
-The editing benchmark warms each operation three times, then measures the mean time across 50 calls. These figures describe one local client and exclude presentation latency.
-
-| Operation | Mean in microseconds |
-| --- | ---: |
-| Reorder a section | 10.34 |
-| Move and redraw a graph point | 112.95 |
-| Sample an eased curve | 0.27 |
-| Append a pair of live samples | 37.37 |
-
-The chart's instance count stayed constant across a further 50 appends at capacity. The editor profile occupied 3,095 bytes. The main example sweep covered 46 pages. A fresh window restored 2,073 saved entries, including 1,831 deferred entries. The full benchmark also exercised recycled search rows, dropdowns and picker reopens.
-
-## Main example regression
+### Main example regression in 1.8.1
 
 The full benchmark passed at 975 × 623. A detached rail covered the center of one header. Input over the rail was rejected and dropping on the exposed header worked. All 60 inline drops and 40 customization drops passed. The additional main example performance and profile tests ran separately with the same adapter contract.
 
 The second and third visits to every page each finished with 49,147 UI descendants. Moving a section on a motion page, unloading the page, saving, exporting, importing and reopening in a fresh window preserved the placement. The profile checks also restored card order, floating position, locks, speed, range, point coordinates, easing and chart cursor. Reset cleared saved positions. Chart samples and undo history stayed temporary.
 
-## Example and comparison checks
-
-The refreshed main example and the retained 1.8.0 results for the other two interfaces, 65 direct examples and 28 comparisons cover 9,466 saved entries and 9,466 changed values across 582 page visits. The direct profile audit independently exports and imports each example. Display controls remain temporary. The interactive sweep and the numeric design catalog are different tests. Event injection exercises representative controls in each family.
-
-## Direct and deferred creation
-
-Baseline from 1.8.0.
-
-Six paired builds used 24 sliders. Direct creation started with 766 descendants. Deferred creation started with 328. Both finished at 766. Median mount times were 18.25 ms direct and 7.90 ms deferred. The deferred version paid for the remaining controls on first visit. For other page sizes compare the raw mount, open and revisit samples separately.
-
-## Generated library
-
-Studio baseline from 1.8.0.
-
-A desktop build with Settings, themes, Profiles, Components and single control designs passed the same 42 input cases, 74 pointer actions and 174 editing checks in Studio. The packaged project passed the source and model checks. The generated copy of the comparison utility also passed its 12 tests.
-
 ## Reference frame comparison
 
-Studio frame comparisons from 1.8.0.
+The [1.8.0 comparison baseline](Results/StudioSourceChecks.json) retains the original same-size checks. See the [current comparison](#comparison-across-resolutions) for the resampled captures.
 
-The comparator passed 12 automated checks, including detection of a small changed region, masks, invalid rectangles and corrupt input. An identical Studio capture produced zero changed pixels out of 1,914,240. A diagnostic recording-to-Studio comparison used different source resolutions and explicitly normalized the crop. It masked a differently scrolled column and flagged 13,365 of 58,403 compared pixels above a threshold of 14. The full crop and both named regions failed the strict comparison as expected for the different frames. This tests discrepancy detection. It is not a claim of visual parity. Review the crop and mask conventions in [visual verification](VisualFidelity.md).
+An identical Studio capture produced zero changed pixels out of 1,914,240. A diagnostic recording-to-Studio comparison used different source resolutions and explicitly normalized the crop. It masked a differently scrolled column and flagged 13,365 of 58,403 compared pixels above a threshold of 14. The full crop and both named regions failed the strict comparison as expected for the different frames. This tests discrepancy detection. It is not a claim of visual parity. Review the crop and mask conventions in [visual verification](VisualFidelity.md).
 
 For a controlled test in Studio, the reference showed a three-point curve beside a two-series line chart. Moving the middle point from (0.45, 90) to (0.68, 38) changed 2,849 of 39,690 graph pixels above a channel tolerance of 12. The adjacent chart stayed unchanged across 40,572 pixels. Undo returned the full 170,128-pixel crop to zero differences above tolerance. The raw report records the crop, regions and bounds. No masks or resizing were used for this test.
 

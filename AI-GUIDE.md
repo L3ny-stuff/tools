@@ -100,6 +100,10 @@ Use the [motion review](Documentation/Motion.md). Inspect each transition in bot
 
 When building a library, keep inactive pages outside the animated window. Slide the root directly, bound the render surface for fades and zooms, and cancel interrupted tweens. Preserve the reference timing and test the result on the same page before and after a full navigation tour. Follow the [implementation steps](Documentation/Motion.md#optimize-hide-and-show-animations) and run the [hide and show benchmark](Documentation/Checks.md#hide-and-show-timing) on every supported style.
 
+## Optimize layout and theme switching
+
+Reuse the mounted controls when switching presets. Apply layout and style together, skip unchanged values and cancel interrupted tweens. Update visible colors immediately and apply pending colors to hidden pages once before they appear. Follow the [implementation steps](Documentation/Motion.md#optimize-layout-and-theme-switching) and [measure switching and the first return](Documentation/Checks.md#layout-and-theme-switching). Use only the layouts and themes the brief calls for.
+
 ## Direct and deferred controls
 
 The `build` callback is optional. Start with direct declarations unless the project benefits from deferring work. Respect the requested structure when using the existing module or creating a library. If the user wants direct calls, every application page can use them. Keep existing direct declarations when extending a working interface.

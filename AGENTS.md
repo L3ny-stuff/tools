@@ -34,6 +34,8 @@ Follow the [background and open control checks](Documentation/Reference.md#inspe
 
 Follow the [window animation guide](Documentation/Motion.md#optimize-hide-and-show-animations) and [time hide and show](Documentation/Checks.md#hide-and-show-timing) on a fresh page, after a full tour and on the busiest page.
 
+For projects with live appearance changes, [optimize layout and theme switching](Documentation/Motion.md#optimize-layout-and-theme-switching) and [test rapid switches and the first return to a hidden page](Documentation/Checks.md#layout-and-theme-switching). Keep single-layout projects within scope.
+
 ## Maintain the DevKit
 
 Keep the main example on the Classic window with type 1 defaults and the complete catalog available through **Browse variants**.

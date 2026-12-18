@@ -72,6 +72,12 @@ Run the same named workload before and after optimization with the same device, 
 
 Use profiling to find the expensive work. For example, reuse a bounded set of rows for long lists, update only affected controls, avoid repeated layout passes and disconnect listeners on teardown. Optimize the measured path and repeat the workload. Record median and p95 time, sample count and instance counts. Check repeated open, close and remount cycles for growth. Rerun interaction and profile tests after changes. If a proposed optimization has no measurable benefit, keep the simpler implementation and record the result.
 
+### Layout and theme switching
+
+For live appearance changes, follow the [rapid switch and first return check](Motion.md#check-rapid-switches-and-first-return). Use two supported presets, two theme colors or two responsive sizes. Skip unsupported changes. If there is only one page, test interruption on that page and mark the return check inapplicable.
+
+Add a [feature benchmark](#benchmark-a-feature) using the real setter. Prepare a different starting value outside the timed call. Verify the final style, saved values and callback count after the switch. Capture the first return and frame intervals separately in Studio. Record [results](Results.md#layout-and-theme-switching) for the actual window.
+
 ### Hide and show timing
 
 For a window with visibility controls, import [StudioVisibility](StudioVisibility.luau) as a test ModuleScript and run it from a Play client with a disposable, visible window and isolated profile storage. Wait for the page to settle. Run `require(storage.StudioVisibility)(window, 3)` for three hide and show cycles per style. For a project with fewer styles, pass the supported names as the third argument, such as `{"Fade", "Instant"}`. Adapt the test if the project changed the visibility API. Keep it outside production models.
