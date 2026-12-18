@@ -1,6 +1,6 @@
 {
-  "version": "1.8.0",
-  "environment": "Roblox Studio desktop Play client. Disposable QA modules, virtual mouse, keyboard and touch, isolated memory storage.",
+  "version": "1.8.1",
+  "environment": "Studio Play desktop at 975 x 623. Virtual input and isolated memory stores. Full benchmark and optional main example workloads executed separately.",
   "workload": [
     3,
     3,
@@ -41,32 +41,32 @@
     },
     "directSearch": 2,
     "instances": 1683,
-    "pageMulti": "44,45,43",
+    "pageMulti": "45,45,45",
     "initialInstances": 483,
     "searchResults": 27,
     "coverage": {
       "us": {
-        "pickerCombinations": 2653,
-        "subtabLayouts": 2984,
-        "watermark": 77,
+        "pickerCombinations": 2661,
+        "subtabLayouts": 2945,
+        "watermark": 53,
         "surfaceTransparency": 123,
-        "spacing": 441,
-        "settingsPages": 8227,
-        "panel": 462,
-        "headerLabels": 138,
-        "headerOrder": 40,
-        "fullRestore": 13464,
-        "feedback": 2235,
-        "holder": 198,
-        "bindingFilter": 1149,
-        "sectionPadding": 112,
-        "shortcut": 47,
-        "style": 23443,
-        "sectionAlignment": 2023,
-        "tabInsets": 192,
-        "tabRadius": 116,
-        "dockSize": 216,
-        "configVisibility": 1367
+        "spacing": 365,
+        "settingsPages": 8366,
+        "panel": 327,
+        "headerLabels": 89,
+        "headerOrder": 49,
+        "fullRestore": 16228,
+        "feedback": 2259,
+        "holder": 133,
+        "bindingFilter": 920,
+        "sectionPadding": 118,
+        "shortcut": 46,
+        "style": 19439,
+        "sectionAlignment": 1817,
+        "tabInsets": 125,
+        "tabRadius": 109,
+        "dockSize": 198,
+        "configVisibility": 1213
       },
       "count": {
         "pickerCombinations": 100,
@@ -95,23 +95,23 @@
       "profileBytes": 11805,
       "restorePassed": true
     },
-    "pageFilter": "70,55,56",
-    "firstOpen": 3796,
+    "pageFilter": "86,68,62",
+    "firstOpen": 3708,
     "selectedPage": true,
     "variants": {
-      "checkbox": "40,22,24",
-      "exportDesign": "272,186,233",
+      "checkbox": "43,23,24",
+      "exportDesign": "236,222,214",
       "restorePassed": true,
-      "mount": 206838,
+      "mount": 221891,
       "layout": "Sidebar",
       "instances": 11041,
-      "picker": "2798,2655,2659",
+      "picker": "2883,2665,2954",
       "count": 332,
-      "restore": "4178,2970,3512",
+      "restore": "3387,3604,3114",
       "profileBytes": 25430,
-      "menu": "1278,1141,1598",
-      "pickerPopup": "2891,2729,2765",
-      "slider": "29,4,4"
+      "menu": "1327,1178,1287",
+      "pickerPopup": "2783,2788,2925",
+      "slider": "26,3,4"
     },
     "controlInput": {
       "count": 42,
@@ -162,78 +162,78 @@
       ],
       "events": 74
     },
-    "searchScope": "123,122,123",
+    "searchScope": "111,129,140",
     "performance": {
       "d8": {
-        "min": 1258,
-        "max": 2026,
+        "min": 1297,
+        "max": 1763,
         "nodes": 62,
-        "median": 1503,
+        "median": 1510,
         "n": 11
       },
       "picker": {
-        "min": 494,
-        "max": 830,
+        "min": 473,
+        "max": 675,
         "nodes": 84,
-        "median": 651,
+        "median": 520,
         "n": 11
       },
       "scrollChecks": 8,
       "d80": {
-        "min": 1300,
-        "max": 1605,
+        "min": 1297,
+        "max": 1890,
         "nodes": 62,
-        "median": 1435,
+        "median": 1470,
         "n": 11
       },
       "paged240": {
-        "min": 2218,
-        "max": 2850,
+        "min": 2301,
+        "max": 3043,
         "nodes": 119,
-        "median": 2533,
+        "median": 2660,
         "n": 11
       },
       "d240": {
-        "min": 1335,
-        "max": 3033,
+        "min": 1502,
+        "max": 1923,
         "nodes": 62,
-        "median": 1456,
+        "median": 1665,
         "n": 11
       },
       "theme": {
-        "min": 2293,
-        "max": 3517,
+        "min": 2337,
+        "max": 2891,
         "nodes": 109,
-        "median": 2526,
+        "median": 2452,
         "n": 11
       },
       "pickerReopens": 11
     },
     "features": {
-      "listFilter": "189,194,229",
-      "dockLock": "89,99,93",
-      "decimal": "5,7,6",
-      "progress": "7,4,5",
-      "watermark": "16,13,16",
+      "listFilter": "214,199,191",
+      "dockLock": "110,106,102",
+      "decimal": "6,5,4",
+      "progress": "4,4,4",
+      "watermark": "18,19,16",
       "instances": 1707,
-      "tableSort": "387,341,351",
-      "selection": "18,13,22",
+      "tableSort": "421,367,345",
+      "selection": "15,17,17",
       "initialInstances": 460,
-      "sectionTab": "51,45,60",
+      "sectionTab": "61,52,44",
       "restorePassed": true,
       "layout": "Sidebar",
-      "load": "1354,1510,1559",
+      "load": "1525,1619,1345",
       "profileBytes": 1753,
       "records": 120,
-      "snapshot": "32,29,36",
-      "decimalRange": "135,68,70",
-      "tableFilter": "319,247,247",
-      "input": "13,11,13",
-      "mount": 10833,
-      "openBrowser": 34074,
-      "branch": "30,28,30"
+      "snapshot": "30,34,27",
+      "decimalRange": "80,75,93",
+      "tableFilter": "294,278,250",
+      "input": "15,19,14",
+      "mount": 10700,
+      "openBrowser": 35632,
+      "branch": "35,29,38"
     },
-    "layoutPreset": "2674,2755,3731",
+    "layoutPreset": "2962,2712,3085",
     "settingsReview": {
       "cleanup": {
         "registries": true,
@@ -269,9 +269,9 @@
       "invalid": 9,
       "compact": true
     },
-    "load": "1337,1322,1297",
-    "slider": "26,25,25",
-    "tab": "116,119,94",
+    "load": "1158,1238,1159",
+    "slider": "28,31,26",
+    "tab": "217,104,101",
     "mobileControls": {
       "input": "Programmatic",
       "views": {
@@ -343,7 +343,7 @@
         "restored": true,
         "fontRestored": true,
         "count": 60,
-        "randomMeanUs": 304,
+        "randomMeanUs": 292,
         "legacyRestored": true,
         "randomSamples": 10
       },
@@ -2265,7 +2265,7 @@
       },
       "custom": 0
     },
-    "mount": 14513,
+    "mount": 14171,
     "lastPage": true,
     "customization": {
       "profile": true,
@@ -2279,15 +2279,16 @@
     "inlineTabs": {
       "styles": 24,
       "compact": 3,
-      "short": 230,
-      "profile": true,
+      "layouts": 20,
       "markAnchor": true,
+      "profile": true,
       "arrows": true,
       "long": 765,
-      "alignments": 24,
       "larger": 251,
-      "drops": 60,
-      "layouts": 20
+      "alignments": 24,
+      "short": 230,
+      "occluded": 1,
+      "drops": 60
     },
     "pickerPopups": {
       "small": 33,
@@ -2315,16 +2316,16 @@
       },
       "classicRestored": true
     },
-    "theme": "1276,1115,1099",
-    "snapshot": "42,34,31",
+    "theme": "1117,1274,1541",
+    "snapshot": "40,112,144",
     "editing": {
       "us": {
-        "append": 45.16,
-        "sectionMove": 10.19,
+        "append": 37.37,
+        "sectionMove": 10.34,
         "sample": 0.27,
-        "graphEdit": 108.98
+        "graphEdit": 112.95
       },
-      "bytes": 3125,
+      "bytes": 3095,
       "layouts": 20,
       "checks": 174
     },
@@ -2340,13 +2341,13 @@
       "headings": 6
     },
     "lastRail": true,
-    "searchInstances": 90,
+    "searchInstances": 82,
     "pageCombined": 6,
-    "page": "48,76,172",
+    "page": "60,62,55",
     "lastControl": true,
     "subtabDrag": {
-      "dockUs": 564,
-      "pageUs": 691,
+      "dockUs": 777,
+      "pageUs": 724,
       "pinned": true,
       "standalone": true,
       "autoReload": true,
@@ -2356,7 +2357,7 @@
       "original": true,
       "layouts": 20
     },
-    "font": "302,239,230",
+    "font": "324,293,241",
     "menuInstances": 109,
     "selectedRail": true,
     "effects": {
@@ -2393,7 +2394,7 @@
         "count": 60,
         "dark": 38,
         "restores": 60,
-        "meanUs": 901,
+        "meanUs": 891,
         "light": 22
       },
       "legacy": true,
@@ -2401,46 +2402,46 @@
       "stable": true,
       "groups": 14
     },
-    "directTab": "52,55,131",
-    "dropdown": "2871,3004,2800",
+    "directTab": "64,52,50",
+    "dropdown": "3520,2619,2569",
     "interactive": {
-      "restore": "3017,3008,3224",
-      "glowOpacity": "33,40,33",
+      "restore": "3559,3038,3219",
+      "glowOpacity": "29,27,36",
       "restorePassed": true,
-      "layoutOnly": "1442,1371,1416",
-      "compactHeader": "57,77,57",
-      "sidebarIdentity": "82,85,101",
+      "layoutOnly": "1383,1512,1482",
+      "compactHeader": "60,98,57",
+      "sidebarIdentity": "103,87,86",
       "instances": 789,
-      "windowEffects": "5,5,5",
-      "barUpdate": "13,12,12",
-      "effects": "418,517,452",
-      "spacing": "173,176,147",
-      "pageStyle": "170,184,200",
-      "background": "4,4,4",
-      "columnFilter": "212,188,173",
-      "controlPadding": "30,20,24",
-      "pickerPopupType": "0,0,0",
-      "gridFilter": "915,779,737",
-      "motion": "75,88,63",
-      "inlineHeader": "548,620,501",
-      "pickerOrder": "2,2,2",
-      "pageAlignment": "57,75,72",
-      "holder": "117,122,120",
-      "curve": "288,318,313",
-      "header": "607,502,529",
-      "mount": 15046,
-      "style": "1243,1269,1264",
-      "sectionTitles": "217,208,207",
+      "windowEffects": "5,6,5",
+      "barUpdate": "14,12,13",
+      "effects": "495,541,464",
+      "spacing": "161,140,241",
+      "pageStyle": "204,188,231",
+      "background": "5,4,4",
+      "columnFilter": "170,181,170",
+      "controlPadding": "30,25,22",
+      "pickerPopupType": "1,0,0",
+      "gridFilter": "833,890,772",
+      "motion": "79,72,68",
+      "inlineHeader": "578,542,558",
+      "pickerOrder": "3,2,2",
+      "pageAlignment": "67,57,59",
+      "holder": "144,101,104",
+      "curve": "306,297,313",
+      "header": "554,433,513",
+      "mount": 21521,
+      "style": "1293,1462,1270",
+      "sectionTitles": "220,218,213",
       "buttonColumns": "1,1,1",
-      "flyout": "1474,1462,1319",
-      "geometry": "675,961,752",
-      "selectors": "19,18,16"
+      "flyout": "1347,1352,1234",
+      "geometry": "605,733,679",
+      "selectors": "20,20,21"
     },
-    "filter": "24,56,24",
-    "searchElement": "76,93,81",
-    "globalSearch": "1860,1017,147",
-    "layout": "4,3,3",
-    "searchMulti": "97,95,77"
+    "filter": "24,26,29",
+    "searchElement": "107,74,76",
+    "globalSearch": "127,153,127",
+    "layout": "4,4,4",
+    "searchMulti": "76,88,91"
   },
   "suites": {
     "Regression": [
@@ -3470,14 +3471,15 @@
       "lightweight": true
     },
     "MainExample": {
-      "bytes": 72506,
-      "temporary": 1023,
-      "values": 2065,
-      "pending": 1823,
-      "designs": 3211,
-      "edited": 2065,
+      "bytes": 72550,
+      "temporary": 1041,
+      "values": 2073,
+      "pending": 1831,
+      "workspaceRestored": true,
+      "designs": 3237,
+      "edited": 2073,
       "reopened": true,
-      "pages": 45,
+      "pages": 46,
       "lightweight": true
     }
   },
@@ -4208,6 +4210,122 @@
       "bytes": 6641,
       "layouts": 20,
       "checks": 174
+    }
+  },
+  "baseline": {
+    "version": "1.8.0",
+    "scope": [
+      "suites",
+      "examples",
+      "comparisons",
+      "interfaces.DesignShowcase",
+      "interfaces.Gallery",
+      "audit",
+      "declarative",
+      "visual",
+      "generated"
+    ]
+  },
+  "mainPerformance": {
+    "FullSave": {
+      "min": 1108,
+      "median": 1178,
+      "max": 1378,
+      "n": 11
+    },
+    "paged240": {
+      "min": 2445,
+      "max": 3023,
+      "nodes": 119,
+      "median": 2711,
+      "n": 11
+    },
+    "StartSave": {
+      "min": 214,
+      "median": 256,
+      "max": 308,
+      "n": 11
+    },
+    "picker": {
+      "min": 474,
+      "max": 610,
+      "nodes": 84,
+      "median": 558,
+      "n": 11
+    },
+    "archived": 1660,
+    "theme": {
+      "min": 2092,
+      "max": 2439,
+      "nodes": 109,
+      "median": 2302,
+      "n": 11
+    },
+    "pickerReopens": 11,
+    "FullLoad": {
+      "min": 18493,
+      "docks": 3,
+      "max": 23283,
+      "layouts": 5,
+      "median": 21428,
+      "n": 11
+    },
+    "recycled": true,
+    "FullSnapshot": {
+      "bytes": 65838,
+      "values": 2068,
+      "max": 706,
+      "flags": 1471,
+      "designBytes": 287807,
+      "median": 558,
+      "min": 482,
+      "nodes": 48994,
+      "n": 11
+    },
+    "thirdTour": 49147,
+    "StartLoad": {
+      "min": 3657,
+      "docks": 3,
+      "max": 5480,
+      "layouts": 3,
+      "median": 4419,
+      "n": 11
+    },
+    "d8": {
+      "min": 1324,
+      "max": 1607,
+      "nodes": 62,
+      "median": 1405,
+      "n": 11
+    },
+    "sectionRecycled": true,
+    "scrollChecks": 8,
+    "d80": {
+      "min": 1374,
+      "max": 2924,
+      "nodes": 62,
+      "median": 1618,
+      "n": 11
+    },
+    "pages": 46,
+    "secondTour": 49147,
+    "d240": {
+      "min": 1310,
+      "max": 1721,
+      "nodes": 62,
+      "median": 1402,
+      "n": 11
+    },
+    "StartSnapshot": {
+      "bytes": 10475,
+      "values": 237,
+      "max": 196,
+      "flags": 406,
+      "designBytes": 41975,
+      "median": 162,
+      "min": 139,
+      "nodes": 7221,
+      "n": 11
     }
   }
 }

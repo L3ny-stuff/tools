@@ -230,3 +230,7 @@ Create a fresh window with no demo overrides. Record its preferred dimensions, f
 ## Matched frames and automated input
 
 Follow [visual verification](VisualFidelity.md). Run `node Tests/compare.test.mjs`, then compare matching PNG frames with `node Tests/compare.mjs reference.png studio.png Tests/ReferenceSpec.json review`. Store outputs with the test evidence and document masks. Use StudioControlInput and StudioEditing as test-only ModuleScripts in a disposable Studio client. Pass the project ModuleScript to each. Inspect failures and run the relevant cases after a redesign. Use a case map for deliberately omitted components. Require an automated interaction for every control you ship. Test save and restore in a fresh window.
+
+### Main example and saved layout
+
+Check the path to every requested feature in the delivered example. Exercise the actual controls, gestures, reversal and reset. If cards move, test same-column and cross-column drops, floating, return and locks. Save while a previously moved page is unloaded. Reopen the profile in a fresh window and check stable positions and values. If a graph drives a chart, compare the changed points and sampled output after replotting. Separate transient actions from persistent preferences.

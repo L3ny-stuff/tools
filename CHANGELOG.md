@@ -1,4 +1,12 @@
-# Leny UI DevKit 1.8.0
+# Leny UI DevKit 1.8.1
+
+## 1.8.1
+
+- Enabled section dragging in the main example. The library keeps section docking opt-in for other projects.
+- Added a Section layout page with four movable cards, column switching, floating, return, locking and reset controls.
+- Preserved section order when motion previews unload and rebuild. Profiles omit unchanged section positions.
+- Added shortcuts on General and connected the point editor to the signal chart. Plot the current curve or append individual samples.
+- Extended the Studio benchmark with an optional main example factory, profile and recycling assertions, and occlusion checks for floating navigation.
 
 ## 1.8.0
 

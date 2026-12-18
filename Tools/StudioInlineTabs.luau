@@ -31,7 +31,27 @@ return function(module)
 			w:setLayoutMode(layout)
 			w:setHeader({subtabs="Dock",subtabType=13,format="Tab only"})
 			frame()
-			assert(Drag.drop(w,point(w.pageFilterHost)),layout.." drop into title")
+			local host=w.pageFilterHost
+			local target=point(host)
+			-- A detached rail can cover the middle of the header in a short viewport.
+			-- Test occlusion first, then use a visible part of the same drop surface.
+			local rail=ui.surface
+			local delta=target-rail.AbsolutePosition
+			if rail.Active and delta.X>=0 and delta.Y>=0 and delta.X<rail.AbsoluteSize.X and delta.Y<rail.AbsoluteSize.Y then
+				assert(not Drag.destination(w,target),"Overlapping rail intercepted a header drop")
+				local left=rail.AbsolutePosition.X-host.AbsolutePosition.X
+				local rightSpace=right(host)-right(rail)
+				if math.max(left,rightSpace)>=12 then
+					local x=left>rightSpace and host.AbsolutePosition.X+left/2 or right(rail)+rightSpace/2
+					target=Vector2.new(x,target.Y)
+				else
+					w:setDock("Outside",.5,1,"Bottom")
+					frame()
+					target=point(host)
+				end
+				out.occluded=(out.occluded or 0)+1
+			end
+			assert(Drag.destination(w,target)=="Page header" and Drag.drop(w,target),layout.." drop into title")
 			frame()
 			check(layout)
 			w:filterPage("Test")

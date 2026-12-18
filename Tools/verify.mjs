@@ -272,6 +272,9 @@ try {
   const mainSource=read(path.join(root,'Examples','MainExample.client.luau'))
   assert(mainSource.includes('appearanceSettings = true') && mainSource.includes('Window:createProfiles('))
   checkWindowDefaults('MainExample',mainSource)
+  for(const token of ['sectionDocking = true','demo.arrange','demo.curves','layout.playback','layout.mix','layout.output','layout.timing','layout.float','layout.moves','layout.locks','lab.chartActions','history:append(','history:setSeries(','graph:sample(']){
+    assert(mainSource.includes(token),'Missing main example feature '+token)
+  }
   // Verify the shipped Studio sources too. A valid build can still omit
   // optional pages if it was produced with a generated project's defaults.
   const cdata=source=>'<![CDATA['+source.replaceAll('\r\n','\n').replaceAll(']]>',']]]]><![CDATA[>')+']]>'

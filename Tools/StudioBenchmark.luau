@@ -16,6 +16,8 @@
 -- StudioInlineTabs, StudioCustomization, StudioSettingsReview, StudioWindowDrag, StudioMobileControls,
 -- StudioPerformance, StudioHeaderStyles, StudioEditing and StudioControlInput from this script's parent.
 -- Keep the Studio client focused for VirtualInput during the full run.
+-- Pass a disposable main example factory as argument 13 for the example-specific
+-- performance and profile checks. It mounts the UI once with the supplied store.
 local function benchmarkFeatures(Library, options, time, frame, attach)
 	local results = {layout = options.layout, records = options.records}
 	local function measure(key, count, callback, prepare)
@@ -133,7 +135,7 @@ local function benchmarkFeatures(Library, options, time, frame, attach)
 end
 
 -- Omit layout for Sidebar or pass false to measure just the classic workload.
-return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layout, records, includeVariants, projectLayouts)
+return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layout, records, includeVariants, projectLayouts, mainFactory)
 	assert(tabs >= 2 and pages >= 2 and rows >= 4 and rows % 4 == 0 and samples >= 1, "Use at least two tabs, two pages per tab and a multiple of four rows.")
 	if layout == nil then layout = "Sidebar" end
 	records = records or 100
@@ -502,7 +504,11 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 			output.mobileControls=require(script.Parent.StudioMobileControls)(module)
 			output.settingsReview=require(script.Parent.StudioSettingsReview)(module)
 			output.headerStyles=require(script.Parent.StudioHeaderStyles)(module)
-			output.performance=require(script.Parent.StudioPerformance)(module)
+			output.performance=require(script.Parent.StudioPerformance)(module,mainFactory)
+			if mainFactory then
+				output.mainExample=require(script.Parent.StudioSampleSweep)(mainFactory)
+				assert(output.mainExample.workspaceRestored,"Main example section and graph checks did not run")
+			end
 			output.controlInput=require(script.Parent.StudioControlInput)(module)
 			assert(not next(output.controlInput.failures),game:GetService("HttpService"):JSONEncode(output.controlInput.failures))
 		end

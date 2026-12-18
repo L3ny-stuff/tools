@@ -23,7 +23,7 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.8.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.8.1", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
 local SectionDock=require(script.Modules.SectionDock)
 Library.setSectionsLocked=SectionDock.setLocked
 Library.resetSectionLayout=SectionDock.reset

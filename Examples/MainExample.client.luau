@@ -12,7 +12,7 @@ local UI = require(module)
 -- Filter > All types accepts several choices at once. Choose Done to keep them.
 -- A focused library sets its own defaults. Use its generated main example when copying rows.
 local Window = UI.new({
-	showSectionLock = true,
+	sectionDocking = true, -- Enable six-dot handles in this example. New libraries opt in.
 	types = {
 		Checkbox = 1, Switch = 1, Slider = 1, RangeSlider = 1, Dropdown = 1,
 		Button = 1, Input = 1, Progress = 1, Section = 1, Divider = 1, ColorPicker = 1,
@@ -39,6 +39,56 @@ local Window = UI.new({
 -- 1. Set up the navigation. General has no group. The other pages share headings.
 local Tab = Window:createTab({text = "Components", icon = "grid", category = "Library"})
 local Page = Tab:createSubTab({text = "General"})
+-- Two fixed tool cards keep the layout actions available while the four examples move.
+Tab:createSubTab({text = "Section layout", searchTerms = "drag rearrange dock float lock reset", build = function(page)
+	local layout = page:createSection({text = "Arrange sections", dockable = false})
+	local placement = page:createSection({text = "Move a section", position = "Right", dockable = false})
+	local playback = page:createSection({text = "Playback", id = "layout.playback"})
+	local mix = page:createSection({text = "Mix", id = "layout.mix"})
+	local output = page:createSection({text = "Output", id = "layout.output", position = "Right"})
+	local timing = page:createSection({text = "Timing", id = "layout.timing", position = "Right"})
+	local cards = {Playback = playback, Mix = mix, Output = output, Timing = timing}
+
+	layout:createParagraph({text = "Drag a six-dot handle to reorder or switch columns. Drop outside the page to float. Right-click the handle to return."})
+	layout:createButtons({id = "layout.locks", text = "Section positions", buttons = {
+		{text = "Lock", callback = function() Window:setSectionsLocked(true) end},
+		{text = "Unlock", callback = function() Window:setSectionsLocked(false) end},
+		{text = "Reset all", callback = function() Window:resetSectionLayout() end},
+	}})
+	local target = placement:createDropdown({
+		id = "layout.selection", text = "Section", values = {"Playback", "Mix", "Output", "Timing"},
+		default = "Playback", save = false,
+	})
+	local function move(where)
+		if Window.sectionsLocked then
+			Window:notify({title = "Sections locked", text = "Choose Unlock to move sections."})
+			return
+		end
+		local card = cards[target.value]
+		if not card then return end
+		if where == "Float" then card:float(.12, .47)
+		elseif where == "Return" then card:resetDock()
+		else card:dock(where) end
+	end
+	placement:createButtons({id = "layout.moves", text = "Move to column", buttons = {
+		{text = "Left", callback = function() move("Left") end},
+		{text = "Right", callback = function() move("Right") end},
+	}})
+	placement:createButtons({id = "layout.float", text = "Floating section", buttons = {
+		{text = "Float", callback = function() move("Float") end},
+		{text = "Return", callback = function() move("Return") end},
+	}})
+
+	playback:createToggle({id = "layout.loop", text = "Loop", state = true})
+	playback:createSlider({id = "layout.speed", text = "Speed", min = 25, max = 200, default = 100, suffix = "%"})
+	mix:createSlider({id = "layout.level", text = "Volume", default = 65, suffix = "%"})
+	mix:createCheckbox({id = "layout.mute", text = "Mute", state = false})
+	output:createDropdown({id = "layout.device", text = "Device", values = {"Speakers", "Headphones"}, default = "Speakers"})
+	output:createToggle({id = "layout.stereo", text = "Stereo", state = true})
+	timing:createRangeSlider({id = "layout.range", text = "Loop range", min = 0, max = 100, default = {20, 80}, suffix = "%"})
+	timing:createCheckbox({id = "layout.snap", text = "Snap to beat", state = true})
+end})
+
 local Notes = Tab:createSubTab({text = "Notes", group = "Workspace"})
 
 -- 2. Direct creation. All pages can use these calls without a build callback.
@@ -57,6 +107,11 @@ end
 Options:createButton({
 	id = "variants.browse", text = "Browse variants", callback = showVariants,
 })
+
+Options:createButtons({id = "demo.editors", text = "Interactive examples", buttons = {
+	{text = "Section layout", id = "demo.arrange", callback = function() Window:visitSearchResult(1, "Section layout") end},
+	{text = "Curve editor", id = "demo.curves", callback = function() Window:visitSearchResult(2, "Curve editor") end},
+}})
 
 -- Inset checkbox and switch with add-ons
 local Toggle = Section:createCheckbox({
@@ -479,13 +534,32 @@ end
 Tools:createSubTab({text="Curve editor",group="Interactive",icon="camera",build=function(page)
 	local editor=page:createSection({text="Response",dockable=true})
 	local details=page:createSection({text="Sampling",position="Right",dockable=true})
-	details:createGraph({text="Point editor",id="lab.points",points={{x=0,y=.12,style="Sine"},{x=.42,y=.85,style="Quad"},{x=1,y=.35}}})
+	local graph=details:createGraph({text="Point editor",id="lab.points",points={{x=0,y=.12,style="Sine"},{x=.42,y=.85,style="Quad"},{x=1,y=.35}}})
 	local focus=details:createIconStrip({text="View",id="lab.view",items={
 		{id="grid",text="All"},{id="camera",text="Camera"},{id="video",text="Video"},
 		{id="eye",text="Display"},{id="cube",text="Model"},{id="sun",text="Lighting"},
 	}})
-	editor:createLineChart({text="Signal history",id="lab.history",series={
-		{name="Input",values={1,4,2,7,6,4,8,5}},{name="Output",values={2,3,3,5,5,6,6,7}},
+	-- Plot the edited graph or extend the rolling history one sample at a time.
+	local function series()
+		local input,output={},{}
+		for i=0,8 do
+			input[i+1]=i/8
+			output[i+1]=graph:sample(i/8)
+		end
+		return {{name="Input",values=input},{name="Output",values=output}}
+	end
+	local history=editor:createLineChart({text="Signal history",id="lab.history",limit=24,series=series()})
+	local sampleIndex=0
+	editor:createButtons({text="History controls",id="lab.chartActions",buttons={
+		{text="Plot curve",callback=function()
+			history:setSeries(series())
+			sampleIndex=0
+		end},
+		{text="Add sample",callback=function()
+			local x=sampleIndex/8
+			history:append({x,graph:sample(x)})
+			sampleIndex=(sampleIndex+1)%9
+		end},
 	}})
 	local curve=editor:createCurve({text="Response curve",id="lab.curve",min=-2,max=20,step=.1,suffix="°",
 		labels={"0","500 ms","1 s","1.5 s"},default={20,14,10,2,-1,1.6}})
@@ -497,7 +571,7 @@ Tools:createSubTab({text="Curve editor",group="Interactive",icon="camera",build=
 	details:createButton({text="Sample midpoint",callback=function()
 		Window:notify({title=focus.value,text=string.format("Midpoint   %.2f°",curve:sample(.5))})
 	end})
-	details:createParagraph({text="Drag a point or choose a curve preset. Sample the halfway value to compare the response."})
+	details:createParagraph({text="Drag a point or edit X and Y. Choose Plot curve to refresh the chart, then drag its cursor to inspect both lines."})
 end})
 
 Tools:createSubTab({text="Inventory",group="Interactive",icon="brush",build=function(page)

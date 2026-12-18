@@ -1,4 +1,4 @@
-# Feature audit for 1.8.0
+# Feature audit for 1.8.1
 
 [Studio results](StudioResults.md) · [Raw records](Results/StudioSourceChecks.json) · [Example index](../Examples/README.md)
 
@@ -12,6 +12,10 @@
 | Section layout | Stable IDs, side, order, normalized floating position, locks and tab selection | Drag handles, insertion preview, in-progress drag |
 | Navigation | Scale, dock, saved page state and supported appearance preferences | Filter queries, hover, transition progress |
 | Actions and display | Underlying application preferences if explicitly bound | Button presses, announcements and read-only display content |
+
+## Main example
+
+[Section layout and Curve editor](../Examples/README.md#editing-and-docking) are accessible from General. The [sample sweep](../Tools/StudioSampleSweep.luau) checks the actual shortcuts, card actions, plot and append buttons, an unloaded motion page and saved settings in an independently mounted copy. Removing sections from memory must preserve their saved placement. Leaving the card picker, graph undo stack and chart sample buffer out of saved data keeps transient actions separate from preferences.
 
 ## Settings coverage
 

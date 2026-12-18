@@ -208,14 +208,21 @@ return function(lib, factory)
 		w:setControlPadding(id,{left=6})
 		motion(0)
 		assert(w:getControlPadding(id).left==6)
+		local moved=w.active.columns[1][1]
+		assert(moved.grip and moved.dockSide==1,"Motion card needs a working grip")
+		moved:dock("Right",1)
+		local cardId=moved.id
 		w.Flags[id]:set(77)
 		w.Flags["motion.0.ItemGrid.1"]:filter("Mint")
 		w.Flags["motion.0.BarChart.replay"]:press()
 		local bar=w.Flags["motion.0.BarChart.1"].items[1].value
 		motion(1) motion(2)
 		assert(not w.Flags[id] and w.previewFlags[id] and w.SaveManager.pending[id]==77)
-		w.SaveManager:save("Retired")
+		local retired=w.SaveManager:save("Retired")
+		assert(retired.layout.sectionDock[cardId].side==2,"Missing placement for retired section")
 		motion(0)
+		assert(w.dockCards[cardId].dockSide==2 and w.dockCards[cardId].dockOrder==1,"Retired section moved back")
+		results.sectionRecycled=true
 		assert(w.Flags[id].value==77 and w.Flags["motion.0.ItemGrid.1"].matchCount==1)
 		assert(w.Flags["motion.0.BarChart.1"].items[1].value==bar)
 		results.recycled=true

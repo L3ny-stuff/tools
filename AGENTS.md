@@ -55,3 +55,7 @@ Follow the [feature checklist](Documentation/Checks.md#when-a-feature-changes). 
 ## Capture, compare and retest
 
 Follow [visual verification](Documentation/VisualFidelity.md) for each reference state. Before editing, plan matched frame pairs and define crop regions, masks and thresholds. Run the PNG comparator, inspect the overlays, correct the underlying components and repeat. Review timing separately. Record unmeasured differences and explain skipped states. Use the [interaction tests](Documentation/Checks.md#automated-control-input) on a disposable client. Add real user input and a state assertion for each new interactive family, including failures and reversals. Keep behavior tests separate from release models.
+
+## Main example coverage
+
+When adding a user-facing feature, expose it in the shipped main example and a small direct example. Check the actual path from startup, explain the gesture where the user can try it, and provide a way to undo or reset changes. Keep project-specific libraries within their requested scope. Test persistence through fresh instances and recycled pages with an isolated store. The [main example regression](Documentation/Checks.md#main-example-regression) covers section positions and graph editing.

@@ -193,4 +193,4 @@ Read the generated `Documentation/README.md` and `AI-GUIDE.md` before extending 
 
 ## Edit a graph or rearrange sections
 
-Use the [editor examples](../Examples/README.md#editing-and-docking). Start with Graph for exact X and Y entry, LineChart for live data or SectionDock for movable sections. The main example places the new controls on the Curve editor page. Check the [API](Components.md#editing-graphs-and-sections) for save behavior.
+Use the [editor examples](../Examples/README.md#editing-and-docking). Start with Graph for exact X and Y entry, LineChart for live data or SectionDock for movable sections. In the main example, use the six-dot handles on General. Its Actions section opens Section layout and Curve editor. The first page demonstrates rearranging, floating, locking and resetting cards. The second connects a point editor to a live chart. Check the [API](Components.md#editing-graphs-and-sections) for save behavior.

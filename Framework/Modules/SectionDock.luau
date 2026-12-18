@@ -44,6 +44,24 @@ end
 local function read(s)
 	return {side=s.dockSide,order=s.dockOrder,x=s.floating and s.floating.X,y=s.floating and s.floating.Y}
 end
+-- Unchanged positions are implicit. Only store a customized order or float.
+local function preference(s)
+	if s.floating or s.dockSide~=s.declaredSide or s.dockOrder~=s.declaredIndex then return read(s) end
+end
+
+-- Motion previews recycle their GuiObjects. Preserve the position before
+-- Destroying disconnects the live preference, including same-frame rebuilds.
+function Dock.retire(w,s)
+	if not s.grip then return end
+	local state=w.viewState
+	local entry=state.live.sectionDock[s.id]
+	if entry then
+		state.pending.sectionDock[s.id]=entry.read()
+		state.live.sectionDock[s.id]=nil
+	end
+	w.dockCards[s.id]=nil
+	s.dockPage.arranged=nil
+end
 local function notify(s)
 	local w=s.window
 	if w.active==s.dockPage then w:layout() end
@@ -156,7 +174,7 @@ function Dock.attach(w,page,s,config,side)
 	if w.pageBuild then table.insert(w.pageBuild.undo,detach) end
 	apply(s,nil)
 	if config.save~=false then
-		ViewState.bind(w,"sectionDock",s.id,s.root,function() return read(s) end,function(value) apply(s,value) end)
+		ViewState.bind(w,"sectionDock",s.id,s.root,function() return preference(s) end,function(value) apply(s,value) end)
 	end
 	local ui=w.UI
 	local grip=ui:box(s.root,"MoveSection",ui:span(27),4,24,24,nil,nil,"TextButton")

@@ -105,6 +105,16 @@ return function(module)
 			frame()
 			local box=w.pageFilterHost
 			local pt=box.AbsolutePosition+box.AbsoluteSize*.5
+			-- A short viewport can place the detached rail across the compact title.
+			-- StudioInlineTabs separately checks its occluded and exposed hit areas.
+			if w.dock=="Outside" and not Drag.destination(w,pt) then
+				local surface=w.dockUI.surface
+				local v=pt-surface.AbsolutePosition
+				assert(v.X>=0 and v.Y>=0 and v.X<surface.AbsoluteSize.X and v.Y<surface.AbsoluteSize.Y,"Unexpected blocked drop")
+				w:setDock("Outside",.5,1,"Bottom")
+				frame()
+				pt=box.AbsolutePosition+box.AbsoluteSize*.5
+			end
 			assert(Drag.drop(w,pt) and w.header.subtabs=="Page header",name.." target")
 			placement(name)
 			w:filterPage("Size")

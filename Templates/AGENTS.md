@@ -244,3 +244,5 @@ If the user chooses ten theme presets, keep the authored design as Default, incl
 ## Reference and input checks
 
 Use [visual verification](Tests/VisualFidelity.md) to compare matching captures for each important reference state. Inspect overlays, correct the responsible component and repeat. Record discrepancies and timing separately. Use Tests/StudioControlInput.luau in a focused Studio client for all supported input paths. Adapt targets when redesigning controls. Add cases for new families, retain negative tests and profile checks, and mark any unsupported case explicitly.
+
+Demonstrate each requested feature in the delivered example and provide a small direct usage example. Honor the agreed scope for optional pages. Exercise real inputs, verification after page recycling, reset, and a fresh profile restore. Keep testing tools separate from the shipped UI.

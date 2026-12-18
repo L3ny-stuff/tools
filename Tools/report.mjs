@@ -71,6 +71,12 @@ for(const [group,expected] of [[examples,names('Components')],[comparisons,names
   for(const entry of Object.values(group))assert(entry.reopened && entry.pages>=1 && entry.bytes>0 && entry.edited>=0)
 }
 equal(Object.keys(audit).sort(),names('Components'))
+assert(interfaces.MainExample.workspaceRestored,'Rerun the main example profile and motion-page checks')
+const perf=data.mainPerformance
+assert(perf.sectionRecycled && perf.recycled && perf.thirdTour<=perf.secondTour+10)
+equal(perf.pages,interfaces.MainExample.pages)
+equal(interfaces.MainExample.values,interfaces.MainExample.edited)
+assert(read('Tools/StudioBenchmark.luau').includes('output.mainExample.workspaceRestored'))
 const doc=read('Documentation/FeatureAudit.md')
 for(const [name,a] of Object.entries(audit)){
   equal(a.profiles,1)

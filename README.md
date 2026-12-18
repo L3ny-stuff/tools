@@ -1,6 +1,6 @@
 # Leny UI DevKit
 
-**1.8.0 · Roblox Studio · Luau**
+**1.8.1 · Roblox Studio · Luau**
 
 Use Leny UI in a Roblox experience or build an independent library from its source.
 
@@ -82,6 +82,8 @@ In **Settings → General → Window**, choose a [scale](Documentation/Component
 
 ## Editing and verification
 
-Use [movable sections, precise graphs and live line charts](Documentation/Components.md#editing-graphs-and-sections) in a new or existing window. Try **Interactive → Curve editor** in the main example or open the individual [examples](Examples/README.md#editing-and-docking). Existing sections and curves keep their defaults.
+Start **LenyMainExample** and open **Components → General**. Use a six-dot handle to move a section. Choose **Section layout** for four compact cards or **Curve editor** to edit points and plot the result. [Walk through the controls](Examples/README.md#editing-and-docking).
+
+The example enables [movable sections](Documentation/Components.md#editing-graphs-and-sections) with `sectionDocking = true`. Standalone windows keep their existing defaults.
 
 For reference projects, follow [visual verification](Documentation/VisualFidelity.md) and [Studio interaction checks](Documentation/Checks.md#automated-control-input). Run `node Tools/compare.test.mjs` to test the image comparator without Studio.

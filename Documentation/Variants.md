@@ -1,6 +1,6 @@
 # Numbered element designs
 
-Leny UI DevKit 1.8.0 · Luau · Roblox Studio
+Leny UI DevKit 1.8.1 · Luau · Roblox Studio
 
 The full catalog contains **332 choices across 17 families**. Single and range sliders share 22 track designs. Each family starts at type 1. In the main example, choose **Actions → Browse variants** to compare controls or **Settings → Appearance** to change layouts.
 

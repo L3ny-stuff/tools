@@ -184,3 +184,11 @@ Follow the [feature checklist](Documentation/Checks.md#when-a-feature-changes) f
 Use the [frame comparison procedure](Documentation/VisualFidelity.md). Record an initial specification for geometry, type, colors, states and motion. Capture the same open, selected, scrolled and focused states in Studio. Mask the surrounding world and unrelated dynamic regions. Test the full crop and important regions separately. Inspect and correct every unexplained difference before recapturing. Include timing, screenshots, scope and remaining differences in the project report. Never interpret pixel agreement as a design score.
 
 Use the [input harness](Documentation/Checks.md#automated-control-input) to exercise each relevant control. Test pointer and keyboard behavior, clipping, grouped controls and cancellation. When mobile support is enabled include touch and the phone and tablet checklist. For unfamiliar controls add a new scenario with measurable assertions. Use the [editor APIs](Documentation/Components.md#editing-graphs-and-sections) when the reference calls for movable groups, free points or line charts. Retain the visual language of the project. Exclude unrelated extras.
+
+## Make new features easy to test
+
+Every user-facing DevKit feature should have a working path from the main example and a short standalone example. Check both in Studio. For a custom library, include only the agreed controls and honor the user's choice about a Components page. Keep test harnesses out of player scripts.
+
+- For movable sections, assign stable IDs and show how to drag, float, return, lock and reset. Preserve the default library behavior unless the project opts in. Test moving a card with mouse and touch, then revisiting it after its page unloads.
+- For editors, test exact entry, dragging, validation, undo and redo, then exercise the actual data consumer. For example, plot edited points and append samples.
+- Save meaningful preferences and control values. Verify export, import, fresh autoload, and reset before and after a deferred page opens. Keep transient input and live sample buffers out of profiles unless the user requests persistent content. Follow the [main example regression](Documentation/Checks.md#main-example-regression).

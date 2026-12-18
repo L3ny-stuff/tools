@@ -79,6 +79,7 @@ local function releasePreview(window, page)
 			end
 			card.id, card.type = section.id, section.type
 			window.designSections[section] = nil
+			SectionDock.retire(window,section)
 			section.root:Destroy()
 		end
 		table.clear(column)

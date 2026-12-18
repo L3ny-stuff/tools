@@ -100,9 +100,20 @@ See the [component API](../Documentation/Components.md), [test guide](../Documen
 
 In the full kit, start with **PageHolders** for the 24 page styles, Left, Center and Right alignment, and the shared title row and **SurfaceEffects** to apply a shadow or glow to one control family. Try a theme change and reload a saved profile. **Appearance** exposes the same settings in the main window. The individual component scripts use the enabled IDs in the source library, so a focused project can keep its own defaults.
 
+## Editing and docking
+
+In [LenyMainExample](LenyMainExample.rbxmx), start on **Components → General**. The example opts in to movable sections. The six-dot handle in each section title moves the card. The navigation handle moves the subtab list.
+
+1. Open **Section layout** in Actions or from the subtab list. Drag Mix above Playback. Move it across to the other column. Drop a grip outside the content to float the section. Right-click its grip to return it.
+2. Use **Move a section** to select a card and try Left, Right, Float and Return. The two instruction and action cards stay docked. Lock and Unlock affect the whole window. Reset all restores section placement across pages. The same lock and reset are in **Settings → General → Window**.
+3. From General, open **Curve editor**. Drag a point, edit X and Y, cycle the segment easing, add or remove a point and use Undo or Redo. The upper plus expands the graph. Choose **Plot curve** to resample nine points. **Add sample** appends an input and output pair to a rolling 24-sample chart. Drag the chart cursor to read the values.
+4. Save a named profile. Change positions and graph values, then load the profile. Check card positions, lock, control values, curve points, easing and the chart cursor. The action target, undo history and sample buffer are temporary. Use **Plot curve** to regenerate the chart from the restored points.
+
 ## Component index
 
-### Editing and docking
+### Graphs and movable sections
+
+For smaller examples, import the following scripts with the library.
 
 | Example | Exercise |
 | --- | --- |

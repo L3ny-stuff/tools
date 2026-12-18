@@ -38,6 +38,8 @@ Set `sectionDocking = true` on a window or `dockable = true` on a single page se
 - `section:float(.8, .2)` uses fractions of the available viewport travel. `section:placement()` returns side, order and optional x and y. Call `section:resetDock()` for a single card.
 - `Library:setSectionsLocked(true)` hides the grip. Programmatic changes remain available. `Library:resetSectionLayout()` restores the declared order. Profiles store placement, visibility of the grips and order. Use `save = false` on a section to omit its own placement. The controls retain their independent save options.
 
+Unchanged positions use the declaration order and take no per-card space in a profile. Moved cards retain their positions when a motion preview unloads. A global reset clears pending placements for unopened pages as well. Assign stable IDs to sections whose labels may change. Use `dockable = false` on instructions or actions that must stay docked.
+
 ### Graphs
 
 `Section:createGraph(options)` and `Section:createCurve({advanced = true, ...})` share the editable graph. The original curve still accepts a numeric list and supports the existing fixed horizontal positions. In the editor, provide 2 to 16 records in `points`, each with x, y and an optional outgoing style. Or provide an evenly spaced numeric `default`. Use normalized ascending X from 0 to 1 with fixed horizontal endpoints. Y uses min, max and an optional positive step. The defaults span 0 to 1.

@@ -39,7 +39,7 @@ local function visit(window, onPreview)
 	return count
 end
 
-local alternatives = {"Daylight","Side","Low","Review","Option 2","Hilltop","Amber","Rin","Night","Medium","Grid","Edges","Outline","Team","Two","Tides","Morning walk","Mono"}
+local alternatives = {"Daylight","Side","Low","Review","Option 2","Hilltop","Amber","Rin","Night","Medium","Grid","Edges","Outline","Team","Two","Tides","Morning walk","Mono","Headphones"}
 -- Candidate strings come from the shipped samples. Validate before choosing a replacement.
 local function edit(row)
 	local v, k = row.value, row.kind
@@ -97,6 +97,86 @@ local function check(window, saved, stage, navigated)
 			end
 		end
 	end
+end
+
+-- Exercise the shipped main example through its actual buttons and profile store.
+-- The sample sweep supplies a private adapter and a fresh window on each mount.
+local function mainWorkspace(window, manager)
+	local flags, cards = window.Flags, window.dockCards
+	assert(cards["Components/General/Controls"].grip.Visible, "General must allow dragging")
+	flags["demo.arrange"]:press()
+	local playback, mix = cards["layout.playback"], cards["layout.mix"]
+	local timing = cards["layout.timing"]
+	assert(playback and mix and timing, "Section layout shortcut")
+	mix:dock("Left", 2)
+	assert(playback.dockOrder == 3, "Same-column reorder")
+	flags["layout.selection"]:set("Playback")
+	flags["layout.moves"]:press(2)
+	assert(playback.dockSide == 2, "Move right")
+	flags["layout.float"]:press(1)
+	assert(playback.floating and playback.floatPane.Visible, "Float")
+	flags["layout.float"]:press(2)
+	assert(not playback.floating and playback.dockSide == 1, "Return to declaration")
+	playback:dock("Right", 2)
+	timing:float(.32, .61)
+	flags["layout.speed"]:set(135)
+	flags["layout.range"]:set({15, 75})
+	flags["demo.curves"]:press()
+	local graph, chart = flags["lab.points"], flags["lab.history"]
+	graph:setPoint(2, .5, .64)
+	graph:setEasing(1, "Cubic")
+	flags["lab.chartActions"]:press(1)
+	assert(math.abs(chart:sample(.5)[2] - .64) < .0001, "Plot curve")
+	flags["lab.chartActions"]:press(2)
+	assert(chart:sample(1)[1] == 0, "Append sample")
+	chart:set(.375)
+
+	local motion = {}
+	for _, entry in ipairs(window.tabRows) do
+		if entry.select and entry.name:match("^%d   ") then table.insert(motion, entry.name) end
+	end
+	assert(#motion >= 3, "Missing motion pages")
+	window:visitSearchResult(2, motion[1])
+	local section = window.active.columns[1][1]
+	local id = section.id
+	section:dock("Right", 1)
+	window:visitSearchResult(2, motion[2])
+	window:visitSearchResult(2, motion[3])
+	assert(not cards[id], "Motion page was not retired")
+	window:selectTab(1)
+	flags["layout.locks"]:press(1)
+	assert(window.sectionsLocked and not mix.grip.Visible, "Lock layout")
+	local saved = manager:save("Workspace")
+	assert(saved.layout.sectionDock[id].side == 2, "Unloaded card lost its position")
+	assert(not saved.layout.sectionDock["Components/General/Controls"], "Unchanged position recorded")
+	local data = Http:JSONDecode(manager:export("Workspace"))
+	data.name = "Workspace copy"
+	assert(manager:import(Http:JSONEncode(data)) == data.name, "Import layout")
+	manager:setAutoload(data.name)
+	return id, motion[1]
+end
+
+local function verifyWorkspace(window, id, page)
+	local flags, cards = window.Flags, window.dockCards
+	assert(window.SaveManager.active == "Workspace copy", "Workspace autoload")
+	flags["demo.arrange"]:press()
+	local playback, timing = cards["layout.playback"], cards["layout.timing"]
+	assert(window.sectionsLocked and not playback.grip.Visible, "Restore lock")
+	assert(playback.dockSide == 2 and playback.dockOrder == 2 and cards["layout.mix"].dockOrder == 2, "Restore columns")
+	assert(timing.floating and (timing.floating - Vector2.new(.32,.61)).Magnitude < .001, "Restore floating position")
+	assert(flags["layout.speed"].value == 135 and same(flags["layout.range"].value, {15, 75}), "Restore card values")
+	flags["demo.curves"]:press()
+	local graph, chart = flags["lab.points"], flags["lab.history"]
+	local points = graph:getPoints()
+	assert(points[1].style == "Cubic" and points[2].x == .5 and points[2].y == .64, "Restore graph")
+	assert(chart.value == .375 and chart:sample(1)[1] == 1 and not graph:undo(), "Cursor and temporary data")
+	window:visitSearchResult(2, page)
+	assert(cards[id].dockSide == 2 and cards[id].dockOrder == 1, "Restore retired motion card")
+	flags["demo.arrange"]:press()
+	flags["layout.locks"]:press(2)
+	flags["layout.locks"]:press(3)
+	assert(playback.grip.Visible and not timing.floating and playback.dockSide == 1, "Unlock and reset")
+	assert(not window.SaveManager:save("Defaults").layout.sectionDock, "Reset left stale positions")
 end
 
 return function(factory)
@@ -202,6 +282,14 @@ return function(factory)
 		check(window, original, "tour", true)
 		manager:load("Unopened")
 		check(window, original, "reopen")
+		if window.Flags["demo.arrange"] and window.Flags["demo.curves"] then
+			manager:load("Initial")
+			local id, page = mainWorkspace(window, manager)
+			close()
+			mount()
+			verifyWorkspace(window, id, page)
+			result.workspaceRestored = true
+		end
 		close()
 		result.reopened = true
 		return result
