@@ -9,6 +9,7 @@ function Theme.new(defaults: table)
 		_keys = {},
 		_bindings = {},
 		_byKey = {},
+		_pages = {},
 		_listeners = {},
 	}, Theme)
 
@@ -61,11 +62,44 @@ local function transition(theme, object, property, binding, duration)
 	tween:Play()
 end
 
+-- Pages keep their own color bindings. Palette changes update the visible page
+-- and the window chrome immediately, while hidden pages remember only changed
+-- keys. A page catches up once, without a tween, before it becomes visible.
+function Theme:registerPage(root)
+	self._pages[root]={colors={},dirty={}}
+end
+
+function Theme:activatePage(root)
+	local page=self._pages[root]
+	self._activePage=page
+	if not page or not next(page.dirty) then return end
+	for name in pairs(page.dirty) do
+		for binding,object in pairs(page.colors[name]) do
+			transition(self,object,binding.property,binding,0)
+		end
+	end
+	table.clear(page.dirty)
+end
+
+-- Resolve ownership once, before a row can be parked or floated. Descendants
+-- reuse the nearest tracked ancestor instead of walking the tree on color edits.
+local function pageFor(self,object)
+	local parent=object.Parent
+	while parent do
+		local page=self._pages[parent]
+		if page then return page end
+		local ancestor=self._bindings[parent]
+		if ancestor then return ancestor.page end
+		parent=parent.Parent
+	end
+	return nil
+end
+
 -- Surface effects share this lifecycle with colors and fonts.
 function Theme:track(object)
 	local entry=self._bindings[object]
 	if not entry then
-		entry={properties={}}
+		entry={properties={},page=pageFor(self,object)}
 		self._bindings[object]=entry
 		entry.connection=object.Destroying:Connect(function() self:unbind(object) end)
 	end
@@ -76,21 +110,31 @@ end
 -- Rebinding a property replaces its previous key, including during a transition.
 function Theme:bind(object: Instance, properties: table, duration: number?)
 	assert(typeof(object) == "Instance", "Expected a UI instance")
+	local entry = self._bindings[object]
 	for property, key in pairs(properties) do
-		assert(self._keys[key], "Unknown theme key for " .. property .. " - " .. tostring(key))
-		assert(typeof(object[property]) == typeof(self[key]), "Incompatible theme key " .. key .. " for " .. property)
+		local previous = entry and entry.properties[property]
+		if previous and previous.key == key then continue end
+		-- Build diagnostics only on failure. A dense page binds thousands of properties.
+		if not self._keys[key] then error("Unknown theme key for " .. property .. " - " .. tostring(key),2) end
+		if typeof(object[property]) ~= typeof(self[key]) then
+			error("Incompatible theme key " .. key .. " for " .. property,2)
+		end
 	end
 
-	local entry = self:track(object)
+	entry = entry or self:track(object)
 
 	for property, key in pairs(properties) do
 		local binding = entry.properties[property] or {property=property}
 		-- A tab can switch its background key while a tween is running.
 		-- Remove its old index entry before registering the new target.
 		if binding.key~=key then
-			if binding.key then self._byKey[binding.key][binding]=nil end
+			if binding.bucket then binding.bucket[binding]=nil end
 			binding.key=key
-			self._byKey[key][binding]=object
+			local index = entry.page and typeof(self[key])=="Color3" and entry.page.colors or self._byKey
+			local bucket=index[key]
+			if not bucket then bucket={} index[key]=bucket end
+			binding.bucket=bucket
+			bucket[binding]=object
 		end
 		entry.properties[property] = binding
 		transition(self, object, property, binding, duration)
@@ -104,7 +148,7 @@ function Theme:unbind(object: Instance, property: string?)
 	for name, binding in pairs(entry.properties) do
 		if not property or property == name then
 			stopTween(binding)
-			self._byKey[binding.key][binding]=nil
+			binding.bucket[binding]=nil
 			entry.properties[name] = nil
 		end
 	end
@@ -139,13 +183,22 @@ function Theme:setTheme(name: string, value)
 
 	self._keys[name] = true
 	self[name] = value
-	-- A color drag touches only properties currently using this key.
-	local bucket = self._byKey[name] or {}
-	self._byKey[name] = bucket
-	for binding, object in pairs(bucket) do
-		local remaining = self._blend or (binding.tween and binding.duration or 0)
-		if typeof(value)~="Color3" and type(value)~="number" then remaining=0 end
-		transition(self,object,binding.property,binding,remaining)
+	local blendable=typeof(value)=="Color3" or type(value)=="number"
+	local function paint(bucket)
+		for binding,object in pairs(bucket) do
+			local duration=blendable and (self._blend or (binding.tween and binding.duration)) or 0
+			transition(self,object,binding.property,binding,duration)
+		end
+	end
+	local bucket=self._byKey[name]
+	if bucket then paint(bucket) else self._byKey[name]={} end
+	if typeof(value)=="Color3" then
+		for _,page in pairs(self._pages) do
+			local colors=page.colors[name]
+			if colors and next(colors) then
+				if page==self._activePage then paint(colors) else page.dirty[name]=true end
+			end
+		end
 	end
 
 	for _, callback in ipairs(self._listeners) do
@@ -189,6 +242,8 @@ function Theme:destroy()
 		self:unbind(object)
 	end
 	table.clear(self._listeners)
+	table.clear(self._pages)
+	self._activePage=nil
 end
 
 return Theme

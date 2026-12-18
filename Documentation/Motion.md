@@ -66,6 +66,18 @@ Prefer one shared motion implementation. In Roblox, review [TweenService](https:
 
 Choose a consistent tempo by watching related controls in the reference. Use small, purposeful changes in emphasis. Coordinate the thumb, track, icon and text so they feel like a single action. Try at least two timings for a new motion pattern at normal speed. Keep the one that feels immediate, settles cleanly and lets the next interaction begin without a wait. Reverse from the current visual state. Avoid bounce on routine actions, large travel, flashing surfaces, delayed input and unrelated movement. Keep decorative animation away from reading and editing. Check the completed sequence in context, including close, cancel, rapid repetition and reduced motion.
 
+## Optimize hide and show animations
+
+Keep the timing, easing and travel the design calls for. First compare the same page immediately after launch and after visiting every page. If the second run is slower, count the descendants of the moving window in both runs. Check whether it still carries previously visited pages. Measure frame intervals separately from the time spent in `setVisible`.
+
+1. **Move only what the user can see.** Keep the active page in the window. Park inactive page roots in a hidden sibling outside the moving tree, with matching scale and font constraints. On selection, reattach the existing page and restore its scroll position. Preserve handles, callbacks, global shortcuts, search and saved values. Keep stationary notifications outside the moving layer.
+2. **Slide the window directly.** Tween the root's `Position` from its current value. Add travel in viewport units to the original position so dragging offsets survive the round trip. Avoid wrapping and reparenting the entire window for each slide.
+3. **Bound the fade or zoom surface.** For group opacity, fit a temporary, fixed-size `CanvasGroup` around the window, shadow and travel. Tween `GroupTransparency`. For Zoom, animate a `UIScale` on an inner frame. Check the corners and outermost pixels throughout the transition. Expand the bounds when detached tabs or floating sections would be clipped.
+4. **Use one transition at a time.** Disconnect stale completion handlers and cancel all related tweens. Reverse from the current visual state. Let only the active tween's completion restore the parent, position and input, then release temporary layers. Settle immediately for Instant or reduced motion. Handle resizing, scale changes and destruction mid-transition without leaving a delayed cleanup that could affect the next show.
+5. **Optimize long lists only when profiling supports it.** Keep a buffer of rows above and below the viewport. Reuse or park distant rows while preserving scroll extent, stable IDs and data. Keep focused, dragged and floating controls live. Recheck both columns after filtering, scrolling quickly and changing scale. Ordinary pages can use direct or deferred creation.
+
+Retest every supported style on the same device and viewport, including the busiest page. Record median and p95 timings, sample counts and moving descendant counts before and after. Check for regressions in page switching, scrolling, input and profile restoration. A smaller moving tree alone does not establish a speedup or a memory saving.
+
 ## Compare and verify
 
 Capture the same action in Studio with the same theme, viewport and input sequence. Align both recordings at input, compare start, intermediate and settled states at normal speed and again in slow motion. Check movement distance, timing, opacity, clipping, stacking, easing, focus, return path and clickability. Adjust the implementation and repeat the comparison. A matching final frame alone cannot verify animation.

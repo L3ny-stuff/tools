@@ -1,5 +1,6 @@
 -- Hide and show animations
--- Select a hide animation and try it. Use the displayed shortcut to show the window again.
+-- Try Zoom, Fade and a slide. Press Right Shift during a hide to reverse it.
+-- On touch screens, tap Show UI to bring the window back.
 local Leny = require(script.Parent:FindFirstChild("Leny")
 	or game:GetService("ReplicatedStorage"):WaitForChild("Leny"))
 

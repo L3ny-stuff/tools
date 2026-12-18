@@ -1,6 +1,6 @@
 # __NAME__
 
-A self-contained Roblox UI library for Luau, built with Leny UI DevKit 1.8.1. This directory contains the editable source, Studio models, examples and API reference for __NAME__.
+A self-contained Roblox UI library for Luau, built with Leny UI DevKit 1.8.3. This directory contains the editable source, Studio models, examples and API reference for __NAME__.
 
 > [!WARNING]
 > **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged. [See an example of useful feedback](#refine-the-first-version).

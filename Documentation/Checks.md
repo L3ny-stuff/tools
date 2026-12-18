@@ -251,13 +251,27 @@ Expect six classic checks, thirteen design checks and a restart result. The desi
 
 ## Performance and recycling
 
+### Hide and show timing
+
+Follow the [window animation guide](Motion.md#optimize-hide-and-show-animations) when implementing visibility or diagnosing stalls after navigation.
+
+Place [StudioVisibility](../Tools/StudioVisibility.luau) beside StudioPerformance. With the main example factory, the performance suite automatically records `visibility` on General after the gallery tour and `visibilityMotion` on the first Ease page. Without the extra module the original performance suite still runs.
+
+For a focused run on an isolated, mounted window, wait for page animations to finish, then call `require(storage.StudioVisibility)(window, 3)`. Each style runs three hide and show pairs, quick reversals, a style change mid-animation and a reduced-motion check. The tool requires a visible, settled window on the Play client. It changes preferences temporarily. Use a disposable profile store.
+
+- On the same client, capture the opening page, repeat after visiting all pages and repeat on a long scrolling motion page. Match viewport, animation speed, scale and reduced-motion settings. Record descendant counts, synchronous call time (`cpu`), frame intervals (`frame`) and the observation interval including trailing frames (`elapsed`) in milliseconds. Compare medians and p95. Avoid a universal timing threshold across devices.
+- Check that each show restores the original position, focus behavior and interaction. Interrupt a hide with Right Shift or Show UI. Switch styles, resize, change scale and destroy during a transition. Look for stale layers, displaced controls, stuck shortcuts or clipped floating sections.
+- Scroll both columns quickly, filter, float and redock a section, then revisit a recycled page. Check empty spaces at each viewport edge, saved edits, search results and dragged or focused controls. Verify touch recovery on a phone before reporting mobile results.
+
+
 Run [StudioPerformance](../Tools/StudioPerformance.luau) with `require(test)(Leny)` on a Play client. The full StudioBenchmark run includes this menu workload. To add the gallery tour, pass a second argument, a function accepting an isolated profile adapter and returning the mounted [MainExample](../Examples/MainExample.client.luau) window. See [the sample factory](#reopen-each-sample). Give the test window a unique name. Keep the full library available to the example.
 
 1. Time 8, 80 and 240 options, a paged list, the theme menu and repeated picker openings. Record synchronous microseconds after two warm-ups. Compare medians on the same workload. Check the number of menu descendants separately from time.
 2. Test scrolling at 65%, 100%, 125% and 150%. Check fractional offsets, the last item, no matches, search across pages and clearing the query. Click a recycled row with multiple items selected and try scrolling while pressing a row.
 3. Test all 11 picker popups. Close without applying. Verify the same swatch can reuse a compatible panel, a changed swatch or order cannot, and destroying the window releases the detached panel.
 4. Tour every main page three times. Allow the Profiles list to populate before comparing the last two tours. Check the two-page bound, search for an evicted element, adjust its padding and reopen it. Check independent edits, chart replay, grid filters and the saved value again in a fresh window.
-5. Compare profile size, layout passes and save/load time before and after the tour. Export both with and without the design. Reopen a previously saved full profile, overwrite it in a lightweight window and confirm the design is still available. Run [the report checker](../Tools/report.mjs) against the results before packaging.
+5. Run the full example with StudioPerformance. Compare `FullLookup`, `FullAccent`, `FullNavigation` and `firstReturnUs`. The first three report synchronous microseconds for 21 samples following two warm-ups. The last records a single trip to Section layout and back after palette edits. Check active colors immediately, hidden colors on reveal, rebinding, renamed rows, profile callbacks for changed and unchanged selections, and chart refreshes. Run both versions in alternating order to expose startup and navigation tradeoffs.
+6. Compare profile size, layout passes and save/load time before and after the tour. Export both with and without the design. Reopen a previously saved full profile, overwrite it in a lightweight window and confirm the design is still available. Run [the report checker](../Tools/report.mjs) against the results before packaging.
 
 ## Studio benchmark
 

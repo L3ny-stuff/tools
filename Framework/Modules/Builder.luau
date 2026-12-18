@@ -80,6 +80,7 @@ local function releasePreview(window, page)
 			card.id, card.type = section.id, section.type
 			window.designSections[section] = nil
 			SectionDock.retire(window,section)
+			if section.offscreen then section.offscreen:Destroy() end
 			section.root:Destroy()
 		end
 		table.clear(column)
@@ -119,8 +120,9 @@ function Builder.createTab(window, options)
 		local id = direct and name or name .. "/" .. title
 		local build = settings.build
 		Validate.expect(build == nil or type(build) == "function", id .. ".build", "expected a page builder function")
-		local root = window.UI:box(window.content, id, 0, 0, 0, 0)
+		local root = window.UI:box(window.UI.pageCache, id, 0, 0, 0, 0)
 		root.Visible = false
+		window.Theme:registerPage(root)
 		Validate.expect(settings.searchTerms==nil or type(settings.searchTerms)=="string",id..".searchTerms","expected a string")
 		local page = {root = root, columns = {{}, {}}, icon=settings.icon, searchTerms=settings.searchTerms}
 		if direct then

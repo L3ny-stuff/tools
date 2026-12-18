@@ -23,7 +23,16 @@ function Window.create(window, options)
 	window.screenGui, window.root, window.scale = ScreenGui, Root, Scale
 	UI.scaleRoot, UI.scale = Root, Scale
 	local Fonts = require(script.Parent.Parent.Modules.Fonts)
-	Scale:GetPropertyChangedSignal("Scale"):Connect(function() Fonts.rescale(UI) end)
+	-- Unselected pages stay mounted outside the animated subtree. Keep their
+	-- scale and font constraints in sync without invalidating them on every toggle.
+	local cache = UI:box(Screen, "InactivePages", 0, 0, 0, 0)
+	cache.Visible = false
+	local cacheScale = UI:make("UIScale",cache)
+	UI.pageCache = cache
+	Scale:GetPropertyChangedSignal("Scale"):Connect(function()
+		cacheScale.Scale = Scale.Scale
+		Fonts.rescale(UI)
+	end)
 	UI.surfaces:attach(Root,"window",12)
 	window.Theme:bind(Root, {BackgroundTransparency = "WindowTransparency"})
 	local TitleBar = UI:box(Root, "TitleBar", 0, 0, UI:span(), 38)
@@ -166,6 +175,7 @@ function Window.create(window, options)
 	local function dispose()
 		if window.destroyed then return false end
 		window.destroyed = true
+		window.cancelVisibility()
 		for _, event in ipairs(events) do event:Disconnect() end
 		table.clear(events)
 		if watermarkClock then watermarkClock:Disconnect() watermarkClock=nil end

@@ -29,20 +29,33 @@ local function index(w)
 			local page=tab.direct or tab.subpages and tab.subpages[name] or w.builtViews[tab.name..(name and "/"..name or "")]
 			local current=w.activeIndex==i and (not name or w.headerPage.item==name)
 			local function add(label,kind,section,control,more,profile)
-				local location=path
-				if section then location..=" / "..section.text end
-				if control and control.tab then location..=" / "..control.tab end
-				local typeName=names[kind]
-				if not typeName then
-					typeName=displayName(kind)
+				-- Recheck every input used to build the searchable text. Keep the
+				-- cache on the row so retired controls can be collected immediately.
+				-- A button group has several labels per row and is indexed individually.
+				local row=control and not control.buttons and control
+				local heading=section and section.text
+				local tabName=control and control.tab
+				local doc=row and row.searchDocument
+				local entry=doc and doc.entry
+				if not entry or entry.title~=label or entry.element~=kind or doc.more~=more
+					or doc.path~=path or doc.group~=group or doc.heading~=heading or doc.tabName~=tabName
+					or entry.section~=section or entry.tab~=i or entry.page~=name or entry.current~=current then
+					local location=path
+					if heading then location..=" / "..heading end
+					if tabName then location..=" / "..tabName end
+					local typeName=names[kind] or displayName(kind)
 					names[kind]=typeName
+					local sub=location.."  ·  "..typeName
+					local words=(label.." "..sub.." "..kind.." "..(group or "").." "..(more or "").." "..(aliases[kind] or "")):lower()
+					entry={title=label,detail=sub,words=words,key=label:lower(),current=current,
+						location=location,typeName=typeName,element=control and kind or nil,
+						scope=profile and "Profiles" or control and "Controls" or "Pages",
+						tab=i,page=name,section=section,control=control,profile=profile}
+					if row then
+						row.searchDocument={entry=entry,more=more,path=path,group=group,heading=heading,tabName=tabName}
+					end
 				end
-				local sub=location.."  ·  "..typeName
-				local words=(label.." "..sub.." "..kind.." "..(group or "").." "..(more or "").." "..(aliases[kind] or "")):lower()
-				table.insert(entries,{title=label,detail=sub,words=words,key=label:lower(),current=current,
-					location=location,typeName=typeName,element=control and kind or nil,
-					scope=profile and "Profiles" or control and "Controls" or "Pages",
-					tab=i,page=name,section=section,control=control,profile=profile})
+				table.insert(entries,entry)
 			end
 			local terms=page and page.searchTerms or ""
 			if tab.name=="Settings" then terms=terms.." "..(hints[name] or "") end
@@ -90,7 +103,10 @@ local function match(entries,query,scope,elements,currentPage)
 		end
 	end
 	local result={}
-	for _,group in ipairs(groups) do for _,item in ipairs(group) do table.insert(result,item) end end
+	-- Do not expose cached records through findControls or searchResults.
+	for _,group in ipairs(groups) do
+		for _,item in ipairs(group) do table.insert(result,table.clone(item)) end
+	end
 	return result
 end
 

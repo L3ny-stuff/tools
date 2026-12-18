@@ -141,6 +141,13 @@ function checkFeatureGuidance(dir,kit=false) {
   // A catalog choice cannot certify a visual match. Check the workflow shipped
   // with both the DevKit and generated libraries. Studio supplies the evidence.
   const motionGuide=kit?'Documentation/Motion.md':'Tests/Motion.md'
+  for(const target of ['AGENTS.md','AI-GUIDE.md']){
+    assert(file(target).includes(']('+motionGuide+'#optimize-hide-and-show-animations)'),target+' missing visibility guidance')
+    assert(file(target).includes(']('+checklist+'#hide-and-show-timing)'),target+' missing visibility benchmark')
+  }
+  assert(file(motionGuide).includes('## Optimize hide and show animations'))
+  assert(file(checklist).includes('### Hide and show timing'))
+  if(!kit) assert.equal(file('Tests/StudioVisibility.luau'),read(path.join(root,'Tools/StudioVisibility.luau')))
   for(const target of new Set(['AGENTS.md','AI-GUIDE.md',reviewGuide,checklist,motionGuide])){
     const guide=file(target)
     assert(guide.includes('fully redesign each element to match the reference'),target+' missing per-element redesign rule')
@@ -384,7 +391,7 @@ try {
   const modelText=read(fileAt(exampleName+'.rbxmx'))
   const manifest=JSON.parse(read(fileAt('Sources.json')))
   const zip=fs.readFileSync(archive)
-  for(const file of ['AGENTS.md','README.md','Components.md','Examples/README.md','Tests/StudioCheck.luau','Tests/README.md','Tests/Results.md','Tests/RobloxUI.md']){
+  for(const file of ['AGENTS.md','README.md','Components.md','Examples/README.md','Tests/StudioCheck.luau','Tests/StudioVisibility.luau','Tests/Motion.md','Tests/README.md','Tests/Results.md','Tests/RobloxUI.md']){
     assert(zip.includes(Buffer.from(exampleName+'/'+file)),file+' missing from the generated release')
     if(file.endsWith('.md')) links(fileAt(file))
   }

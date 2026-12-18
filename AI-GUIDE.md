@@ -96,6 +96,10 @@ Reuse Leny controllers where their behavior fits. Design unseen or obscured part
 
 Use the [motion review](Documentation/Motion.md). Inspect each transition in both directions, compare intermediate frames and timings in Studio, and test interruption and reduced motion. Add subtle matching animations for states the reference omits. Record inferred choices separately from measured behavior. Preserve intentionally instant changes.
 
+## Optimize window animations
+
+When building a library, keep inactive pages outside the animated window. Slide the root directly, bound the render surface for fades and zooms, and cancel interrupted tweens. Preserve the reference timing and test the result on the same page before and after a full navigation tour. Follow the [implementation steps](Documentation/Motion.md#optimize-hide-and-show-animations) and run the [hide and show benchmark](Documentation/Checks.md#hide-and-show-timing) on every supported style.
+
 ## Direct and deferred controls
 
 The `build` callback is optional. Start with direct declarations unless the project benefits from deferring work. Respect the requested structure when using the existing module or creating a library. If the user wants direct calls, every application page can use them. Keep existing direct declarations when extending a working interface.
@@ -177,7 +181,7 @@ Follow the [feature checklist](Documentation/Checks.md#when-a-feature-changes) f
 1. **Review Settings.** Expose relevant preferences once and synchronize them with code, presets, resets and profile loading.
 2. **Update examples and API.** For the DevKit, update `Examples/Components/*.client.luau`, the [example index](Examples/README.md) and [component API](Documentation/Components.md). For a custom project, update its own equivalents.
 3. **Implement save and load** for lasting preferences. Keep hover, animation, temporary filters, drafts and one-time commands out of profiles. Test older profiles and fresh windows.
-4. **Optimize the feature.** Prefer value-only preference saves and offer a separate full design export. For large lists, test recycled rows at several scales and during search. Exercise repeated visits to expensive previews, memory cleanup, saved IDs and restoration after a page has been released. Keep application pages on the ordinary direct or deferred path. Measure the same workload before and after. Preserve behavior, confirm cleanup and include the updated benchmark, guides and test results.
+4. **Optimize the feature.** Prefer value-only preference saves and offer a separate full design export. For large lists, test recycled rows at several scales and during search. Exercise repeated visits to expensive previews, memory cleanup, saved IDs and restoration after a page has been released. Keep application pages on the ordinary direct or deferred path. Measure the same workload before and after. Compare the first visit, a repeated action and the first visit after a change. Invalidate cached search text when labels change. Apply pending colors before a hidden page appears and keep profile callbacks independent of repainting. Preserve behavior, confirm cleanup and include the updated benchmark, guides and test results.
 
 ## Verify the recreation against the reference
 

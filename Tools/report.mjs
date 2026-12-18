@@ -6,8 +6,49 @@ const read=rel=>fs.readFileSync(new URL('../'+rel,import.meta.url),'utf8')
 const names=dir=>fs.readdirSync(new URL('../Examples/'+dir+'/',import.meta.url))
   .filter(f=>f.endsWith('.client.luau')).map(f=>f.split('.')[0]).sort()
 const data=JSON.parse(read('Documentation/Results/StudioSourceChecks.json'))
-const {version,benchmark:b,suites:s,examples,comparisons,interfaces,audit,visual}=data
+const {benchmark:b,suites:s,examples,comparisons,interfaces,audit,visual}=data
 const equal=assert.deepEqual
+const timing=JSON.parse(read('Documentation/Results/StudioVisibility.json'))
+const current=JSON.parse(read('Documentation/Results/StudioPerformance.json'))
+const {version,performance:latestPerf}=current
+equal(current.baseline,timing.version)
+equal(current.paired.map(run=>run.name),['Baseline','Next','Next','Baseline'])
+for(const run of current.paired){
+  for(const key of ['lookup','accent','apply','save','nav']){
+    assert(run[key].med>0 && run[key].p95>=run[key].med)
+  }
+}
+for(const key of ['FullLookup','FullAccent','FullNavigation']){
+  equal(latestPerf[key].n,21)
+  assert(latestPerf[key].p95>=latestPerf[key].median && latestPerf[key].median>0)
+}
+assert(latestPerf.liveBindings.search && latestPerf.liveBindings.colorChanges===12 && latestPerf.liveBindings.restored===5)
+assert(latestPerf.recycled && latestPerf.sectionRecycled && current.sweep.workspaceRestored)
+assert(latestPerf.thirdTour<=latestPerf.secondTour+10 && latestPerf.FullLookup.entries>0)
+assert(current.classic.variants.restorePassed && current.classic.variants.count===timing.classic.variants.count)
+assert(Object.values(current.suites).every(test=>!test.failure))
+equal(current.input.failures.length,0)
+equal(current.input.count,current.input.passed.length)
+equal(latestPerf.visibility.reversals,timing.performance.visibility.reversals)
+equal(timing.baseline,data.version)
+const styles=JSON.parse(read('Framework/Components/Visibility.luau').match(/Visibility\.styles = (\{[^}]+\})/)[1].replace('{','[').replace('}',']'))
+for(const [name,pair] of Object.entries(timing.runs)){
+  const expected=name==='motion'?['Zoom','Slide right','Fade']:styles
+  for(const style of expected)for(const run of [pair.before,pair.after]){
+    equal(run[style].cpu.n,6)
+    assert(run[style].frame.n>0 && run[style].frame.p95>=run[style].frame.med)
+  }
+  equal(pair.after.viewport,pair.before.viewport)
+  assert(pair.after.nodes<pair.before.nodes)
+}
+equal(timing.performance.visibility.reversals,styles.length)
+equal(timing.performance.visibilityMotion.reversals,3)
+assert(timing.performance.recycled && timing.performance.sectionRecycled && timing.sweep.workspaceRestored)
+assert(timing.interruptions.destroyed && timing.scroll.checks>0 && timing.classic.variants.restorePassed)
+assert(Object.values(timing.suites).every(s=>!s.failure))
+equal(timing.input.failures.length,0)
+equal(timing.input.count,timing.input.passed.length)
+
 assert(read('Framework/Library.luau').includes('version = "'+version+'"'))
 for(const path of ['README.md','Documentation/StudioResults.md','Documentation/FeatureAudit.md','Documentation/Variants.md','CHANGELOG.md','Templates/README.md']){
   assert(read(path).includes(version),'Stale version in '+path)

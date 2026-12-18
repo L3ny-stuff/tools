@@ -161,6 +161,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 	local function fit(keepDrag)
 		-- A queued viewport signal may arrive after the window has been destroyed.
 		if not screen.Parent or not root.Parent or not titleBar.Parent then return end
+		if window.finishVisibility then window.finishVisibility() end
 		stopFollowing()
 		if keepDrag ~= true then window:stopDrag() end
 		Popup.close(window, 1, true)

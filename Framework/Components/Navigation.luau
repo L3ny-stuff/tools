@@ -10,6 +10,45 @@ local Profiles = require(script.Parent.Profiles)
 local Section = require(script.Parent.Section)
 local offset = UDim2.fromOffset
 
+-- The full motion comparison can contain thousands of GUI objects in a single
+-- scrolling page. Keep offscreen controls live for search, replay and profiles,
+-- but outside the animated tree. Section frames and hit testing stay in place.
+local input = game:GetService("UserInputService")
+local function previewRows(window, view, scroll, force)
+	if not view or not view.rebuildPreview or view ~= window.active then return end
+	local y = scroll.CanvasPosition.Y / window.scale.Scale
+	local last = view.lastScroll
+	if not last then last = {} view.lastScroll = last end
+	if not force and last[scroll] and math.abs(last[scroll]-y) < 80 then return end
+	last[scroll] = y
+	local bottom = y + scroll.Size.Y.Offset + 180
+	local focus = input:GetFocusedTextBox()
+	local capture = window.drag and window.drag.object
+	for _,column in ipairs(view.columns) do
+		for _,section in ipairs(column) do
+			local root = section.root
+			if (root.Parent == view.root and scroll == window.content) or root.Parent == scroll or (section.floating and force) then
+				local cache = section.offscreen
+				if not cache then
+					cache = window.UI:box(window.UI.pageCache, "PreviewRows", 0, 0, 0, 0)
+					section.offscreen = cache
+				end
+				cache.Size = root.Size
+				local origin = root.Position.Y.Offset
+				for _,row in ipairs(section.rows) do
+					local item = row.root
+					local top = origin + item.Position.Y.Offset
+					local nearby = top <= bottom and top + item.Size.Y.Offset >= y-180
+					local live = section.floating or (root.Visible and item.Visible and nearby)
+						or (focus and focus:IsDescendantOf(item)) or (capture and capture:IsDescendantOf(item))
+					local target = live and root or cache
+					if item.Parent ~= target then item.Parent = target end
+				end
+			end
+		end
+	end
+end
+
 function Navigation.layout(window)
 	if not window.active then return end
 	SectionDock.begin(window)
@@ -37,6 +76,11 @@ function Navigation.layout(window)
 			pane.ClipsDescendants=true
 			window.Theme:bind(pane,{ScrollBarImageColor3="Muted"})
 			view.panes[i]=pane
+			if view.rebuildPreview then
+				pane:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+					previewRows(window,view,pane)
+				end)
+			end
 			require(script.Parent.Parent.Modules.ViewState).bind(window,"paneScroll",view.root.Name.."/"..i,pane,
 				function()
 					local saved=window.active==view and window.pageFilterScroll
@@ -88,11 +132,23 @@ function Navigation.layout(window)
 	end
 	window.content.CanvasSize = offset(0, bottom)
 	window.active.root.Size = offset(window.content.Size.X.Offset, math.max(window.content.Size.Y.Offset, bottom))
+	if view.rebuildPreview then
+		if split then
+			for _,pane in ipairs(view.panes) do previewRows(window,view,pane,true) end
+		else
+			previewRows(window,view,window.content,true)
+		end
+	end
 end
 
 function Navigation.create(window, data)
 	local UI = window.UI
 	local nav, pages, current, folded = {}, {}, {}, {}
+	if window.previewPages then
+		window.content:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+			previewRows(window,window.active,window.content)
+		end)
+	end
 	window.searchData, window.builtViews = data.pages, pages
 	local selected, direction = nil, 1
 	local lastPage, scroll, sidebarScroll, pending = nil, 0, 0, nil
@@ -121,7 +177,7 @@ function Navigation.create(window, data)
 		Popup.close(window)
 		local page = data.pages[index]
 		local id = page.name .. (item and "/" .. item or "")
-		if window.active then window.active.root.Visible = false end
+
 		if page.direct then
 			pages[id]=page.direct
 		elseif page.subpages then
@@ -130,10 +186,12 @@ function Navigation.create(window, data)
 			pages[id] = Profiles.create(window, window.content)
 		elseif page.build and not pages[id] then
 			local view = {root = UI:box(window.content, id, 0, 0, 0, 0), columns = {{}, {}}}
+			window.Theme:registerPage(view.root)
 			page.build(view, item)
 			pages[id] = view
 		elseif not pages[id] then
 			local Root = UI:box(window.content, id, 0, 0, 0, 0)
+			window.Theme:registerPage(Root)
 			local state = {root = Root, columns = {}}
 			pages[id] = state
 			local columns = page.contents and page.contents[item] or page.columns
@@ -153,7 +211,15 @@ function Navigation.create(window, data)
 			if state.dockSections and not state.columns[2] then state.columns[2]={} end
 		end
 		local changed = window.active ~= pages[id]
+		if changed and window.active then
+			window.active.root.Visible = false
+			window.active.root.Parent = UI.pageCache
+		end
 		window.active = pages[id]
+		if changed then
+			window.Theme:activatePage(window.active.root)
+			window.active.root.Parent = window.content
+		end
 		if window.active.rememberPreview then window.active.rememberPreview(window, window.active) end
 		window.active.root.Visible = true
 		if page.profiles then window.active.refresh = true end

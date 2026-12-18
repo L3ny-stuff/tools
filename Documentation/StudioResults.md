@@ -1,8 +1,46 @@
-# Leny UI DevKit 1.8.1 · Studio results
+# Leny UI DevKit 1.8.3 · Studio results
 
-[Raw measurements](Results/StudioSourceChecks.json) · [Feature audit](FeatureAudit.md) · [Run the checks](Checks.md)
+[1.8.1 raw measurements](Results/StudioSourceChecks.json) · [Feature audit](FeatureAudit.md) · [Run the checks](Checks.md)
+
+## Theme editing, search and profiles in 1.8.3
+
+[Raw timings and regression results](Results/StudioPerformance.json) · [Run the checks](Checks.md#performance-and-recycling)
+
+A local Studio Play client ran the same main example in the order 1.8.2, 1.8.3, 1.8.3, 1.8.2. Each pass used a fresh window, an isolated memory store, a 2255 × 1114 viewport and a tour of all tabs before the repeated measurements. Each table entry shows the two run medians for 21 synchronous calls after two warm-ups. Smaller numbers are faster.
+
+| Workload | 1.8.2 (ms) | 1.8.3 (ms) |
+| --- | ---: | ---: |
+| Change the primary color on General | 12.16, 12.28 | 0.16, 0.19 |
+| Find controls by alternating Slider and Theme | 5.24, 4.39 | 1.40, 1.47 |
+| Load an already applied profile | 15.24, 14.86 | 9.56, 8.84 |
+| Save a profile | 1.09, 1.15 | 1.13, 1.08 |
+| Switch between General and Section layout | 0.92, 0.91 | 1.03, 0.96 |
+
+The gain depends on the number of hidden controls and unchanged values. Hidden pages apply pending colors when selected. The first trip to Section layout and back after a color edit took 2.24–2.56 ms on 1.8.3 and 1.91–2.26 ms on 1.8.2. Opening the example took 134–179 ms on 1.8.3 and 130–132 ms on 1.8.2. Two runs per version are insufficient to attribute a startup difference to this change. The measurements exclude rendering time and network or disk I/O. No physical mobile device was tested.
+
+The final run passed 42 virtual input cases (74 actions), 189 geometry cases, all seven hide and show styles and the 332-design restoration check. The main example restored 2,073 values across 46 pages. Its last two performance tours both ended with 49,118 descendants. The new regression checks verified changes to offscreen colors and bindings, search after a rename, independent result records, five profile callbacks for both changed and unchanged selections, grid paging and bar chart updates.
+
+## Visibility performance in 1.8.2
+
+[Matched runs and regression results](Results/StudioVisibility.json) · [Repeat the test](Checks.md#hide-and-show-timing)
+
+Measured in a local desktop Studio Play client with a 2255 × 1114 viewport, a disposable main example and an isolated profile store. The paired runs used three hide and show cycles per style. Time in `setVisible` includes synchronous Luau and engine calls. Frame intervals use the client PreRender event and include two trailing frames. The values are specific to this session.
+
+| Page and animation | Median call, 1.8.1 → 1.8.2 | p95 frame interval, 1.8.1 → 1.8.2 |
+| --- | ---: | ---: |
+| Fresh General, Zoom | 11.04 → 1.20 ms | 33.74 → 18.71 ms |
+| General after 46 pages, Zoom | 73.03 → 2.07 ms | 297.93 → 18.42 ms |
+| General after 46 pages, Fade | 63.51 → 2.15 ms | 92.35 → 17.90 ms |
+| General after 46 pages, Slide right | 67.80 → 1.06 ms | 107.14 → 17.65 ms |
+| Ease motion page, Zoom | 29.15 → 3.25 ms | 96.43 → 20.90 ms |
+
+General moved 814 descendants after the tour, down from 48,913. The Ease page moved 1,856, down from 20,400. Inactive controls remain available in a hidden container. These counts measure work on the moving window and do not estimate memory savings. The second and third performance tours both ended with 49,179 descendants in the entire screen.
+
+The seven styles passed reversals, style changes and reduced motion. Separate checks covered 60 rapid toggles, floating cards, detached tabs, resizing, filtering, destroying during Zoom and 433 scrolling and recycling assertions. The sample sweep restored 2,073 values across 46 pages. The design, regression, variants, persistence, settings, editing, search, filtering, tabs, window drag and geometry suites passed. The geometry suite checked 189 cases. The classic benchmark restored 332 designs. All 42 virtual input cases passed over 74 actions. No physical phone or tablet was measured.
 
 ## Classic release
+
+The results below are the 1.8.1 baseline. See the [1.8.2 visibility checks](Results/StudioVisibility.json) for this update.
 
 Desktop Play client in a local Roblox Studio place. Tests used temporary client modules and disposable stores. The 1.8.1 Play client measured 975 × 623 pixels. The full release benchmark and main example checks ran in Studio. Separate suites, unchanged component and comparison results, generated-library tests and visual comparisons from 1.8.0 remain identified as baseline evidence. The integrated benchmark used three tabs, three pages, twelve rows per page, three timing samples, deferred creation, a left dock, 100% scale, the Sidebar layout and 120 records. Timing includes synchronous Luau work unless specified.
 

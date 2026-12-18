@@ -62,6 +62,7 @@ function C.Segments(window,row,o,items)
 	end
 	local tween
 	return function(value,silent)
+		if window.restoring and row.value==value then return end
 		if tween then tween:Cancel() end
 		local t=silent and 0 or Effects.time(ui,row.animation)
 		tween=ui.Motion:play(marker,t,{Position=entries[value].x},Effects.curve(row.animation,true))
@@ -131,8 +132,11 @@ function C.ItemGrid(window,row,o,items,byId)
 					t.item=v
 				end
 				local on=v.id==value
-				window.Theme:bind(t.edge,{Color=on and "PrimaryColor" or "Divider"})
-				window.Theme:bind(t.hit,{BackgroundColor3=on and "TabOnColor" or "Control"})
+				if t.selected~=on then
+					t.selected=on
+					window.Theme:bind(t.edge,{Color=on and "PrimaryColor" or "Divider"})
+					window.Theme:bind(t.hit,{BackgroundColor3=on and "TabOnColor" or "Control"})
+				end
 			end
 		end
 	end
@@ -253,7 +257,9 @@ function C.BarChart(window,row,o,items,byId)
 		bars[v.id]=bar
 		hit.Activated:Connect(function() row:set(v.id) end)
 	end
-	local function render(value,silent)
+	local function render(value,silent,updated)
+		-- Data refreshes must resize bars even if the selected ID stays fixed.
+		if not updated and window.restoring and row.value==value then return end
 		local peak=0
 		for _,item in ipairs(items) do peak=math.max(peak,item.value) end
 		local t=silent and 0 or Effects.time(ui,row.animation)
@@ -272,7 +278,7 @@ function C.BarChart(window,row,o,items,byId)
 		assert(type(data)=="table" and #data==#items,"Expected one value per bar")
 		for i=1,#items do assert(Validate.number(data[i],row.id)>=0,"Negative bar") end
 		for i,v in ipairs(items) do v.value=data[i] end
-		render(self.value,silent)
+		render(self.value,silent,true)
 	end
 	return render
 end

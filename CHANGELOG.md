@@ -1,4 +1,17 @@
-# Leny UI DevKit 1.8.1
+# Leny UI DevKit 1.8.3
+
+## 1.8.3
+
+- Updated visible colors immediately and combined repeated color edits on inactive pages until they reopen.
+- Reused searchable text for unchanged controls. Renamed rows and rebuilt previews refresh their entries. Results remain independent per query.
+- Reduced redundant rendering during profile loads while preserving callbacks, changed selections, item grid paging and chart data updates.
+- Added Studio checks for repeated edits, profile callbacks, search freshness and the cost of returning to a page after a palette change. See [measured results](Documentation/StudioResults.md).
+
+## 1.8.2
+
+- Reduced hide and show stalls after page changes. The window moves only the selected page. Long motion previews keep a small buffer of controls around the visible area.
+- Slides move the window directly. Fade and Zoom use a fixed-size render surface and leave space for detached panels. Fast reversals cancel previous tweens and preserve the window position.
+- Added client timing and interruption checks for all seven visibility styles. The [Studio results](Documentation/StudioResults.md) include the same workloads on 1.8.1 and 1.8.2.
 
 ## 1.8.1
 

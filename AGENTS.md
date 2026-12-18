@@ -32,6 +32,8 @@ Follow the [background and open control checks](Documentation/Reference.md#inspe
 2. Review the full reference and its motion. For an open brief, follow the [design research steps](Documentation/Reference.md#original-designs-without-a-reference) before choosing a layout. Set the chosen designs as library defaults.
 3. Follow the [validation and delivery steps](AI-GUIDE.md#4-validate-and-deliver) for every library. Run the project in Studio, test its actual controls and profile restoration, compare matching views, measure performance, fix issues and retest. Report unverified steps. Deliver all editable Luau sources and the verified package.
 
+Follow the [window animation guide](Documentation/Motion.md#optimize-hide-and-show-animations) and [time hide and show](Documentation/Checks.md#hide-and-show-timing) on a fresh page, after a full tour and on the busiest page.
+
 ## Maintain the DevKit
 
 Keep the main example on the Classic window with type 1 defaults and the complete catalog available through **Browse variants**.

@@ -154,6 +154,14 @@ Use the [Studio runner](StudioCheck.luau). Link the raw measurements and specify
 | Typical | | | | | |
 | Dense | | | | | |
 
+### Window visibility
+
+Use the [hide and show test](README.md#hide-and-show-timing). Record one row per supported style and workload. Include a fresh page, the same page after a full tour and the busiest page. Note the viewport, scale, motion settings and untested cases. Record any clipping, stale input, scroll or profile regressions.
+
+| Page and style | Cycles | Moving descendants before → after | Call median / p95 ms before → after | Frame median / p95 ms before → after | Reversal and cleanup |
+| --- | --- | --- | --- | --- | --- |
+| | | | | | |
+
 ## Bug and error review
 
 List the Studio Output interval checked, client and server warnings, unexpected callbacks, original reproduction and the final retest. Include newly discovered edge cases. Track each failure until resolved or reported.

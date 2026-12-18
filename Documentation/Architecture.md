@@ -33,6 +33,10 @@ The generator copies [Framework](../Framework) into each project’s `src/` dire
 
 ## Keeping large interfaces responsive
 
+- Theme bindings for colors belong to their page. A change updates the visible page and shared UI immediately. Inactive pages track changed keys and resolve the latest palette before display. Keep popup layers independent. Unbind from the original bucket when a key changes or an instance is destroyed.
+- Search keeps a row's normalized text and location until an input changes. The drawer and public search return fresh result tables. Profile entries and button groups are built from their current labels. Releasing a preview also releases its cached rows.
+- Restore values through the usual setters. An unchanged checkbox, switch, segment, icon or bar selection can skip its visual update during restoration. Validation, callbacks, section visibility and chart data updates must still run.
+
 - Build the initial dropdown list before parenting it. For more than 32 fixed-height choices, eight recycled buttons cover six visible rows and fractional scrolling. Keep selections keyed to the option string. Grouped chips still measure and wrap their own labels.
 - Keep one compatible color picker panel per window. The cache key includes the owner, original color and transparency, depth, popup design, arrangement, geometry and active design. Reopening must reset unsaved text, preview state and the sample tray. Release the detached panel when its owner retires or the window closes.
 - MainExample and Gallery keep their two most recent **Test motion** pages. An older comparison is rebuilt on demand. The lightweight index retains names, IDs and design numbers for search, spacing and exports. Value edits remain in the pending profile map. Grid and binding filters and chart previews are session state. The normal application builder still runs once after a successful visit.

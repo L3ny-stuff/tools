@@ -12,14 +12,14 @@ return function(lib, factory)
 			task.wait()
 			debug.profilebegin(label)
 			local start=os.clock()
-			fn()
+			fn(j)
 			local us=math.round((os.clock()-start)*1000000)
 			debug.profileend()
 			if j>2 then table.insert(samples,us) end
 			if after then after(j) end
 		end
 		table.sort(samples)
-		local r={min=samples[1],median=samples[math.ceil(#samples/2)],max=samples[#samples],n=#samples}
+		local r={min=samples[1],median=samples[math.ceil(#samples/2)],p95=samples[math.ceil(#samples*.95)],max=samples[#samples],n=#samples}
 		results[label]=r
 		return r
 	end
@@ -129,6 +129,69 @@ return function(lib, factory)
 		assert(not w.pickerCache and #retained:GetChildren()==0,"Cached picker leaked")
 		w=nil
 	end
+	local function liveBindings()
+		w=Leny.new({name="LenyBindingCheck",settingsTab=false,profileStore=store,pageAnimation="Instant"})
+		w.screenGui.DisplayOrder=-20
+		local home=w:createTab({text="Home"}):createSection({text="Main"})
+		local other=w:createTab({text="Other"}):createSection({text="Controls"})
+		local a=home:createLabel({text="Original needle"})
+		local b=other:createLabel({text="Other needle"})
+		local theme=w.Theme
+		local function swatch(row)
+			local frame=Instance.new("Frame")
+			frame.Parent=row.root
+			theme:bind(frame,{BackgroundColor3="PrimaryColor"})
+			return frame
+		end
+		local visible,hidden,rebound=swatch(a),swatch(b),swatch(b)
+		local callbacks=0
+		local function changed() callbacks+=1 end
+		local flag=other:createCheckbox({text="Enabled",type=1,state=true,callback=changed})
+		local items={"One","Two","Three","Four","Five","Six","Seven"}
+		local pick=other:createSegments({text="Choice",items={"One","Two"},callback=changed})
+		local strip=other:createIconStrip({text="Icons",items={"grid","eye"},callback=changed})
+		local grid=other:createItemGrid({text="Tiles",items=items,callback=changed})
+		local chart=other:createBarChart({text="Bars",type=1,items={{id="A",value=4},{id="B",value=2}},callback=changed})
+		w:mount()
+		local initial=w:findControls("needle")
+		assert(#initial==2 and initial[1].control==a and initial[1].current)
+		initial[1].title="edited result"
+		assert(w:findControls("needle")[1].title==a.text,"Search result escaped into index")
+		a:set("Renamed label")
+		assert(#w:findControls("needle")==1 and w:findControls("renamed")[1].control==a)
+		local notified=0
+		theme:onChanged(function(key) if key=="PrimaryColor" then notified+=1 end end)
+		for i=1,12 do
+			theme:setTheme("PrimaryColor",Color3.fromRGB(i*10,60,180))
+			assert(visible.BackgroundColor3==theme.PrimaryColor)
+		end
+		theme:bind(rebound,{BackgroundColor3="Muted"})
+		local muted=Color3.fromRGB(182,162,211)
+		theme:setTheme("Muted",muted)
+		assert(notified==12,"Missing palette event")
+		w:selectTab(2)
+		assert(hidden.BackgroundColor3==theme.PrimaryColor and rebound.BackgroundColor3==muted,"Stale page colors")
+		assert(w:findControls("needle",{currentPage=true})[1].control==b)
+		w:selectTab(1)
+		w.SaveManager:save("Repeat")
+		callbacks=0
+		w.SaveManager:load("Repeat")
+		assert(callbacks==5,"Same-value restore lost callbacks")
+		flag:set(false,true) pick:set("Two",true) strip:set("eye",true)
+		grid:set("Seven",true) chart:set("B",true)
+		callbacks=0
+		w.SaveManager:load("Repeat")
+		assert(callbacks==5 and flag.value and pick.value=="One" and strip.value=="grid")
+		assert(grid.value=="One" and grid.page==1 and chart.value=="A")
+		chart:setValues({1,4},true)
+		assert(chart.root.Plot.Bar1.Fill.Size.Y.Scale==.25,"Unchanged selection hid a data refresh")
+		w:selectTab(2)
+		assert(hidden.BackgroundColor3==theme.PrimaryColor and rebound.BackgroundColor3==theme.Muted)
+		results.liveBindings={colorChanges=notified,restored=callbacks,search=true}
+		w:destroy()
+		assert(not next(theme._bindings) and not next(theme._pages or {}))
+		w=nil
+	end
 	local function full()
 		w=factory(store)
 		w.screenGui.DisplayOrder=-20
@@ -179,6 +242,29 @@ return function(lib, factory)
 		results.pages=visit(w)
 		task.wait(.3)
 		test("Full")
+		-- Keep active-page work separate from the first reveal after editing.
+		assert(w:visitSearchResult(1,"General"))
+		task.wait(.35)
+		local palette=w.Theme
+		local original=palette.PrimaryColor
+		local count
+		local lookup=measure("FullLookup",function(i)
+			count=#w:findControls(i%2==0 and "Slider" or "Theme")
+		end,function() assert(count>0,"Missing search results") end,21)
+		lookup.entries=#w:findControls("")
+		measure("FullAccent",function(i)
+			palette:setTheme("PrimaryColor",Color3.fromRGB(120+i,156,235))
+		end,nil,21)
+		local start=os.clock()
+		assert(w:visitSearchResult(1,"Section layout") and w:visitSearchResult(1,"General"))
+		results.firstReturnUs=math.round((os.clock()-start)*1000000)
+		task.wait(.35)
+		measure("FullNavigation",function(i)
+			assert(w:visitSearchResult(1,i%2==0 and "General" or "Section layout"))
+		end,nil,21)
+		assert(w:visitSearchResult(1,"General"))
+		palette:setTheme("PrimaryColor",original)
+		task.wait(.3)
 		assert(#w.recentPreviews==2,"Unbounded gallery")
 		local archived=0
 		for _ in pairs(w.previewFlags) do archived+=1 end
@@ -192,6 +278,18 @@ return function(lib, factory)
 		task.wait(.4)
 		results.thirdTour=#w.screenGui:GetDescendants()
 		assert(results.thirdTour<=results.secondTour+10,"Repeated gallery growth "..before.." "..results.secondTour.." "..results.thirdTour)
+		-- Optional client timing suite. Run after the growth checks so the
+		-- animation frames do not affect the repeated-tour measurements.
+		local visibility = script.Parent:FindFirstChild("StudioVisibility")
+		if visibility then
+			local measureVisibility = require(visibility)
+			assert(w:visitSearchResult(1,"General"))
+			task.wait(.35)
+			results.visibility = measureVisibility(w,3)
+			assert(w:visitSearchResult(2,"1   "..Leny.animations[1]))
+			task.wait(.4)
+			results.visibilityMotion = measureVisibility(w,3,{"Zoom","Slide right","Fade"})
+		end
 		local id="motion.0.Slider.1"
 		local key="0   "..Leny.animations[0]
 		local function motion(n)
@@ -229,7 +327,7 @@ return function(lib, factory)
 		w:destroy()
 		w=nil
 	end
-	local ok,err=xpcall(function()menus() if factory then full() end end,debug.traceback)
+	local ok,err=xpcall(function()liveBindings() menus() if factory then full() end end,debug.traceback)
 	if w then w:destroy() end
 	if not ok then error(err,0) end
 	return results

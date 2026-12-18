@@ -70,7 +70,7 @@ end
 -- labels under the window root. Separate overlays keep their own scale.
 local function cap(UI,label,entry,size)
 	if not entry.limit then return end
-	local factor=UI.scale and label:IsDescendantOf(UI.scaleRoot) and UI.scale.Scale or 1
+	local factor=UI.scale and (label:IsDescendantOf(UI.scaleRoot) or (UI.pageCache and label:IsDescendantOf(UI.pageCache))) and UI.scale.Scale or 1
 	entry.limit.MaxTextSize=math.max(9,math.round(size*factor))
 end
 function Fonts.rescale(UI)

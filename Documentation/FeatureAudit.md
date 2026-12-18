@@ -1,6 +1,14 @@
-# Feature audit for 1.8.1
+# Feature audit for 1.8.3
 
 [Studio results](StudioResults.md) · [Raw records](Results/StudioSourceChecks.json) · [Example index](../Examples/README.md)
+
+## Search, theme changes and profile loads
+
+The [1.8.3 client checks](Results/StudioPerformance.json) cover color binding changes across pages, search after a rename, result isolation, repeated profile callbacks, selection changes and chart data updates. Cached search text and pending visual updates belong to the session. Profiles still store the palette and control preferences.
+
+## Visibility
+
+The seven hide styles use the same preference and shortcuts. The animation choice survives a profile load. The open or hidden state, tween progress and temporary render surface are session-only. [Visibility measurements](Results/StudioVisibility.json) cover fresh, fully visited and long scrolling pages. The earlier release audit below remains the baseline for unchanged features.
 
 ## What survives a reload
 

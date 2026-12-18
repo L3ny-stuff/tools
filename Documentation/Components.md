@@ -663,6 +663,8 @@ Section:createPicker({
 
 ## Theme presets and custom keys
 
+Palette values and theme listeners update immediately. Hidden pages apply the latest bound colors before they appear. Read the current color from `Window.Theme` when you need it while a page is hidden. An inactive GUI object's color can still reflect the previous palette.
+
 Press **P** to cycle through presets. Set `themeKey = "T"` or `themeKey = false` in the constructor to change or omit the shortcut. The default Settings tab registers `ui.preset` at mount. Assignments, enabled state and mode are saved with other keybinds. A conflicting developer shortcut takes precedence. Typing in a field, hiding the window or editing a color suspends the shortcut. Use `Window:cyclePreset(-1)` to go back or `Window:cyclePreset()` for the next preset. Both wrap at the ends. The preset itself saves when Include theme is on.
 
 The main example starts on Default. Profiles saved with the retired Dark preset restore their individual colors under Default. Choose **Reset colors** to restore the original palette.
@@ -793,6 +795,8 @@ Section:createButton({
 [Complete LocalScript](../Examples/Components/TextArea.client.luau) · [Back to index](#component-index)
 
 ## Built-in search
+
+Each query returns its own result records. The library reuses the searchable text for unchanged rows, checks for new labels and updated search terms, and keeps references to live controls available through the results.
 
 Click the magnifier or press **Ctrl+F**. The search drawer opens on the right side of the window. Type “slider” or “General captions”. Every word must match. Results on the current page appear first. The selected row is tinted. Each row shows the destination and a type badge.
 
@@ -997,6 +1001,10 @@ Window:setPageAnimation("Spring") -- Synchronizes all transition pickers.
 ## Hide and show animations
 
 **Zoom** is the default for both hiding and showing the window. It applies to Right Shift and `Window:setVisible()`. Other choices are Slide down, Slide up, Slide left, Slide right, Fade and Instant. Reduced motion skips the effect.
+
+A second call during a hide or show reverses the active animation. The window returns to the same position even when the style changes. If a resize or UI scale change requires a new fit, the current transition finishes immediately before the new bounds apply. The saved preference is the animation style. Visibility and animation progress are temporary.
+
+Inactive pages keep their controls and values outside the moving window. Use returned control handles, search and the profile API to work with them. Walking the descendants of the visible window only finds the current page. Long recyclable motion previews also keep offscreen rows in a hidden container until they approach the viewport.
 
 Pass `hideAnimation = "Fade"` to `Leny.new` to start with a different style. Call `Window:setHideAnimation("Zoom")` to switch back. Loading a profile restores its saved style, including Slide down in older profiles. Windows start visible. Page transitions have their own setting.
 

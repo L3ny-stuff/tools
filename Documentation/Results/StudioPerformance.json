@@ -1,0 +1,817 @@
+{
+  "version": "1.8.3",
+  "baseline": "1.8.2",
+  "environment": "Local desktop Studio Play client, 2255 x 1114, isolated in-memory profiles. Baseline = 1.8.2, Next = 1.8.3. For each version, open a fresh main example, visit all tabs and their subpages and return to General. The visited field counts subpage selections excluding the direct tab. Alternate Slider and Theme searches, change PrimaryColor, switch to Section layout and back, then repeat those switches and load and save the same profile. Medians and p95 in paired entries are microseconds over 21 calls after two warm-ups. The first round trip after theme edits (reopen) is in microseconds. The init, tour and slowest values are synchronous milliseconds for construction, all navigation calls and the most expensive navigation call during first traversal. StudioPerformance records microseconds except visibility and visibilityMotion, which use milliseconds. Input used virtual devices.",
+  "paired": [
+    {
+      "reopen": 2257,
+      "init": 132,
+      "nav": {
+        "med": 916,
+        "p95": 1025
+      },
+      "save": {
+        "med": 1091,
+        "p95": 1320
+      },
+      "apply": {
+        "med": 15235,
+        "p95": 17970
+      },
+      "tour": 2720,
+      "accent": {
+        "med": 12159,
+        "p95": 13443
+      },
+      "name": "Baseline",
+      "visited": 45,
+      "slowest": 374,
+      "lookup": {
+        "med": 5242,
+        "p95": 10041
+      }
+    },
+    {
+      "reopen": 2244,
+      "init": 179,
+      "nav": {
+        "med": 1034,
+        "p95": 1750
+      },
+      "save": {
+        "med": 1134,
+        "p95": 1342
+      },
+      "apply": {
+        "med": 9562,
+        "p95": 11221
+      },
+      "tour": 2623,
+      "accent": {
+        "med": 160,
+        "p95": 207
+      },
+      "name": "Next",
+      "visited": 45,
+      "slowest": 351,
+      "lookup": {
+        "med": 1396,
+        "p95": 1557
+      }
+    },
+    {
+      "reopen": 2555,
+      "init": 134,
+      "nav": {
+        "med": 961,
+        "p95": 1181
+      },
+      "save": {
+        "med": 1081,
+        "p95": 1238
+      },
+      "apply": {
+        "med": 8835,
+        "p95": 10223
+      },
+      "tour": 2734,
+      "accent": {
+        "med": 192,
+        "p95": 235
+      },
+      "name": "Next",
+      "visited": 45,
+      "slowest": 358,
+      "lookup": {
+        "med": 1466,
+        "p95": 1850
+      }
+    },
+    {
+      "reopen": 1913,
+      "init": 130,
+      "nav": {
+        "med": 910,
+        "p95": 1009
+      },
+      "save": {
+        "med": 1147,
+        "p95": 1297
+      },
+      "apply": {
+        "med": 14858,
+        "p95": 20635
+      },
+      "tour": 2598,
+      "accent": {
+        "med": 12282,
+        "p95": 13280
+      },
+      "name": "Baseline",
+      "visited": 45,
+      "slowest": 348,
+      "lookup": {
+        "med": 4392,
+        "p95": 14814
+      }
+    }
+  ],
+  "performance": {
+    "FullSave": {
+      "min": 1052,
+      "p95": 1839,
+      "median": 1103,
+      "max": 1839,
+      "n": 11
+    },
+    "paged240": {
+      "min": 2724,
+      "p95": 9097,
+      "median": 4788,
+      "nodes": 119,
+      "max": 9097,
+      "n": 11
+    },
+    "StartSave": {
+      "min": 294,
+      "p95": 408,
+      "median": 325,
+      "max": 408,
+      "n": 11
+    },
+    "recycled": true,
+    "picker": {
+      "min": 441,
+      "p95": 597,
+      "median": 479,
+      "nodes": 84,
+      "max": 597,
+      "n": 11
+    },
+    "sectionRecycled": true,
+    "visibilityMotion": {
+      "Slide right": {
+        "cpu": {
+          "med": 1.29,
+          "peak": 2.23,
+          "p95": 2.23,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.59,
+          "peak": 18.59,
+          "p95": 18.16,
+          "n": 90
+        },
+        "elapsed": {
+          "med": 216.98,
+          "peak": 283.38,
+          "p95": 283.38,
+          "n": 6
+        }
+      },
+      "Zoom": {
+        "cpu": {
+          "med": 4.36,
+          "peak": 5.37,
+          "p95": 5.37,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.79,
+          "peak": 22.84,
+          "p95": 20.84,
+          "n": 89
+        },
+        "elapsed": {
+          "med": 222.18,
+          "peak": 283.7,
+          "p95": 283.7,
+          "n": 6
+        }
+      },
+      "reversals": 3,
+      "nodes": 1858,
+      "viewport": "2255, 1114",
+      "Fade": {
+        "cpu": {
+          "med": 3.42,
+          "peak": 4.26,
+          "p95": 4.26,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.79,
+          "peak": 18.83,
+          "p95": 17.95,
+          "n": 89
+        },
+        "elapsed": {
+          "med": 217.71,
+          "peak": 284.62,
+          "p95": 284.62,
+          "n": 6
+        }
+      }
+    },
+    "archived": 1660,
+    "d240": {
+      "min": 1306,
+      "p95": 1739,
+      "median": 1382,
+      "nodes": 62,
+      "max": 1739,
+      "n": 11
+    },
+    "theme": {
+      "min": 2170,
+      "p95": 5258,
+      "median": 2438,
+      "nodes": 109,
+      "max": 5258,
+      "n": 11
+    },
+    "pickerReopens": 11,
+    "thirdTour": 49118,
+    "pages": 46,
+    "d80": {
+      "min": 1342,
+      "p95": 2126,
+      "median": 1411,
+      "nodes": 62,
+      "max": 2126,
+      "n": 11
+    },
+    "FullLoad": {
+      "min": 7774,
+      "docks": 3,
+      "p95": 9441,
+      "median": 8285,
+      "layouts": 5,
+      "max": 9441,
+      "n": 11
+    },
+    "firstReturnUs": 3915,
+    "FullLookup": {
+      "min": 1254,
+      "p95": 1901,
+      "median": 1454,
+      "entries": 3133,
+      "max": 2725,
+      "n": 21
+    },
+    "FullAccent": {
+      "min": 205,
+      "p95": 388,
+      "median": 277,
+      "max": 430,
+      "n": 21
+    },
+    "StartLoad": {
+      "min": 2619,
+      "docks": 3,
+      "p95": 3892,
+      "median": 3356,
+      "layouts": 3,
+      "max": 3892,
+      "n": 11
+    },
+    "d8": {
+      "min": 1331,
+      "p95": 1481,
+      "median": 1401,
+      "nodes": 62,
+      "max": 1481,
+      "n": 11
+    },
+    "FullNavigation": {
+      "min": 996,
+      "p95": 1762,
+      "median": 1274,
+      "max": 1762,
+      "n": 21
+    },
+    "scrollChecks": 8,
+    "liveBindings": {
+      "restored": 5,
+      "search": true,
+      "colorChanges": 12
+    },
+    "FullSnapshot": {
+      "bytes": 65838,
+      "values": 2068,
+      "max": 960,
+      "flags": 1471,
+      "p95": 960,
+      "designBytes": 287807,
+      "median": 659,
+      "min": 571,
+      "nodes": 49026,
+      "n": 11
+    },
+    "secondTour": 49118,
+    "visibility": {
+      "Slide right": {
+        "cpu": {
+          "med": 0.85,
+          "peak": 1.21,
+          "p95": 1.21,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.62,
+          "peak": 18.68,
+          "p95": 18.16,
+          "n": 87
+        },
+        "elapsed": {
+          "med": 218.3,
+          "peak": 268.23,
+          "p95": 268.23,
+          "n": 6
+        }
+      },
+      "Slide left": {
+        "cpu": {
+          "med": 0.87,
+          "peak": 1.28,
+          "p95": 1.28,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.68,
+          "peak": 18.38,
+          "p95": 17.75,
+          "n": 89
+        },
+        "elapsed": {
+          "med": 216.78,
+          "peak": 282.8,
+          "p95": 282.8,
+          "n": 6
+        }
+      },
+      "Slide up": {
+        "cpu": {
+          "med": 0.98,
+          "peak": 1.18,
+          "p95": 1.18,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.7,
+          "peak": 32.62,
+          "p95": 17.71,
+          "n": 87
+        },
+        "elapsed": {
+          "med": 217.84,
+          "peak": 266.79,
+          "p95": 266.79,
+          "n": 6
+        }
+      },
+      "Instant": {
+        "cpu": {
+          "med": 1.32,
+          "peak": 1.53,
+          "p95": 1.53,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.68,
+          "peak": 19.13,
+          "p95": 18.99,
+          "n": 24
+        },
+        "elapsed": {
+          "med": 66.36,
+          "peak": 68.19,
+          "p95": 68.19,
+          "n": 6
+        }
+      },
+      "Fade": {
+        "cpu": {
+          "med": 2.11,
+          "peak": 2.43,
+          "p95": 2.43,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.61,
+          "peak": 18.75,
+          "p95": 17.96,
+          "n": 87
+        },
+        "elapsed": {
+          "med": 218.36,
+          "peak": 268.2,
+          "p95": 268.2,
+          "n": 6
+        }
+      },
+      "Slide down": {
+        "cpu": {
+          "med": 0.86,
+          "peak": 1.31,
+          "p95": 1.31,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.72,
+          "peak": 18.24,
+          "p95": 18.03,
+          "n": 88
+        },
+        "elapsed": {
+          "med": 218.76,
+          "peak": 284.52,
+          "p95": 284.52,
+          "n": 6
+        }
+      },
+      "viewport": "2255, 1114",
+      "reversals": 7,
+      "Zoom": {
+        "cpu": {
+          "med": 2.03,
+          "peak": 2.22,
+          "p95": 2.22,
+          "n": 6
+        },
+        "frame": {
+          "med": 16.66,
+          "peak": 19.41,
+          "p95": 18.16,
+          "n": 88
+        },
+        "elapsed": {
+          "med": 218.53,
+          "peak": 283.73,
+          "p95": 283.73,
+          "n": 6
+        }
+      },
+      "nodes": 819
+    },
+    "StartSnapshot": {
+      "bytes": 10475,
+      "values": 237,
+      "max": 540,
+      "flags": 406,
+      "p95": 540,
+      "designBytes": 41975,
+      "median": 299,
+      "min": 171,
+      "nodes": 7223,
+      "n": 11
+    }
+  },
+  "sweep": {
+    "bytes": 72550,
+    "temporary": 1041,
+    "values": 2073,
+    "pending": 1831,
+    "workspaceRestored": true,
+    "designs": 3237,
+    "edited": 2073,
+    "reopened": true,
+    "pages": 46,
+    "lightweight": true
+  },
+  "classic": {
+    "directSearch": 2,
+    "instances": 1685,
+    "pageMulti": "57,55,46",
+    "initialInstances": 485,
+    "searchResults": 27,
+    "pageFilter": "62,62,71",
+    "firstOpen": 4011,
+    "selectedPage": true,
+    "variants": {
+      "checkbox": "35,25,26",
+      "exportDesign": "319,272,247",
+      "restorePassed": true,
+      "mount": 211733,
+      "layout": "Sidebar",
+      "instances": 11043,
+      "picker": "2917,5332,2839",
+      "count": 332,
+      "restore": "2056,2259,2798",
+      "profileBytes": 25430,
+      "menu": "1363,1460,1534",
+      "pickerPopup": "2750,2972,3135",
+      "slider": "29,5,4"
+    },
+    "searchScope": "228,164,219",
+    "features": {
+      "listFilter": "273,398,242",
+      "dockLock": "98,94,108",
+      "decimal": "5,5,6",
+      "progress": "4,4,3",
+      "watermark": "15,14,17",
+      "instances": 1709,
+      "tableSort": "361,380,499",
+      "selection": "15,25,17",
+      "initialInstances": 462,
+      "sectionTab": "93,43,52",
+      "restorePassed": true,
+      "layout": "Sidebar",
+      "load": "1269,1310,1517",
+      "profileBytes": 1753,
+      "records": 120,
+      "snapshot": "41,34,30",
+      "decimalRange": "75,77,80",
+      "tableFilter": "353,297,250",
+      "input": "12,14,20",
+      "mount": 11792,
+      "openBrowser": 34610,
+      "branch": "29,46,28"
+    },
+    "load": "843,752,708",
+    "slider": "33,31,26",
+    "tab": "623,474,919",
+    "pageSliders": 3,
+    "mount": 10577,
+    "lastPage": true,
+    "layoutPreset": "2714,4303,3700",
+    "lastRail": true,
+    "searchInstances": 90,
+    "pageCombined": 6,
+    "page": "530,365,385",
+    "lastControl": true,
+    "snapshot": "67,32,37",
+    "font": "319,371,285",
+    "menuInstances": 109,
+    "selectedRail": true,
+    "theme": "637,662,677",
+    "directTab": "261,270,284",
+    "dropdown": "2914,3226,3262",
+    "interactive": {
+      "restore": "3211,3167,4024",
+      "glowOpacity": "27,28,28",
+      "restorePassed": true,
+      "layoutOnly": "1679,2067,1439",
+      "compactHeader": "107,59,71",
+      "sidebarIdentity": "84,165,101",
+      "instances": 791,
+      "windowEffects": "5,5,6",
+      "barUpdate": "12,13,14",
+      "effects": "536,509,455",
+      "spacing": "127,127,131",
+      "pageStyle": "212,180,212",
+      "background": "6,5,6",
+      "columnFilter": "178,212,177",
+      "controlPadding": "21,19,22",
+      "pickerPopupType": "0,0,0",
+      "gridFilter": "974,912,770",
+      "motion": "77,68,125",
+      "inlineHeader": "611,569,472",
+      "pickerOrder": "2,2,3",
+      "pageAlignment": "66,65,67",
+      "holder": "96,100,127",
+      "curve": "520,324,343",
+      "header": "547,542,474",
+      "mount": 15767,
+      "style": "1389,1460,1403",
+      "sectionTitles": "240,253,194",
+      "buttonColumns": "1,1,1",
+      "flyout": "1333,1762,1557",
+      "geometry": "681,779,840",
+      "selectors": "15,16,18"
+    },
+    "filter": "35,32,26",
+    "searchElement": "104,147,101",
+    "globalSearch": "84,64,65",
+    "layout": "4,4,6",
+    "searchMulti": "151,171,107"
+  },
+  "input": {
+    "count": 42,
+    "failures": [],
+    "passed": [
+      "Checkbox",
+      "Toggle",
+      "Switch",
+      "Slider",
+      "RangeSlider",
+      "Input",
+      "TextArea",
+      "Dropdown",
+      "ListBox",
+      "DataTable",
+      "ColorPicker",
+      "Segments",
+      "IconStrip",
+      "BarChart",
+      "ItemGrid",
+      "LineChart",
+      "Curve",
+      "Graph",
+      "SectionDock",
+      "Keybind",
+      "BindTable",
+      "Disclosure",
+      "Button",
+      "Buttons",
+      "ButtonColumn",
+      "ButtonColumns",
+      "ButtonRows",
+      "Display",
+      "DockPicker",
+      "FontPicker",
+      "ThemePicker",
+      "AnimationPicker",
+      "PageAnimationPicker",
+      "NotificationPicker",
+      "ScalePicker",
+      "DockLock",
+      "KeybindList",
+      "SectionTabs",
+      "MultiSelect",
+      "TouchDock",
+      "TouchGraph",
+      "Touch"
+    ],
+    "events": 74
+  },
+  "suites": {
+    "StudioSurfaceEffects": {
+      "defaults": {
+        "offset": 6,
+        "heightOnly": {
+          "height": 540,
+          "blur": 26,
+          "width": 840
+        },
+        "blur": 26,
+        "returned": true,
+        "opacity": 64,
+        "width": 840,
+        "custom": true,
+        "height": 660,
+        "spread": 4,
+        "widthOnly": {
+          "height": 660,
+          "blur": 26,
+          "width": 720
+        }
+      },
+      "restores": 3,
+      "invalid": 6,
+      "classic": true,
+      "sectionShadow": {
+        "isolated": true,
+        "samples": 20,
+        "meanUs": 45
+      },
+      "palettes": {
+        "minContrast": 4.83,
+        "count": 60,
+        "dark": 38,
+        "restores": 60,
+        "meanUs": 742,
+        "light": 22
+      },
+      "legacy": true,
+      "modes": 56,
+      "stable": true,
+      "groups": 14
+    },
+    "StudioTabs": {
+      "profile": true,
+      "roundTrips": 40,
+      "layouts": 20,
+      "rejected": 80,
+      "grips": 203,
+      "mixed": 40
+    },
+    "StudioDesignRegression": [
+      "Classic defaults",
+      "Per-window design",
+      "Tabbed groups and callback counts",
+      "Decimal tracks and display",
+      "Search, sort, input and profile",
+      "Invalid declarations leave no flags",
+      "Dock lock and restoration",
+      "Failed builder restores view preferences",
+      "Layout Floating",
+      "Layout Horizontal",
+      "Layout Sidebar",
+      "Layout Minimal",
+      "Layout Dashboard"
+    ],
+    "StudioPersistence": {
+      "importLimitKiB": 512,
+      "exportModes": true,
+      "autoSaveTriggers": 19,
+      "fresh": true,
+      "coalescedWrites": 1,
+      "deferred": true,
+      "rejectedWrite": true
+    },
+    "StudioRegression": [
+      "Retry and saved flags",
+      "Interrupted restoration",
+      "Immediate dropdown",
+      "Deferred dropdown",
+      "Popup wrapping",
+      "Reopen temporary menu"
+    ],
+    "StudioVariants": {
+      "restored": true,
+      "designBytes": 18050,
+      "profileBytes": 24851,
+      "editable": 230,
+      "variants": 302,
+      "panels": 42
+    },
+    "StudioVisual": {
+      "maxEdgeError": 0.210205078125,
+      "sections": 5670,
+      "aligned": 189,
+      "rows": 42336,
+      "cases": 189,
+      "panels": 378
+    },
+    "StudioPageFilter": {
+      "layouts": 20,
+      "checks": 60
+    },
+    "StudioEditing": {
+      "us": {
+        "append": 37.56,
+        "sectionMove": 12.46,
+        "sample": 0.27,
+        "graphEdit": 117.37
+      },
+      "bytes": 3095,
+      "layouts": 20,
+      "checks": 174
+    },
+    "StudioSettingsReview": {
+      "cleanup": {
+        "registries": true,
+        "timers": true,
+        "holdReleases": 1,
+        "repeated": true
+      },
+      "columns": true,
+      "windowValues": 6,
+      "docked": 4,
+      "destroyUI": {
+        "singlePrompt": true,
+        "cancel": true,
+        "isolated": true,
+        "profile": true
+      },
+      "feedback": {
+        "resizes": 7,
+        "animated": true,
+        "exact": 113,
+        "invalid": 5,
+        "interruptions": true,
+        "preset": 125,
+        "motionOff": true,
+        "reload": true
+      },
+      "sidebarValues": 6,
+      "profile": true,
+      "iconRail": "20252B",
+      "tabList": "1A1D21",
+      "footer": true,
+      "legacy": true,
+      "invalid": 9,
+      "compact": true
+    },
+    "StudioSearch": {
+      "Console": {
+        "instancesInList": 12,
+        "callbacks": 0,
+        "rows": 32,
+        "scopes": 4,
+        "motionReversal": true,
+        "elementChecks": 7,
+        "builders": 1,
+        "multiSelect": true,
+        "viewportChecks": 9,
+        "pageFilter": true,
+        "closeMotion": true
+      },
+      "Sidebar": {
+        "instancesInList": 12,
+        "callbacks": 0,
+        "rows": 32,
+        "scopes": 4,
+        "motionReversal": true,
+        "elementChecks": 7,
+        "builders": 1,
+        "multiSelect": true,
+        "viewportChecks": 9,
+        "pageFilter": true,
+        "closeMotion": true
+      }
+    }
+  }
+}

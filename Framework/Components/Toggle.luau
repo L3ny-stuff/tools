@@ -109,7 +109,8 @@ function Toggle.create(window, section, options, family)
 
 	function Control:updateState(data, silent)
 		local on = data.state == true
-		self.view:paint(on, silent)
+		-- A profile still fires callbacks even when the visual state is unchanged.
+		if not window.restoring or self.value~=on then self.view:paint(on, silent) end
 		if self.hasBranch then self.owner.layoutHeight = nil end
 		self:commit(on, silent)
 		if self.hasBranch and window.active and not window.pageBuild then window:layout() end

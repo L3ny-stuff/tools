@@ -180,7 +180,7 @@ For smaller examples, import the following scripts with the library.
 | [Resize](Components/Resize.client.luau) | Choose **Compact layout** (560 × 450), save a profile, then choose **Reset layout** (840 × 660). Reload the compact profile. Compare Classic and Onyx and drag the title in each position. Hide the top bar, drag the bottom center grip and resize from the lower-right corner. Repeat with phone and tablet touch input, rotate and reload the saved position and size. |
 | [ScalePicker](Components/ScalePicker.client.luau) | Choose a preset or enter an exact percentage. |
 | [PageMotion](Components/PageMotion.client.luau) | Choose a transition, then open Preview. Page motion is independent of control animation numbers. |
-| [Visibility](Components/Visibility.client.luau) | Select a hide animation and try it. Use the displayed shortcut to show the window again. |
+| [Visibility](Components/Visibility.client.luau) | Try Zoom, Fade and a slide. Reverse a hide with Right Shift or tap Show UI on touch screens. |
 
 ### Text, theme and feedback
 

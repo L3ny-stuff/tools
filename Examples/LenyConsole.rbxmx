@@ -211,7 +211,7 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.8.1", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.8.3", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
 local SectionDock=require(script.Modules.SectionDock)
 Library.setSectionsLocked=SectionDock.setLocked
 Library.resetSectionLayout=SectionDock.reset
@@ -3777,6 +3777,45 @@ local Profiles = require(script.Parent.Profiles)
 local Section = require(script.Parent.Section)
 local offset = UDim2.fromOffset
 
+-- The full motion comparison can contain thousands of GUI objects in a single
+-- scrolling page. Keep offscreen controls live for search, replay and profiles,
+-- but outside the animated tree. Section frames and hit testing stay in place.
+local input = game:GetService("UserInputService")
+local function previewRows(window, view, scroll, force)
+	if not view or not view.rebuildPreview or view ~= window.active then return end
+	local y = scroll.CanvasPosition.Y / window.scale.Scale
+	local last = view.lastScroll
+	if not last then last = {} view.lastScroll = last end
+	if not force and last[scroll] and math.abs(last[scroll]-y) < 80 then return end
+	last[scroll] = y
+	local bottom = y + scroll.Size.Y.Offset + 180
+	local focus = input:GetFocusedTextBox()
+	local capture = window.drag and window.drag.object
+	for _,column in ipairs(view.columns) do
+		for _,section in ipairs(column) do
+			local root = section.root
+			if (root.Parent == view.root and scroll == window.content) or root.Parent == scroll or (section.floating and force) then
+				local cache = section.offscreen
+				if not cache then
+					cache = window.UI:box(window.UI.pageCache, "PreviewRows", 0, 0, 0, 0)
+					section.offscreen = cache
+				end
+				cache.Size = root.Size
+				local origin = root.Position.Y.Offset
+				for _,row in ipairs(section.rows) do
+					local item = row.root
+					local top = origin + item.Position.Y.Offset
+					local nearby = top <= bottom and top + item.Size.Y.Offset >= y-180
+					local live = section.floating or (root.Visible and item.Visible and nearby)
+						or (focus and focus:IsDescendantOf(item)) or (capture and capture:IsDescendantOf(item))
+					local target = live and root or cache
+					if item.Parent ~= target then item.Parent = target end
+				end
+			end
+		end
+	end
+end
+
 function Navigation.layout(window)
 	if not window.active then return end
 	SectionDock.begin(window)
@@ -3804,6 +3843,11 @@ function Navigation.layout(window)
 			pane.ClipsDescendants=true
 			window.Theme:bind(pane,{ScrollBarImageColor3="Muted"})
 			view.panes[i]=pane
+			if view.rebuildPreview then
+				pane:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+					previewRows(window,view,pane)
+				end)
+			end
 			require(script.Parent.Parent.Modules.ViewState).bind(window,"paneScroll",view.root.Name.."/"..i,pane,
 				function()
 					local saved=window.active==view and window.pageFilterScroll
@@ -3855,11 +3899,23 @@ function Navigation.layout(window)
 	end
 	window.content.CanvasSize = offset(0, bottom)
 	window.active.root.Size = offset(window.content.Size.X.Offset, math.max(window.content.Size.Y.Offset, bottom))
+	if view.rebuildPreview then
+		if split then
+			for _,pane in ipairs(view.panes) do previewRows(window,view,pane,true) end
+		else
+			previewRows(window,view,window.content,true)
+		end
+	end
 end
 
 function Navigation.create(window, data)
 	local UI = window.UI
 	local nav, pages, current, folded = {}, {}, {}, {}
+	if window.previewPages then
+		window.content:GetPropertyChangedSignal("CanvasPosition"):Connect(function()
+			previewRows(window,window.active,window.content)
+		end)
+	end
 	window.searchData, window.builtViews = data.pages, pages
 	local selected, direction = nil, 1
 	local lastPage, scroll, sidebarScroll, pending = nil, 0, 0, nil
@@ -3888,7 +3944,7 @@ function Navigation.create(window, data)
 		Popup.close(window)
 		local page = data.pages[index]
 		local id = page.name .. (item and "/" .. item or "")
-		if window.active then window.active.root.Visible = false end
+
 		if page.direct then
 			pages[id]=page.direct
 		elseif page.subpages then
@@ -3897,10 +3953,12 @@ function Navigation.create(window, data)
 			pages[id] = Profiles.create(window, window.content)
 		elseif page.build and not pages[id] then
 			local view = {root = UI:box(window.content, id, 0, 0, 0, 0), columns = {{}, {}}}
+			window.Theme:registerPage(view.root)
 			page.build(view, item)
 			pages[id] = view
 		elseif not pages[id] then
 			local Root = UI:box(window.content, id, 0, 0, 0, 0)
+			window.Theme:registerPage(Root)
 			local state = {root = Root, columns = {}}
 			pages[id] = state
 			local columns = page.contents and page.contents[item] or page.columns
@@ -3920,7 +3978,15 @@ function Navigation.create(window, data)
 			if state.dockSections and not state.columns[2] then state.columns[2]={} end
 		end
 		local changed = window.active ~= pages[id]
+		if changed and window.active then
+			window.active.root.Visible = false
+			window.active.root.Parent = UI.pageCache
+		end
 		window.active = pages[id]
+		if changed then
+			window.Theme:activatePage(window.active.root)
+			window.active.root.Parent = window.content
+		end
 		if window.active.rememberPreview then window.active.rememberPreview(window, window.active) end
 		window.active.root.Visible = true
 		if page.profiles then window.active.refresh = true end
@@ -5141,6 +5207,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 	local function fit(keepDrag)
 		-- A queued viewport signal may arrive after the window has been destroyed.
 		if not screen.Parent or not root.Parent or not titleBar.Parent then return end
+		if window.finishVisibility then window.finishVisibility() end
 		stopFollowing()
 		if keepDrag ~= true then window:stopDrag() end
 		Popup.close(window, 1, true)
@@ -5464,20 +5531,33 @@ local function index(w)
 			local page=tab.direct or tab.subpages and tab.subpages[name] or w.builtViews[tab.name..(name and "/"..name or "")]
 			local current=w.activeIndex==i and (not name or w.headerPage.item==name)
 			local function add(label,kind,section,control,more,profile)
-				local location=path
-				if section then location..=" / "..section.text end
-				if control and control.tab then location..=" / "..control.tab end
-				local typeName=names[kind]
-				if not typeName then
-					typeName=displayName(kind)
+				-- Recheck every input used to build the searchable text. Keep the
+				-- cache on the row so retired controls can be collected immediately.
+				-- A button group has several labels per row and is indexed individually.
+				local row=control and not control.buttons and control
+				local heading=section and section.text
+				local tabName=control and control.tab
+				local doc=row and row.searchDocument
+				local entry=doc and doc.entry
+				if not entry or entry.title~=label or entry.element~=kind or doc.more~=more
+					or doc.path~=path or doc.group~=group or doc.heading~=heading or doc.tabName~=tabName
+					or entry.section~=section or entry.tab~=i or entry.page~=name or entry.current~=current then
+					local location=path
+					if heading then location..=" / "..heading end
+					if tabName then location..=" / "..tabName end
+					local typeName=names[kind] or displayName(kind)
 					names[kind]=typeName
+					local sub=location.."  ·  "..typeName
+					local words=(label.." "..sub.." "..kind.." "..(group or "").." "..(more or "").." "..(aliases[kind] or "")):lower()
+					entry={title=label,detail=sub,words=words,key=label:lower(),current=current,
+						location=location,typeName=typeName,element=control and kind or nil,
+						scope=profile and "Profiles" or control and "Controls" or "Pages",
+						tab=i,page=name,section=section,control=control,profile=profile}
+					if row then
+						row.searchDocument={entry=entry,more=more,path=path,group=group,heading=heading,tabName=tabName}
+					end
 				end
-				local sub=location.."  ·  "..typeName
-				local words=(label.." "..sub.." "..kind.." "..(group or "").." "..(more or "").." "..(aliases[kind] or "")):lower()
-				table.insert(entries,{title=label,detail=sub,words=words,key=label:lower(),current=current,
-					location=location,typeName=typeName,element=control and kind or nil,
-					scope=profile and "Profiles" or control and "Controls" or "Pages",
-					tab=i,page=name,section=section,control=control,profile=profile})
+				table.insert(entries,entry)
 			end
 			local terms=page and page.searchTerms or ""
 			if tab.name=="Settings" then terms=terms.." "..(hints[name] or "") end
@@ -5525,7 +5605,10 @@ local function match(entries,query,scope,elements,currentPage)
 		end
 	end
 	local result={}
-	for _,group in ipairs(groups) do for _,item in ipairs(group) do table.insert(result,item) end end
+	-- Do not expose cached records through findControls or searchResults.
+	for _,group in ipairs(groups) do
+		for _,item in ipairs(group) do table.insert(result,table.clone(item)) end
+	end
 	return result
 end
 
@@ -7482,7 +7565,8 @@ function Toggle.create(window, section, options, family)
 
 	function Control:updateState(data, silent)
 		local on = data.state == true
-		self.view:paint(on, silent)
+		-- A profile still fires callbacks even when the visual state is unchanged.
+		if not window.restoring or self.value~=on then self.view:paint(on, silent) end
 		if self.hasBranch then self.owner.layoutHeight = nil end
 		self:commit(on, silent)
 		if self.hasBranch and window.active and not window.pageBuild then window:layout() end
@@ -7519,7 +7603,7 @@ local offsets = {
 
 function Visibility.attach(window, options)
 	local UI, root, screen = window.UI, window.root, window.viewport
-	local layer, zoom, current, revision = nil, nil, nil, 0
+	local active
 	local input = game:GetService("UserInputService")
 	local restore = UI:text(screen, "ShowWindow", "Show UI", 12, 10, 98, 40, "PrimaryTextColor", true, 14, "TextButton")
 	restore.Visible, restore.ZIndex, restore.BackgroundTransparency = false, 40, 0
@@ -7546,17 +7630,78 @@ function Visibility.attach(window, options)
 		self:syncPickers("hideAnimation", style)
 	end
 
+	-- Keep the render texture static during zoom. A nested frame handles the
+	-- transform. Leave room for shadows and the full travel toward screen center.
+	local function canvas(style, showing)
+		local size = screen.AbsoluteSize
+		local origin = root.Position
+		local x, y = origin.X.Offset, origin.Y.Offset
+		local margin = math.ceil(64 * window.scale.Scale)
+		local dx = margin + math.ceil(size.X * .04)
+		local dy = margin + math.ceil(size.Y * .04)
+		local left, top = math.max(0,x-dx), math.max(0,y-dy)
+		local right = math.min(size.X, x + root.AbsoluteSize.X + dx)
+		local bottom = math.min(size.Y, y + root.AbsoluteSize.Y + dy)
+		local full = window.dock == "Outside" or right<=left or bottom<=top
+		if not full and window.dockCards then
+			for _,card in pairs(window.dockCards) do
+				if card.floatPane and card.floatPane.Visible then full = true break end
+			end
+		end
+		if full then left, top, right, bottom = 0, 0, size.X, size.Y end
+		local layer = UI:box(screen,"Transition",left,top,right-left,bottom-top,nil,nil,"CanvasGroup")
+		layer.ZIndex = root.ZIndex
+		layer.GroupTransparency = showing and 1 or 0
+		local host = UI:box(layer,"Content",-left,-top,size.X,size.Y)
+		local zoom
+		if style == "Zoom" then
+			host.AnchorPoint = Vector2.new(.5,.5)
+			host.Position = UDim2.fromOffset(size.X*.5-left,size.Y*.5-top)
+			zoom = UI:make("UIScale",host,{Scale=showing and .92 or 1})
+		end
+		root.Parent = host
+		return layer, zoom
+	end
+
+	-- Only one transition owns the window. A reversal continues from the
+	-- current position and opacity without leaving a delayed cleanup behind.
+	local function cancel()
+		local t = active
+		if not t then return end
+		active = nil
+		if t.completed then t.completed:Disconnect() end
+		if t.tween then t.tween:Cancel() end
+		if t.scaleTween then t.scaleTween:Cancel() end
+		return t
+	end
+	window.cancelVisibility = cancel
+	local function settle(t, visible)
+		if window.destroyed or not root.Parent then return end
+		root.Visible = visible
+		if t then
+			if t.layer then
+				root.Parent = screen
+				t.layer:Destroy()
+			else
+				root.Position = t.origin
+			end
+		end
+		root.Interactable = visible
+	end
+	window.finishVisibility = function()
+		if active then settle(cancel(), not window.hidden) end
+	end
+
 	function window:setVisible(visible)
 		visible = visible == true
-		if visible == (not self.hidden) then return end
-		revision += 1
-		local token = revision
+		if self.destroyed or visible == (not self.hidden) then return end
 		self.closeSearch()
 		Popup.close(self,1,true)
 		self:stopCapture()
 		self:stopDrag()
 		self.stopFollowing()
 		Keybind.releaseAll(self)
+		if self.destroyed then return end
 		self.hidden = not visible
 		restore.Visible = self.hidden and needsRestoreButton()
 		self.keysPanel.Visible = self.showKeybinds and visible
@@ -7564,43 +7709,38 @@ function Visibility.attach(window, options)
 		Notification.arrange(self)
 
 		local style = self.hideAnimation
-		local duration = style == "Instant" and 0 or UI.Motion:duration(visible and 0.25 or 0.19)
-		local function finish()
-			if revision ~= token or not root.Parent then return end
-			root.Visible, root.Interactable = visible, visible
-			if layer then
-				root.Parent = screen
-				layer:Destroy()
-				layer, zoom = nil, nil
+		local duration = style == "Instant" and 0 or UI.Motion:duration(visible and .25 or .19)
+		local t = cancel()
+		if duration == 0 then settle(t,visible) return end
+		if t and t.style ~= style then
+			settle(t,not visible)
+			t = nil
+		end
+		if not t then
+			t = {style=style, origin=root.Position}
+			if offsets[style] then
+				-- Scale components move in viewport units. Preserve the user's
+				-- pixel offsets and avoid reparenting the window for all slides.
+				if visible then root.Position = t.origin + offsets[style] end
+			else
+				t.layer, t.zoom = canvas(style,visible)
 			end
 		end
-		if duration == 0 then finish() return end
-		-- Reuse the layer for rapid reversals. A completed transition releases its canvas.
-		if not layer then
-			current = style
-			local fade = not offsets[current]
-			layer = UI:box(screen,"Transition",0,0,0,0,nil,nil,fade and "CanvasGroup" or "Frame")
-			layer.Size, layer.ZIndex = UDim2.fromScale(1,1), root.ZIndex
-			if fade then
-				layer.GroupTransparency = visible and 1 or 0
-				if current == "Zoom" then
-					layer.AnchorPoint = Vector2.new(0.5,0.5)
-					layer.Position = UDim2.fromScale(0.5,0.5)
-					zoom = UI:make("UIScale",layer,{Scale=visible and 0.92 or 1})
-				end
-			elseif visible then
-				layer.Position = offsets[current]
-			end
-			root.Parent = layer
-		end
+		active = t
 		root.Visible, root.Interactable = true, false
-		if offsets[current] then
-			UI.Motion:play(layer,duration,{Position=visible and UDim2.fromOffset(0,0) or offsets[current]})
+		if t.layer then
+			t.tween = UI.Motion:play(t.layer,duration,{GroupTransparency=visible and 0 or 1},Enum.EasingStyle.Sine)
+			if t.zoom then t.scaleTween = UI.Motion:play(t.zoom,duration,{Scale=visible and 1 or .92}) end
 		else
-			UI.Motion:play(layer,duration,{GroupTransparency=visible and 0 or 1},Enum.EasingStyle.Sine)
-			if zoom then UI.Motion:play(zoom,duration,{Scale=visible and 1 or 0.92}) end
+			t.tween = UI.Motion:play(root,duration,{Position=visible and t.origin or t.origin+offsets[style]})
 		end
-		task.delay(duration*(UI.Motion.speedFactor or 1),finish)
+		local tween = t.tween
+		if not tween then window.finishVisibility() return end
+		t.completed = tween.Completed:Once(function()
+			if active ~= t or t.tween ~= tween then return end
+			active = nil
+			settle(t,visible)
+		end)
 	end
 end
 
@@ -7698,7 +7838,16 @@ function Window.create(window, options)
 	window.screenGui, window.root, window.scale = ScreenGui, Root, Scale
 	UI.scaleRoot, UI.scale = Root, Scale
 	local Fonts = require(script.Parent.Parent.Modules.Fonts)
-	Scale:GetPropertyChangedSignal("Scale"):Connect(function() Fonts.rescale(UI) end)
+	-- Unselected pages stay mounted outside the animated subtree. Keep their
+	-- scale and font constraints in sync without invalidating them on every toggle.
+	local cache = UI:box(Screen, "InactivePages", 0, 0, 0, 0)
+	cache.Visible = false
+	local cacheScale = UI:make("UIScale",cache)
+	UI.pageCache = cache
+	Scale:GetPropertyChangedSignal("Scale"):Connect(function()
+		cacheScale.Scale = Scale.Scale
+		Fonts.rescale(UI)
+	end)
 	UI.surfaces:attach(Root,"window",12)
 	window.Theme:bind(Root, {BackgroundTransparency = "WindowTransparency"})
 	local TitleBar = UI:box(Root, "TitleBar", 0, 0, UI:span(), 38)
@@ -7841,6 +7990,7 @@ function Window.create(window, options)
 	local function dispose()
 		if window.destroyed then return false end
 		window.destroyed = true
+		window.cancelVisibility()
 		for _, event in ipairs(events) do event:Disconnect() end
 		table.clear(events)
 		if watermarkClock then watermarkClock:Disconnect() watermarkClock=nil end
@@ -8358,6 +8508,7 @@ local function releasePreview(window, page)
 			card.id, card.type = section.id, section.type
 			window.designSections[section] = nil
 			SectionDock.retire(window,section)
+			if section.offscreen then section.offscreen:Destroy() end
 			section.root:Destroy()
 		end
 		table.clear(column)
@@ -8397,8 +8548,9 @@ function Builder.createTab(window, options)
 		local id = direct and name or name .. "/" .. title
 		local build = settings.build
 		Validate.expect(build == nil or type(build) == "function", id .. ".build", "expected a page builder function")
-		local root = window.UI:box(window.content, id, 0, 0, 0, 0)
+		local root = window.UI:box(window.UI.pageCache, id, 0, 0, 0, 0)
 		root.Visible = false
+		window.Theme:registerPage(root)
 		Validate.expect(settings.searchTerms==nil or type(settings.searchTerms)=="string",id..".searchTerms","expected a string")
 		local page = {root = root, columns = {{}, {}}, icon=settings.icon, searchTerms=settings.searchTerms}
 		if direct then
@@ -8796,7 +8948,7 @@ end
 -- labels under the window root. Separate overlays keep their own scale.
 local function cap(UI,label,entry,size)
 	if not entry.limit then return end
-	local factor=UI.scale and label:IsDescendantOf(UI.scaleRoot) and UI.scale.Scale or 1
+	local factor=UI.scale and (label:IsDescendantOf(UI.scaleRoot) or (UI.pageCache and label:IsDescendantOf(UI.pageCache))) and UI.scale.Scale or 1
 	entry.limit.MaxTextSize=math.max(9,math.round(size*factor))
 end
 function Fonts.rescale(UI)
@@ -12141,6 +12293,7 @@ function Theme.new(defaults: table)
 		_keys = {},
 		_bindings = {},
 		_byKey = {},
+		_pages = {},
 		_listeners = {},
 	}, Theme)
 
@@ -12193,11 +12346,44 @@ local function transition(theme, object, property, binding, duration)
 	tween:Play()
 end
 
+-- Pages keep their own color bindings. Palette changes update the visible page
+-- and the window chrome immediately, while hidden pages remember only changed
+-- keys. A page catches up once, without a tween, before it becomes visible.
+function Theme:registerPage(root)
+	self._pages[root]={colors={},dirty={}}
+end
+
+function Theme:activatePage(root)
+	local page=self._pages[root]
+	self._activePage=page
+	if not page or not next(page.dirty) then return end
+	for name in pairs(page.dirty) do
+		for binding,object in pairs(page.colors[name]) do
+			transition(self,object,binding.property,binding,0)
+		end
+	end
+	table.clear(page.dirty)
+end
+
+-- Resolve ownership once, before a row can be parked or floated. Descendants
+-- reuse the nearest tracked ancestor instead of walking the tree on color edits.
+local function pageFor(self,object)
+	local parent=object.Parent
+	while parent do
+		local page=self._pages[parent]
+		if page then return page end
+		local ancestor=self._bindings[parent]
+		if ancestor then return ancestor.page end
+		parent=parent.Parent
+	end
+	return nil
+end
+
 -- Surface effects share this lifecycle with colors and fonts.
 function Theme:track(object)
 	local entry=self._bindings[object]
 	if not entry then
-		entry={properties={}}
+		entry={properties={},page=pageFor(self,object)}
 		self._bindings[object]=entry
 		entry.connection=object.Destroying:Connect(function() self:unbind(object) end)
 	end
@@ -12208,21 +12394,31 @@ end
 -- Rebinding a property replaces its previous key, including during a transition.
 function Theme:bind(object: Instance, properties: table, duration: number?)
 	assert(typeof(object) == "Instance", "Expected a UI instance")
+	local entry = self._bindings[object]
 	for property, key in pairs(properties) do
-		assert(self._keys[key], "Unknown theme key for " .. property .. " - " .. tostring(key))
-		assert(typeof(object[property]) == typeof(self[key]), "Incompatible theme key " .. key .. " for " .. property)
+		local previous = entry and entry.properties[property]
+		if previous and previous.key == key then continue end
+		-- Build diagnostics only on failure. A dense page binds thousands of properties.
+		if not self._keys[key] then error("Unknown theme key for " .. property .. " - " .. tostring(key),2) end
+		if typeof(object[property]) ~= typeof(self[key]) then
+			error("Incompatible theme key " .. key .. " for " .. property,2)
+		end
 	end
 
-	local entry = self:track(object)
+	entry = entry or self:track(object)
 
 	for property, key in pairs(properties) do
 		local binding = entry.properties[property] or {property=property}
 		-- A tab can switch its background key while a tween is running.
 		-- Remove its old index entry before registering the new target.
 		if binding.key~=key then
-			if binding.key then self._byKey[binding.key][binding]=nil end
+			if binding.bucket then binding.bucket[binding]=nil end
 			binding.key=key
-			self._byKey[key][binding]=object
+			local index = entry.page and typeof(self[key])=="Color3" and entry.page.colors or self._byKey
+			local bucket=index[key]
+			if not bucket then bucket={} index[key]=bucket end
+			binding.bucket=bucket
+			bucket[binding]=object
 		end
 		entry.properties[property] = binding
 		transition(self, object, property, binding, duration)
@@ -12236,7 +12432,7 @@ function Theme:unbind(object: Instance, property: string?)
 	for name, binding in pairs(entry.properties) do
 		if not property or property == name then
 			stopTween(binding)
-			self._byKey[binding.key][binding]=nil
+			binding.bucket[binding]=nil
 			entry.properties[name] = nil
 		end
 	end
@@ -12271,13 +12467,22 @@ function Theme:setTheme(name: string, value)
 
 	self._keys[name] = true
 	self[name] = value
-	-- A color drag touches only properties currently using this key.
-	local bucket = self._byKey[name] or {}
-	self._byKey[name] = bucket
-	for binding, object in pairs(bucket) do
-		local remaining = self._blend or (binding.tween and binding.duration or 0)
-		if typeof(value)~="Color3" and type(value)~="number" then remaining=0 end
-		transition(self,object,binding.property,binding,remaining)
+	local blendable=typeof(value)=="Color3" or type(value)=="number"
+	local function paint(bucket)
+		for binding,object in pairs(bucket) do
+			local duration=blendable and (self._blend or (binding.tween and binding.duration)) or 0
+			transition(self,object,binding.property,binding,duration)
+		end
+	end
+	local bucket=self._byKey[name]
+	if bucket then paint(bucket) else self._byKey[name]={} end
+	if typeof(value)=="Color3" then
+		for _,page in pairs(self._pages) do
+			local colors=page.colors[name]
+			if colors and next(colors) then
+				if page==self._activePage then paint(colors) else page.dirty[name]=true end
+			end
+		end
 	end
 
 	for _, callback in ipairs(self._listeners) do
@@ -12321,6 +12526,8 @@ function Theme:destroy()
 		self:unbind(object)
 	end
 	table.clear(self._listeners)
+	table.clear(self._pages)
+	self._activePage=nil
 end
 
 return Theme
@@ -12982,6 +13189,7 @@ function C.Segments(window,row,o,items)
 	end
 	local tween
 	return function(value,silent)
+		if window.restoring and row.value==value then return end
 		if tween then tween:Cancel() end
 		local t=silent and 0 or Effects.time(ui,row.animation)
 		tween=ui.Motion:play(marker,t,{Position=entries[value].x},Effects.curve(row.animation,true))
@@ -13051,8 +13259,11 @@ function C.ItemGrid(window,row,o,items,byId)
 					t.item=v
 				end
 				local on=v.id==value
-				window.Theme:bind(t.edge,{Color=on and "PrimaryColor" or "Divider"})
-				window.Theme:bind(t.hit,{BackgroundColor3=on and "TabOnColor" or "Control"})
+				if t.selected~=on then
+					t.selected=on
+					window.Theme:bind(t.edge,{Color=on and "PrimaryColor" or "Divider"})
+					window.Theme:bind(t.hit,{BackgroundColor3=on and "TabOnColor" or "Control"})
+				end
 			end
 		end
 	end
@@ -13173,7 +13384,9 @@ function C.BarChart(window,row,o,items,byId)
 		bars[v.id]=bar
 		hit.Activated:Connect(function() row:set(v.id) end)
 	end
-	local function render(value,silent)
+	local function render(value,silent,updated)
+		-- Data refreshes must resize bars even if the selected ID stays fixed.
+		if not updated and window.restoring and row.value==value then return end
 		local peak=0
 		for _,item in ipairs(items) do peak=math.max(peak,item.value) end
 		local t=silent and 0 or Effects.time(ui,row.animation)
@@ -13192,7 +13405,7 @@ function C.BarChart(window,row,o,items,byId)
 		assert(type(data)=="table" and #data==#items,"Expected one value per bar")
 		for i=1,#items do assert(Validate.number(data[i],row.id)>=0,"Negative bar") end
 		for i,v in ipairs(items) do v.value=data[i] end
-		render(self.value,silent)
+		render(self.value,silent,true)
 	end
 	return render
 end

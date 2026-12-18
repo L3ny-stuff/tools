@@ -119,6 +119,8 @@ Take time to review the complete requested video. A quick scan or a few keyframe
 
 Choose a consistent tempo by watching related controls in the reference. Use small, purposeful changes in emphasis. Coordinate the thumb, track, icon and text so they feel like a single action. Try at least two timings for a new motion pattern at normal speed. Keep the one that feels immediate, settles cleanly and lets the next interaction begin without a wait. Reverse from the current visual state. Avoid bounce on routine actions, large travel, flashing surfaces, delayed input and unrelated movement. Keep decorative animation away from reading and editing. Check the completed sequence in context, including close, cancel, rapid repetition and reduced motion.
 
+Follow the [window animation guide](Tests/Motion.md#optimize-hide-and-show-animations). Keep inactive pages outside the moving window. Run the [visibility benchmark](Tests/README.md#hide-and-show-timing) before and after visiting every page.
+
 Use the [motion review](Tests/Motion.md). Inspect each transition in both directions, compare intermediate frames and timings in Studio, and test interruption and reduced motion. Add subtle matching animations for states the reference omits. Record inferred choices separately from measured behavior. Preserve intentionally instant changes.
 
 ## Plan for mobile before building
@@ -208,7 +210,7 @@ For **every feature addition or behavior change**, complete the [feature checkli
 
 1. **Update the Examples folder and documentation.** Add or revise a runnable `Examples/*.client.luau` script, [the examples index](Examples/README.md) and [the API reference](Components.md). Show the default, how to use the feature and the expected result. Update affected demos, setup instructions and release notes. Rebuild and run the example.
 2. **Implement save and load.** Give committed user preferences stable IDs or profile keys. Restore values, visible state and behavior in a fresh window. Keep temporary state and one-time actions out of profiles. Test older profiles, defaults and exclusions.
-3. **Optimize the feature.** Benchmark the changed path, remove measured overhead and compare the same workload before and after. Preserve functionality, callback behavior and saved data. Record the measurements and explain any remaining tradeoffs.
+3. **Optimize the feature.** Benchmark the changed path, remove measured overhead and compare the same workload before and after. Preserve functionality, callback behavior and saved data. Compare the first visit, a repeated action and the first visit after a change. Invalidate cached search text when labels change. Apply pending colors before a hidden page appears and keep profile callbacks independent of repainting. Record the measurements and explain any remaining tradeoffs.
 4. **Test and report.** Extend regression coverage, inspect Studio Output, fix bugs and rerun the affected tests. Record the results in [Tests/Results.md](Tests/Results.md) and identify unverified cases.
 
 ## Match the whole interaction

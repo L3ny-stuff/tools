@@ -1,6 +1,6 @@
 # Leny UI DevKit
 
-**1.8.1 · Roblox Studio · Luau**
+**1.8.3 · Roblox Studio · Luau**
 
 Use Leny UI in a Roblox experience or build an independent library from its source.
 
