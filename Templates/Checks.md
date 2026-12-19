@@ -250,3 +250,9 @@ Check the path to every requested feature in the delivered example. Exercise the
 ## Custom views and animated colors
 
 Run `require(storage.StudioRenderers)(module)` on a disposable Play client. Use StudioControlInput with Renderer and ColorMotion to exercise mouse and touch. Record profile bytes, playback samples and cleanup. Repeat the comparison on a shared grid when the viewport differs from the saved image, then review raw dimensions and edge detail.
+
+## Run the display checks
+
+Run `require(StudioFidelity)(libraryModule)` on the Play client. Check the actual scales, maximum edge error, text fit, Pixel availability, Unicode fallback, watermark constraints and interruption results. Test a narrow viewport and the largest supported font as a separate visual pass. In the full catalog test both tabbed pickers and four section selectors. Exercise the options menu on each keybind design, the two compact dropdowns, numeric alpha and eight-digit hex input. Save while a secondary tab is selected and a shortcut is hidden, then load into a fresh window. Confirm the main example still works after evicting and rebuilding motion pages.
+
+Run `node motion.test.mjs` in the folder containing the tools. Follow [Visual fidelity](VisualFidelity.md) for captured motion and typography comparisons. The source and generated projects must both pass their available interaction cases. Omit cases for unavailable design IDs in a focused build and explicitly check the chosen default.

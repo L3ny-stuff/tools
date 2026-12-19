@@ -112,12 +112,13 @@ function Window.create(window, options)
 		surface = Sidebar, railLine = RailLine, line = SidebarLine, tabs = Tabs,
 		page = Page, rail = RailSurface, secondary = TabSurface,
 	}, Screen, options)
+	local watermarkClock = require(script.Parent.Watermark).attach(window, options)
+	local stopTitle = require(script.Parent.Parent.Views.TitleMotion).attach(window, options)
 	Resize.attach(window, options, Screen, TitleBar, SearchField, function(width, height, reveal)
 		Header.place(window,width)
 		Dock.layout(window, width, height, reveal)
 	end)
 
-	local watermarkClock = require(script.Parent.Watermark).attach(window, options)
 	require(script.Parent.Visibility).attach(window, options)
 	local events = {}
 	events[1] = Input.InputChanged:Connect(function(input)
@@ -178,6 +179,7 @@ function Window.create(window, options)
 		window.cancelVisibility()
 		for _, event in ipairs(events) do event:Disconnect() end
 		table.clear(events)
+		stopTitle()
 		if watermarkClock then watermarkClock:Disconnect() watermarkClock=nil end
 		window.stopFollowing()
 		window.SaveManager:cancelAutoSave()
@@ -194,6 +196,7 @@ function Window.create(window, options)
 		for _,row in pairs(window.Flags) do
 			if row.releaseRenderer then row.releaseRenderer() end
 		end
+		require(script.Parent.Parent.Modules.Pixel).dispose(UI)
 		UI.Motion:destroy()
 		window.Theme:destroy()
 		table.clear(window.Flags)

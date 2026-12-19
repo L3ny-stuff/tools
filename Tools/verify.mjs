@@ -218,7 +218,7 @@ function checkInstallExample(file,name) {
 try {
   checkFeatureGuidance(root,true)
   const catalog=readCatalog(read(path.join(root,'Framework/Modules/Variants.luau')))
-  assert.equal(Object.values(catalog).reduce((a,b)=>a+b.length,0),332)
+  assert.equal(Object.values(catalog).reduce((a,b)=>a+b.length,0),356)
   const folder=path.join(root,'Framework')
   const samples=fs.readdirSync(path.join(root,'Examples','Components')).filter(f=>f.endsWith('.client.luau'))
   const index=read(path.join(root,'Examples/README.md'))
@@ -308,7 +308,7 @@ try {
   }
   assert.equal(catalog.Slider[0],'Stacked circle')
   assert.equal(catalog.Dropdown[0],'Chevron')
-  assert.equal(Object.keys(catalog).length,17)
+  assert.equal(Object.keys(catalog).length,18)
   const appearance=read(path.join(folder,'Modules/Appearance.luau'))
   assert(!appearance.includes('appearance.grid') && appearance.includes('function Appearance.preset('))
   assert(appearance.includes('if not next(Variants.projectDefaults) then') && appearance.includes('appearance.presets'))
@@ -330,12 +330,12 @@ try {
   assert(read(path.join(folder,'Components/Window.luau')).includes('icon(UI,b,"folder"'))
   const popupFile='Views/PickerPopup.luau'
   const popup=read(path.join(folder,popupFile)).replaceAll('\r\n','\n')
-  for(let id=1;id<=11;id++){
+  for(let id=1;id<=13;id++){
     const reduced=reduceSource(popupFile,popup,{},catalog,id)
     assert(reduced.includes('View.default='+id) && reduced.includes('View.names=table.freeze({['+id+']='))
     assert(!reduced.includes('-- popup') && !reduced.includes('-- end popup'))
     const branches=[...reduced.matchAll(/if id==(\d+) then/g)].map(m=>Number(m[1])).filter(n=>n>1)
-    assert.deepEqual(branches,id===1?[]:[id,id])
+    assert.deepEqual(branches,id===1?[]:id>=12?[id]:[id,id])
   }
   const fixtures=['Views/Finishes.luau','Views/Marks.luau','Views/Skins.luau','Views/ColorPicker.luau','Views/Slider.luau',
       'Components/Progress.luau','Components/Divider.luau','Modules/Variants.luau']
@@ -346,8 +346,9 @@ try {
       assert(smaller && !smaller.includes('undefined'))
       if(file==='Views/Finishes.luau') {
         const kept=Array.from(smaller.matchAll(/\bif n==(\d+) then/g),m=>Number(m[1]))
-        const finish=i-(labels.length-10)
-        assert.deepEqual(kept,family!=='Divider' && finish>0?[finish]:[])
+        const extensions={Checkbox:2,Switch:2,Slider:2,RangeSlider:2,Dropdown:2,Input:2,Button:2,ColorPicker:2,Section:4}
+        const finish=i-(labels.length-10-(extensions[family]??0))
+        assert.deepEqual(kept,family!=='Divider' && family!=='Keybind' && finish>0 && finish<=10?[finish]:[])
       }
     }
   }
@@ -581,14 +582,15 @@ try {
     }
     fs.rmSync(project,{recursive:true})
   }
-  for (const args of [cli('--components','--no-components'),cli('--themes','--no-themes'),cli('--no-settings','--themes'),cli('--settings','--no-settings'),cli('--profiles','--no-profiles'),cli('--mobile','--desktop-only'),cli('--mobile','--mobile'),cli('--picker-popup','12'),cli('--picker-popup','1.5'),cli('--gallery','--picker-popup','2'),cli('--only','Checkbox=0'),cli('--only','Button='+(catalog.Button.length+1)),cli('--only','Bad=1'),cli('--gallery','--only','Section=1'),[generate,'CON'],[generate,'../outside']]) run(args,false)
+  for (const args of [cli('--components','--no-components'),cli('--themes','--no-themes'),cli('--no-settings','--themes'),cli('--settings','--no-settings'),cli('--profiles','--no-profiles'),cli('--mobile','--desktop-only'),cli('--mobile','--mobile'),cli('--picker-popup','14'),cli('--picker-popup','1.5'),cli('--gallery','--picker-popup','2'),cli('--only','Checkbox=0'),cli('--only','Button='+(catalog.Button.length+1)),cli('--only','Bad=1'),cli('--gallery','--only','Section=1'),[generate,'CON'],[generate,'../outside']]) run(args,false)
   for(const f of ['README.md','AGENTS.md','AI-GUIDE.md','CHANGELOG.md','Examples/README.md',...fs.readdirSync(path.join(root,'Documentation')).filter(f=>f.endsWith('.md')).map(f=>'Documentation/'+f)]) links(path.join(root,f))
-  for (const f of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','VisualFidelity.md','StudioControlInput.luau','StudioRenderers.luau','StudioEditing.luau']) {
+  for (const f of ['compare.mjs','compare.test.mjs','motion.mjs','typography.mjs','motion.test.mjs','StudioFidelity.luau','ReferenceSpec.json','VisualFidelity.md','StudioControlInput.luau','StudioRenderers.luau','StudioEditing.luau']) {
     assert(fs.existsSync(path.join(exampleProject,'Tests',f)),f+' missing from generated tests')
   }
   run([path.join(root,'Tools/compare.test.mjs')])
+  run([path.join(root,'Tools/motion.test.mjs')])
   run([path.join(root,'Tools/report.mjs')])
-  console.log('Passed '+count+' build and report checks, 332 single selections, '+samples.length+' component examples, both setup workflows and documentation links.')
+  console.log('Passed '+count+' build and report checks, 356 single selections, '+samples.length+' component examples, both setup workflows and documentation links.')
 } finally {
   fs.rmSync(scratch,{recursive:true,force:true})
 }

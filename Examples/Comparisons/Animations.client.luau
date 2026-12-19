@@ -47,7 +47,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 		build = function(Page)
 			-- Checkbox designs
 			do
-				local CheckboxTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+				local CheckboxTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 				local Prefix = "motion." .. Animation .. ".Checkbox."
 				local Section = Page:createSection({id = Prefix .. "card", text = "Checkbox", position = "Left"})
 				local Controls = {}
@@ -74,7 +74,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- Switch designs
 			do
-				local SwitchTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}
+				local SwitchTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
 				local Prefix = "motion." .. Animation .. ".Switch."
 				local Section = Page:createSection({id = Prefix .. "card", text = "Switch", position = "Right"})
 				local Controls = {}
@@ -100,7 +100,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- Slider designs
 			do
-				local SliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+				local SliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 				local Prefix = "motion." .. Animation .. ".Slider."
 				local Section = Page:createSection({id = Prefix .. "card", text = "Slider", position = "Left"})
 				local Controls = {}
@@ -126,7 +126,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- RangeSlider designs
 			do
-				local RangeSliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+				local RangeSliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 				local Prefix = "motion." .. Animation .. ".RangeSlider."
 				local Section = Page:createSection({id = Prefix .. "card", text = "RangeSlider", position = "Right"})
 				local Controls = {}
@@ -152,7 +152,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- Button designs
 			do
-				local ButtonTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+				local ButtonTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 				local Prefix = "motion." .. Animation .. ".Button."
 				local Section = Page:createSection({id = Prefix .. "card", text = "Button", position = "Left"})
 
@@ -170,7 +170,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- Input designs
 			do
-				local InputTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+				local InputTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 				local Prefix = "motion." .. Animation .. ".Input."
 				local Section = Page:createSection({id = Prefix .. "card", text = "Input", position = "Right"})
 
@@ -213,7 +213,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- Dropdown designs
 			do
-				local DropdownTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+				local DropdownTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 				local Prefix = "motion." .. Animation .. ".Dropdown."
 				local Section = Page:createSection({id = Prefix .. "card", text = "Dropdown", position = "Right"})
 
@@ -229,7 +229,7 @@ for _, Animation in ipairs({0, 1, 2, 3, 4, 5, 6}) do
 
 			-- ColorPicker designs
 			do
-				local ColorPickerTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}
+				local ColorPickerTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
 				local Prefix = "motion." .. Animation .. ".ColorPicker."
 				local Section = Page:createSection({id = Prefix .. "card", text = "ColorPicker", position = "Left"})
 				local Colors = {"86ACFF", "80D8BF", "F4B86A", "F695B4", "AE98ED", "80C9ED"}

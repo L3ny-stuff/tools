@@ -22,6 +22,8 @@ local Shortcut = Section:createKeybind({
 		print(binding.key, binding.mode, active)
 	end,
 })
+-- Set type = 2, 3 or 4 for a bracket, keycap or split badge in the full catalog.
+-- Shortcut:setListed(false) keeps the key active without a HUD entry.
 -- For a shortcut with no settings row, use Library:bindKey with the same options.
 
 Library:mount()

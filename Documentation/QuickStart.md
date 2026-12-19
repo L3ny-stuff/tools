@@ -92,7 +92,7 @@ Use a single starter option before `--out`. The `--gallery` and full `--leny` st
 
 ## Select a reference design
 
-**Explore in Studio.** Import [LenyMainExample.rbxmx](../Examples/LenyMainExample.rbxmx) into **StarterPlayer → StarterPlayerScripts**, then press **Play**. The module is bundled. The window opens on **Components → General** with type 1 defaults, including the classic section. Use **Actions → Browse variants** or the second navigation icon to compare all 332 choices, replay animations and open **Settings → Appearance** to adjust layouts, header, spacing, backgrounds, typography, motion and picker order. The [standalone gallery](../Examples/LenyGallery.rbxmx) is also available via `--gallery`.
+**Explore in Studio.** Import [LenyMainExample.rbxmx](../Examples/LenyMainExample.rbxmx) into **StarterPlayer → StarterPlayerScripts**, then press **Play**. The module is bundled. The window opens on **Components → General** with type 1 defaults, including the classic section. Use **Actions → Browse variants** or the second navigation icon to compare all 356 choices, replay animations and open **Settings → Appearance** to adjust layouts, header, spacing, backgrounds, typography, motion and picker order. The [standalone gallery](../Examples/LenyGallery.rbxmx) is also available via `--gallery`.
 
 **Build an original design or match a reference.** Choose a new project name if you already generated `MyUI` above. Select only the [designs](Variants.md#catalog) used in the interface. The generator selection is a starting point. [Redesign each element](Reference.md#redesign-each-element-to-match-the-reference) in the project wherever the reference differs. Quote the whole selection as one command argument.
 

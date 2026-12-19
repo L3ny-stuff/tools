@@ -5,6 +5,9 @@ local Leny = require(script.Parent:FindFirstChild("Leny")
 local Library = Leny.new({
 	name = "LenyExampleWatermark",
 	title = "Watermark",
+	watermarkStyle = 2,
+	watermarkFields = {"FPS", "Time"},
+	titleEffect = "Glimmer",
 	settingsTab = false,
 })
 

@@ -1,7 +1,7 @@
 -- The trigger, color editor and surrounding menu have independent lifetimes.
 -- Compute the unscaled panel bounds first so Popup.open can fit and animate it.
 local View={}
-View.names=table.freeze({"Classic","Split","Compare","Quick palette","Tone ladder","Harmony","Hue ring","Channels","Vertical opacity","Compact","Text preview"})
+View.names=table.freeze({"Classic","Split","Compare","Quick palette","Tone ladder","Harmony","Hue ring","Channels","Vertical opacity","Compact","Text preview","Joined editor","Segmented editor"})
 View.default=1
 local offset=UDim2.fromOffset
 
@@ -71,6 +71,12 @@ function View.plan(w,id,height)
 	-- end popup
 	-- popup 11
 	if id==11 then a.width=250 a.x=20 a.editorX=20 a.copyX=154 a.y=114 a.height=h+76 end
+	-- end popup
+	-- popup 12
+	if id==12 then a.tabStyle=1 a.y+=37 a.height+=37 end
+	-- end popup
+	-- popup 13
+	if id==13 then a.tabStyle=2 a.y+=37 a.height+=37 end
 	-- end popup
 	return a
 end

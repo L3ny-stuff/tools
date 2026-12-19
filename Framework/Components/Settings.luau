@@ -136,6 +136,16 @@ local function general(window, page)
 		suffix = " ms", save = false, tip = "Higher values make the window follow more gradually.",
 		callback = function(ms) window:setDragSmoothing(ms) end,
 	})
+	local options = require(script.Parent.Parent.Modules.OverlayOptions)
+	local overlays = section(window, page, 2, "Title and watermark")
+	window.titleChoice = overlays:createDropdown({text="Title effect",list=options.effects,default=window.titleEffect,save=false,
+		callback=function(value) window:setTitleEffect(value) end})
+	window.tagToggle = overlays:createToggle({text="Show watermark",state=window.watermark,save=false,
+		callback=function(value) window:setWatermark(value) end})
+	window.tagStyle = overlays:createDropdown({text="Watermark style",list=options.styles,default=options.styles[window.watermarkStyle],save=false,
+		callback=function(value) window:setWatermarkStyle(table.find(options.styles,value)) end})
+	window.tagFields = overlays:createDropdown({text="Watermark fields",list=options.fields,multi=true,default=table.clone(window.watermarkFields),save=false,
+		callback=function(values) window:setWatermarkFields(values) end})
 	local notices = section(window, page, 2, "Notifications")
 	notices:createNotificationPicker({text = "Position"})
 	notices:createButton({text = "Test notifications", callback = function()

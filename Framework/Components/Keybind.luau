@@ -1,12 +1,19 @@
 local Validate = require(script.Parent.Parent.Modules.Validate)
 -- One keyboard listener per window. Key names and enabled states are saved by ID.
 local Keybind = {}
+local Variants=require(script.Parent.Parent.Modules.Variants)
+local Effects=require(script.Parent.Parent.Modules.Effects)
+local function inputName(input)
+	if input.UserInputType==Enum.UserInputType.Keyboard then return input.KeyCode.Name end
+	if input.UserInputType==Enum.UserInputType.MouseButton2 or input.UserInputType==Enum.UserInputType.MouseButton3 then return input.UserInputType.Name end
+end
 local Popup = require(script.Parent.Popup)
 Keybind.modes = {"Press","Hold","Toggle","Release"}
 local Input = game:GetService("UserInputService")
 local reserved = {Unknown=true, Escape=true, RightShift=true, Backspace=true, Delete=true}
 
 function Keybind.valid(name)
+	if name=="MouseButton2" or name=="MouseButton3" then return true end
 	if name == "" then return true end
 	if type(name) ~= "string" or #name > 40 or reserved[name] or not name:match("^[%w]+$") then return false end
 	local ok,key = pcall(function() return Enum.KeyCode[name] end)
@@ -19,7 +26,7 @@ function Keybind.copy(values)
 	for id,row in pairs(values) do
 		if type(id)=="string" and #id<=256 and type(row)=="table" and Keybind.valid(row.key) and type(row.enabled)=="boolean" then
 			local mode = table.find(Keybind.modes,row.mode) and row.mode or "Press"
-			result[id] = {key = row.key, enabled = row.enabled, mode = mode, active = mode=="Toggle" and row.active==true and row.enabled and row.key~=""}
+			result[id] = {key = row.key, listed=row.listed~=false, enabled = row.enabled, mode = mode, active = mode=="Toggle" and row.active==true and row.enabled and row.key~=""}
 		end
 	end
 	return result
@@ -28,7 +35,7 @@ end
 function Keybind.snapshot(window)
 	local result = Keybind.copy(window.savedBinds)
 	for _, bind in ipairs(window.bindings) do
-		result[bind.id] = {key = bind.key, enabled = bind.enabled, mode = bind.mode, active = bind.mode=="Toggle" and bind.active or false}
+		result[bind.id] = {key = bind.key, listed=bind.listed~=false, enabled = bind.enabled, mode = bind.mode, active = bind.mode=="Toggle" and bind.active or false}
 	end
 	return result
 end
@@ -97,9 +104,21 @@ function Keybind.register(window, options)
 	bind.defaultMode = options.mode or "Press"
 	Validate.expect(table.find(Keybind.modes,bind.defaultMode)~=nil,"Keybind ["..id.."]","choose Press, Hold, Release or Toggle")
 	bind.mode,bind.active=bind.defaultMode,false
+	bind.kind="Keybind"
+	bind.listed=options.listed~=false
+	bind.defaultListed=bind.listed
+	bind.type=Variants.get(window,options,"Keybind") or 1
+	bind.animation=Effects.resolve(window,options,bind.type)
+	function bind:setListed(on)
+		assert(type(on)=="boolean","Expected boolean")
+		if self.listed==on then return end
+		self.listed=on
+		window.SaveManager:changed()
+		refresh(window)
+	end
 	local saved = window.savedBinds[id]
 	bind.key, bind.enabled = key, bind.initial
-	if saved then bind.key,bind.enabled,bind.mode,bind.active=saved.key,saved.enabled,saved.mode,saved.active end
+	if saved then bind.listed=saved.listed~=false bind.key,bind.enabled,bind.mode,bind.active=saved.key,saved.enabled,saved.mode,saved.active end
 	if duplicate(window,bind,bind.key) then bind.enabled,bind.active=false,false end
 	bind.hud = window.UI:text(window.keysRows,"Shortcut","",10,0,168,24,"SecondaryTextColor",false,12,nil,"Controls",true)
 	function bind:set(value,enabled)
@@ -153,7 +172,8 @@ function Keybind.restore(window, values, show, minimized)
 		for _,bind in ipairs(window.bindings) do
 			local row = window.savedBinds[bind.id]
 			bind.key,bind.enabled,bind.mode,bind.active,bind.down=bind.default,bind.initial,bind.defaultMode,false,false
-			if row then bind.key,bind.enabled,bind.mode,bind.active=row.key,row.enabled,row.mode,row.active end
+			bind.listed=bind.defaultListed
+			if row then bind.listed=row.listed~=false bind.key,bind.enabled,bind.mode,bind.active=row.key,row.enabled,row.mode,row.active end
 			if bind.key~="" and bind.enabled then
 				if used[bind.key] then bind.enabled,bind.active=false,false else used[bind.key]=true end
 			end
@@ -163,8 +183,8 @@ function Keybind.restore(window, values, show, minimized)
 end
 
 function Keybind.input(window,input,handled)
-	if input.UserInputType~=Enum.UserInputType.Keyboard then return false end
-	local key,owner = input.KeyCode.Name,window.capturing
+	local key,owner=inputName(input),window.capturing
+	if not key then return false end
 	if owner then
 		window:stopCapture()
 		if Input:GetFocusedTextBox() then return true end
@@ -190,9 +210,10 @@ function Keybind.input(window,input,handled)
 end
 
 function Keybind.ended(window,input)
-	if input.UserInputType~=Enum.UserInputType.Keyboard then return end
+	local key=inputName(input)
+	if not key then return end
 	for _,bind in ipairs(window.bindings) do
-		if bind.down and bind.key==input.KeyCode.Name then
+		if bind.down and bind.key==key then
 			release(bind)
 			local pulse={}
 			bind.released=pulse
@@ -211,8 +232,12 @@ end
 function Keybind.create(window, section, options)
 	Validate.options(options,"createKeybind")
 	local UI = window.UI
+	if not options.binding then options=Variants.restore(section,options,"Keybind") end
 	local bind = options.binding or Keybind.register(window,options)
 	local handle = section:row({text=bind.text, id=options.rowId or "Keybind/"..bind.id, save=false},22,"Keybind")
+	handle.type,handle.animation=bind.type,bind.animation
+	if not options.rowId then bind.root=handle.root end
+	if bind.type>1 then return require(script.Parent.Parent.Views.Keybind).mount(window,handle.root,bind,section.depth,refresh) end
 	local label = UI:caption(handle.root,"Label",bind.text,0,0,UI:span(120),22)
 	-- Let Roblox measure each binding. Padding belongs to the key, not the row.
 	local Key = UI:text(handle.root,"Key","",UI:span(41),2,0,18,"PrimaryTextColor",true,11,"TextButton","Values")

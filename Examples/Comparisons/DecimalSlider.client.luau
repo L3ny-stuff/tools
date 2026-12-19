@@ -32,7 +32,7 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 	})
 	-- Slider designs
 	do
-		local SliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+		local SliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 		local Prefix = "test.Slider." .. Mode .. "."
 		local Split = math.ceil(#SliderTypes / 2)
 		local Section = Page:createSection({id = Prefix .. "Left", text = "Sliders"})
@@ -83,7 +83,7 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 
 	-- RangeSlider designs
 	do
-		local RangeSliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+		local RangeSliderTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 		local Prefix = "test.RangeSlider." .. Mode .. "."
 		local Split = math.ceil(#RangeSliderTypes / 2)
 		local Section = Page:createSection({id = Prefix .. "Left", text = "Range sliders"})

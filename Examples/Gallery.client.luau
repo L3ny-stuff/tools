@@ -14,7 +14,7 @@ local function show(layout, previous)
 	local window = UI.new({
 		name="LenyGallery", title="Element gallery", settingsTab=false, sizeX=824, sizeY=618,
 		types={Checkbox=1,Switch=1,Slider=1,RangeSlider=1,Dropdown=1,Button=1,
-			Input=1,Progress=1,Section=1,Divider=1,ColorPicker=1},
+			Input=1,Progress=1,Section=1,Divider=1,Keybind=1,ColorPicker=1},
 		layout=layout=="Custom" and custom or layout,
 		tokens={LabelSize=14,HeadingSize=15,ButtonSize=14,SectionRadius=8,ControlRadius=5,
 			RowHeight=34,RowPadding=5,FieldHeight=26,ButtonHeight=28,ButtonGap=8},
@@ -92,6 +92,17 @@ local function show(layout, previous)
 	split("Switch","Switches","Controls",function(c,o,i) o.state=i%2==1 c:createSwitch(o) end)
 	split("Slider","Sliders","Controls",function(c,o,i) o.default=20+(i*7)%70 o.suffix="%" c:createSlider(o) end)
 	split("RangeSlider","Ranges","Controls",function(c,o,i) o.default={i*2,70+i} c:createRangeSlider(o) end)
+	split("Keybind","Keybinds","Controls",function(c,o)
+		-- Recycled motion pages only rebuild the row. The shortcut stays registered.
+		o.binding=window.Flags[o.id]
+		c:createKeybind(o)
+	end)
+	local panels=page("Panel tabs","Explore")
+	for id=31,34 do
+		local panel=panels:createSection({text=UI.types.Section[id],type=id,position=id%2==0 and "Right" or "Left",tabs={"Color","Motion"}})
+		panel:tab("Color"):createPicker({text="Accent",id="gallery.strip.color."..id,popupType=id%2==1 and 12 or 13,motion=true})
+		panel:tab("Motion"):createSlider({text="Speed",id="gallery.strip.speed."..id,default=40})
+	end
 	split("Dropdown","Dropdowns","Controls",function(c,o,i)
 		o.list=choices
 		o.search=i%2==0
@@ -109,7 +120,7 @@ local function show(layout, previous)
 	for id,name in ipairs(UI.pickerPopupTypes) do
 		local group=id<=6 and left or right
 		group:createPicker({text=string.format("%02d   %s",id,name),id="gallery.popup."..id,
-			popupType=id,type=1,default=Color3.fromHex("8BADFF")})
+			popupType=id,motion=id>=12,type=1,default=Color3.fromHex("8BADFF")})
 	end
 	right:createParagraph({text="Every swatch here opens a different menu. Apply saves the color. Click outside to discard the draft."})
 	split("Button","Buttons","Controls",function(c,o)

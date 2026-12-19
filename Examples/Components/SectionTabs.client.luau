@@ -12,6 +12,7 @@ local Tab = Library:createTab({text = "General"})
 local Section = Tab:createSection({
 	text = "Section tabs",
 	tabs = {"Sound", "Display"},
+	-- In the full catalog, use type = 31 through 34 for custom panel tabs.
 })
 
 Section:tab("Sound"):createSlider({

@@ -2,6 +2,7 @@ local Keybind = require(script.Parent.Parent.Components.Keybind)
 -- Optional Leny/1 section. Only copy known preferences from imported configs.
 local Fonts = require(script.Parent.Fonts)
 local Layout = {}
+local Options = require(script.Parent.OverlayOptions)
 local Spacing=require(script.Parent.Spacing)
 
 local function number(value, low, high)
@@ -77,6 +78,9 @@ function Layout.read(raw)
 	if type(raw.plainSections)=="boolean" then result.plainSections=raw.plainSections end
 	if type(raw.keepFont)=="boolean" then result.keepFont=raw.keepFont end
 	if type(raw.panelVisible)=="boolean" then result.panelVisible=raw.panelVisible end
+	if table.find(Options.effects, raw.titleEffect) then result.titleEffect=raw.titleEffect end
+	if type(raw.watermarkStyle)=="number" and Options.styles[raw.watermarkStyle] then result.watermarkStyle=raw.watermarkStyle end
+	result.watermarkFields=Options.readFields(raw.watermarkFields)
 	if type(raw.watermark) == "boolean" then result.watermark = raw.watermark end
 	if type(raw.showKeybinds) == "boolean" then result.showKeybinds = raw.showKeybinds end
 	if type(raw.colorPlayback)=="boolean" then result.colorPlayback=raw.colorPlayback end

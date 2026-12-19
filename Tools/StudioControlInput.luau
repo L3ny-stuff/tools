@@ -63,7 +63,7 @@ return function(module,only)
 			local tab=w:createTab({text="Test"})
 			local s=tab:createSection({text="Controls",dockable=name=="SectionDock" or name=="TouchDock"})
 			local r=tab:createSection({text="Results",position="Right",dockable=name=="SectionDock" or name=="TouchDock"})
-			local test=build(s,r)
+			local test=build(s,r,tab)
 			w:mount() frame(5) test()
 		end,debug.traceback)
 		if down then pcall(function() input:SendMouseButton(down,Enum.UserInputType.MouseButton1,false) end) down=nil end
@@ -148,6 +148,22 @@ return function(module,only)
 			assert(not c:getMotion().enabled and c:getMotion().keyframes[1].color==old,"Reset")
 		end
 	end)
+	case("ColorAlpha",function(s)
+		local c=s:createPicker({text="Tint",default=Color3.fromHex("112233")})
+		return function()
+			for _,test in ipairs({{"#22558880","225588",127/255},{"33,66,99,0.25","214263",.75}}) do
+				c:open() frame(3)
+				local panel=w.overlays[1].Panel
+				local box=panel.Value.TextBox
+				click(box)
+				box.Text=test[1]
+				box:ReleaseFocus()
+				frame(3)
+				click(panel["Apply Color"])
+				assert(c:getColor():ToHex():lower()==test[2] and math.abs(c:getTransparency()-test[3])<.001,"RGBA entry")
+			end
+		end
+	end)
 	case("ColorPicker",function(s)
 		local c=s:createPicker({text="Tint",default=Color3.fromHex("121212")})
 		return function()
@@ -206,6 +222,67 @@ return function(module,only)
 			w:setSectionsLocked(true) assert(not s.grip.Visible,"Lock")
 		end
 	end)
+	for id=31,34 do
+		if not L.types.Section[id] then continue end
+		case("PanelTabs"..id,function(_,_,tab)
+			local card=tab:createSection({text="Panel",id="p",type=id,tabs={"One","Two"}})
+			return function()
+				click(card.tabStrip.views.Two.button)
+				assert(card.selectedTab=="Two" and card.tabStrip.selected=="Two","Wrong selection")
+			end
+		end)
+	end
+	for id=2,4 do
+		if not L.types.Keybind[id] then continue end
+		case("Keybind"..id,function(s)
+			local bind=s:createKeybind({id="bind",text="Shortcut",type=id,default="J"})
+			return function()
+				click(find(bind.root,"Key")) key(Enum.KeyCode.K)
+				assert(bind.key=="K","Capture")
+				click(find(bind.root,"Options"))
+				local panel=w.overlays[1].Panel
+				click(panel.ShowInList)
+				assert(not bind.listed and bind.enabled,"HUD visibility affected binding")
+				click(panel.Mode)
+				click(w.overlays[2].Panel.List.Hold)
+				assert(bind.mode=="Hold","Mode menu")
+			end
+		end)
+	end
+	for id=23,24 do
+		if not L.types.Dropdown[id] then continue end
+		case("Dropdown"..id,function(s)
+			local c=s:createDropdown({text="Mode",type=id,list={"Day","Night"},default="Day"})
+			return function()
+				click(button(c)) frame(3)
+				click(c.panel.List.Night)
+				assert(c.value=="Night","Compact menu")
+			end
+		end)
+	end
+	for id=12,13 do
+		if not (L.types.ColorPicker[id+9] and L.pickerPopupTypes[id]) then continue end
+		case("Picker"..id,function(s)
+			local c=s:createPicker({text="Accent",type=id+9,popupType=id,motion=id==12})
+			return function()
+				click(find(c.root,"Swatch"))
+				local panel=w.overlays[1].Panel
+				if id==12 then
+					click(panel.EditorTabs.Animations)
+					local before=c:getMotion().enabled
+					click(panel.Details.Playback)
+					assert(before~=c:getMotion().enabled,"Motion playback")
+					click(panel.EditorTabs.Color)
+				else
+					click(panel.EditorTabs.Palette)
+					click(panel.Details.Shade2)
+				end
+				assert(not panel.Details.Visible,"Color editor did not return")
+				click(panel["Apply Color"])
+				assert(not w.colorDraft,"Draft still active")
+			end
+		end)
+	end
 	case("Keybind",function(s)
 		local bind=s:createKeybind({id="bind",text="Shortcut",default="J",mode="Press"})
 		return function()

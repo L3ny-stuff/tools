@@ -8,7 +8,7 @@ local UI = require(module)
 -- Settings > Appearance > Layout & style contains the layout presets.
 -- Under Header, choose Title position, Divider lines or the Dropdown page style.
 -- Effects controls glow and shadows. Color picker > Popup design changes the menu.
--- Browse variants compares 332 numbered designs. Test motion uses independent control IDs.
+-- Browse variants compares 356 numbered designs. Test motion uses independent control IDs.
 -- Filter > All types accepts several choices at once. Choose Done to keep them.
 -- A focused library sets its own defaults. Use its generated main example when copying rows.
 local Window = UI.new({
@@ -16,7 +16,7 @@ local Window = UI.new({
 	types = {
 		Checkbox = 1, Switch = 1, Slider = 1, RangeSlider = 1, Dropdown = 1,
 		Button = 1, Input = 1, Progress = 1, Section = 1, Divider = 1, ColorPicker = 1,
-		Curve = 1, BarChart = 1, Segments = 1, IconStrip = 1, ItemGrid = 1, BindTable = 1,
+		Curve = 1, BarChart = 1, Segments = 1, IconStrip = 1, ItemGrid = 1, BindTable = 1, Keybind = 1,
 	},
 	settingsTab = true, appearanceSettings = true, -- Add the grouped appearance pages to Settings.
 	quickProfiles = true, searchShortcut = true, saveDesign = false, -- Profiles can include the design on export.
@@ -396,11 +396,14 @@ do
 		local placement=window.header.subtabs=="Dock" and "Page header" or window.header.subtabs
 		window:setHeader({subtabs=placement,subtabType=id})
 	end
-	for id=14,#UI.subtabStyles do
+	for id=14,24 do
 		local section=(id==15 or id==16 or id==18 or id==21 or id==24) and dots or lines
 		local example=section:createButton({id="gallery.mark."..id,text=UI.subtabStyles[id],
 			callback=function() applyIndicator(id) end})
 		window:drawSubtabMark(example.root,id,"Center")
+	end
+	for id=25,26 do
+		lines:createButton({text=UI.subtabStyles[id],callback=function() applyIndicator(id) end})
 	end
 	lines:createButton({text="Full underline",callback=function() applyIndicator(3) end})
 	dots:createButton({id="gallery.leadingDot",text="Leading dot",callback=function() applyIndicator(9) end})
@@ -437,6 +440,17 @@ do
 	split("Switch","Switches","Controls",function(c,o,i) o.state=i%2==1 c:createSwitch(o) end)
 	split("Slider","Sliders","Controls",function(c,o,i) o.default=20+(i*7)%70 o.suffix="%" c:createSlider(o) end)
 	split("RangeSlider","Ranges","Controls",function(c,o,i) o.default={i*2,70+i} c:createRangeSlider(o) end)
+	split("Keybind","Keybinds","Controls",function(c,o)
+		-- Recycled motion pages only rebuild the row. The shortcut stays registered.
+		o.binding=window.Flags[o.id]
+		c:createKeybind(o)
+	end)
+	local panels=page("Panel tabs","Explore")
+	for id=31,34 do
+		local panel=panels:createSection({text=UI.types.Section[id],type=id,position=id%2==0 and "Right" or "Left",tabs={"Color","Motion"}})
+		panel:tab("Color"):createPicker({text="Accent",id="gallery.strip.color."..id,popupType=id%2==1 and 12 or 13,motion=true})
+		panel:tab("Motion"):createSlider({text="Speed",id="gallery.strip.speed."..id,default=40})
+	end
 	split("Dropdown","Dropdowns","Controls",function(c,o,i)
 		o.list=choices
 		o.search=i%2==0
@@ -454,7 +468,7 @@ do
 	for id,name in ipairs(UI.pickerPopupTypes) do
 		local group=id<=6 and left or right
 		group:createPicker({text=string.format("%02d   %s",id,name),id="gallery.popup."..id,
-			popupType=id,type=1,default=Color3.fromHex("8BADFF")})
+			popupType=id,motion=id>=12,type=1,default=Color3.fromHex("8BADFF")})
 	end
 	right:createParagraph({text="Every swatch here opens a different menu. Apply saves the color. Click outside to discard the draft."})
 	split("Button","Buttons","Controls",function(c,o)

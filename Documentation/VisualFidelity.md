@@ -74,3 +74,29 @@ Use a lossless capture when available. A Studio screenshot may have fewer pixels
 - With `resize` omitted, different crop dimensions are rejected. With `resize: true`, the default reference grid keeps the reference resolution. The shared grid uses the smaller width and height to avoid inventing missing pixels. Define masks and regions in reference crop pixels. Their reported boxes and error bounds use the comparison grid.
 - Adaptive sampling uses area coverage when reducing and linear interpolation at pixel centers when enlarging. Use `linear` for bilinear only, or `nearest` to reproduce earlier measurements. Set `maxAspectError` to limit the relative aspect ratio error. A mismatched aspect ratio may indicate an incorrect crop.
 - Keep separate output folders for every run. Inspect normalized.png and, for unequal shared grids, reference-grid.png beside diff.png. The report records capture, source and grid dimensions, sample mode, per-region error and pass status. A smaller grid can hide tiny shifts. Verify baselines and single-pixel seams at native resolution separately. Compression artifacts remain measurable after converting JPEG to PNG.
+
+## Measure text at native resolution
+
+Crop the same single-line label from a reference PNG and a matching Studio PNG. Keep the same origin and dimensions with a clear border around the glyphs. Use a flat background. A border, gradient, shadow or icon in the crop will bias the measurement. Keep the letter sequence identical.
+
+```sh
+node typography.mjs reference-label.png studio-label.png 36
+```
+
+Run this in the folder containing the tool. The optional threshold is the minimum channel difference from the upper-left background pixel. The report gives ink bounds, blank column runs, pixel coverage and four signed edge offsets. A crop touching an edge, a drift above one pixel or an ink density difference above 0.06 needs review. These statistics cannot identify a font. Inspect the letter shapes and baseline alongside the measurements. For scale-dependent UI record both the viewport and the capture grid. Compare the same crop again after repositioning the panel.
+
+## Trace an animation
+
+In Studio Play call `require(StudioFidelity)(libraryModule)` on a disposable client copy. The returned table includes requested and effective scales, font samples, edge errors, label fit checks and a `frames` array for one tab change. Export the result with `HttpService:JSONEncode`. For a different animation, sample the same property in both sources. Use one file per channel, such as panel width, highlight position, title offset or opacity.
+
+```json
+{"tolerance":0.06,"timingMs":34,"maxGapMs":50,"settleTolerance":0.01,
+ "frames":[{"ms":0,"value":0},{"ms":33,"value":0.6},{"ms":66,"value":1},{"ms":99,"value":1}]}
+```
+
+```sh
+node motion.mjs reference.json candidate.json report.json
+node motion.test.mjs
+```
+
+Use the input event as time zero. Include paused frames after the motion settles. Derive video times from timestamps or actual frame cadence. Normalize positions to the same start and end only if comparing progress. Preserve overshoot. Compare raw pixels separately to detect a wrong travel distance. The tool interpolates both traces at the union of their timestamps and reports the worst frame, settling-time difference and largest capture gap. It returns a failing status on excessive error, incomplete coverage or sparse sampling. Choose thresholds before comparing and document changes for lower frame rates. Inspect the reported frame in the recording. A trace alone cannot verify colors, corners or text.

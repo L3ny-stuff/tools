@@ -24,7 +24,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 	window.notificationPosition = options.notificationPosition == "Screen" and "Screen" or "Window"
 	window.smoothDragging = options.smoothDragging ~= false
 	window.dragSmoothing = math.round(options.dragSmoothing or 110)
-	local defaults = {watermark = options.watermark == true, tagX = 0.985, tagY = 0.02, smoothDragging = window.smoothDragging, dragSmoothing = window.dragSmoothing, uiScale = window.uiScale, floatSide=window.floatSide, dock = window.dock, floatX = window.floatX, floatY = window.floatY, tabHeight = window.tabHeight, width = width, height = height, tabWidth = tabs, x = 0.5, y = 0.5, collapsed = false}
+	local defaults = {titleEffect=window.titleEffect, watermarkStyle=window.watermarkStyle, watermarkFields=table.clone(window.watermarkFields), watermark = options.watermark == true, tagX = 0.985, tagY = 0.02, smoothDragging = window.smoothDragging, dragSmoothing = window.dragSmoothing, uiScale = window.uiScale, floatSide=window.floatSide, dock = window.dock, floatX = window.floatX, floatY = window.floatY, tabHeight = window.tabHeight, width = width, height = height, tabWidth = tabs, x = 0.5, y = 0.5, collapsed = false}
 	-- x and y are fractions of the free space, independent of resolution or UI scale.
 	local xRatio, yRatio = 0.5, 0.5
 	if window.layoutPolicy.centerWithDock then
@@ -235,6 +235,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			colorTransparency = table.clone(self.colorTransparency),
 			dock = self.dock, floatX = self.floatX, floatY = self.floatY,
 			keybinds = Keybind.snapshot(self), showKeybinds = self.showKeybinds,
+			titleEffect=self.titleEffect, watermarkStyle=self.watermarkStyle, watermarkFields=table.clone(self.watermarkFields),
 			watermark = self.watermark, tagX = self.tagX, tagY = self.tagY,
 			keysX = self.keysX, keysY = self.keysY, keysMinimized = self.keysMinimized,
 			x = xRatio, y = yRatio, collapsed = self.collapsed, livePreview = self.livePreview,
@@ -299,6 +300,9 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 		if restoreLock then self:chooseDockLock(saved.dockLocked) end
 		self.batchDock = nil
 		if saved.uiScale then self:setScale(saved.uiScale) else fit() end
+		if saved.titleEffect then self:setTitleEffect(saved.titleEffect) end
+		if saved.watermarkStyle then self:setWatermarkStyle(saved.watermarkStyle) end
+		if saved.watermarkFields then self:setWatermarkFields(saved.watermarkFields) end
 		if saved.watermark ~= nil then
 			self.tagX, self.tagY = saved.tagX or self.tagX, saved.tagY or self.tagY
 			self:setWatermark(saved.watermark)

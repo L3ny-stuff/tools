@@ -1,6 +1,6 @@
 <roblox version="4" xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 <External>null</External><External>nil</External>
-<Item class="LocalScript" referent="RBX00000000000000000000000000000068"><Properties><string name="Name">LenyGallery</string><ProtectedString name="Source"><![CDATA[-- Standalone client gallery. Each displayed number is the type used on that row.
+<Item class="LocalScript" referent="RBX0000000000000000000000000000006f"><Properties><string name="Name">LenyGallery</string><ProtectedString name="Source"><![CDATA[-- Standalone client gallery. Each displayed number is the type used on that row.
 local UI = require(script:FindFirstChild("Leny") or game:GetService("ReplicatedStorage"):WaitForChild("Leny"))
 local active
 -- Reuse one in-memory store across layout changes. It expires when Play ends.
@@ -16,7 +16,7 @@ local function show(layout, previous)
 	local window = UI.new({
 		name="LenyGallery", title="Element gallery", settingsTab=false, sizeX=824, sizeY=618,
 		types={Checkbox=1,Switch=1,Slider=1,RangeSlider=1,Dropdown=1,Button=1,
-			Input=1,Progress=1,Section=1,Divider=1,ColorPicker=1},
+			Input=1,Progress=1,Section=1,Divider=1,Keybind=1,ColorPicker=1},
 		layout=layout=="Custom" and custom or layout,
 		tokens={LabelSize=14,HeadingSize=15,ButtonSize=14,SectionRadius=8,ControlRadius=5,
 			RowHeight=34,RowPadding=5,FieldHeight=26,ButtonHeight=28,ButtonGap=8},
@@ -94,6 +94,17 @@ local function show(layout, previous)
 	split("Switch","Switches","Controls",function(c,o,i) o.state=i%2==1 c:createSwitch(o) end)
 	split("Slider","Sliders","Controls",function(c,o,i) o.default=20+(i*7)%70 o.suffix="%" c:createSlider(o) end)
 	split("RangeSlider","Ranges","Controls",function(c,o,i) o.default={i*2,70+i} c:createRangeSlider(o) end)
+	split("Keybind","Keybinds","Controls",function(c,o)
+		-- Recycled motion pages only rebuild the row. The shortcut stays registered.
+		o.binding=window.Flags[o.id]
+		c:createKeybind(o)
+	end)
+	local panels=page("Panel tabs","Explore")
+	for id=31,34 do
+		local panel=panels:createSection({text=UI.types.Section[id],type=id,position=id%2==0 and "Right" or "Left",tabs={"Color","Motion"}})
+		panel:tab("Color"):createPicker({text="Accent",id="gallery.strip.color."..id,popupType=id%2==1 and 12 or 13,motion=true})
+		panel:tab("Motion"):createSlider({text="Speed",id="gallery.strip.speed."..id,default=40})
+	end
 	split("Dropdown","Dropdowns","Controls",function(c,o,i)
 		o.list=choices
 		o.search=i%2==0
@@ -111,7 +122,7 @@ local function show(layout, previous)
 	for id,name in ipairs(UI.pickerPopupTypes) do
 		local group=id<=6 and left or right
 		group:createPicker({text=string.format("%02d   %s",id,name),id="gallery.popup."..id,
-			popupType=id,type=1,default=Color3.fromHex("8BADFF")})
+			popupType=id,motion=id>=12,type=1,default=Color3.fromHex("8BADFF")})
 	end
 	right:createParagraph({text="Every swatch here opens a different menu. Apply saves the color. Click outside to discard the draft."})
 	split("Button","Buttons","Controls",function(c,o)
@@ -231,7 +242,7 @@ local function show(layout, previous)
 	return window
 end
 show("Sidebar")
-]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000065"><Properties><string name="Name">Leny</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Components.Keybind)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX0000000000000000000000000000006c"><Properties><string name="Name">Leny</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Components.Keybind)
 local Notification = require(script.Components.Notification)
 local Components = script.Components
 local Theme = require(script.Modules.Theme)
@@ -256,7 +267,7 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.9.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.10.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
 local SectionDock=require(script.Modules.SectionDock)
 Library.setSectionsLocked=SectionDock.setLocked
 Library.resetSectionLayout=SectionDock.reset
@@ -265,6 +276,10 @@ Library.setSurfaceEffects,Library.getSurfaceEffects=SurfaceEffects.set,SurfaceEf
 local Header=require(script.Modules.Header)
 local PickerLayout=require(script.Modules.PickerLayout)
 Library.setPickerOrder,Library.pickerOrders=PickerLayout.set,PickerLayout.names
+function Library:createTabStrip(parent,options)
+	return require(script.Views.PanelTabs).new(self,parent,options)
+end
+
 Library.setPickerPopupType,Library.pickerPopupTypes=PickerLayout.setPopup,PickerLayout.popup.names
 Library.subtabStyles=Header.styles
 Library.drawSubtabMark=require(script.Modules.PageTabs).drawMark
@@ -948,6 +963,12 @@ local offset = UDim2.fromOffset
 local white, black = Color3.new(1, 1, 1), Color3.new(0, 0, 0)
 
 local function parse(text, rgb)
+	local hex8=text:match("^%s*#?(%x%x%x%x%x%x%x%x)%s*$")
+	if hex8 then return Color3.fromHex(hex8:sub(1,6)),1-tonumber(hex8:sub(7),16)/255 end
+	local r,g,b,a=text:match("^%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*,%s*([%d%.]+)%s*$")
+	if a and tonumber(a) and tonumber(a)<=1 and math.max(tonumber(r),tonumber(g),tonumber(b))<=255 then
+		return Color3.fromRGB(tonumber(r),tonumber(g),tonumber(b)),1-tonumber(a)
+	end
 	if rgb then
 		local r, g, b = text:match("^%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*$")
 		if r and math.max(tonumber(r), tonumber(g), tonumber(b)) <= 255 then
@@ -1152,6 +1173,11 @@ function ColorPicker.create(window, section, options)
 			Transparency={Alpha},Code={Mode,Box,Sample},Preview={Live.root},Actions={Apply,Reset},
 		},plan)
 		paintPopup=Menu.mount(window,Panel,plan,original,originalAlpha,n,selectColor,change)
+		local resetTabs
+		if plan.tabStyle then
+			resetTabs=require(script.Parent.Parent.Views.PickerTabs).mount(window,Panel,plan,self,depth,
+				function() return Color3.fromHSV(h,s,v),transparency end,selectColor)
+		end
 		UI:drag(window,Alpha,function(p)
 			local x,y=UI:ratio(Alpha,p)
 			transparency=plan.vertical and y or 1-x
@@ -1179,8 +1205,8 @@ function ColorPicker.create(window, section, options)
 		end)
 		Mode.Activated:Connect(function() rgb = not rgb update() end)
 		Value.FocusLost:Connect(function()
-			local color = parse(Value.Text, rgb)
-			if color then selectColor(color) else Title.Text = "Invalid color" end
+			local color,opacity = parse(Value.Text, rgb)
+			if color then selectColor(color,opacity) else Title.Text = "Invalid color" end
 		end)
 		Sample.Activated:Connect(function()
 			-- Pick an existing interface color. This never samples the desktop.
@@ -1203,7 +1229,8 @@ function ColorPicker.create(window, section, options)
 			selectColor(initial)
 		end)
 		Apply.Activated:Connect(function()
-			local color = parse(Value.Text, rgb)
+			local color,opacity = parse(Value.Text, rgb)
+			if opacity then transparency=opacity end
 			if not color then Title.Text = "Invalid color" return end
 			if window.colorDraft ~= draft then return end
 			window.colorDraft = nil
@@ -1216,6 +1243,7 @@ function ColorPicker.create(window, section, options)
 			panel = Panel, owner = self, id = plan.id, width = plan.width, height = plan.height, order = order,
 			design = window.design, color = original, alpha = originalAlpha, depth = depth,
 			restart = function()
+				if resetTabs then resetTabs() end
 				local tray = Panel:FindFirstChild("Samples")
 				if tray then tray:Destroy() end
 				for _, outline in ipairs(outlines) do outline.Transparency = 1 end
@@ -2447,6 +2475,21 @@ function Dropdown.create(window, section, options, currentChoice)
 		end
 		local paging = self.paged
 		local searchable = options.search == true or (not chips and (paging or #values > 7))
+		if (id==23 or id==24) and not searchable and not chips and #values>0 then
+			local view=require(script.Parent.Parent.Views.Menu)
+			local panel,refresh=view.menu(window,Box,Arrow,depth,values,function() return self.value end,function(item)
+				if not multi then self:set(item) return end
+				local selected=self:getValue()
+				local i=table.find(selected,item)
+				if i then table.remove(selected,i) else table.insert(selected,item) end
+				self:set(selected)
+			end,nil,multi,self.animation,Theme,nil,id==24)
+			self.panel,self.refreshList=panel,refresh
+			panel.Destroying:Connect(function()
+				if self.panel==panel then self.panel,self.refreshList=nil,nil end
+			end)
+			return panel
+		end
 		local inset = paging and 32 or 0
 		local header = searchable and 46 or 7
 		local top = header + inset
@@ -3135,12 +3178,19 @@ return ItemGrid
 <Item class="ModuleScript" referent="RBX00000000000000000000000000000013"><Properties><string name="Name">Keybind</string><ProtectedString name="Source"><![CDATA[local Validate = require(script.Parent.Parent.Modules.Validate)
 -- One keyboard listener per window. Key names and enabled states are saved by ID.
 local Keybind = {}
+local Variants=require(script.Parent.Parent.Modules.Variants)
+local Effects=require(script.Parent.Parent.Modules.Effects)
+local function inputName(input)
+	if input.UserInputType==Enum.UserInputType.Keyboard then return input.KeyCode.Name end
+	if input.UserInputType==Enum.UserInputType.MouseButton2 or input.UserInputType==Enum.UserInputType.MouseButton3 then return input.UserInputType.Name end
+end
 local Popup = require(script.Parent.Popup)
 Keybind.modes = {"Press","Hold","Toggle","Release"}
 local Input = game:GetService("UserInputService")
 local reserved = {Unknown=true, Escape=true, RightShift=true, Backspace=true, Delete=true}
 
 function Keybind.valid(name)
+	if name=="MouseButton2" or name=="MouseButton3" then return true end
 	if name == "" then return true end
 	if type(name) ~= "string" or #name > 40 or reserved[name] or not name:match("^[%w]+$") then return false end
 	local ok,key = pcall(function() return Enum.KeyCode[name] end)
@@ -3153,7 +3203,7 @@ function Keybind.copy(values)
 	for id,row in pairs(values) do
 		if type(id)=="string" and #id<=256 and type(row)=="table" and Keybind.valid(row.key) and type(row.enabled)=="boolean" then
 			local mode = table.find(Keybind.modes,row.mode) and row.mode or "Press"
-			result[id] = {key = row.key, enabled = row.enabled, mode = mode, active = mode=="Toggle" and row.active==true and row.enabled and row.key~=""}
+			result[id] = {key = row.key, listed=row.listed~=false, enabled = row.enabled, mode = mode, active = mode=="Toggle" and row.active==true and row.enabled and row.key~=""}
 		end
 	end
 	return result
@@ -3162,7 +3212,7 @@ end
 function Keybind.snapshot(window)
 	local result = Keybind.copy(window.savedBinds)
 	for _, bind in ipairs(window.bindings) do
-		result[bind.id] = {key = bind.key, enabled = bind.enabled, mode = bind.mode, active = bind.mode=="Toggle" and bind.active or false}
+		result[bind.id] = {key = bind.key, listed=bind.listed~=false, enabled = bind.enabled, mode = bind.mode, active = bind.mode=="Toggle" and bind.active or false}
 	end
 	return result
 end
@@ -3231,9 +3281,21 @@ function Keybind.register(window, options)
 	bind.defaultMode = options.mode or "Press"
 	Validate.expect(table.find(Keybind.modes,bind.defaultMode)~=nil,"Keybind ["..id.."]","choose Press, Hold, Release or Toggle")
 	bind.mode,bind.active=bind.defaultMode,false
+	bind.kind="Keybind"
+	bind.listed=options.listed~=false
+	bind.defaultListed=bind.listed
+	bind.type=Variants.get(window,options,"Keybind") or 1
+	bind.animation=Effects.resolve(window,options,bind.type)
+	function bind:setListed(on)
+		assert(type(on)=="boolean","Expected boolean")
+		if self.listed==on then return end
+		self.listed=on
+		window.SaveManager:changed()
+		refresh(window)
+	end
 	local saved = window.savedBinds[id]
 	bind.key, bind.enabled = key, bind.initial
-	if saved then bind.key,bind.enabled,bind.mode,bind.active=saved.key,saved.enabled,saved.mode,saved.active end
+	if saved then bind.listed=saved.listed~=false bind.key,bind.enabled,bind.mode,bind.active=saved.key,saved.enabled,saved.mode,saved.active end
 	if duplicate(window,bind,bind.key) then bind.enabled,bind.active=false,false end
 	bind.hud = window.UI:text(window.keysRows,"Shortcut","",10,0,168,24,"SecondaryTextColor",false,12,nil,"Controls",true)
 	function bind:set(value,enabled)
@@ -3287,7 +3349,8 @@ function Keybind.restore(window, values, show, minimized)
 		for _,bind in ipairs(window.bindings) do
 			local row = window.savedBinds[bind.id]
 			bind.key,bind.enabled,bind.mode,bind.active,bind.down=bind.default,bind.initial,bind.defaultMode,false,false
-			if row then bind.key,bind.enabled,bind.mode,bind.active=row.key,row.enabled,row.mode,row.active end
+			bind.listed=bind.defaultListed
+			if row then bind.listed=row.listed~=false bind.key,bind.enabled,bind.mode,bind.active=row.key,row.enabled,row.mode,row.active end
 			if bind.key~="" and bind.enabled then
 				if used[bind.key] then bind.enabled,bind.active=false,false else used[bind.key]=true end
 			end
@@ -3297,8 +3360,8 @@ function Keybind.restore(window, values, show, minimized)
 end
 
 function Keybind.input(window,input,handled)
-	if input.UserInputType~=Enum.UserInputType.Keyboard then return false end
-	local key,owner = input.KeyCode.Name,window.capturing
+	local key,owner=inputName(input),window.capturing
+	if not key then return false end
 	if owner then
 		window:stopCapture()
 		if Input:GetFocusedTextBox() then return true end
@@ -3324,9 +3387,10 @@ function Keybind.input(window,input,handled)
 end
 
 function Keybind.ended(window,input)
-	if input.UserInputType~=Enum.UserInputType.Keyboard then return end
+	local key=inputName(input)
+	if not key then return end
 	for _,bind in ipairs(window.bindings) do
-		if bind.down and bind.key==input.KeyCode.Name then
+		if bind.down and bind.key==key then
 			release(bind)
 			local pulse={}
 			bind.released=pulse
@@ -3345,8 +3409,12 @@ end
 function Keybind.create(window, section, options)
 	Validate.options(options,"createKeybind")
 	local UI = window.UI
+	if not options.binding then options=Variants.restore(section,options,"Keybind") end
 	local bind = options.binding or Keybind.register(window,options)
 	local handle = section:row({text=bind.text, id=options.rowId or "Keybind/"..bind.id, save=false},22,"Keybind")
+	handle.type,handle.animation=bind.type,bind.animation
+	if not options.rowId then bind.root=handle.root end
+	if bind.type>1 then return require(script.Parent.Parent.Views.Keybind).mount(window,handle.root,bind,section.depth,refresh) end
 	local label = UI:caption(handle.root,"Label",bind.text,0,0,UI:span(120),22)
 	-- Let Roblox measure each binding. Padding belongs to the key, not the row.
 	local Key = UI:text(handle.root,"Key","",UI:span(41),2,0,18,"PrimaryTextColor",true,11,"TextButton","Values")
@@ -3441,7 +3509,7 @@ function Panel.refresh(window, animate)
 	panel.Visible = window.showKeybinds and not window.hidden
 	local count = 0
 	for _, bind in ipairs(window.bindings) do
-		local active = bind.key ~= "" and bind.enabled
+		local active = bind.key ~= "" and bind.enabled and bind.listed~=false
 		bind.hud.Visible = active
 		bind.hud.Position = UDim2.fromOffset(10,count*24)
 		local status = bind.down and (bind.mode=="Hold" and "Holding" or "Pressed") or bind.released and "Released" or bind.mode
@@ -4517,6 +4585,11 @@ function Popup.close(window, depth, immediate)
 			if window.addonBody.Parent and window.root.Parent then window.addonBody.Parent = window.root end
 			window.addonBody = nil
 		end
+		local arrow=window.menuArrows and window.menuArrows[i]
+		if arrow then
+			window.menuArrows[i]=nil
+			if arrow.icon.Parent and not window.destroyed then motion:play(arrow.icon,arrow.seconds,{Rotation=0}) end
+		end
 		local panel = layer:FindFirstChild("Panel")
 		local scale = panel and panel:FindFirstChild("Reveal")
 		local cache = window.pickerCache
@@ -4529,7 +4602,14 @@ function Popup.close(window, depth, immediate)
 			end
 			layer:Destroy()
 		end
-		if not immediate and scale and panel:GetAttribute("Animation")~=0 and motion:duration(0.11) > 0 then
+		if not immediate and panel and panel:GetAttribute("Fold") and motion:duration(.1)>0 then
+			layer.Interactable=false
+			layer.ZIndex=9
+			local dismiss=layer:FindFirstChild("HitArea")
+			if dismiss then dismiss.Visible=false end
+			local closing=motion:play(panel,.1,{Size=offset(panel.Size.X.Offset,0)})
+			closing.Completed:Once(release)
+		elseif not immediate and scale and panel:GetAttribute("Animation")~=0 and motion:duration(0.11) > 0 then
 			layer.Interactable = false
 			layer.ZIndex = 9
 			local dismiss = layer:FindFirstChild("HitArea")
@@ -4566,7 +4646,7 @@ local function place(window, panel, anchor, width, height, dockEdge)
 	local size = anchor.AbsoluteSize/scale
 	local x,y = a.X+size.X-width, a.Y+size.Y+5
 	local parent = anchor:FindFirstAncestor("Panel")
-	local side = parent ~= nil or anchor.Name=="More" or anchor.Name=="Swatch" or anchor.Name=="HitArea"
+	local side = not dockEdge and (parent ~= nil or anchor.Name=="More" or anchor.Name=="Swatch" or anchor.Name=="HitArea")
 	local ax,ay = 1,0
 	if dockEdge then
 		-- Horizontal tab menus open toward the page, including on a detached rail.
@@ -4612,7 +4692,7 @@ function Popup.open(window, anchor, width, height, depth, color, dockEdge, anima
 	-- Keep active menus above notifications and below the confirmation veil.
 	Layer.ZIndex = 30 + depth
 	Dismiss.Activated:Connect(function() Popup.close(window, depth) end)
-	local Panel = reuse or UI:box(Layer, "Panel", 0, 0, width, height, color or "Section", 11, "TextButton")
+	local Panel = reuse or UI:box(Layer, "Panel", 0, 0, width, height, color or "Section", (dockEdge=="List" or dockEdge=="Bind") and 0 or 11, "TextButton")
 	if reuse then Panel.Parent = Layer Panel.Rotation = 0 end
 	Panel.ZIndex = 2
 	place(window, Panel, anchor, width, height, dockEdge)
@@ -5158,7 +5238,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 	window.notificationPosition = options.notificationPosition == "Screen" and "Screen" or "Window"
 	window.smoothDragging = options.smoothDragging ~= false
 	window.dragSmoothing = math.round(options.dragSmoothing or 110)
-	local defaults = {watermark = options.watermark == true, tagX = 0.985, tagY = 0.02, smoothDragging = window.smoothDragging, dragSmoothing = window.dragSmoothing, uiScale = window.uiScale, floatSide=window.floatSide, dock = window.dock, floatX = window.floatX, floatY = window.floatY, tabHeight = window.tabHeight, width = width, height = height, tabWidth = tabs, x = 0.5, y = 0.5, collapsed = false}
+	local defaults = {titleEffect=window.titleEffect, watermarkStyle=window.watermarkStyle, watermarkFields=table.clone(window.watermarkFields), watermark = options.watermark == true, tagX = 0.985, tagY = 0.02, smoothDragging = window.smoothDragging, dragSmoothing = window.dragSmoothing, uiScale = window.uiScale, floatSide=window.floatSide, dock = window.dock, floatX = window.floatX, floatY = window.floatY, tabHeight = window.tabHeight, width = width, height = height, tabWidth = tabs, x = 0.5, y = 0.5, collapsed = false}
 	-- x and y are fractions of the free space, independent of resolution or UI scale.
 	local xRatio, yRatio = 0.5, 0.5
 	if window.layoutPolicy.centerWithDock then
@@ -5369,6 +5449,7 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 			colorTransparency = table.clone(self.colorTransparency),
 			dock = self.dock, floatX = self.floatX, floatY = self.floatY,
 			keybinds = Keybind.snapshot(self), showKeybinds = self.showKeybinds,
+			titleEffect=self.titleEffect, watermarkStyle=self.watermarkStyle, watermarkFields=table.clone(self.watermarkFields),
 			watermark = self.watermark, tagX = self.tagX, tagY = self.tagY,
 			keysX = self.keysX, keysY = self.keysY, keysMinimized = self.keysMinimized,
 			x = xRatio, y = yRatio, collapsed = self.collapsed, livePreview = self.livePreview,
@@ -5433,6 +5514,9 @@ function Resize.attach(window, options, screen, titleBar, searchField, layout)
 		if restoreLock then self:chooseDockLock(saved.dockLocked) end
 		self.batchDock = nil
 		if saved.uiScale then self:setScale(saved.uiScale) else fit() end
+		if saved.titleEffect then self:setTitleEffect(saved.titleEffect) end
+		if saved.watermarkStyle then self:setWatermarkStyle(saved.watermarkStyle) end
+		if saved.watermarkFields then self:setWatermarkFields(saved.watermarkFields) end
 		if saved.watermark ~= nil then
 			self.tagX, self.tagY = saved.tagX or self.tagX, saved.tagY or self.tagY
 			self:setWatermark(saved.watermark)
@@ -6146,6 +6230,7 @@ function Section.create(window, parent, options)
 	local UI = window.UI
 	local saved=window.designElements["section/"..(options.id or options.flag or options.text)]
 	local n = saved and saved.family=="Section" and saved.type or Variants.get(window,options,"Section")
+	local animation=saved and saved.family=="Section" and saved.animation or options.animation
 	local width = options.width or 238
 	local padding = window.design.SectionPadding
 	if n==15 then padding=math.max(12,padding) end
@@ -6165,7 +6250,7 @@ function Section.create(window, parent, options)
 	local Root = UI:box(parent, options.text, 0, 0, width, 40, "Section", 12)
 	local Title = UI:caption(Root, "Title", options.text, padding, 7, UI:span(2 * padding), 20, "PrimaryTextColor", nil, nil, "Section titles")
 	local section = setmetatable({
-		type = n,
+		type = n, animation = animation,
 		window = window, root = Root, title = Title, width = width - 2 * padding, padding = padding,
 		text = options.text, rows = {}, id = options.id or options.flag, depth = 1,
 	}, Section)
@@ -6227,7 +6312,9 @@ function Section.create(window, parent, options)
 			UI:outline(Root)
 
 		end
-		if number and number>20 then
+		if number and number>=31 and tabs then
+			-- The persistent strip owns the top edge, including while docked.
+		elseif number and number>20 then
 			require(script.Parent.Parent.Views.Finishes).apply(UI,Root,"Section",number)
 		else
 			Skins.section(UI,Root,Title,padding,number,ordinal,tabs)
@@ -6242,6 +6329,11 @@ function Section.create(window, parent, options)
 	window.designSections[section]=true
 	if not tabs then return section end
 	Title.Parent.Visible = false
+	if n and n>=31 then
+		section.tabStrip=window:createTabStrip(Root,{tabs=tabs,type=n-30,x=5,y=5,width=UI:span(10),
+			animation=animation,callback=function(name) section:selectTab(name) end})
+		section.tabViews=section.tabStrip.views
+	else
 	section.tabViews = {}
 	for i, name in ipairs(tabs) do
 		local button = UI:box(Root, name, 0, 0, 0, 30, "Control", 7, "TextButton",false)
@@ -6252,6 +6344,7 @@ function Section.create(window, parent, options)
 		line.Position = UDim2.new(0.5, -9, 0, 25)
 		section.tabViews[name] = {button = button, label = label, line = line}
 		button.Activated:Connect(function() section:selectTab(name) end)
+	end
 	end
 	local initial = tabs[1]
 	section:selectTab(initial, true)
@@ -6269,12 +6362,14 @@ function Section:selectTab(name, quiet)
 	assert(self.tabViews and self.tabViews[name], "Unknown section tab " .. tostring(name))
 	if not quiet and self.selectedTab ~= name then self.window.SaveManager:changed() end
 	self.selectedTab, self.layoutHeight = name, nil
+	if self.tabStrip then self.tabStrip:select(name,true) else
 	for key, view in pairs(self.tabViews) do
 		local selected = key == name
 		view.line.Visible = selected
 		self.window.UI.surfaces:attach(view.button,"subtabs",nil,selected)
 		self.window.Theme:bind(view.label, {TextColor3 = selected and "PrimaryTextColor" or "Muted"}, 0.12)
 		self.window.Theme:bind(view.button, {BackgroundColor3 = selected and "TabOnColor" or "Control"}, 0.12)
+	end
 	end
 	if not quiet and self.window.active and not self.window.pageBuild then
 		require(script.Parent.Popup).close(self.window)
@@ -7005,6 +7100,16 @@ local function general(window, page)
 		suffix = " ms", save = false, tip = "Higher values make the window follow more gradually.",
 		callback = function(ms) window:setDragSmoothing(ms) end,
 	})
+	local options = require(script.Parent.Parent.Modules.OverlayOptions)
+	local overlays = section(window, page, 2, "Title and watermark")
+	window.titleChoice = overlays:createDropdown({text="Title effect",list=options.effects,default=window.titleEffect,save=false,
+		callback=function(value) window:setTitleEffect(value) end})
+	window.tagToggle = overlays:createToggle({text="Show watermark",state=window.watermark,save=false,
+		callback=function(value) window:setWatermark(value) end})
+	window.tagStyle = overlays:createDropdown({text="Watermark style",list=options.styles,default=options.styles[window.watermarkStyle],save=false,
+		callback=function(value) window:setWatermarkStyle(table.find(options.styles,value)) end})
+	window.tagFields = overlays:createDropdown({text="Watermark fields",list=options.fields,multi=true,default=table.clone(window.watermarkFields),save=false,
+		callback=function(values) window:setWatermarkFields(values) end})
 	local notices = section(window, page, 2, "Notifications")
 	notices:createNotificationPicker({text = "Position"})
 	notices:createButton({text = "Test notifications", callback = function()
@@ -7846,14 +7951,15 @@ end
 
 return Visibility
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000002d"><Properties><string name="Name">Watermark</string><ProtectedString name="Source"><![CDATA[-- An optional independent overlay. Keep normalized coordinates so a saved
--- position survives resolution changes. The developer supplies the caption.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000002d"><Properties><string name="Name">Watermark</string><ProtectedString name="Source"><![CDATA[-- Normalize position against the space left after measuring the caption.
 local Validate = require(script.Parent.Parent.Modules.Validate)
+local Options = require(script.Parent.Parent.Modules.OverlayOptions)
+local Tabs = require(script.Parent.Parent.Views.PanelTabs)
 local Watermark = {}
 
 function Watermark.attach(window, options)
 	local ui, screen = window.UI, window.viewport
-	local frame, label
+	local frame, label, probe, accent, rim, corner, clock
 	local text = options.watermarkText or options.title or options.name or "Leny"
 	window.tagX, window.tagY = 0.985, 0.02
 
@@ -7865,52 +7971,110 @@ function Watermark.attach(window, options)
 		local x, y = bounds()
 		frame.Position = UDim2.fromOffset(math.round(x * window.tagX), math.round(y * window.tagY))
 	end
-	local function create()
-		frame = ui:box(screen, "Watermark", 0, 0, 180, 34, "Section", 10, "TextButton")
-		frame.ZIndex = 9
-		ui:outline(frame)
-		ui.surfaces:attach(frame,"panels",4)
-		ui:box(frame, "Accent", 10, 9, 3, 16, "PrimaryColor", 2)
-		label = ui:text(frame, "Title", text, 22, 0, ui:span(32), 34, "PrimaryTextColor", false, nil, nil, "Tabs", true)
-		local start
-		ui:drag(window, frame, function(point, origin)
-			start = start or frame.Position
-			local x, y = bounds()
-			window.tagX = math.clamp((start.X.Offset + point.X - origin.X) / math.max(1, x), 0, 1)
-			window.tagY = math.clamp((start.Y.Offset + point.Y - origin.Y) / math.max(1, y), 0, 1)
-			place()
-		end, nil, function() start = nil end)
-		screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(place)
-		window.watermarkFrame = frame
+	local function measure()
+		if not frame or not frame.Parent then return end
+		local classic = window.watermarkStyle == 1
+		local pad = classic and 32 or 24
+		local minWidth = classic and (#window.watermarkFields > 0 and 270 or 180) or 74
+		probe.FontFace,probe.TextSize,probe.Text=label.FontFace,label.TextSize,label.Text
+		local width = math.ceil(probe.TextBounds.X) + pad + 4
+		local glyphs = label:FindFirstChild("Glyphs")
+		if glyphs and glyphs.Visible then width = math.max(width,glyphs.Size.X.Offset + pad + 2) end
+		width = math.min(math.max(width,minWidth),math.max(1,screen.AbsoluteSize.X-8))
+		frame.Size = UDim2.fromOffset(width, classic and 34 or 28)
+		place()
 	end
-	function window:setWatermark(enabled, caption)
-		Validate.expect(type(enabled) == "boolean", "setWatermark", "expected a boolean")
-		if caption ~= nil then text = Validate.text(caption, "watermarkText") end
-		if self.watermark ~= enabled then self.SaveManager:changed() end
-		self.watermark = enabled
-		if enabled and not frame then create() end
-		if frame then
-			label.Text, frame.Visible = text, enabled and not self.hidden
-			place()
+	local function update(rate)
+		if not frame then return end
+		local parts = {text}
+		for _, field in ipairs(window.watermarkFields) do
+			local detail
+			if field=="FPS" then detail=rate.." fps"
+			elseif field=="Time" then detail=os.date("%H:%M")
+			elseif field=="Date" then detail=os.date("%Y-%m-%d")
+			elseif field=="Build" then detail="v"..game.PlaceVersion
+			elseif field=="Ping" then detail=math.round(game.Players.LocalPlayer:GetNetworkPing()*1000).." ms" end
+			table.insert(parts,detail)
+		end
+		label.Text = table.concat(parts,window.watermarkStyle==1 and "    ·    " or "  |  ")
+		measure()
+	end
+	local function refresh()
+		if clock then clock:Disconnect() clock=nil end
+		if not frame then return end
+		local style = window.watermarkStyle
+		accent.Visible, rim.Visible = style==1, style==2
+		corner.CornerRadius = UDim.new(0,({10,3,14})[style])
+		label.Position = UDim2.fromOffset(style==1 and 22 or 12,0)
+		label.Size = UDim2.new(1,style==1 and -32 or -24,1,0)
+		frame.Visible = window.watermark and not window.hidden
+		update("--")
+		if window.watermark and #window.watermarkFields>0 then
+			local dt, frames = 0, 0
+			clock = game:GetService("RunService").RenderStepped:Connect(function(step)
+				if not frame.Visible then dt,frames=0,0 return end
+				dt+=step
+				frames+=1
+				if dt<.5 then return end
+				update(math.round(frames/dt))
+				dt,frames=0,0
+			end)
 		end
 	end
-	window:setWatermark(options.watermark == true)
-	if options.liveWatermark then
-		local dt,frames=0,0
-		local clock=game:GetService("RunService").RenderStepped:Connect(function(step)
-			if not frame or not frame.Visible then return end
-			dt+=step
-			frames+=1
-			if dt<.5 then return end
-			frame.Size=UDim2.fromOffset(270,34)
-			label.Text=string.format("%s    ·    %d fps    ·    %s",text,math.round(frames/dt),os.date("%H:%M"))
-			dt,frames=0,0
+	local function create()
+		frame = ui:box(screen,"Watermark",0,0,180,34,"Section",10,"TextButton")
+		frame.ZIndex = 9
+		corner = frame:FindFirstChildWhichIsA("UICorner")
+		ui:outline(frame)
+		ui.surfaces:attach(frame,"panels",4)
+		accent = ui:box(frame,"Accent",10,9,3,16,"PrimaryColor",2)
+		rim = ui:box(frame,"Rim",0,0,ui:span(),4)
+		Tabs.rim(ui,rim)
+		label = ui:text(frame,"Title",text,22,0,ui:span(32),34,"PrimaryTextColor",false,nil,nil,"Tabs")
+		label.ClipsDescendants=true
+		label.TextTruncate=Enum.TextTruncate.AtEnd
+		probe=ui:make("TextLabel",frame,{Name="Measure",Visible=false,Size=UDim2.fromOffset(8192,64)})
+		probe:GetPropertyChangedSignal("TextBounds"):Connect(measure)
+		label:GetPropertyChangedSignal("FontFace"):Connect(measure)
+		label:GetPropertyChangedSignal("TextSize"):Connect(measure)
+		local start
+		ui:drag(window,frame,function(point,origin)
+			start=start or frame.Position
+			local x,y=bounds()
+			window.tagX=math.clamp((start.X.Offset+point.X-origin.X)/math.max(1,x),0,1)
+			window.tagY=math.clamp((start.Y.Offset+point.Y-origin.Y)/math.max(1,y),0,1)
 			place()
-		end)
-		return clock
+		end,nil,function() start=nil window.SaveManager:changed() end)
+		screen:GetPropertyChangedSignal("AbsoluteSize"):Connect(measure)
+		window.watermarkFrame=frame
 	end
+	function window:setWatermark(enabled, caption)
+		Validate.expect(type(enabled)=="boolean","setWatermark","expected a boolean")
+		if caption~=nil then text=Validate.text(caption,"watermarkText") end
+		if self.watermark~=enabled then self.SaveManager:changed() end
+		self.watermark=enabled
+		if enabled and not frame then create() end
+		if self.tagToggle then self.tagToggle:set(enabled,true) end
+		refresh()
+	end
+	function window:setWatermarkFields(fields)
+		self.watermarkFields=assert(Options.readFields(fields),"Expected unique watermark fields")
+		if self.tagFields then self.tagFields:set(table.clone(self.watermarkFields),true) end
+		self.SaveManager:changed()
+		refresh()
+	end
+	function window:setWatermarkStyle(style)
+		assert(type(style)=="number" and Options.styles[style],"Invalid watermark style")
+		self.watermarkStyle=style
+		if self.tagStyle then self.tagStyle:set(Options.styles[style],true) end
+		self.SaveManager:changed()
+		refresh()
+	end
+	window:setWatermarkStyle(options.watermarkStyle or 1)
+	window:setWatermarkFields(options.watermarkFields or (options.liveWatermark and {"FPS","Time"} or {}))
+	window:setWatermark(options.watermark==true)
+	return {Disconnect=function() if clock then clock:Disconnect() clock=nil end end}
 end
-
 return Watermark
 ]]></ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="RBX0000000000000000000000000000002e"><Properties><string name="Name">Window</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Keybind)
@@ -8027,12 +8191,13 @@ function Window.create(window, options)
 		surface = Sidebar, railLine = RailLine, line = SidebarLine, tabs = Tabs,
 		page = Page, rail = RailSurface, secondary = TabSurface,
 	}, Screen, options)
+	local watermarkClock = require(script.Parent.Watermark).attach(window, options)
+	local stopTitle = require(script.Parent.Parent.Views.TitleMotion).attach(window, options)
 	Resize.attach(window, options, Screen, TitleBar, SearchField, function(width, height, reveal)
 		Header.place(window,width)
 		Dock.layout(window, width, height, reveal)
 	end)
 
-	local watermarkClock = require(script.Parent.Watermark).attach(window, options)
 	require(script.Parent.Visibility).attach(window, options)
 	local events = {}
 	events[1] = Input.InputChanged:Connect(function(input)
@@ -8093,6 +8258,7 @@ function Window.create(window, options)
 		window.cancelVisibility()
 		for _, event in ipairs(events) do event:Disconnect() end
 		table.clear(events)
+		stopTitle()
 		if watermarkClock then watermarkClock:Disconnect() watermarkClock=nil end
 		window.stopFollowing()
 		window.SaveManager:cancelAutoSave()
@@ -8109,6 +8275,7 @@ function Window.create(window, options)
 		for _,row in pairs(window.Flags) do
 			if row.releaseRenderer then row.releaseRenderer() end
 		end
+		require(script.Parent.Parent.Modules.Pixel).dispose(UI)
 		UI.Motion:destroy()
 		window.Theme:destroy()
 		table.clear(window.Flags)
@@ -8140,7 +8307,7 @@ return table.freeze({dock = "Left", gap = 10, singleColumn = true, compact = tru
 return table.freeze({dock = "Left", gap = 12, threshold = 428})
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000052"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000036"><Properties><string name="Name">Appearance</string><ProtectedString name="Source"><![CDATA[-- Visual styles affect surfaces and typography. Navigation is chosen independently.
+<Item class="Folder" referent="RBX00000000000000000000000000000054"><Properties><string name="Name">Modules</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000036"><Properties><string name="Name">Appearance</string><ProtectedString name="Source"><![CDATA[-- Visual styles affect surfaces and typography. Navigation is chosen independently.
 local Policy=require(script.Parent.LayoutPolicy)
 local Presets=require(script.Parent.Parent.Themes.Presets)
 local Validate=require(script.Parent.Validate)
@@ -8992,7 +9159,7 @@ function Profile.read(options)
 	Validate.expect(type(data)=="table" and data.format=="LenyDesign/1","designProfile","missing LenyDesign/1 data")
 	Validate.expect(type(data.elements)=="table","designProfile","expected elements")
 	local result=table.clone(options)
-	for _,key in ipairs({"types","animation","layout","design","styleMode","spacing","sectionSpacing","controlPadding","appearanceOptions","surfaceEffects","header","pickerOrder","pickerPopupType"}) do
+	for _,key in ipairs({"types","animation","layout","design","styleMode","spacing","sectionSpacing","controlPadding","appearanceOptions","surfaceEffects","header","pickerOrder","pickerPopupType","titleEffect","watermarkStyle","watermarkFields"}) do
 		if result[key]==nil then result[key]=data[key] end
 	end
 	if data.needsHooks then
@@ -9015,6 +9182,7 @@ function Profile.snapshot(w)
 	local data={format="LenyDesign/1",types=w.types,animation=w.animation,design=design,
 		surfaceEffects=require(script.Parent.SurfaceEffects).snapshot(w),
 		pickerPopupType=w.pickerPopupType,
+		titleEffect=w.titleEffect,watermarkStyle=w.watermarkStyle,watermarkFields=table.clone(w.watermarkFields),
 		pickerOrder=w.savePicker and table.clone(w.pickerOrder) or nil,
 		header=w.saveHeader and require(script.Parent.Header).read(w.header) or nil,
 		spacing=next(w.spacing) and table.clone(w.spacing) or nil,
@@ -9045,14 +9213,14 @@ function Profile.snapshot(w)
 	for _, page in ipairs(w.previewPages or {}) do
 		for _, column in ipairs(page.previewIndex or {}) do
 			for _, section in ipairs(column) do
-				keep("section/"..section.id, "Section", section.type, nil)
+				keep("section/"..section.id, "Section", section.type, section.animation)
 				for _, row in ipairs(section.rows) do recordControl(row.id, row) end
 			end
 		end
 	end
 	for id, control in pairs(w.Flags) do recordControl(id, control) end
 	for section in pairs(w.designSections) do
-		if section.id and section.root.Parent then keep("section/"..section.id,"Section",section.type,nil) end
+		if section.id and section.root.Parent then keep("section/"..section.id,"Section",section.type,section.animation) end
 	end
 	return data
 end
@@ -9143,10 +9311,13 @@ return table.freeze(Effects)
 ]]></ProtectedString></Properties></Item>
 <Item class="ModuleScript" referent="RBX0000000000000000000000000000003c"><Properties><string name="Name">Fonts</string><ProtectedString name="Source"><![CDATA[-- Store readable names in profiles. Resolve the Roblox Font only when the choice changes.
 local Fonts = {}
-Fonts.families = {"Montserrat", "Builder Sans", "Source Sans", "Roboto", "Roboto Mono"}
+local Pixel=require(script.Parent.Pixel)
+Fonts.families = {"Montserrat", "Builder Sans", "Source Sans", "Roboto", "Roboto Mono", "Pixel", "Jura"}
 Fonts.styles = {"Light", "Regular", "Medium", "Bold", "Italic", "Bold italic"}
 
 local families = {
+	Pixel = Font.fromEnum(Enum.Font.Jura).Family,
+	Jura = Font.fromEnum(Enum.Font.Jura).Family,
 	Montserrat = "rbxassetid://11702779517",
 	["Builder Sans"] = Font.fromEnum(Enum.Font.BuilderSans).Family,
 	["Source Sans"] = Font.fromEnum(Enum.Font.SourceSans).Family,
@@ -9169,6 +9340,7 @@ local faces = {}
 local function face(family, style)
 	local cache = faces[family]
 	if not cache then cache = {} faces[family] = cache end
+	if family=="Pixel" and style=="Regular" then style="Medium" end
 	if cache[style] then return cache[style] end
 	local italic = style == "Italic" or style == "Bold italic"
 	local weight = style == "Bold italic" and "Bold" or style == "Italic" and "Regular" or style
@@ -9206,7 +9378,8 @@ local function resolve(window, role)
 	-- A title follows the size of its rows until explicitly sized on its own.
 	local controls = window.labelFonts.Controls
 	local inherited = role == "Section titles" and controls and controls.size
-	return row.font or window.font, row.fontStyle or style, row.size or inherited or all.size or window.design[sizes[role]] or window.design.FontSize or defaultSizes[role]
+	local family = row.font or window.font
+	return family, row.fontStyle or style, row.size or inherited or all.size or (family=="Pixel" and 12) or window.design[sizes[role]] or window.design.FontSize or defaultSizes[role]
 end
 
 -- TextScaled constraints are in rendered pixels. Only remeasure constrained
@@ -9226,6 +9399,8 @@ local function styleLabel(UI, label, entry)
 	local size = style.size or entry.size
 	label.FontFace, label.TextSize = style.face, size
 	cap(UI,label,entry,size)
+	entry.pixel=style.pixel
+	if entry.render then entry.render() elseif entry.pixel then Pixel.attach(UI,label,entry) end
 end
 
 function Fonts.track(UI, label, role, size, fit)
@@ -9273,9 +9448,10 @@ function Fonts.apply(window, family, style, overrides)
 	for _, role in ipairs(Fonts.roles) do
 		local f, s, size = resolve(window, role)
 		local previous, nextFace = UI.faces[role], face(f, s)
-		if previous and previous.face == nextFace and previous.size == size then continue end
+		local pixel=f=="Pixel" and (s=="Regular" or s=="Medium" or s=="Bold")
+		if previous and previous.face == nextFace and previous.size == size and previous.pixel==pixel then continue end
 		-- Preserve unchanged role entries so wrapped labels keep their measured bounds.
-		UI.faces[role] = {face = nextFace, size = size}
+		UI.faces[role] = {face = nextFace, size = size, pixel=pixel}
 		UI.labels[role] = UI.labels[role] or {}
 		for label, entry in pairs(UI.labels[role]) do styleLabel(UI, label, entry) end
 		changed = true
@@ -9884,6 +10060,7 @@ return draw
 -- Optional Leny/1 section. Only copy known preferences from imported configs.
 local Fonts = require(script.Parent.Fonts)
 local Layout = {}
+local Options = require(script.Parent.OverlayOptions)
 local Spacing=require(script.Parent.Spacing)
 
 local function number(value, low, high)
@@ -9959,6 +10136,9 @@ function Layout.read(raw)
 	if type(raw.plainSections)=="boolean" then result.plainSections=raw.plainSections end
 	if type(raw.keepFont)=="boolean" then result.keepFont=raw.keepFont end
 	if type(raw.panelVisible)=="boolean" then result.panelVisible=raw.panelVisible end
+	if table.find(Options.effects, raw.titleEffect) then result.titleEffect=raw.titleEffect end
+	if type(raw.watermarkStyle)=="number" and Options.styles[raw.watermarkStyle] then result.watermarkStyle=raw.watermarkStyle end
+	result.watermarkFields=Options.readFields(raw.watermarkFields)
 	if type(raw.watermark) == "boolean" then result.watermark = raw.watermark end
 	if type(raw.showKeybinds) == "boolean" then result.showKeybinds = raw.showKeybinds end
 	if type(raw.colorPlayback)=="boolean" then result.colorPlayback=raw.colorPlayback end
@@ -10440,7 +10620,33 @@ end
 
 return Motion
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000043"><Properties><string name="Name">PageFilter</string><ProtectedString name="Source"><![CDATA[-- A page filter changes layout only. It never mutates a control or builds another page.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000043"><Properties><string name="Name">OverlayOptions</string><ProtectedString name="Source"><![CDATA[-- One schema for the public setters, Settings and imported profiles.
+local Options = {
+	fields = {"FPS", "Ping", "Time", "Date", "Build"},
+	styles = {"Classic", "Bevel", "Capsule"},
+	effects = {"Still", "Wave", "Glimmer", "Wave + glimmer"},
+}
+
+function Options.readFields(raw)
+	if type(raw) ~= "table" then return nil end
+	local list = {}
+	for i, value in pairs(raw) do
+		if type(i) ~= "number" or i < 1 or i > #Options.fields or i%1 ~= 0 or not table.find(Options.fields, value) then return nil end
+		list[i] = value
+	end
+	local seen = {}
+	for i = 1, #Options.fields do
+		if list[i] then
+			if (i > 1 and not list[i-1]) or seen[list[i]] then return nil end
+			seen[list[i]] = true
+		end
+	end
+	return list
+end
+
+return Options
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000044"><Properties><string name="Name">PageFilter</string><ProtectedString name="Source"><![CDATA[-- A page filter changes layout only. It never mutates a control or builds another page.
 local PageFilter={}
 local offset=UDim2.fromOffset
 local icon=require(script.Parent.Icons)
@@ -10679,15 +10885,15 @@ function PageFilter.attach(w,Popup)
 end
 return PageFilter
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000044"><Properties><string name="Name">PageTabs</string><ProtectedString name="Source"><![CDATA[-- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000045"><Properties><string name="Name">PageTabs</string><ProtectedString name="Source"><![CDATA[-- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
 local Tabs={}
-Tabs.names=table.freeze({"Rounded","Segmented","Underline","Pills","Outline","Text only","Capsule","Raised","Dot","Inset","Solid","Dropdown","Fit labels","Short line","Center dot","Three dots","Split dash","Diamond","Tapered line","Micro line","Dot and line","Morse","Long and short","Slashes"})
+Tabs.names=table.freeze({"Rounded","Segmented","Underline","Pills","Outline","Text only","Capsule","Raised","Dot","Inset","Solid","Dropdown","Fit labels","Short line","Center dot","Three dots","Split dash","Diamond","Tapered line","Micro line","Dot and line","Morse","Long and short","Slashes","Beveled cap","Side brackets"})
 -- The dot and its configurable gap travel together when the row stretches.
 local dotSize=6
 function Tabs.dotSlot(w)
 	return dotSize+w.header.subtabDotGap
 end
-local bare={[3]=true,[4]=true,[5]=true,[6]=true,[8]=true,[9]=true,[12]=true,[14]=true,[15]=true,[16]=true,[17]=true,[18]=true,[19]=true,[20]=true,[21]=true,[22]=true,[23]=true,[24]=true}
+local bare={[3]=true,[4]=true,[5]=true,[6]=true,[8]=true,[9]=true,[12]=true,[14]=true,[15]=true,[16]=true,[17]=true,[18]=true,[19]=true,[20]=true,[21]=true,[22]=true,[23]=true,[24]=true,[25]=true,[26]=true}
 -- Measure only visible rows, once per text/face/size. Measuring a custom font
 -- may yield. Never suspend a dock layout or apply a stale result to a reused row.
 local textService=game:GetService("TextService")
@@ -10920,6 +11126,7 @@ function Tabs.row(w,button,label,active,heading)
 	local corner=button:FindFirstChildOfClass("UICorner")
 	if style and (style.n~=n or (n>=14 and style.align~=w.header.markAlign)) then
 		if style.bounds then style.bounds:Disconnect() end
+		if style.cap then style.cap:Destroy() end
 		if style.ink then style.ink:Destroy() end
 		if style.rect then style.rect:Destroy() end
 		if corner then corner.CornerRadius=style.radius end
@@ -10933,7 +11140,23 @@ function Tabs.row(w,button,label,active,heading)
 			style={n=n,radius=corner and corner.CornerRadius}
 			record.pageStyle=style
 			if corner and (n==4 or n==7) then corner.CornerRadius=UDim.new(.5,0) end
-			if n>=14 then
+			if n==25 or n==26 then
+				local cap=ui:box(button,"PageCap",0,0,ui:span(),0)
+				cap.Size=UDim2.fromScale(1,1)
+				style.cap=cap
+				if n==25 then
+					require(script.Parent.Parent.Views.PanelTabs).rim(ui,cap)
+					for _,x in ipairs({0,ui:span(1)}) do
+						local edge=ui:box(cap,"Side",x,3,1,0,"Line")
+						edge.Size=UDim2.new(0,1,1,-3)
+					end
+				else
+					for _,x in ipairs({1,ui:span(3)}) do
+						local edge=ui:box(cap,"Bracket",x,6,2,0,"PrimaryColor")
+						edge.Size=UDim2.new(0,2,1,-12)
+					end
+				end
+			elseif n>=14 then
 				style.align=w.header.markAlign
 				style.rect=ui:box(button,"MarkBounds",0,0,1,1)
 				style.parts=Tabs.drawMark(w,style.rect,n,style.align)
@@ -10948,6 +11171,10 @@ function Tabs.row(w,button,label,active,heading)
 					style.ink.Size=UDim2.new(1,-14,0,2)
 				end
 			elseif n==5 or n==10 then style.ink=edge(ui,button,"PrimaryColor") end
+		end
+		if style.cap and style.active~=active then
+			style.cap.Visible=active==true
+			if active and style.active~=nil then ui.Motion:pulse(style.cap,.92) end
 		end
 		if style.ink then
 			local prop=style.ink:IsA("UIStroke") and "Transparency" or "BackgroundTransparency"
@@ -10980,7 +11207,7 @@ function Tabs.row(w,button,label,active,heading)
 end
 return table.freeze(Tabs)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000045"><Properties><string name="Name">PickerLayout</string><ProtectedString name="Source"><![CDATA[-- A permutation keeps every control reachable. Individual pickers may
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000046"><Properties><string name="Name">PickerLayout</string><ProtectedString name="Source"><![CDATA[-- A permutation keeps every control reachable. Individual pickers may
 -- specify their own order. Otherwise the active window arrangement is used.
 local Picker={popup=require(script.Parent.Parent.Views.PickerPopup)}
 local names={"Standard","Code first","Actions first","Preview first","Compact tools"}
@@ -11065,7 +11292,7 @@ function Picker.editor(w,tab)
 					Picker.setPopup(w,table.find(available,name))
 				end})
 		end
-		choose:createPicker({text="Try popup",id="picker.preview",default=Color3.fromHex("89A8FA"),save=false})
+		choose:createPicker({text="Try popup",id="picker.preview",motion=true,default=Color3.fromHex("89A8FA"),save=false})
 		choose:createParagraph({text="Choose a menu, then open a swatch. Split menus keep the editor in its own column."})
 		local order=page:createSection({text="Block order",id="picker.layout"})
 		local list=table.clone(names)
@@ -11101,7 +11328,238 @@ function Picker.editor(w,tab)
 end
 return Picker
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000046"><Properties><string name="Name">ProfileStore</string><ProtectedString name="Source"><![CDATA[-- A file-capable host uses Leny's settings folder. Studio can use LenyStorage.server.luau.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000047"><Properties><string name="Name">Pixel</string><ProtectedString name="Source"><![CDATA[-- Original compact display face. One bit per column, one integer per row.
+-- Uppercase spans eight rows. Lowercase starts two rows down and descenders
+-- can use two more. The same strokes supply regular and bold lettering.
+local Pixel={}
+local glyphs={
+	A={30,33,33,33,63,33,33,33}, B={62,33,33,62,33,33,33,62},
+	C={30,33,32,32,32,32,33,30}, D={62,33,33,33,33,33,33,62},
+	E={31,16,16,30,16,16,16,31}, F={31,16,16,30,16,16,16,16},
+	G={30,33,32,32,39,33,33,30}, H={33,33,33,63,33,33,33,33},
+	I={7,2,2,2,2,2,2,7}, J={7,1,1,1,1,1,17,14},
+	K={33,34,36,56,36,34,33,33}, L={16,16,16,16,16,16,16,31},
+	M={65,99,85,73,65,65,65,65}, N={33,49,41,37,35,33,33,33},
+	O={30,33,33,33,33,33,33,30}, P={62,33,33,33,62,32,32,32},
+	Q={30,33,33,33,33,37,34,29}, R={62,33,33,33,62,36,34,33},
+	S={30,33,32,30,1,1,33,30}, T={127,8,8,8,8,8,8,8},
+	U={33,33,33,33,33,33,33,30}, V={65,65,65,34,34,20,20,8},
+	W={65,65,65,65,73,73,85,34}, X={33,33,18,12,12,18,33,33},
+	Y={65,65,34,20,8,8,8,8}, Z={63,1,2,4,8,16,32,63},
+	a={0,0,14,1,15,17,17,15}, b={16,16,30,17,17,17,17,30},
+	c={0,0,15,16,16,16,16,15}, d={1,1,15,17,17,17,17,15},
+	e={0,0,14,17,31,16,16,15}, f={3,4,15,4,4,4,4,4},
+	g={0,0,15,17,17,17,17,15,1,14}, h={16,16,30,17,17,17,17,17},
+	i={1,0,1,1,1,1,1,1}, j={1,0,1,1,1,1,1,1,1,6},
+	k={16,16,17,18,28,20,18,17}, l={1,1,1,1,1,1,1,1},
+	m={0,0,118,73,73,73,73,73}, n={0,0,30,17,17,17,17,17},
+	o={0,0,14,17,17,17,17,14}, p={0,0,30,17,17,17,17,30,16,16},
+	q={0,0,15,17,17,17,17,15,1,1}, r={0,0,11,12,8,8,8,8},
+	s={0,0,15,16,14,1,1,30}, t={4,4,15,4,4,4,4,3},
+	u={0,0,17,17,17,17,17,15}, v={0,0,17,17,17,10,10,4},
+	w={0,0,65,65,73,73,73,54}, x={0,0,17,10,4,4,10,17},
+	y={0,0,17,17,17,17,17,15,1,14}, z={0,0,31,2,4,8,16,31},
+	["0"]={14,17,17,17,17,17,17,14}, ["1"]={2,6,2,2,2,2,2,7},
+	["2"]={14,17,1,2,4,8,16,31}, ["3"]={30,1,1,14,1,1,1,30},
+	["4"]={2,6,10,18,31,2,2,2}, ["5"]={31,16,16,30,1,1,17,14},
+	["6"]={14,16,16,30,17,17,17,14}, ["7"]={31,1,2,2,4,4,8,8},
+	["8"]={14,17,17,14,17,17,17,14}, ["9"]={14,17,17,17,15,1,1,14},
+	[" "]={}, ["-"]={0,0,0,0,15}, ["."]={0,0,0,0,0,0,0,1},
+	[","]={0,0,0,0,0,0,0,1,2}, [":"]={0,0,0,1,0,0,1},
+	["/"]={1,1,2,2,4,4,8,8}, ["_"]={0,0,0,0,0,0,0,0,31},
+	["["]={7,4,4,4,4,4,4,4,7}, ["]"]={7,1,1,1,1,1,1,1,7},
+	["("]={1,2,4,4,4,4,4,2,1}, [")"]={4,2,1,1,1,1,1,2,4},
+	["%"]={49,74,76,50,38,25,41,70}, ["+"]={0,0,4,4,31,4,4},
+	["#"]={0,18,18,63,18,63,18,18}, ["!"]={1,1,1,1,1,1,0,1},
+	["?"]={14,17,1,2,4,4,0,4}, ["'"]={1,1},
+	["="]={0,0,0,31,0,31}, ["<"]={0,1,2,4,8,4,2,1}, [">"]={0,8,4,2,1,2,4,8},
+}
+for _,rows in pairs(glyphs) do
+	local bits=0
+	for _,row in ipairs(rows) do bits=bit32.bor(bits,row) end
+	rows.width=bits==0 and 2 or 32-bit32.countlz(bits)
+end
+
+function Pixel.width(text,bold)
+	if #text==0 or #text>70 then return end
+	local width=bold and -1 or -2
+	for i=1,#text do
+		local rows=glyphs[text:sub(i,i)]
+		if not rows then return end
+		width+=rows.width+2
+	end
+	return width
+end
+
+local height=12
+local function raster(text,width,bold,outline)
+	local pixels=buffer.create(width*height*4)
+	local function pass(shadow)
+		local x=1
+		for i=1,#text do
+			local rows=glyphs[text:sub(i,i)]
+			for y,bits in ipairs(rows) do
+				if bold then bits=bit32.bor(bits,bit32.lshift(bits,1)) end
+				local col=x+rows.width-(bold and 0 or 1)
+				while bits>0 do
+					if bit32.band(bits,1)==1 then
+						local at=(y*width+col)*4
+						if shadow then
+							for j=-1,1 do
+								for k=-1,1 do buffer.writeu32(pixels,at+(j*width+k)*4,0xff000000) end
+							end
+						else
+							buffer.writeu32(pixels,at,0xffffffff)
+						end
+					end
+					col-=1
+					bits=bit32.rshift(bits,1)
+				end
+			end
+			x+=rows.width+2
+		end
+	end
+	if outline then pass(true) end
+	pass(false)
+	return pixels
+end
+
+-- Share one bounded atlas within the window. A changed caption releases its
+-- old strip immediately. Allocation failure leaves the native label intact.
+local size=Vector2.new(512,512)
+local function atlas(ui)
+	if ui.pixelAtlas~=nil then return ui.pixelAtlas end
+	local ok,img=pcall(function()
+		return game:GetService("AssetService"):CreateEditableImage({Size=size})
+	end)
+	if not ok or not img then ui.pixelAtlas=false return end
+	local sheet={image=img,source=Content.fromObject(img),rows={},cache={}}
+	for i=1,math.floor(size.Y/height) do sheet.rows[i]={{x=0,width=size.X}} end
+	ui.pixelAtlas=sheet
+	return sheet
+end
+
+local function release(sheet,strip)
+	if not strip then return end
+	strip.users-=1
+	if strip.users>0 then return end
+	sheet.cache[strip.key]=nil
+	local row=sheet.rows[strip.row]
+	for i,slot in ipairs(row) do
+		if slot==strip then
+			strip.key=nil
+			local after=row[i+1]
+			if after and not after.key then strip.width+=after.width table.remove(row,i+1) end
+			local before=row[i-1]
+			if before and not before.key then before.width+=strip.width table.remove(row,i) end
+			break
+		end
+	end
+end
+
+local function acquire(sheet,key,text,width,bold,outline)
+	local found=sheet.cache[key]
+	if found then found.users+=1 return found end
+	for y,row in ipairs(sheet.rows) do
+		for i,slot in ipairs(row) do
+			if not slot.key and slot.width>=width then
+				local origin=Vector2.new(slot.x,(y-1)*height)
+				local region=Vector2.new(width,height)
+				sheet.image:WritePixelsBuffer(origin,region,raster(text,width,bold,outline))
+				if slot.width>width then
+					table.insert(row,i+1,{x=slot.x+width,width=slot.width-width})
+				end
+				slot.origin,slot.region,slot.width=origin,region,width
+				slot.row,slot.key,slot.users=y,key,1
+				sheet.cache[key]=slot
+				return slot
+			end
+		end
+	end
+end
+
+function Pixel.dispose(ui)
+	local sheet=ui.pixelAtlas
+	ui.pixelAtlas=false
+	if sheet then sheet.image:Destroy() end
+end
+
+-- Preserve the original Text, input hit area, theme bindings, and measurements.
+-- Text entry, rich text and non-Latin text always use the native renderer.
+function Pixel.attach(ui,label,entry)
+	if label:IsA("TextBox") or (label:IsA("TextButton") and label.Name~="Key" and label.Name~="Shortcut") then return end
+	local sheet=atlas(ui)
+	if not sheet then return end
+	local strip,image,mask
+	local function tint()
+		if image then
+			image.ImageColor3=label.TextColor3
+			image.ImageTransparency=label.TextTransparency
+		end
+	end
+	local function align()
+		if not strip then return end
+		local a=label.TextXAlignment
+		local x=a==Enum.TextXAlignment.Left and 0 or a==Enum.TextXAlignment.Right and 1 or .5
+		image.AnchorPoint=Vector2.new(x,.5)
+		image.Position=UDim2.new(x,x*2-1,.5,1)
+	end
+	-- Switch back to native fitting if a downsized window cannot preserve the
+	-- strokes or if a long caption would spill out of its label.
+	local outline=label.Name=="Readout" or label.Name=="Amount"
+	local function fit()
+		if not image or not image.Parent then return end
+		local size=image.AbsoluteSize
+		local visible=strip~=nil and size.Y>=10 and size.X<=label.AbsoluteSize.X+2.1
+		local stroke=outline and label:FindFirstChildWhichIsA("UIStroke")
+		if stroke then stroke.Enabled=not visible end
+		mask.Enabled=visible
+		image.Visible=visible
+	end
+	local function update()
+		if not ui.pixelAtlas or not label.Parent then return end
+		local text=label.Text
+		local bold=label.FontFace.Weight.Value>=700
+		local width=entry.pixel and (entry.limit or not label.TextWrapped) and not label.RichText and Pixel.width(text,bold)
+		local key=width and ((outline and "o" or "")..(bold and "b" or "r")..text)
+		if strip and strip.key==key then
+			image.Size=UDim2.fromOffset(math.round(strip.width*label.TextSize/12),label.TextSize)
+			fit()
+			return
+		end
+		release(sheet,strip)
+		strip=nil
+		if width and width<=510 then
+			strip=acquire(sheet,key,text,width+2,bold,outline)
+		end
+		if not strip then fit() return end
+		if not image then
+			mask=ui:make("UIGradient",label,{Name="GlyphMask",Transparency=NumberSequence.new(1)})
+			image=ui:make("ImageLabel",label,{Name="Glyphs",ImageContent=sheet.source,BorderSizePixel=0,
+				BackgroundTransparency=1,ResampleMode=Enum.ResamplerMode.Default})
+			label:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+			image:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+		end
+		image.ImageRectOffset=strip.origin
+		image.ImageRectSize=strip.region
+		image.Size=UDim2.fromOffset(math.round(strip.width*label.TextSize/12),label.TextSize)
+		align()
+		tint()
+		fit()
+	end
+	entry.render=update
+	for _,name in ipairs({"Text","FontFace","TextSize","RichText","TextWrapped"}) do
+		label:GetPropertyChangedSignal(name):Connect(update)
+	end
+	label:GetPropertyChangedSignal("TextXAlignment"):Connect(align)
+	label:GetPropertyChangedSignal("TextColor3"):Connect(tint)
+	label:GetPropertyChangedSignal("TextTransparency"):Connect(tint)
+	label.Destroying:Connect(function() release(sheet,strip) strip=nil end)
+	update()
+end
+return Pixel
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000048"><Properties><string name="Name">ProfileStore</string><ProtectedString name="Source"><![CDATA[-- A file-capable host uses Leny's settings folder. Studio can use LenyStorage.server.luau.
 local Store = {}
 local Http = game:GetService("HttpService")
 
@@ -11226,7 +11684,7 @@ end
 
 return Store
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000047"><Properties><string name="Name">Renderer</string><ProtectedString name="Source"><![CDATA[-- Controllers own input semantics and saved data. A per-window view can replace
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000049"><Properties><string name="Name">Renderer</string><ProtectedString name="Source"><![CDATA[-- Controllers own input semantics and saved data. A per-window view can replace
 -- individual drawing functions without mutating the shared module table.
 local Validate=require(script.Parent.Validate)
 local Renderer={}
@@ -11332,7 +11790,7 @@ function Renderer.control(section,options)
 end
 return Renderer
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000048"><Properties><string name="Name">SaveManager</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004a"><Properties><string name="Name">SaveManager</string><ProtectedString name="Source"><![CDATA[local Keybind = require(script.Parent.Parent.Components.Keybind)
 local Layout = require(script.Parent.Layout)
 local Presets = require(script.Parent.Parent.Themes.Presets)
 local ProfileStore = require(script.Parent.ProfileStore)
@@ -11748,7 +12206,7 @@ end
 
 return Manager
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000049"><Properties><string name="Name">SectionDock</string><ProtectedString name="Source"><![CDATA[-- Layout state is kept separate from the declaration lists. Search, lazy page
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004b"><Properties><string name="Name">SectionDock</string><ProtectedString name="Source"><![CDATA[-- Layout state is kept separate from the declaration lists. Search, lazy page
 -- rollback and control IDs must not change when the user moves a section.
 local ViewState=require(script.Parent.ViewState)
 local Dock={}
@@ -11929,7 +12387,9 @@ function Dock.attach(w,page,s,config,side)
 	local ui=w.UI
 	local grip=ui:box(s.root,"MoveSection",ui:span(27),4,24,24,nil,nil,"TextButton")
 	grip.ZIndex=10 grip.Visible=not w.sectionsLocked s.grip=grip
-	if s.tabViews then
+	if s.tabStrip then
+		s.tabStrip.root.Size-=UDim2.fromOffset(26,0)
+	elseif s.tabViews then
 		for _,tab in pairs(s.tabViews) do
 			local button=tab.button
 			local pos,size=button.Position,button.Size
@@ -11980,7 +12440,7 @@ function Dock.attach(w,page,s,config,side)
 end
 return Dock
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004a"><Properties><string name="Name">SliderState</string><ProtectedString name="Source"><![CDATA[local Slider = {}
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004c"><Properties><string name="Name">SliderState</string><ProtectedString name="Source"><![CDATA[local Slider = {}
 
 -- Quantize from the lower endpoint. Strip floating point artifacts before
 -- passing a value to a callback or serializing it.
@@ -11997,7 +12457,7 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004b"><Properties><string name="Name">Spacing</string><ProtectedString name="Source"><![CDATA[-- UI units, before UIScale. One set of limits is shared by the live editor,
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004d"><Properties><string name="Name">Spacing</string><ProtectedString name="Source"><![CDATA[-- UI units, before UIScale. One set of limits is shared by the live editor,
 -- programmatic overrides and the untrusted profile reader.
 local Spacing={}
 local Variants=require(script.Parent.Variants)
@@ -12257,7 +12717,7 @@ function Spacing.page(w,tab,options)
 end
 return table.freeze(Spacing)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004c"><Properties><string name="Name">SurfaceEffects</string><ProtectedString name="Source"><![CDATA[-- One registry per window. Each target shares its theme binding's cleanup
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004e"><Properties><string name="Name">SurfaceEffects</string><ProtectedString name="Source"><![CDATA[-- One registry per window. Each target shares its theme binding's cleanup
 -- connection. No extra UIShadow is allocated for an inactive tab or an off mode.
 local Surface={}
 Surface.__index=Surface
@@ -12654,7 +13114,7 @@ end
 
 return Surface
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004d"><Properties><string name="Name">Theme</string><ProtectedString name="Source"><![CDATA[local Theme = {}
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000004f"><Properties><string name="Name">Theme</string><ProtectedString name="Source"><![CDATA[local Theme = {}
 Theme.__index = Theme
 
 local TweenService = game:GetService("TweenService")
@@ -12904,7 +13364,7 @@ end
 
 return Theme
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004e"><Properties><string name="Name">Utility</string><ProtectedString name="Source"><![CDATA[local Fonts = require(script.Parent.Fonts)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000050"><Properties><string name="Name">Utility</string><ProtectedString name="Source"><![CDATA[local Fonts = require(script.Parent.Fonts)
 local Motion = require(script.Parent.Motion)
 local Utility = {}
 Utility.__index = Utility
@@ -13064,7 +13524,7 @@ end
 
 return Utility
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000004f"><Properties><string name="Name">Validate</string><ProtectedString name="Source"><![CDATA[--!strict
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000051"><Properties><string name="Name">Validate</string><ProtectedString name="Source"><![CDATA[--!strict
 -- Errors describe the public operation and its flag. Run before creating UI
 -- instances so a corrected declaration can reuse the same identifier.
 local Validate = {}
@@ -13190,25 +13650,26 @@ end
 
 return table.freeze(Validate)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000050"><Properties><string name="Name">Variants</string><ProtectedString name="Source"><![CDATA[-- Index is a public, stable ID. Append new entries without renumbering existing ones.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000052"><Properties><string name="Name">Variants</string><ProtectedString name="Source"><![CDATA[-- Index is a public, stable ID. Append new entries without renumbering existing ones.
 local Validate = require(script.Parent.Validate)
 local catalog = {
+	Keybind = table.freeze({"Classic", "Bracket", "Keycap", "Split badge"}),
 	Segments = table.freeze({"Inset", "Underline", "Pills", "Solid", "Outline", "Top line", "Hairline inset", "Frosted underline", "Halo pills", "Twin edge solid", "Bevel outline", "Soft tint top line", "Inset inset", "Edge fade underline", "Notched pills", "Two-tone solid"}),
 	IconStrip = table.freeze({"Tiles", "Indicator", "Round", "Filled", "Outline", "Top line", "Hairline tiles", "Frosted indicator", "Halo round", "Twin edge filled", "Bevel outline", "Soft tint top line", "Inset tiles", "Edge fade indicator", "Notched round", "Two-tone filled"}),
 	Curve = table.freeze({"Smooth area", "Linear", "Dotted spline", "Columns", "Outline", "Ribbon", "Hairline smooth area", "Frosted linear", "Halo dotted spline", "Twin edge columns", "Bevel outline", "Soft tint ribbon", "Inset smooth area", "Edge fade linear", "Notched dotted spline", "Two-tone columns"}),
 	ItemGrid = table.freeze({"Tiles", "Wide cards", "List", "Color bands", "Swatch list", "Medallions", "Hairline tiles", "Frosted wide cards", "Halo list", "Twin edge color bands", "Bevel swatch list", "Soft tint medallions", "Inset tiles", "Edge fade wide cards", "Notched list", "Two-tone color bands"}),
 	BarChart = table.freeze({"Columns", "Horizontal", "Gradient", "Lollipops", "Floating caps", "Centered", "Hairline columns", "Frosted horizontal", "Halo gradient", "Twin edge lollipops", "Bevel floating caps", "Soft tint centered", "Inset columns", "Edge fade horizontal", "Notched gradient", "Two-tone lollipops"}),
 	BindTable = table.freeze({"Stacked", "Accent rail", "Compact", "Pills", "Keycaps", "Ruled", "Hairline stacked", "Frosted accent rail", "Halo compact", "Twin edge pills", "Bevel keycaps", "Soft tint ruled", "Inset stacked", "Edge fade accent rail", "Notched compact", "Two-tone pills"}),
-	Checkbox = table.freeze({"Inset tick", "Outline tick", "Round tick", "Radio dot", "Solid square", "Diamond", "Cross", "Plus", "Dash", "Double ring", "Flag", "Pixel tick", "Hairline inset tick", "Frosted outline tick", "Halo round tick", "Twin edge radio dot", "Bevel solid square", "Soft tint diamond", "Inset cross", "Edge fade plus", "Notched dash", "Two-tone double ring"}),
-	Switch = table.freeze({"Pill", "Slim", "Square", "Outline", "Power", "Split", "Material", "Rocker", "Ring", "Diamond", "Hairline pill", "Frosted slim", "Halo square", "Twin edge outline", "Bevel power", "Soft tint split", "Inset material", "Edge fade rocker", "Notched ring", "Two-tone diamond"}),
-	Slider = table.freeze({"Stacked circle", "Thin line", "Stepped", "Pin", "Gradient", "Diamond", "Meter", "Inline", "Halo", "Grip", "Rounded fill", "Notched", "Hairline stacked circle", "Frosted thin line", "Halo stepped", "Twin edge pin", "Bevel gradient", "Soft tint diamond", "Inset meter", "Edge fade inline", "Notched halo", "Two-tone grip"}),
-	Dropdown = table.freeze({"Chevron", "Outline", "Pill", "Underline", "Accent rail", "Split arrow", "Compact", "Tag", "Double rail", "Focus dot", "Grid", "Pinned", "Hairline chevron", "Frosted outline", "Halo pill", "Twin edge underline", "Bevel accent rail", "Soft tint split arrow", "Inset compact", "Edge fade tag", "Notched double rail", "Two-tone focus dot"}),
-	Button = table.freeze({"Quiet", "Solid", "Outline", "Ghost", "Pill", "Gradient", "Raised", "Link", "Tinted", "Rail", "End caps", "Inset line", "Hairline quiet", "Frosted solid", "Halo outline", "Twin edge ghost", "Bevel pill", "Soft tint gradient", "Inset raised", "Edge fade link", "Notched tinted", "Two-tone rail"}),
-	Input = table.freeze({"Soft", "Outline", "Pill", "Underline", "Left rail", "Terminal", "Search", "Inset", "Double rail", "Focus dot", "Bracket", "Pinned", "Hairline soft", "Frosted outline", "Halo pill", "Twin edge underline", "Bevel left rail", "Soft tint terminal", "Inset search", "Edge fade inset", "Notched double rail", "Two-tone focus dot"}),
+	Checkbox = table.freeze({"Inset tick", "Outline tick", "Round tick", "Radio dot", "Solid square", "Diamond", "Cross", "Plus", "Dash", "Double ring", "Flag", "Pixel tick", "Hairline inset tick", "Frosted outline tick", "Halo round tick", "Twin edge radio dot", "Bevel solid square", "Soft tint diamond", "Inset cross", "Edge fade plus", "Notched dash", "Two-tone double ring", "Recessed light", "Double box"}),
+	Switch = table.freeze({"Pill", "Slim", "Square", "Outline", "Power", "Split", "Material", "Rocker", "Ring", "Diamond", "Hairline pill", "Frosted slim", "Halo square", "Twin edge outline", "Bevel power", "Soft tint split", "Inset material", "Edge fade rocker", "Notched ring", "Two-tone diamond", "Console slider", "Power rail"}),
+	Slider = table.freeze({"Stacked circle", "Thin line", "Stepped", "Pin", "Gradient", "Diamond", "Meter", "Inline", "Halo", "Grip", "Rounded fill", "Notched", "Hairline stacked circle", "Frosted thin line", "Halo stepped", "Twin edge pin", "Bevel gradient", "Soft tint diamond", "Inset meter", "Edge fade inline", "Notched halo", "Two-tone grip", "Bevel needle", "Survey track"}),
+	Dropdown = table.freeze({"Chevron", "Outline", "Pill", "Underline", "Accent rail", "Split arrow", "Compact", "Tag", "Double rail", "Focus dot", "Grid", "Pinned", "Hairline chevron", "Frosted outline", "Halo pill", "Twin edge underline", "Bevel accent rail", "Soft tint split arrow", "Inset compact", "Edge fade tag", "Notched double rail", "Two-tone focus dot", "Flush list", "Accent list"}),
+	Button = table.freeze({"Quiet", "Solid", "Outline", "Ghost", "Pill", "Gradient", "Raised", "Link", "Tinted", "Rail", "End caps", "Inset line", "Hairline quiet", "Frosted solid", "Halo outline", "Twin edge ghost", "Bevel pill", "Soft tint gradient", "Inset raised", "Edge fade link", "Notched tinted", "Two-tone rail", "Command bevel", "Corner trim"}),
+	Input = table.freeze({"Soft", "Outline", "Pill", "Underline", "Left rail", "Terminal", "Search", "Inset", "Double rail", "Focus dot", "Bracket", "Pinned", "Hairline soft", "Frosted outline", "Halo pill", "Twin edge underline", "Bevel left rail", "Soft tint terminal", "Inset search", "Edge fade inset", "Notched double rail", "Two-tone focus dot", "Terminal well", "Ticket"}),
 	Progress = table.freeze({"Capsule", "Segments", "Gradient", "Hairline", "Ticks", "Blocks", "Runner", "Stripes", "Hairline capsule", "Frosted segments", "Halo gradient", "Twin edge hairline", "Bevel ticks", "Soft tint blocks", "Inset runner", "Edge fade stripes", "Notched capsule", "Two-tone segments"}),
-	Section = table.freeze({"Classic", "Diamond rule", "Left rail", "Underline", "Tinted header", "Numbered", "Pill", "Bracket", "Minimal", "Solid banner", "Corner frame", "Spine", "Dashed", "Aurora", "Inset border", "Status dot", "Index stripe", "Twin rules", "Dot grid", "Folded corner", "Fine frame", "Frosted panel", "Accent halo", "Twin border", "Beveled edge", "Tinted surface", "Inner frame", "Fading border", "Corner ticks", "Two-tone frame"}),
+	Section = table.freeze({"Classic", "Diamond rule", "Left rail", "Underline", "Tinted header", "Numbered", "Pill", "Bracket", "Minimal", "Solid banner", "Corner frame", "Spine", "Dashed", "Aurora", "Inset border", "Status dot", "Index stripe", "Twin rules", "Dot grid", "Folded corner", "Fine frame", "Frosted panel", "Accent halo", "Twin border", "Beveled edge", "Tinted surface", "Inner frame", "Fading border", "Corner ticks", "Two-tone frame", "Joined tabs", "Inset tabs", "Capped tabs", "Bracket tabs"}),
 	Divider = table.freeze({"Accent", "Faded", "Double", "Dashed", "Diamond", "Dots", "Bookends", "Triple dot", "Fine dash", "Center gap", "Pulse", "Crosshair", "Inset rule", "Fading ends", "Linked circles", "Gradient pair"}),
-	ColorPicker = table.freeze({"Compact HSV", "Vertical hue", "Swatch palette", "RGB channels", "Before and after", "Hue spectrum", "HSV channels", "Tonal ramp", "Palette matrix", "Left hue", "Hairline compact hsv", "Frosted vertical hue", "Halo swatch palette", "Twin edge rgb channels", "Bevel before and after", "Soft tint hue spectrum", "Inset hsv channels", "Edge fade tonal ramp", "Notched palette matrix", "Two-tone left hue"}),
+	ColorPicker = table.freeze({"Compact HSV", "Vertical hue", "Swatch palette", "RGB channels", "Before and after", "Hue spectrum", "HSV channels", "Tonal ramp", "Palette matrix", "Left hue", "Hairline compact hsv", "Frosted vertical hue", "Halo swatch palette", "Twin edge rgb channels", "Bevel before and after", "Soft tint hue spectrum", "Inset hsv channels", "Edge fade tonal ramp", "Notched palette matrix", "Two-tone left hue", "Beveled sample", "Split chip"}),
 }
 catalog.RangeSlider = catalog.Slider
 catalog.Toggle = catalog.Checkbox
@@ -13265,7 +13726,7 @@ end
 
 return table.freeze(Variants)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000051"><Properties><string name="Name">ViewState</string><ProtectedString name="Source"><![CDATA[-- Serializable view preferences are separate from control values. Keep entries
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000053"><Properties><string name="Name">ViewState</string><ProtectedString name="Source"><![CDATA[-- Serializable view preferences are separate from control values. Keep entries
 -- for pages that have not been constructed yet when taking a new snapshot.
 local ViewState = {}
 local ColorMotion=require(script.Parent.ColorMotion)
@@ -13333,7 +13794,7 @@ end
 return ViewState
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000055"><Properties><string name="Name">Themes</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000053"><Properties><string name="Name">Default</string><ProtectedString name="Source"><![CDATA[-- Window is the base below the three independently tinted surfaces.
+<Item class="Folder" referent="RBX00000000000000000000000000000057"><Properties><string name="Name">Themes</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000055"><Properties><string name="Name">Default</string><ProtectedString name="Source"><![CDATA[-- Window is the base below the three independently tinted surfaces.
 local hex = Color3.fromHex
 return {
 	Preset = "Default",
@@ -13369,7 +13830,7 @@ return {
 	Shadows = true,
 }
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000054"><Properties><string name="Name">Presets</string><ProtectedString name="Source"><![CDATA[-- Presets change colors together. Opacity and shadow preferences stay independent.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000056"><Properties><string name="Name">Presets</string><ProtectedString name="Source"><![CDATA[-- Presets change colors together. Opacity and shadow preferences stay independent.
 local hex = Color3.fromHex
 local Presets = {}
 Presets.pages = {
@@ -13501,7 +13962,7 @@ end
 return Presets
 ]]></ProtectedString></Properties></Item>
 </Item>
-<Item class="Folder" referent="RBX00000000000000000000000000000064"><Properties><string name="Name">Views</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000056"><Properties><string name="Name">Collections</string><ProtectedString name="Source"><![CDATA[local Modules=script.Parent.Parent.Modules
+<Item class="Folder" referent="RBX0000000000000000000000000000006b"><Properties><string name="Name">Views</string></Properties><Item class="ModuleScript" referent="RBX00000000000000000000000000000058"><Properties><string name="Name">Collections</string><ProtectedString name="Source"><![CDATA[local Modules=script.Parent.Parent.Modules
 local icon=require(Modules.Icons)
 local Effects=require(Modules.Effects)
 local Validate=require(Modules.Validate)
@@ -13788,7 +14249,7 @@ end
 
 return C
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000057"><Properties><string name="Name">ColorMotion</string><ProtectedString name="Source"><![CDATA[-- One popup per editor. Its temporary controls never enter a profile.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000059"><Properties><string name="Name">ColorMotion</string><ProtectedString name="Source"><![CDATA[-- One popup per editor. Its temporary controls never enter a profile.
 local Motion=require(script.Parent.Parent.Modules.ColorMotion)
 local View={}
 function View.open(window,control,anchor,depth,Section,Popup)
@@ -13900,7 +14361,7 @@ function View.open(window,control,anchor,depth,Section,Popup)
 end
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000058"><Properties><string name="Name">ColorPicker</string><ProtectedString name="Source"><![CDATA[-- Every editor feeds the same draft. Apply, live preview, transparency,
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005a"><Properties><string name="Name">ColorPicker</string><ProtectedString name="Source"><![CDATA[-- Every editor feeds the same draft. Apply, live preview, transparency,
 -- theme samples and cancel belong to the parent color picker.
 local View = {}
 local Skins = require(script.Parent.Skins)
@@ -14089,7 +14550,7 @@ function View.create(window,panel,n,original,marker,onChange,pick)
 end
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000059"><Properties><string name="Name">Curve</string><ProtectedString name="Source"><![CDATA[-- Interpolate normalized coordinates. Relative geometry follows column resizes
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005b"><Properties><string name="Name">Curve</string><ProtectedString name="Source"><![CDATA[-- Interpolate normalized coordinates. Relative geometry follows column resizes
 -- without rebuilding lines on every frame or subscribing to RenderStepped.
 local Effects=require(script.Parent.Parent.Modules.Effects)
 local Validate=require(script.Parent.Parent.Modules.Validate)
@@ -14221,7 +14682,7 @@ return function(window,row,o,count)
 	end
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005a"><Properties><string name="Name">Dropdown</string><ProtectedString name="Source"><![CDATA[local Skins = require(script.Parent.Parent.Views.Skins)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005c"><Properties><string name="Name">Dropdown</string><ProtectedString name="Source"><![CDATA[local Skins = require(script.Parent.Parent.Views.Skins)
 local icon = require(script.Parent.Parent.Modules.Icons)
 local View = {}
 
@@ -14260,13 +14721,17 @@ end
 
 return View
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005b"><Properties><string name="Name">Finishes</string><ProtectedString name="Source"><![CDATA[-- These ten treatments reuse a family's existing geometry, hit targets and
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005d"><Properties><string name="Name">Finishes</string><ProtectedString name="Source"><![CDATA[-- These ten treatments reuse a family's existing geometry, hit targets and
 -- value logic. Preserve the public ID for profiles and animation selection.
 local Finishes={}
 local sizes={Segments=6,IconStrip=6,Curve=6,ItemGrid=6,BarChart=6,BindTable=6,Checkbox=12,Switch=10,Slider=12,Dropdown=12,Button=12,Input=12,Progress=8,Section=20,Divider=6,ColorPicker=10,RangeSlider=12}
+-- Geometry for designs added after the original ten surface treatments.
+local extra={Checkbox={1,2},Switch={3,2},Slider={4,2},RangeSlider={4,2},Dropdown={7,1},
+	Button={1,4},Input={1,2},ColorPicker={1,2},Section={1,1,1,1}}
 function Finishes.base(kind,id)
 	local count=sizes[kind]
 	if not id or id<=count then return id end
+	if id>count+10 and extra[kind] then return extra[kind][id-count-10] end
 	return 1+(id-count-1)%count
 end
 
@@ -14274,6 +14739,34 @@ end
 function Finishes.apply(ui,box,kind,id)
 	local count=sizes[kind]
 	if not id or id<=count then return end
+	if id>count+10 then
+		local variant=id-count-10
+		local corner=box:FindFirstChildOfClass("UICorner")
+		if corner then corner.CornerRadius=UDim.new(0,variant==1 and 1 or 4) end
+		if kind=="Section" then
+			local accent=ui:box(box,"HeaderDetail",10,5,ui:span(20),2,"PrimaryColor")
+			if variant==2 then accent.Position=UDim2.fromOffset(8,10) accent.Size=UDim2.fromOffset(2,14)
+			elseif variant==3 then accent.Size=UDim2.fromOffset(28,2)
+			elseif variant==4 then
+				accent.Position=UDim2.fromOffset(5,7) accent.Size=UDim2.fromOffset(2,19)
+				ui:box(box,"EndBracket",ui:span(7),7,2,19,"PrimaryColor")
+			end
+		elseif variant==1 then
+			if not box:FindFirstChildOfClass("UIGradient") then ui:gradient(box,Color3.new(1,1,1),Color3.new(.67,.67,.7),90) end
+			if not box:FindFirstChildOfClass("UIStroke") then ui:outline(box,"Line") end
+			ui:box(box,"Lip",1,1,ui:span(2),1,"Handle").BackgroundTransparency=.75
+		elseif kind=="ColorPicker" then
+			local chip=ui:box(box,"Split",0,0,10,16,"Handle")
+			ui:gradient(chip,Color3.new(1,1,1),Color3.new(.1,.1,.1),45)
+			chip.BackgroundTransparency=.4 ui:outline(box,"Line")
+		else
+			local a=ui:box(box,"LeftNotch",0,0,2,0,"PrimaryColor")
+			a.Size=UDim2.new(0,2,1,0)
+			local b=ui:box(box,"RightNotch",ui:span(2),0,2,0,"PrimaryColor")
+			b.Size=a.Size
+		end
+		return
+	end
 	local n=id-count
 	local plate=ui:box(box,"Finish",0,0,0,0)
 	plate.Size=UDim2.fromScale(1,1)
@@ -14344,7 +14837,7 @@ function Finishes.apply(ui,box,kind,id)
 end
 return table.freeze(Finishes)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005c"><Properties><string name="Name">Graph</string><ProtectedString name="Source"><![CDATA[-- Draw in the actual plot aspect ratio. Reuse nodes and line segments on drag.
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005e"><Properties><string name="Name">Graph</string><ProtectedString name="Source"><![CDATA[-- Draw in the actual plot aspect ratio. Reuse nodes and line segments on drag.
 local off=UDim2.fromOffset
 local pos=UDim2.fromScale
 local center=Vector2.new(.5,.5)
@@ -14479,7 +14972,79 @@ return function(w,row,options)
 	return draw
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005d"><Properties><string name="Name">LineChart</string><ProtectedString name="Source"><![CDATA[local center=Vector2.new(.5,.5)
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000005f"><Properties><string name="Name">Keybind</string><ProtectedString name="Source"><![CDATA[local Menu=require(script.Parent.Menu)
+local Popup=require(script.Parent.Parent.Components.Popup)
+local View={}
+local short={Insert="INS",End="END",MouseButton2="MB2",MouseButton3="MB3"}
+function View.mount(w,root,bind,depth,refresh)
+	local ui=w.UI
+	local kind=bind.type
+	local key=ui:text(root,"Key","",ui:span(98),0,73,22,"Muted",true,12,"TextButton","Values",true)
+	local mode=ui:text(root,"Options","...",ui:span(23),0,23,22,"SecondaryTextColor",true,13,"TextButton","Buttons",true)
+	local hit=ui:box(root,"Switch",0,0,ui:span(100),22,nil,nil,"TextButton")
+	ui:caption(hit,"Label",bind.text,20,0,ui:span(20),22,nil,false,hit)
+	local well=ui:box(hit,"Well",0,4,14,14,"Control",kind==3 and 7 or 2)
+	local check=ui:box(well,"Light",2,2,10,10,"PrimaryColor",kind==3 and 5 or 1)
+	ui:outline(well,"Line")
+	if kind==2 then key.TextXAlignment=Enum.TextXAlignment.Right
+	else
+		ui:make("UICorner",key,{CornerRadius=UDim.new(0,kind==3 and 5 or 2)})
+		w.Theme:bind(key,{BackgroundColor3="Control"})
+		key.BackgroundTransparency=0
+		ui:outline(key,"Line")
+		if kind==4 then ui:box(key,"Accent",1,2,2,18,"PrimaryColor") else
+			ui:box(key,"Base",4,19,ui:span(8),2,"Divider")
+		end
+	end
+	local function draw()
+		if not root.Parent then return end
+		local text=short[bind.key] or (bind.key=="" and "None" or bind.key)
+		key.Text=w.capturing==bind and "[...]" or kind==2 and "["..text.."]" or text
+		check.Visible=bind.enabled and bind.key~=""
+		w.Theme:bind(key,{TextColor3=w.capturing==bind and "PrimaryColor" or "SecondaryTextColor"})
+	end
+	local function capture()
+		if w.capturing==bind then w:stopCapture() else w.capturing=bind refresh(w) end
+	end
+	local function options()
+		w:stopCapture()
+		local panel=Popup.open(w,key,166,88,depth,"Section","Bind",bind.animation)
+		local toggle=ui:box(panel,"ShowInList",8,6,150,24,nil,nil,"TextButton")
+		ui:caption(toggle,"Label","Show in list",22,0,128,24)
+		local box=ui:box(toggle,"Well",1,5,14,14,"Control",2)
+		ui:outline(box,"Line")
+		local mark=ui:box(box,"Check",2,2,10,10,"PrimaryColor",1)
+		mark.Visible=bind.listed
+		toggle.Activated:Connect(function() bind:setListed(not bind.listed) mark.Visible=bind.listed end)
+		ui:caption(panel,"Title","Mode",8,30,150,20)
+		local field,label,arrow=Menu.field(ui,panel,"Mode",8,53,150,26)
+		label.Text=bind.mode
+		field.Activated:Connect(function()
+			Menu.menu(w,field,arrow,depth+1,{"Press","Hold","Toggle","Release"},bind.mode,function(value)
+				bind:setMode(value) label.Text=value
+			end,nil,false,bind.animation)
+		end)
+	end
+	key.Activated:Connect(capture)
+	key.MouseButton2Click:Connect(options)
+	mode.Activated:Connect(options)
+	hit.Activated:Connect(function()
+		if bind.key=="" then capture() else bind:set(bind.key,not bind.enabled) end
+		if bind.animation~=0 then ui.Motion:pulse(well,.84) end
+	end)
+	table.insert(bind.views,draw)
+	local function detach()
+		local index=table.find(bind.views,draw)
+		if index then table.remove(bind.views,index) end
+	end
+	root.Destroying:Connect(detach)
+	if w.pageBuild then table.insert(w.pageBuild.undo,detach) end
+	draw()
+	return bind
+end
+return View
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000060"><Properties><string name="Name">LineChart</string><ProtectedString name="Source"><![CDATA[local center=Vector2.new(.5,.5)
 local pos=UDim2.fromScale
 return function(w,row,o)
 	local ui=w.UI
@@ -14537,7 +15102,7 @@ return function(w,row,o)
 	return draw,marker
 end
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005e"><Properties><string name="Name">Marks</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000061"><Properties><string name="Name">Marks</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Shape variants share the original toggle controller and hit targets.
 local Marks = {}
 local offset = UDim2.fromOffset
@@ -14585,10 +15150,15 @@ function Marks.checkbox(window, button, control, theme, n)
 	else
 		for _,p in ipairs({{3,7},{5,9},{7,7},{9,5},{11,3}}) do stroke(p[1],p[2],2,0) end
 	end
+	if control.type==23 then
+		well.UICorner.CornerRadius=UDim.new()
+		fill.UICorner.CornerRadius=UDim.new()
+		ui:gradient(fill,Color3.new(1,1,1),Color3.new(.55,.55,.6),90)
+	end
 	local function paint(on,duration)
 		theme:bind(fill,{BackgroundColor3=on and not hollow and "PrimaryColor" or "Control",
 			BackgroundTransparency=on and not hollow and "AccentTransparency" or "ControlTransparency"},duration)
-		mark.Visible=on
+		mark.Visible=on and control.type~=23
 		feedback(duration==0 or not on or control.value==on)
 	end
 	return paint,well,hollow
@@ -14623,10 +15193,201 @@ function Marks.switch(window,row,n)
 end
 return Marks
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX0000000000000000000000000000005f"><Properties><string name="Name">PickerPopup</string><ProtectedString name="Source"><![CDATA[-- The trigger, color editor and surrounding menu have independent lifetimes.
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000062"><Properties><string name="Name">Menu</string><ProtectedString name="Source"><![CDATA[local View={}
+local icon=require(script.Parent.Parent.Modules.Icons)
+function View.field(ui,parent,name,x,y,width,height,variant)
+	local h=height or 20
+	local box=ui:box(parent,name,x,y,width,h,"Control",0,"TextButton","dropdowns")
+	ui:outline(box,"Line")
+	ui:gradient(box,Color3.new(1,1,1),Color3.new(.67,.67,.67),90)
+	if variant then require(script.Parent.Finishes).apply(ui,box,"Dropdown",variant) end
+	local label=ui:caption(box,"Selection","",6,0,ui:span(26),h,nil,false,box,"Values")
+	local arrow=icon(ui,box,"arrow","SecondaryTextColor")
+	arrow.Position=UDim2.new(1,-12,.5,0)
+	ui:hover(box,box)
+	return box,label,arrow
+end
+
+function View.option(theme,entry,on,duration)
+	local label=entry.text
+	entry.normal=entry.normal or label.FontFace
+	entry.bold=entry.bold or Font.new(entry.normal.Family,Enum.FontWeight.Bold,entry.normal.Style)
+	label.FontFace=on and entry.bold or entry.normal
+	theme:bind(label,{TextColor3=on and "PrimaryColor" or entry.hover and "PrimaryTextColor" or "Muted"},duration)
+end
+
+function View.menu(w,box,arrow,depth,values,selected,choose,names,stay,animation,theme,maxRows,rail)
+	local Popup=require(script.Parent.Parent.Components.Popup)
+	local ui=w.UI
+	theme=theme or w.Theme
+	local width=math.max(1,math.round(box.AbsoluteSize.X/w.scale.Scale))
+	local rows=maxRows or 6
+	local height=math.clamp(#values,1,rows)*20+4
+	local panel=Popup.open(w,box,width,height,depth,"Control","List",0)
+	panel:SetAttribute("Animation",animation or 0)
+	local layer=panel.Parent
+	ui:gradient(panel,Color3.new(1,1,1),Color3.new(.72,.72,.72),90)
+	local list=ui:box(panel,"List",0,2,width,height-4,nil,nil,"ScrollingFrame")
+	list.ClipsDescendants=true
+	list.CanvasSize=UDim2.fromOffset(0,#values*20)
+	list.ScrollBarThickness=#values>rows and 2 or 0
+	theme:bind(list,{ScrollBarImageColor3="Muted"})
+	local entries={}
+	local function paint()
+		local value=type(selected)=="function" and selected() or selected
+		for i,key in ipairs(values) do
+			local on=value==key or (type(value)=="table" and table.find(value,key)~=nil)
+			local entry=entries[i]
+			if entry and entry.active~=on then
+				View.option(theme,entry,on,entry.active==nil and 0 or .1)
+				entry.active=on
+				if entry.rail then entry.rail.Visible=on end
+			end
+		end
+	end
+	for i,key in ipairs(values) do
+		local button=ui:box(list,key,0,(i-1)*20,width,20,nil,nil,"TextButton")
+		local entry={text=ui:caption(button,"TextLabel",names and names[key] or key,7,0,width-14,20,nil,false,button,"Menu items")}
+		if rail then entry.rail=ui:box(button,"Selection",1,3,2,14,"PrimaryColor") end
+		entries[i]=entry
+		local function hover(on)
+			entry.hover=on
+			View.option(theme,entry,entry.active,.08)
+		end
+		button.MouseEnter:Connect(function() hover(true) end)
+		button.MouseLeave:Connect(function() hover(false) end)
+		button.Activated:Connect(function()
+			if w.overlays[depth]~=layer then return end
+			choose(key)
+			if not stay and w.overlays[depth]==layer then Popup.close(w,depth) end
+		end)
+	end
+	paint()
+	local seconds=animation==0 and 0 or .14
+	ui.Motion:play(arrow,seconds,{Rotation=180})
+	w.menuArrows=w.menuArrows or {}
+	w.menuArrows[depth]={icon=arrow,seconds=seconds}
+	if ui.Motion:duration(seconds)>0 then
+		panel:SetAttribute("Fold",true)
+		panel.ClipsDescendants=true
+		panel.Size=UDim2.fromOffset(width,0)
+		ui.Motion:play(panel,seconds,{Size=UDim2.fromOffset(width,height)},Enum.EasingStyle.Quart)
+	end
+	return panel,paint
+end
+
+return View
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000063"><Properties><string name="Name">PanelTabs</string><ProtectedString name="Source"><![CDATA[-- Shared tab caps and inside borders. The last pixel of the selected cap
+-- covers the seam at every scale. The hit targets stay still during motion.
+local Tabs={}
+local Effects=require(script.Parent.Parent.Modules.Effects)
+local off=UDim2.fromOffset
+
+function Tabs.border(ui,body)
+	local left=ui:box(body,"BorderLeft",0,0,1,0,"Line")
+	local right=ui:box(body,"BorderRight",ui:span(1),0,1,0,"Line")
+	left.Size=UDim2.new(0,1,1,0)
+	right.Size=left.Size
+	ui:box(body,"BorderTop",0,0,ui:span(),1,"Line")
+	local floor=ui:box(body,"BorderBottom",0,0,ui:span(),1,"Line")
+	floor.Position=UDim2.new(0,0,1,-1)
+end
+
+function Tabs.rim(ui,plate)
+	ui:box(plate,"Edge",3,0,ui:span(6),1,"PrimaryColor")
+	for step=1,2 do
+		for _,x in ipairs({3-step,ui:span(4-step)}) do
+			ui:box(plate,"Corner",x,step,1,1,"PrimaryColor")
+		end
+	end
+end
+
+function Tabs.new(w,parent,o)
+	local ui=w.UI
+	local names=o.tabs
+	local kind=o.type or 1
+	assert(type(names)=="table" and #names>=1 and #names<=8,"Supply one to eight tabs")
+	assert(type(kind)=="number" and kind%1==0 and kind>=1 and kind<=4,"Tab style must be 1 to 4")
+	local seen={}
+	for _,name in ipairs(names) do
+		assert(type(name)=="string" and #name>0 and not seen[name],"Unique tab labels required")
+		seen[name]=true
+	end
+	local animation=Effects.check(o.animation) or w.animation or 1
+	local gap=kind==2 and 4 or 8
+	local root=ui:box(parent,o.name or "TabStrip",o.x or 0,o.y or 0,o.width or ui:span(),27)
+	root.ZIndex=3
+	local line=ui:box(root,"Seam",0,26,ui:span(),1,"Line")
+	if kind==2 then
+		line.Visible=false
+		w.Theme:bind(root,{BackgroundColor3="Control"})
+		root.BackgroundTransparency=0
+		ui:make("UICorner",root,{CornerRadius=UDim.new(0,7)})
+	end
+	local bar={root=root,views={},line=line}
+	root.Destroying:Connect(function() if bar.transition then bar.transition:Cancel() bar.transition=nil end end)
+	function bar:select(name,quiet)
+		assert(self.views[name],"Unknown tab "..tostring(name))
+		if self.selected==name then return end
+		local active=self.views[name]
+		local prev=self.views[self.selected]
+		local seconds=quiet and 0 or Effects.time(ui,animation)
+		if self.transition then self.transition:Cancel() self.transition=nil end
+		self.selected=name
+		for key,view in pairs(self.views) do
+			local on=key==name
+			view.line.Visible=on
+			view.button:SetAttribute("Selected",on)
+			local label=view.label
+			label.FontFace=Font.new(label.FontFace.Family,on and Enum.FontWeight.Bold or Enum.FontWeight.Regular)
+			w.Theme:bind(label,{TextColor3=on and "PrimaryColor" or "Muted"},seconds)
+		end
+		if prev and seconds>0 then
+			local delta=prev.index-active.index
+			active.line.Position=UDim2.new(delta,delta*gap,0,0)
+			self.transition=ui.Motion:play(active.line,seconds,{Position=off(0,0)},Effects.curve(animation,true))
+		else active.line.Position=off(0,0) end
+		if not quiet and o.callback then o.callback(name,self) end
+	end
+	for i,name in ipairs(names) do
+		local inset=kind==2 and 2 or 0
+		local button=ui:box(root,name,0,0,0,27,nil,nil,"TextButton")
+		button.Size=UDim2.new(1/#names,-(gap*(#names-1)+inset*2)/#names,0,27)
+		button.Position=UDim2.new((i-1)/#names,inset+(i-1)*(gap-2*inset)/#names,0,0)
+		button.ZIndex=2
+		local cap=ui:box(button,"Surface",0,0,ui:span(),27)
+		if kind==1 then
+			ui:box(cap,"Left",0,3,1,24,"Line")
+			ui:box(cap,"Right",ui:span(1),3,1,24,"Line")
+			ui:box(cap,"Field",1,2,ui:span(2),25,o.surface or "Section")
+			local shine=ui:box(cap,"Highlight",1,2,ui:span(2),24,"TabOnColor")
+			ui:make("UIGradient",shine,{Rotation=90,Transparency=NumberSequence.new(.25,1)})
+			Tabs.rim(ui,cap)
+		elseif kind==2 then
+			ui:box(cap,"Pill",0,2,ui:span(),23,"TabOnColor",5)
+		elseif kind==3 then
+			ui:box(cap,"Banner",0,1,ui:span(),25,"TabOnColor")
+			ui:box(cap,"Top",0,0,ui:span(),2,"PrimaryColor")
+		else
+			for _,x in ipairs({0,ui:span(2)}) do ui:box(cap,"Bracket",x,6,2,15,"PrimaryColor") end
+			local dot=ui:box(cap,"Marker",0,23,12,2,"PrimaryColor")
+			dot.Position=UDim2.new(.5,-6,0,23)
+		end
+		local label=ui:text(button,"Caption",name,3,0,ui:span(6),26,"Muted",true,12,nil,"Tabs",true)
+		label.ZIndex=3
+		bar.views[name]={button=button,line=cap,label=label,index=i}
+		button.Activated:Connect(function() bar:select(name) end)
+	end
+	bar:select(o.default or names[1],true)
+	return bar
+end
+return Tabs
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000064"><Properties><string name="Name">PickerPopup</string><ProtectedString name="Source"><![CDATA[-- The trigger, color editor and surrounding menu have independent lifetimes.
 -- Compute the unscaled panel bounds first so Popup.open can fit and animate it.
 local View={}
-View.names=table.freeze({"Classic","Split","Compare","Quick palette","Tone ladder","Harmony","Hue ring","Channels","Vertical opacity","Compact","Text preview"})
+View.names=table.freeze({"Classic","Split","Compare","Quick palette","Tone ladder","Harmony","Hue ring","Channels","Vertical opacity","Compact","Text preview","Joined editor","Segmented editor"})
 View.default=1
 local offset=UDim2.fromOffset
 
@@ -14696,6 +15457,12 @@ function View.plan(w,id,height)
 	-- end popup
 	-- popup 11
 	if id==11 then a.width=250 a.x=20 a.editorX=20 a.copyX=154 a.y=114 a.height=h+76 end
+	-- end popup
+	-- popup 12
+	if id==12 then a.tabStyle=1 a.y+=37 a.height+=37 end
+	-- end popup
+	-- popup 13
+	if id==13 then a.tabStyle=2 a.y+=37 a.height+=37 end
 	-- end popup
 	return a
 end
@@ -14893,7 +15660,109 @@ function View.mount(w,panel,a,original,originalAlpha,editor,selectColor,change)
 end
 return table.freeze(View)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000060"><Properties><string name="Name">SideToolbar</string><ProtectedString name="Source"><![CDATA[-- A vertical rail can own its full height. The same search field, profile
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000065"><Properties><string name="Name">PickerTabs</string><ProtectedString name="Source"><![CDATA[-- Keep the original color draft alive when switching editor modes. Keyframe
+-- edits use that draft without opening a second picker or committing its base.
+local Menu=require(script.Parent.Menu)
+local Motion=require(script.Parent.Parent.Modules.ColorMotion)
+local View={}
+function View.mount(w,panel,plan,control,depth,read,write)
+	local ui=w.UI
+	local extras=control.getMotion and "Animations" or "Palette"
+	local bar,detail,refresh
+	local function button(name,text,x,y,width,callback)
+		local b=ui:box(detail,name,x,y,width,25,"Control",5,"TextButton")
+		ui:text(b,"Caption",text,2,0,width-4,25,"PrimaryTextColor",true,12,nil,"Buttons",true)
+		ui:hover(b,b)
+		b.Activated:Connect(callback)
+		return b
+	end
+	local function build()
+		detail=ui:box(panel,"Details",6,65,222,plan.height-70,"Section",nil,"TextButton")
+		detail.ZIndex=8
+		if plan.tabStyle==1 then require(script.Parent.PanelTabs).border(ui,detail) end
+		if not control.getMotion then
+			ui:caption(detail,"Label","Choose a shade",6,8,210,22,"PrimaryTextColor")
+			for i=1,24 do
+				local hue=((i-1)%6)/6
+				local level=math.floor((i-1)/6)
+				local color=Color3.fromHSV(hue,.4+level*.18,1-level*.13)
+				local b=button("Shade"..i,"",6+(i-1)%6*35,37+level*34,30,function()
+					write(color) bar:select("Color")
+				end)
+				w.Theme:unbind(b,"BackgroundColor3")
+				b.BackgroundColor3=color
+			end
+			return
+		end
+		local state=control:getMotion()
+		local toggle=button("Playback","",6,6,100,function()
+			control:setMotion({enabled=not control:getMotion().enabled}) refresh()
+		end)
+		button("Reset","Reset",116,6,100,function() control:resetMotion() refresh() end)
+		local mode,label,arrow=Menu.field(ui,detail,"Mode",6,39,210,25)
+		mode.Activated:Connect(function()
+			Menu.menu(w,mode,arrow,depth+1,Motion.modes,control:getMotion().mode,function(value)
+				control:setMotion({mode=value}) refresh()
+			end,nil,false,control.animation)
+		end)
+		local function step(delta)
+			control:setMotion({speed=math.clamp(math.round((control:getMotion().speed+delta)*10)/10,.1,3)})
+			refresh()
+		end
+		button("Slower","−",6,73,38,function() step(-.1) end)
+		button("Faster","+",178,73,38,function() step(.1) end)
+		local speed=ui:text(detail,"Speed","",44,73,134,25,"PrimaryTextColor",true)
+		ui:text(detail,"Hint","Apply draft to a color stop",6,105,210,22,"Muted",true,11,nil,"Values",true)
+		local stops=ui:box(detail,"Stops",6,134,210,26)
+		refresh=function()
+			state=control:getMotion()
+			toggle.Caption.Text=state.enabled and "Playing" or "Paused"
+			label.Text=state.mode
+			speed.Text=string.format("%.1fx",state.speed)
+			local width=(210-3*(#state.keyframes-1))/#state.keyframes
+			for i=1,8 do
+				local b=stops:FindFirstChild("Key"..i)
+				if state.keyframes[i] then
+					if not b then
+						b=ui:box(stops,"Key"..i,0,0,1,26,nil,4,"TextButton")
+						ui:outline(b)
+						b.Activated:Connect(function()
+							control:setKeyframe(i,read())
+							refresh()
+						end)
+					end
+					b.Visible=true
+					b.Position=UDim2.fromOffset((i-1)*(width+3),0)
+					b.Size=UDim2.fromOffset(width,26)
+					b.BackgroundColor3=state.keyframes[i].color
+					b.BackgroundTransparency=state.keyframes[i].transparency
+				elseif b then b.Visible=false end
+			end
+		end
+		button("More","Edit all keyframes",6,173,210,function()
+			require(script.Parent.Parent.Components.Popup).close(w,depth,true)
+			control:openMotion()
+		end)
+	end
+	bar=w:createTabStrip(panel,{name="EditorTabs",type=plan.tabStyle,x=6,y=38,width=ui:span(12),
+		tabs={"Color",extras},animation=control.animation,callback=function(name)
+			local active=name==extras
+			if active and not detail then build() end
+			if detail then
+				detail.Visible=active
+				if active then
+					if refresh then refresh() end
+					if control.animation~=0 then ui.Motion:pulse(detail,.97) end
+				end
+			end
+			panel["Copy code"].Visible=not active
+		end})
+	bar.root.ZIndex=9
+	return function() bar:select("Color") end
+end
+return View
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000066"><Properties><string name="Name">SideToolbar</string><ProtectedString name="Source"><![CDATA[-- A vertical rail can own its full height. The same search field, profile
 -- button and page selector move into the toolbar, so shortcuts and state survive.
 local icon=require(script.Parent.Parent.Modules.Icons)
 local Toolbar={}
@@ -15010,7 +15879,7 @@ function Toolbar.finish(w,ui)
 end
 return table.freeze(Toolbar)
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000061"><Properties><string name="Name">Skins</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000067"><Properties><string name="Name">Skins</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Small decorations stay in the view. The original row still owns all input.
 local Skins = {}
 local icon = require(script.Parent.Parent.Modules.Icons)
@@ -15247,7 +16116,7 @@ function Skins.segments(ui,track,count,width,tilt,key)
 end
 return Skins
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000062"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000068"><Properties><string name="Name">Slider</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 local Skins = require(script.Parent.Skins)
 local Slider = {}
 local offset = UDim2.fromOffset
@@ -15332,6 +16201,17 @@ function Slider.track(window, section, options, kind)
 	local Drag = UI:box(Row, "Drag", 0, 21, UI:span(), 19, nil, nil, "TextButton")
 	Theme:bind(Fill, {BackgroundColor3 = "PrimaryColor", BackgroundTransparency = "AccentTransparency"})
 	local height = window.design.TrackHeight or (n and ({6,3,8,5,10,4,15,5,3,9,10,5})[n] or inline and 5 or 6)
+	if Control.type==23 then
+		height=10
+		Skins.radius(Line,1) Skins.radius(Fill,1)
+		UI:outline(Line,"Line")
+		UI:gradient(Fill,Color3.new(.55,.61,.72),Color3.new(1,1,1),0)
+	elseif Control.type==24 then
+		for i=1,9 do
+			local tick=UI:box(Line,"Graduation",0,0,1,i==5 and 8 or 5,"Muted")
+			tick.Position=UDim2.new(i/10,0,1,1)
+		end
+	end
 	if not meter then
 		if not inline then
 			Line.Position=offset(0,31-math.floor(height/2))
@@ -15410,7 +16290,9 @@ function Slider.track(window, section, options, kind)
 		local point = UI:box(Line, name, 0, 0, size, size, "Handle", classic and 2 or 8)
 		point.AnchorPoint = Vector2.new(0.5, 0.5)
 		if n==1 then point.UICorner.CornerRadius=UDim.new(1,0) end
-		if n==4 or n==11 then
+		if Control.type==23 then
+			point.Size=offset(4,14) Skins.radius(point,0) UI:outline(point,"Line")
+		elseif n==4 or n==11 then
 			point.Size=offset(4,size+1)
 			Skins.radius(point,2)
 		elseif n==6 then
@@ -15449,7 +16331,63 @@ end
 
 return Slider
 ]]></ProtectedString></Properties></Item>
-<Item class="ModuleScript" referent="RBX00000000000000000000000000000063"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
+<Item class="ModuleScript" referent="RBX00000000000000000000000000000069"><Properties><string name="Name">TitleMotion</string><ProtectedString name="Source"><![CDATA[-- Animate the text inside its assigned rectangle. Header layout and drag
+-- handles never follow the motion, even when the title moves to the rail.
+local Options = require(script.Parent.Parent.Modules.OverlayOptions)
+local RunService = game:GetService("RunService")
+local TitleMotion = {}
+
+function TitleMotion.attach(window, options)
+	local label = window.title
+	local clock, pad, shine
+	local function stop()
+		if clock then clock:Disconnect() clock=nil end
+		if pad then pad:Destroy() pad=nil end
+		if shine then shine:Destroy() shine=nil end
+	end
+	function window:setTitleEffect(effect)
+		assert(table.find(Options.effects,effect),"Unknown title effect")
+		if self.titleEffect==effect then return end
+		self.titleEffect=effect
+		if self.titleChoice then self.titleChoice:set(effect,true) end
+		self.SaveManager:changed()
+		stop()
+		if effect=="Still" then return end
+		if effect~="Glimmer" then pad=self.UI:make("UIPadding",label,{Name="Baseline"}) end
+		if effect~="Wave" then
+			shine=self.UI:make("UIGradient",label,{Name="Sweep",Color=ColorSequence.new({
+				ColorSequenceKeypoint.new(0,Color3.fromRGB(164,177,206)),
+				ColorSequenceKeypoint.new(.5,Color3.new(1,1,1)),
+				ColorSequenceKeypoint.new(1,Color3.fromRGB(164,177,206)),
+			})})
+		end
+		local elapsed=0
+		local paused=false
+		clock=RunService.RenderStepped:Connect(function(dt)
+			if self.hidden or not label.Visible then return end
+			local inactive=self.UI.Motion:duration(1)==0 or label.TextWrapped
+			if paused and inactive then return end
+			paused=inactive
+			elapsed+=dt
+			if pad then
+				local dy=inactive and 0 or math.round(2*math.sin(elapsed*4))
+				pad.PaddingTop=UDim.new(0,dy)
+				pad.PaddingBottom=UDim.new(0,-dy)
+			end
+			if shine then
+				local glyphs=label:FindFirstChild("Glyphs")
+				shine.Parent=glyphs and glyphs.Visible and glyphs or label
+				shine.Enabled=not inactive and (shine.Parent~=label or not (label:FindFirstChild("GlyphMask") and label.GlyphMask.Enabled))
+				shine.Offset=Vector2.new((elapsed*.75)%2-1,0)
+			end
+		end)
+	end
+	window:setTitleEffect(options.titleEffect or "Still")
+	return stop
+end
+return TitleMotion
+]]></ProtectedString></Properties></Item>
+<Item class="ModuleScript" referent="RBX0000000000000000000000000000006a"><Properties><string name="Name">Toggle</string><ProtectedString name="Source"><![CDATA[local Effects = require(script.Parent.Parent.Modules.Effects)
 -- Both presentations use one controller, including confirmation and add-ons.
 local icon = require(script.Parent.Parent.Modules.Icons)
 local View = {}

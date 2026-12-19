@@ -13,6 +13,12 @@ local offset = UDim2.fromOffset
 local white, black = Color3.new(1, 1, 1), Color3.new(0, 0, 0)
 
 local function parse(text, rgb)
+	local hex8=text:match("^%s*#?(%x%x%x%x%x%x%x%x)%s*$")
+	if hex8 then return Color3.fromHex(hex8:sub(1,6)),1-tonumber(hex8:sub(7),16)/255 end
+	local r,g,b,a=text:match("^%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*,%s*([%d%.]+)%s*$")
+	if a and tonumber(a) and tonumber(a)<=1 and math.max(tonumber(r),tonumber(g),tonumber(b))<=255 then
+		return Color3.fromRGB(tonumber(r),tonumber(g),tonumber(b)),1-tonumber(a)
+	end
 	if rgb then
 		local r, g, b = text:match("^%s*(%d+)%s*,%s*(%d+)%s*,%s*(%d+)%s*$")
 		if r and math.max(tonumber(r), tonumber(g), tonumber(b)) <= 255 then
@@ -217,6 +223,11 @@ function ColorPicker.create(window, section, options)
 			Transparency={Alpha},Code={Mode,Box,Sample},Preview={Live.root},Actions={Apply,Reset},
 		},plan)
 		paintPopup=Menu.mount(window,Panel,plan,original,originalAlpha,n,selectColor,change)
+		local resetTabs
+		if plan.tabStyle then
+			resetTabs=require(script.Parent.Parent.Views.PickerTabs).mount(window,Panel,plan,self,depth,
+				function() return Color3.fromHSV(h,s,v),transparency end,selectColor)
+		end
 		UI:drag(window,Alpha,function(p)
 			local x,y=UI:ratio(Alpha,p)
 			transparency=plan.vertical and y or 1-x
@@ -244,8 +255,8 @@ function ColorPicker.create(window, section, options)
 		end)
 		Mode.Activated:Connect(function() rgb = not rgb update() end)
 		Value.FocusLost:Connect(function()
-			local color = parse(Value.Text, rgb)
-			if color then selectColor(color) else Title.Text = "Invalid color" end
+			local color,opacity = parse(Value.Text, rgb)
+			if color then selectColor(color,opacity) else Title.Text = "Invalid color" end
 		end)
 		Sample.Activated:Connect(function()
 			-- Pick an existing interface color. This never samples the desktop.
@@ -268,7 +279,8 @@ function ColorPicker.create(window, section, options)
 			selectColor(initial)
 		end)
 		Apply.Activated:Connect(function()
-			local color = parse(Value.Text, rgb)
+			local color,opacity = parse(Value.Text, rgb)
+			if opacity then transparency=opacity end
 			if not color then Title.Text = "Invalid color" return end
 			if window.colorDraft ~= draft then return end
 			window.colorDraft = nil
@@ -281,6 +293,7 @@ function ColorPicker.create(window, section, options)
 			panel = Panel, owner = self, id = plan.id, width = plan.width, height = plan.height, order = order,
 			design = window.design, color = original, alpha = originalAlpha, depth = depth,
 			restart = function()
+				if resetTabs then resetTabs() end
 				local tray = Panel:FindFirstChild("Samples")
 				if tray then tray:Destroy() end
 				for _, outline in ipairs(outlines) do outline.Transparency = 1 end

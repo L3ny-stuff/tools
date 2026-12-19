@@ -1,6 +1,48 @@
-# Leny UI DevKit 1.9.0 · Studio results
+# Leny UI DevKit 1.10.0 · Studio results
 
-[Current run](Results/StudioRendering.json) · [Feature audit](FeatureAudit.md) · [Repeat the checks](Checks.md)
+[Current run](Results/StudioFidelity.json) · [Feature audit](FeatureAudit.md) · [Repeat the checks](Checks.md)
+
+## Display, editing and input
+
+The Studio Play client ran the benchmark and its suites in batches. The timing window used three tabs, two pages each, twelve rows, two samples, deferred construction, Left, 100%, Sidebar and 24 records. Fresh disposable stores isolated the checks. The full generator and a focused project were tested separately.
+
+| Check | Observed result |
+| --- | --- |
+| Interaction | 56 cases and 120 actions in both the full catalog and the generated full library. The focused build passed 49 applicable cases and 101 actions. |
+| Design and profile | 356 variants restored. All 1,430 combinations of 22 swatches, 13 popups and five layouts passed. All 26 page styles saved and reloaded. |
+| Desktop geometry | 189 of 189 layout cases aligned. The maximum measured edge error was below 0.025 px. |
+| Typography and seams | 110 alignment checks, 86 label-fit checks and 10 popup placements across 65%, 85%, 100%, 115% and 150%. The Pixel sample rendered from the atlas and the Unicode fallback passed. |
+| Editing | 174 graph and section checks across 20 layouts. |
+| Window movement | 20 layouts, 20 presets and 160 simulated phone and tablet cases. Input tests used Studio virtual touch. No physical device was tested. |
+| Repeated use | The main example reopened 49 pages with 2,201 edited values restored. Motion pages reused their registered shortcuts. No instance growth between the second and third gallery tours. |
+
+The first run exposed a recycled shortcut ID collision and truncation before the watermark was measured. The corrected main example and display suite passed. An overlapping keyboard test took focus from the scale field. The isolated Settings run passed typing, invalid values, reset and reload. Run virtual input and focus checks in sequence.
+
+The animation result includes the live tab position trace and a 170 ms quartic ease-out target. The target describes the kit's intended behavior. It is independent of any recorded UI. The new tools passed eight motion checks and seven typography checks. Visual inspection in Play covered both editor strips and native and Pixel captions. No external footage was scored for this maintenance release.
+
+## Example and comparison checks
+
+| Group | Scripts | Pages | Saved entries | Changed values |
+| --- | ---: | ---: | ---: | ---: |
+| Component examples | 66 | 166 | 146 | 146 |
+| Comparison scripts | 29 | 350 | 5,550 | 5,550 |
+| Main example, gallery and showcase | 3 | 84 | 4,408 | 4,408 |
+| Total | 98 | 600 | 10,104 | 10,104 |
+
+For the ten expanded design families, the separate comparison checks visited 91 pages and verified 1,808 entries, 1,536 code snippets, 368 open menus and 104 picker popup states. The keybind comparison exercised each design with its default animation and all seven explicit motion choices.
+
+## Preset timings
+
+These are synchronous microseconds per call. The number of observations is small and the session also ran other tests. Use them to reproduce the workload, without drawing conclusions about speed changes from the samples alone.
+
+| Workload | Batch 1 (µs) | Batch 2 (µs) |
+| --- | ---: | ---: |
+| Full preset on two short pages | 2,443 | 2,580 |
+| Layout only on the interactive window | 1,635 | 1,348 |
+
+## Previous release 1.9.0
+
+[Previous run](Results/StudioRendering.json)
 
 ## Renderer overrides, keyframes and capture scale
 
@@ -19,7 +61,7 @@ Ran the shared library on a Studio Play client. The full StudioBenchmark call us
 
 All 31 synthetic comparison checks passed. The same 562 × 562 reference and 479 × 478 resampled Studio crop were also measured with a channel tolerance of 10. The nearest method flagged 20,098 of 315,844 reference pixels, adaptive interpolation flagged 21,455, and the 479 × 478 shared grid flagged 14,951 of 228,962 pixels. Mean maximum channel errors were 5.56, 5.41 and 4.98 respectively. The shared grid avoids enlarging the smaller capture. All three measurements exceed the 2% example gate, so this pair remains a known visual mismatch. The JPEG capture, fonts and thin edges affect it. Keep the geometry checks and native-size inspection separate.
 
-## Example and comparison checks
+### Earlier example checks
 
 The [1.9.0 sweep](Results/StudioRendering.json) saved each sample, changed its values and reopened it in a fresh window. The [per-control audit](FeatureAudit.md#per-example-results) measures individual exports separately.
 

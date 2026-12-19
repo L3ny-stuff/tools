@@ -14,7 +14,7 @@ return function(module,quick)
 		w:mount()
 		return w,c,pinned
 	end
-	local special={"Title","CurrentColor","Before","Quick24","Shade8","Harmony5","HueCore","Mixer3","Opacity","Title","TextSurface2"}
+	local special={"Title","CurrentColor","Before","Quick24","Shade8","Harmony5","HueCore","Mixer3","Opacity","Title","TextSurface2","EditorTabs","EditorTabs"}
 	local function check(w,p,i)
 		local before,alpha=p:getColor(),p:getTransparency()
 		p:open()
@@ -39,8 +39,8 @@ return function(module,quick)
 	local function run()
 		local w,c,pinned=make()
 		local f=w.Flags
-		assert(w.pickerPopupType==1 and #L.pickerPopupTypes==11)
-		for _,id in ipairs({0,12,-2,1.5,"3",false}) do
+		assert(w.pickerPopupType==1 and #L.pickerPopupTypes==13)
+		for _,id in ipairs({0,14,-2,1.5,"3",false}) do
 			assert(not pcall(function() w:setPickerPopupType(id) end))
 			assert(not pcall(function() c:createPicker({text="Bad",id="bad",popupType=id}) end))
 			assert(not f.bad and w.pickerPopupType==1)
@@ -73,7 +73,7 @@ return function(module,quick)
 		end
 		check(w,pinned,7)
 		local b,_,q=make(w:exportDesign())
-		assert(b.pickerPopupType==11 and q.popupType==7)
+		assert(b.pickerPopupType==13 and q.popupType==7)
 		check(b,q,7)
 		report.design=true
 		for _,dims in ipairs({{375,740},{810,330},{320,480}}) do

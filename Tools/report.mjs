@@ -1,19 +1,21 @@
 // Check the current run and retain earlier measurements for versioned comparisons.
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+import {compareMotion} from './motion.mjs'
 import {readCatalog} from './select.mjs'
 const read=rel=>fs.readFileSync(new URL('../'+rel,import.meta.url),'utf8')
 const names=dir=>fs.readdirSync(new URL('../Examples/'+dir+'/',import.meta.url))
   .filter(f=>f.endsWith('.client.luau')).map(f=>f.split('.')[0]).sort()
 const data=JSON.parse(read('Documentation/Results/StudioSourceChecks.json'))
 const {visual}=data
-const release=JSON.parse(read('Documentation/Results/StudioRendering.json'))
+const rendering=JSON.parse(read('Documentation/Results/StudioRendering.json'))
+const release=JSON.parse(read('Documentation/Results/StudioFidelity.json'))
 const {version,benchmark:b,suites:s,examples,comparisons,interfaces,audit,generated}=release
 const baseline=JSON.parse(read('Documentation/Results/StudioPerformance.json'))
-assert(release.baseline===baseline.version)
-assert(release.imageTests===31 && release.resolution.length===3)
-for(const check of release.resolution) assert(check.regions[0].pixels>0 && check.regions[0].meanMaxChannelError>=0)
-assert(release.resolution[2].grid==='shared' && release.resolution[2].gridPixels[0]===479)
+assert(release.baseline===rendering.version && rendering.baseline===baseline.version)
+assert(release.imageTests===31 && rendering.resolution.length===3)
+for(const check of rendering.resolution) assert(check.regions[0].pixels>0 && check.regions[0].meanMaxChannelError>=0)
+assert(rendering.resolution[2].grid==='shared' && rendering.resolution[2].gridPixels[0]===479)
 for(const run of [b.renderers,generated.renderer]){
   assert(run.callbacks>=2 && run.painted>=3 && run.profileBytes>0 && run.sample1000Ms>=0)
 }
@@ -85,7 +87,7 @@ equal(b.holders.styles,holders.length)
 equal(b.holders.restores,holders.length)
 assert(b.holders.groups.profile && b.holders.groups.autoload && b.holders.groups.legacy)
 assert(b.holders.indicators.cleaned && b.holders.indicators.maxGapError<=1.1 && b.holders.indicators.maxEdgeError<=1.6)
-equal(b.holders.indicators.marks,(holders.length-13)*3*4*3)
+equal(b.holders.indicators.marks,holders.slice(13,24).length*3*4*3)
 assert(b.inlineTabs.profile && b.inlineTabs.markAnchor && b.inlineTabs.arrows)
 equal(b.inlineTabs.drops,layouts.length*3)
 equal(b.headerStyles.layouts,layouts.length)
@@ -112,7 +114,22 @@ equal(s.Construction.direct.finalInstances,s.Construction.deferred.finalInstance
 equal(b.editing.layouts,layouts.length)
 assert(b.editing.checks>=174 && b.editing.bytes>0)
 for(const key of ['graphEdit','sample','append','sectionMove'])assert(Number.isFinite(b.editing.us[key]) && b.editing.us[key]>=0)
+const review=Object.values(release.comparisonReview)
+assert(review.length===10 && review.every(x=>x.entries>0 && x.pages>=9))
+assert(release.comparisonReview.ColorPicker.popupMenus===menus.length*8)
+assert(release.comparisonReview.Keybind.entries===catalog.Keybind.length*8)
 const inputs=b.controlInput
+assert(release.typographyTests===7 && release.motionTests===8)
+const f=b.fidelity
+assert(f.alignments>=110 && f.labels>=86 && f.maxEdgeError<=1.1 && f.popups===10 && f.restored)
+equal(f.scales.map(x=>x.requested),[65,85,100,115,150])
+assert(f.fonts.Pixel.width>0 && f.watermarks===3 && b.titleSettings.reload && b.titleSettings.reset)
+assert(compareMotion(f.expected,f).pass,'Tab trace no longer matches the target')
+assert(b.variants.keybindVisibility && b.variants.watermark && generated.fidelity.restored)
+assert(generated.focused.fidelity.restored && !Object.keys(generated.focused.input.failures).length)
+equal(generated.focused.defaults,{section:31,key:4,picker:21,menu:12})
+for(const test of ['Keybind2','Keybind3','Keybind4','Picker12','Picker13','Dropdown23','Dropdown24','ColorAlpha','PanelTabs31','PanelTabs32','PanelTabs33','PanelTabs34'])
+  assert(inputs.passed.includes(test),test)
 equal(Object.keys(inputs.failures),[])
 equal(new Set(inputs.passed).size,inputs.count)
 const methods=Array.from(read('Framework/Components/Section.luau').matchAll(/function Section:create(\w+)\(/g),m=>m[1])

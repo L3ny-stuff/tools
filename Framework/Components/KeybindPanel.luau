@@ -17,7 +17,7 @@ function Panel.refresh(window, animate)
 	panel.Visible = window.showKeybinds and not window.hidden
 	local count = 0
 	for _, bind in ipairs(window.bindings) do
-		local active = bind.key ~= "" and bind.enabled
+		local active = bind.key ~= "" and bind.enabled and bind.listed~=false
 		bind.hud.Visible = active
 		bind.hud.Position = UDim2.fromOffset(10,count*24)
 		local status = bind.down and (bind.mode=="Hold" and "Holding" or "Pressed") or bind.released and "Released" or bind.mode

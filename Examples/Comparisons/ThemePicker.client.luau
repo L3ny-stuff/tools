@@ -47,7 +47,7 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 	})
 	-- Dropdown designs
 	do
-		local DropdownTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
+		local DropdownTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24}
 		local Prefix = "test.Dropdown." .. Mode .. "."
 		local Split = math.ceil(#DropdownTypes / 2)
 		local Section = Page:createSection({id = Prefix .. "Left", text = "Dropdowns"})
@@ -87,7 +87,7 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 
 	-- ColorPicker designs
 	do
-		local ColorPickerTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}
+		local ColorPickerTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
 		local Prefix = "test.ColorPicker." .. Mode .. "."
 		local Split = math.ceil(#ColorPickerTypes / 2)
 		local Section = Page:createSection({id = Prefix .. "Left", text = "Color pickers"})

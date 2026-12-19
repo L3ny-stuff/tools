@@ -83,6 +83,17 @@ function Slider.track(window, section, options, kind)
 	local Drag = UI:box(Row, "Drag", 0, 21, UI:span(), 19, nil, nil, "TextButton")
 	Theme:bind(Fill, {BackgroundColor3 = "PrimaryColor", BackgroundTransparency = "AccentTransparency"})
 	local height = window.design.TrackHeight or (n and ({6,3,8,5,10,4,15,5,3,9,10,5})[n] or inline and 5 or 6)
+	if Control.type==23 then
+		height=10
+		Skins.radius(Line,1) Skins.radius(Fill,1)
+		UI:outline(Line,"Line")
+		UI:gradient(Fill,Color3.new(.55,.61,.72),Color3.new(1,1,1),0)
+	elseif Control.type==24 then
+		for i=1,9 do
+			local tick=UI:box(Line,"Graduation",0,0,1,i==5 and 8 or 5,"Muted")
+			tick.Position=UDim2.new(i/10,0,1,1)
+		end
+	end
 	if not meter then
 		if not inline then
 			Line.Position=offset(0,31-math.floor(height/2))
@@ -161,7 +172,9 @@ function Slider.track(window, section, options, kind)
 		local point = UI:box(Line, name, 0, 0, size, size, "Handle", classic and 2 or 8)
 		point.AnchorPoint = Vector2.new(0.5, 0.5)
 		if n==1 then point.UICorner.CornerRadius=UDim.new(1,0) end
-		if n==4 or n==11 then
+		if Control.type==23 then
+			point.Size=offset(4,14) Skins.radius(point,0) UI:outline(point,"Line")
+		elseif n==4 or n==11 then
 			point.Size=offset(4,size+1)
 			Skins.radius(point,2)
 		elseif n==6 then

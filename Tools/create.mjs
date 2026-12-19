@@ -65,8 +65,8 @@ const hasOutput = args.length === 2 && args[0] === '--out' && args[1].trim().len
 if (!/^[A-Za-z][A-Za-z0-9_]{0,29}$/.test(name || '') ||
     /^(con|prn|aux|nul|com[0-9]|lpt[0-9])$/i.test(name) ||
     !['--default','--leny','--dashboard','--showcase','--gallery'].includes(mode) || (mode==='--gallery' && subset!==null) ||
-    (menu>=0 && (!Number.isInteger(popupId) || popupId<1 || popupId>11 || mode==='--gallery' || mode==='--leny')) || (args.length && !hasOutput)) {
-  console.error('Usage: node Tools/create.mjs <LibraryName> [--mobile | --desktop-only] [--settings | --no-settings] [--profiles | --no-profiles] [--components | --no-components] [--themes | --no-themes] [--leny | --dashboard | --showcase | --gallery] [--only "Checkbox=1;ColorPicker=2,4"] [--picker-popup 1..11] [--out directory]. Start with a letter. Use 1–30 letters, digits or underscores and avoid reserved device names.')
+    (menu>=0 && (!Number.isInteger(popupId) || popupId<1 || popupId>13 || mode==='--gallery' || mode==='--leny')) || (args.length && !hasOutput)) {
+  console.error('Usage: node Tools/create.mjs <LibraryName> [--mobile | --desktop-only] [--settings | --no-settings] [--profiles | --no-profiles] [--components | --no-components] [--themes | --no-themes] [--leny | --dashboard | --showcase | --gallery] [--only "Checkbox=1;ColorPicker=2,4"] [--picker-popup 1..13] [--out directory]. Start with a letter. Use 1–30 letters, digits or underscores and avoid reserved device names.')
   process.exit(1)
 }
 const parent = hasOutput ? path.resolve(args[1]) : path.join(root, 'Build')
@@ -262,7 +262,7 @@ fs.mkdirSync(target)
   const writeSample = (file, value) => fs.writeFileSync(path.join(target,file),adapt(value),{flag:'wx'})
   writeSample('src/MainExample.client.luau',entryScript(mainExample))
   fs.mkdirSync(path.join(target,'Tests'))
-  for(const file of ['compare.mjs','compare.test.mjs','ReferenceSpec.json','StudioControlInput.luau','StudioRenderers.luau','StudioEditing.luau','StudioVisibility.luau']){
+  for(const file of ['compare.mjs','compare.test.mjs','motion.mjs','motion.test.mjs','typography.mjs','StudioFidelity.luau','ReferenceSpec.json','StudioControlInput.luau','StudioRenderers.luau','StudioEditing.luau','StudioVisibility.luau']){
     fs.copyFileSync(path.join(root,'Tools',file),path.join(target,'Tests',file))
   }
   fs.copyFileSync(path.join(root,'Documentation','VisualFidelity.md'),path.join(target,'Tests','VisualFidelity.md'))
@@ -351,7 +351,7 @@ fs.mkdirSync(target)
     .replaceAll('../Examples/', '')
     .replaceAll('../Framework/', 'src/')
 
-  let variants=read('Documentation','Variants.md').replaceAll('../Framework/','src/')
+  let variants=read('Documentation','Variants.md').replaceAll('../Examples/Comparisons/', 'Tests/Comparisons/').replaceAll('../Framework/','src/')
     .replaceAll('../Examples/Components/', 'Examples/')
     .replaceAll('../Examples/README.md', 'Examples/README.md')
     .replace('[generate a focused build](QuickStart.md#select-a-reference-design)','generate a focused build with the DevKit')
@@ -372,6 +372,9 @@ fs.mkdirSync(target)
     variants=help+'\n'+variants.slice(start)
       .replace(/^enabled:set\(false\)\r?\n/m,'')
       .replace(/^The demo gallery .*$/m,'For storage configuration see [Profiles](Components.md#what-a-profile-restores).')
+    guide=guide.replace('type = 31, tabs = {"Color", "Keys"}','tabs = {"Color", "Keys"}')
+      .replace('type = 21, popupType = 12, motion = true','motion = true')
+      .replace('type = 3, default = "K", mode = "Toggle"','default = "K", mode = "Toggle"')
     guide=guide.replace(/-- Keep the original card[^]*?(?=```)/,mainExample)
   }
   guide=guide.replace(/^The full DevKit palette browser .*$/m,themes==='included'?

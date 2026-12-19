@@ -12,6 +12,7 @@ local Tab = Library:createTab({text = "General"})
 local Section = Tab:createSection({text = "Typography by label type"})
 
 Section:createFontPicker({property = "role"})
+-- Choose Pixel to test bitmap labels, then Jura for the native fallback.
 Section:createFontPicker({property = "font"})
 Section:createFontPicker({property = "fontStyle"})
 Section:createFontPicker({

@@ -32,12 +32,12 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 	local Page = Tab:createSubTab({
 		text = Animation and (Animation .. "   " .. Leny.animations[Animation]) or "All types",
 	})
-	local SectionTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30}
+	local SectionTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34}
 	for Index, Type in ipairs(SectionTypes) do
 		local Id = "test.Section." .. Mode .. "." .. Type
 		local Label = string.format("%02d   %s", Type, Leny.types.Section[Type])
 		local Section = Page:createSection({
-			id = Id, type = Type, text = Label, tabs = {"Preview", "Details"},
+			id = Id, type = Type, animation = Animation, text = Label, tabs = {"Preview", "Details"},
 			position = Index <= math.ceil(#SectionTypes / 2) and "Left" or "Right",
 		})
 		local Content = Section:tab("Preview")

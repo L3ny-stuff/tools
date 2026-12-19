@@ -1,12 +1,12 @@
-# Feature audit for 1.9.0
+# Feature audit for 1.10.0
 
-[Current verification records](Results/StudioRendering.json) cover per-window views, custom rows, animation lifecycle, nested color editing and comparison at different resolutions. The prior [baseline](Results/StudioSourceChecks.json) is retained for historical comparisons.
+[Current verification records](Results/StudioFidelity.json) cover display rendering, dynamic captions, tab joins, animation lifecycle, nested color editing and scale checks. The prior [baseline](Results/StudioSourceChecks.json) is retained for historical comparisons.
 
-[Studio results](StudioResults.md) · [Per-example records](Results/StudioRendering.json) · [Example index](../Examples/README.md)
+[Studio results](StudioResults.md) · [Per-example records](Results/StudioFidelity.json) · [Example index](../Examples/README.md)
 
 ## Search, theme changes and profile loads
 
-The [current performance checks](Results/StudioRendering.json) exercise color changes on visible and hidden pages, search after a rename, independent results, repeated profile loads and chart updates. Hidden pages apply pending colors on their first return. Profiles store the palette and control preferences. Cached search text and pending updates stay in memory. See the [paired 1.8.3 benchmark](Results/StudioPerformance.json) for the original timing comparison.
+The [current performance checks](Results/StudioFidelity.json) exercise color changes on visible and hidden pages, search after a rename, independent results, repeated profile loads and chart updates. Hidden pages apply pending colors on their first return. Profiles store the palette and control preferences. Cached search text and pending updates stay in memory. See the [paired 1.8.3 benchmark](Results/StudioPerformance.json) for the original timing comparison.
 
 ## Visibility
 
@@ -22,6 +22,9 @@ The seven hide styles use the same preference and shortcuts. The animation choic
 | Live chart | Normalized cursor | Streamed samples and labels |
 | Section layout | Stable IDs, side, order, normalized floating position, locks and tab selection | Drag handles, insertion preview, in-progress drag |
 | Navigation | Scale, dock, saved page state and supported appearance preferences | Filter queries, hover, transition progress |
+| Shortcuts | Key, mode, enabled state, toggle state and list visibility | Capture and press feedback |
+| Window decoration | Title motion, watermark fields, style, visibility and normalized position | Current FPS, time, ping, date, build and application label |
+| Panel and picker tabs | Section selection by stable ID, design overrides on export | Open editor, active draft and transient picker tab |
 | Actions and display | Underlying application preferences if explicitly bound | Button presses, announcements and read-only display content |
 
 ## Main example
@@ -38,13 +41,13 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 
 ## Per-example results
 
-[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 66 direct examples. The independent export and import checks recorded 140 stored entries, 106 deliberate value changes and 221 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) separately changed values and reopened each [example and comparison](StudioResults.md#example-and-comparison-checks) in a fresh window. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
+[StudioExampleProfiles](../Tools/StudioExampleProfiles.luau) exercised 66 direct examples. The independent export and import checks recorded 142 stored entries, 108 deliberate value changes and 227 temporary controls. [StudioSampleSweep](../Tools/StudioSampleSweep.luau) separately changed values and reopened each [example and comparison](StudioResults.md#example-and-comparison-checks) in a fresh window. See [Studio results](StudioResults.md) for the tests repeated in each version. Zero saved entries is expected for display or command examples. Layout preferences are tracked outside the control-value totals.
 
 | Example | Saved entries | Changed | Temporary |
 | --- | ---: | ---: | ---: |
 | [Addons](../Examples/Components/Addons.client.luau) | 2 | 1 | 9 |
 | [Animations](../Examples/Components/Animations.client.luau) | 2 | 2 | 0 |
-| [Appearance](../Examples/Components/Appearance.client.luau) | 0 | 0 | 46 |
+| [Appearance](../Examples/Components/Appearance.client.luau) | 0 | 0 | 50 |
 | [BarChart](../Examples/Components/BarChart.client.luau) | 1 | 0 | 0 |
 | [BindTable](../Examples/Components/BindTable.client.luau) | 0 | 0 | 3 |
 | [Button](../Examples/Components/Button.client.luau) | 0 | 0 | 1 |
@@ -78,7 +81,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 | [Notification](../Examples/Components/Notification.client.luau) | 0 | 0 | 2 |
 | [NotificationPicker](../Examples/Components/NotificationPicker.client.luau) | 0 | 0 | 2 |
 | [Onyx](../Examples/Components/Onyx.client.luau) | 41 | 28 | 4 |
-| [PageHolders](../Examples/Components/PageHolders.client.luau) | 2 | 2 | 30 |
+| [PageHolders](../Examples/Components/PageHolders.client.luau) | 2 | 2 | 32 |
 | [PageMotion](../Examples/Components/PageMotion.client.luau) | 0 | 0 | 3 |
 | [PagedDropdown](../Examples/Components/PagedDropdown.client.luau) | 1 | 0 | 0 |
 | [Paragraph](../Examples/Components/Paragraph.client.luau) | 0 | 0 | 4 |
@@ -104,7 +107,7 @@ The [movement suite](../Tools/StudioWindowDrag.luau) exercises both title positi
 | [Toggle](../Examples/Components/Toggle.client.luau) | 2 | 1 | 0 |
 | [ToggleGroup](../Examples/Components/ToggleGroup.client.luau) | 3 | 3 | 0 |
 | [Tokens](../Examples/Components/Tokens.client.luau) | 2 | 2 | 1 |
-| [VariantDefaults](../Examples/Components/VariantDefaults.client.luau) | 22 | 22 | 22 |
+| [VariantDefaults](../Examples/Components/VariantDefaults.client.luau) | 24 | 24 | 22 |
 | [Visibility](../Examples/Components/Visibility.client.luau) | 0 | 0 | 2 |
 | [Watermark](../Examples/Components/Watermark.client.luau) | 1 | 1 | 1 |
 | [Window](../Examples/Components/Window.client.luau) | 0 | 0 | 1 |

@@ -231,7 +231,7 @@ return function(module)
 		mixed:createSubTab({text="Filters",icon="grid"}):createSection({text="Filters"})
 		mixed:createSubTab({text="Color",group="Appearance"}):createSection({text="Color"})
 		w:mount()
-		assert(w.header.subtabType==1 and #UI.subtabStyles==24)
+		assert(w.header.subtabType==1 and #UI.subtabStyles==26)
 		assert(w:openSettings("Header"))
 		local picker=w.Flags["header.subtabType"]
 		for i,name in ipairs(UI.subtabStyles) do
@@ -239,10 +239,11 @@ return function(module)
 			assert(w.header.subtabType==i and w.dockUI.subtabType==i,name)
 			local group=w.selectedRow.header
 			local btn=group and group.button or w.selectedRow.button
-			assert((btn:FindFirstChild("PageMark",true)~=nil)==(i==3 or i==9 or i>=14),name.." mark")
+			assert((btn:FindFirstChild("PageMark",true)~=nil)==(i==3 or i==9 or (i>=14 and i<=24)),name.." mark")
+			assert((btn:FindFirstChild("PageCap")~=nil)==(i==25 or i==26),name.." cap")
 			assert((btn:FindFirstChild("PageEdge")~=nil)==(i==5 or i==10),name.." stroke")
 			assert((btn:FindFirstChildOfClass("UIShadow")~=nil)==(i==8),name.." shadow")
-			if i>=14 then
+			if i>=14 and i<=24 then
 				for index,alignment in ipairs({"Left","Center","Right"}) do
 					w.Flags["header.markAlign"]:set(alignment)
 					assert(btn.MarkBounds.PageMark.Position.X.Scale==(index-1)/2,name.." "..alignment)
@@ -252,11 +253,11 @@ return function(module)
 			result.styles+=1
 			w.SaveManager:save("Style "..i)
 			w:setHeader({subtabs="Dock",subtabType=1,markAlign="Left"})
-			assert(w.dockUI.subtabType==0 and not btn:FindFirstChild("PageEdge") and not btn:FindFirstChild("PageMark",true) and not btn:FindFirstChild("MarkBounds"))
+			assert(w.dockUI.subtabType==0 and not btn:FindFirstChild("PageEdge") and not btn:FindFirstChild("PageMark",true) and not btn:FindFirstChild("MarkBounds") and not btn:FindFirstChild("PageCap"))
 			result.docks+=1
 			w.SaveManager:load("Style "..i)
 			assert(w.header.subtabType==i and w.pageTabs and picker.value==name,name.." load")
-			if i>=14 then assert(w.header.markAlign=="Right","alignment restore") end
+			if i>=14 and i<=24 then assert(w.header.markAlign=="Right","alignment restore") end
 			result.restores+=1
 		end
 		for _,value in ipairs({0,#UI.subtabStyles+1,1.5,"4"}) do assert(not pcall(function() w:setHeader({subtabType=value}) end)) end

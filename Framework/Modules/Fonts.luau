@@ -1,9 +1,12 @@
 -- Store readable names in profiles. Resolve the Roblox Font only when the choice changes.
 local Fonts = {}
-Fonts.families = {"Montserrat", "Builder Sans", "Source Sans", "Roboto", "Roboto Mono"}
+local Pixel=require(script.Parent.Pixel)
+Fonts.families = {"Montserrat", "Builder Sans", "Source Sans", "Roboto", "Roboto Mono", "Pixel", "Jura"}
 Fonts.styles = {"Light", "Regular", "Medium", "Bold", "Italic", "Bold italic"}
 
 local families = {
+	Pixel = Font.fromEnum(Enum.Font.Jura).Family,
+	Jura = Font.fromEnum(Enum.Font.Jura).Family,
 	Montserrat = "rbxassetid://11702779517",
 	["Builder Sans"] = Font.fromEnum(Enum.Font.BuilderSans).Family,
 	["Source Sans"] = Font.fromEnum(Enum.Font.SourceSans).Family,
@@ -26,6 +29,7 @@ local faces = {}
 local function face(family, style)
 	local cache = faces[family]
 	if not cache then cache = {} faces[family] = cache end
+	if family=="Pixel" and style=="Regular" then style="Medium" end
 	if cache[style] then return cache[style] end
 	local italic = style == "Italic" or style == "Bold italic"
 	local weight = style == "Bold italic" and "Bold" or style == "Italic" and "Regular" or style
@@ -63,7 +67,8 @@ local function resolve(window, role)
 	-- A title follows the size of its rows until explicitly sized on its own.
 	local controls = window.labelFonts.Controls
 	local inherited = role == "Section titles" and controls and controls.size
-	return row.font or window.font, row.fontStyle or style, row.size or inherited or all.size or window.design[sizes[role]] or window.design.FontSize or defaultSizes[role]
+	local family = row.font or window.font
+	return family, row.fontStyle or style, row.size or inherited or all.size or (family=="Pixel" and 12) or window.design[sizes[role]] or window.design.FontSize or defaultSizes[role]
 end
 
 -- TextScaled constraints are in rendered pixels. Only remeasure constrained
@@ -83,6 +88,8 @@ local function styleLabel(UI, label, entry)
 	local size = style.size or entry.size
 	label.FontFace, label.TextSize = style.face, size
 	cap(UI,label,entry,size)
+	entry.pixel=style.pixel
+	if entry.render then entry.render() elseif entry.pixel then Pixel.attach(UI,label,entry) end
 end
 
 function Fonts.track(UI, label, role, size, fit)
@@ -130,9 +137,10 @@ function Fonts.apply(window, family, style, overrides)
 	for _, role in ipairs(Fonts.roles) do
 		local f, s, size = resolve(window, role)
 		local previous, nextFace = UI.faces[role], face(f, s)
-		if previous and previous.face == nextFace and previous.size == size then continue end
+		local pixel=f=="Pixel" and (s=="Regular" or s=="Medium" or s=="Bold")
+		if previous and previous.face == nextFace and previous.size == size and previous.pixel==pixel then continue end
 		-- Preserve unchanged role entries so wrapped labels keep their measured bounds.
-		UI.faces[role] = {face = nextFace, size = size}
+		UI.faces[role] = {face = nextFace, size = size, pixel=pixel}
 		UI.labels[role] = UI.labels[role] or {}
 		for label, entry in pairs(UI.labels[role]) do styleLabel(UI, label, entry) end
 		changed = true

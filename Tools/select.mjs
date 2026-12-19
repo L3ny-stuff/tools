@@ -74,9 +74,11 @@ export function reduceSource(file,text,selection,catalog,popupId) {
   // treatment reuses, without exposing that base ID to application code.
   const finishes=new Set()
   const geometry=Object.fromEntries(Object.entries(selection).map(([kind,ids])=>{
-    const limit=catalog[kind].length-10
+    const extra={Checkbox:[1,2],Switch:[3,2],Slider:[4,2],RangeSlider:[4,2],Dropdown:[7,1],Button:[1,4],Input:[1,2],ColorPicker:[1,2],Section:[1,1,1,1]}
+    const limit=catalog[kind].length-10-(extra[kind]?.length??0)
     const base=ids.map(id=>{
-      if(id<=limit || kind==='Divider') return id
+      if(id<=limit || kind==='Divider' || kind==='Keybind') return id
+      if(id>limit+10 && extra[kind]) return extra[kind][id-limit-11]
       finishes.add(id-limit)
       return kind==='Section'?1:1+(id-limit-1)%limit
     })
@@ -121,7 +123,7 @@ export function reduceSource(file,text,selection,catalog,popupId) {
       return text
     case 'Views/Slider.luau':
       text=branches(text,'if n==3 then',[[3],[5]],tracks,'\t\t')
-      text=branches(text,'if n==4 or n==11 then',[[4,11],[6],[2],[9],[10]],tracks,'\t\t')
+      text=branches(text,'if Control.type==23 then',[[23],[4,11],[6],[2],[9],[10]],[...tracks,...[...selection.Slider,...selection.RangeSlider].filter(n=>n===23)],'\t\t')
       return text
     case 'Components/Progress.luau':
       return branches(text,'if n==2 or n==5 or n==6 or n==8 then',[[2,5,6,8],[3],[7]],v.Progress)
@@ -152,7 +154,7 @@ export function focusedExample(selection) {
     Curve:'text="Curve editors"',
     ItemGrid:'text="Item grids",items={{id="Mint",group="Cool",color=Color3.fromHex("69D8B8")},{id="Ice",group="Cool",color=Color3.fromHex("80AFFF")},{id="Rose",group="Warm",color=Color3.fromHex("F18FA3")},{id="Honey",group="Warm",color=Color3.fromHex("F6C887")},"Slate","Pearl","Ocean"}',
     BarChart:'text="Bar charts",items={{id="A",value=31},{id="B",value=62},{id="C",value=40},{id="D",value=85}}',
-    BindTable:'text="Shortcut tables"',
+    BindTable:'text="Shortcut tables"', Keybind:'text="Shortcut",default="K"',
 
     Checkbox:'text="Enabled",state=true', Switch:'text="Preview",state=true',
     Slider:'text="Level",default=60,suffix="%"',RangeSlider:'text="Range",default={15,85}',

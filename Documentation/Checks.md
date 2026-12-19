@@ -283,7 +283,7 @@ Run [StudioPerformance](../Tools/StudioPerformance.luau) with `require(test)(Len
 
 1. Time 8, 80 and 240 options, a paged list, the theme menu and repeated picker openings. Record synchronous microseconds after two warm-ups. Compare medians on the same workload. Check the number of menu descendants separately from time.
 2. Test scrolling at 65%, 100%, 125% and 150%. Check fractional offsets, the last item, no matches, search across pages and clearing the query. Click a recycled row with multiple items selected and try scrolling while pressing a row.
-3. Test all 11 picker popups. Close without applying. Verify the same swatch can reuse a compatible panel, a changed swatch or order cannot, and destroying the window releases the detached panel.
+3. Test all 13 picker popups. Close without applying. Verify the same swatch can reuse a compatible panel, a changed swatch or order cannot, and destroying the window releases the detached panel.
 4. Tour every main page three times. Allow the Profiles list to populate before comparing the last two tours. Check the two-page bound, search for an evicted element, adjust its padding and reopen it. Check independent edits, chart replay, grid filters and the saved value again in a fresh window.
 5. Run the full example with StudioPerformance. Compare `FullLookup`, `FullAccent`, `FullNavigation` and `firstReturnUs`. The first three report synchronous microseconds for 21 samples following two warm-ups. The last records a single trip to Section layout and back after palette edits. Check active colors immediately, hidden colors on reveal, rebinding, renamed rows, profile callbacks for changed and unchanged selections, and chart refreshes. Run both versions in alternating order to expose startup and navigation tradeoffs.
 6. Compare profile size, layout passes and save/load time before and after the tour. Export both with and without the design. Reopen a previously saved full profile, overwrite it in a lightweight window and confirm the design is still available. Run [the report checker](../Tools/report.mjs) against the results before packaging.
@@ -320,7 +320,7 @@ For `"all"`, put these ModuleScripts beside StudioBenchmark under their original
 | Navigation | [StudioSubtabDrag](../Tools/StudioSubtabDrag.luau), [StudioPageHolders](../Tools/StudioPageHolders.luau), [StudioInlineTabs](../Tools/StudioInlineTabs.luau), [StudioHeaderStyles](../Tools/StudioHeaderStyles.luau) |
 | Appearance | [StudioSurfaceEffects](../Tools/StudioSurfaceEffects.luau), [StudioPresets](../Tools/StudioPresets.luau), [StudioPickerPopups](../Tools/StudioPickerPopups.luau), [StudioCustomization](../Tools/StudioCustomization.luau) |
 | Interaction | [StudioControlInput](../Tools/StudioControlInput.luau), [StudioWindowDrag](../Tools/StudioWindowDrag.luau), [StudioMobileControls](../Tools/StudioMobileControls.luau), [StudioEditing](../Tools/StudioEditing.luau) |
-| Rendering and checks | [StudioRenderers](../Tools/StudioRenderers.luau), [StudioCoverage](../Tools/StudioCoverage.luau), [StudioSettingsReview](../Tools/StudioSettingsReview.luau), [StudioPerformance](../Tools/StudioPerformance.luau) |
+| Rendering and checks | [StudioFidelity](../Tools/StudioFidelity.luau), [StudioRenderers](../Tools/StudioRenderers.luau), [StudioCoverage](../Tools/StudioCoverage.luau), [StudioSettingsReview](../Tools/StudioSettingsReview.luau), [StudioPerformance](../Tools/StudioPerformance.luau) |
 
 To compare layouts at a fixed size, keep the first three local declarations above and replace the first loop with this one.
 
@@ -592,3 +592,11 @@ For a floating navigation rail, verify that dropping over the rail cannot target
 ## Custom controls and animated colors
 
 The full benchmark calls StudioRenderers and records the time to sample a thousand phases, profile size and callback counts. StudioControlInput includes Renderer and ColorMotion. Run these in a disposable client with the window focused. Test a failed view constructor, invalid saved value, a window override with a local opt-out, silent paint, swatch and keyframe editing, interpolation, an unopened tab, copied state, shared clock cleanup and an excluded picker. Inspect real mouse activation, simulated touch, nested dismissal, reset and the small-screen footer. Compare the same frame with [viewport-aware sampling](VisualFidelity.md#viewport-coordinates-and-unequal-resolutions).
+
+## Run the display checks
+
+Run `require(StudioFidelity)(libraryModule)` on the Play client. Check the actual scales, maximum edge error, text fit, Pixel availability, Unicode fallback, watermark constraints and interruption results. Test a narrow viewport and the largest supported font as a separate visual pass. In the full catalog test both tabbed pickers and four section selectors. Exercise the options menu on each keybind design, the two compact dropdowns, numeric alpha and eight-digit hex input. Save while a secondary tab is selected and a shortcut is hidden, then load into a fresh window. Confirm the main example still works after evicting and rebuilding motion pages.
+
+Run `node motion.test.mjs` in the folder containing the tools. Follow [Visual fidelity](VisualFidelity.md) for captured motion and typography comparisons. The source and generated projects must both pass their available interaction cases. Omit cases for unavailable design IDs in a focused build and explicitly check the chosen default.
+
+The full benchmark with argument 11 set to `"all"` includes [StudioFidelity](../Tools/StudioFidelity.luau). Run [StudioControlInput](../Tools/StudioControlInput.luau) in a focused, unobstructed Play client. The standard variant timing pass measures listing changes and watermark styles as well as menu opening and value restoration. The command-line tools live under `Tools` in the kit and `Tests` in generated projects.

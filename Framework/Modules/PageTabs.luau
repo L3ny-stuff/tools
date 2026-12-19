@@ -1,12 +1,12 @@
 -- Page-only treatments. Keep the dock's existing buttons, input and scroll position.
 local Tabs={}
-Tabs.names=table.freeze({"Rounded","Segmented","Underline","Pills","Outline","Text only","Capsule","Raised","Dot","Inset","Solid","Dropdown","Fit labels","Short line","Center dot","Three dots","Split dash","Diamond","Tapered line","Micro line","Dot and line","Morse","Long and short","Slashes"})
+Tabs.names=table.freeze({"Rounded","Segmented","Underline","Pills","Outline","Text only","Capsule","Raised","Dot","Inset","Solid","Dropdown","Fit labels","Short line","Center dot","Three dots","Split dash","Diamond","Tapered line","Micro line","Dot and line","Morse","Long and short","Slashes","Beveled cap","Side brackets"})
 -- The dot and its configurable gap travel together when the row stretches.
 local dotSize=6
 function Tabs.dotSlot(w)
 	return dotSize+w.header.subtabDotGap
 end
-local bare={[3]=true,[4]=true,[5]=true,[6]=true,[8]=true,[9]=true,[12]=true,[14]=true,[15]=true,[16]=true,[17]=true,[18]=true,[19]=true,[20]=true,[21]=true,[22]=true,[23]=true,[24]=true}
+local bare={[3]=true,[4]=true,[5]=true,[6]=true,[8]=true,[9]=true,[12]=true,[14]=true,[15]=true,[16]=true,[17]=true,[18]=true,[19]=true,[20]=true,[21]=true,[22]=true,[23]=true,[24]=true,[25]=true,[26]=true}
 -- Measure only visible rows, once per text/face/size. Measuring a custom font
 -- may yield. Never suspend a dock layout or apply a stale result to a reused row.
 local textService=game:GetService("TextService")
@@ -239,6 +239,7 @@ function Tabs.row(w,button,label,active,heading)
 	local corner=button:FindFirstChildOfClass("UICorner")
 	if style and (style.n~=n or (n>=14 and style.align~=w.header.markAlign)) then
 		if style.bounds then style.bounds:Disconnect() end
+		if style.cap then style.cap:Destroy() end
 		if style.ink then style.ink:Destroy() end
 		if style.rect then style.rect:Destroy() end
 		if corner then corner.CornerRadius=style.radius end
@@ -252,7 +253,23 @@ function Tabs.row(w,button,label,active,heading)
 			style={n=n,radius=corner and corner.CornerRadius}
 			record.pageStyle=style
 			if corner and (n==4 or n==7) then corner.CornerRadius=UDim.new(.5,0) end
-			if n>=14 then
+			if n==25 or n==26 then
+				local cap=ui:box(button,"PageCap",0,0,ui:span(),0)
+				cap.Size=UDim2.fromScale(1,1)
+				style.cap=cap
+				if n==25 then
+					require(script.Parent.Parent.Views.PanelTabs).rim(ui,cap)
+					for _,x in ipairs({0,ui:span(1)}) do
+						local edge=ui:box(cap,"Side",x,3,1,0,"Line")
+						edge.Size=UDim2.new(0,1,1,-3)
+					end
+				else
+					for _,x in ipairs({1,ui:span(3)}) do
+						local edge=ui:box(cap,"Bracket",x,6,2,0,"PrimaryColor")
+						edge.Size=UDim2.new(0,2,1,-12)
+					end
+				end
+			elseif n>=14 then
 				style.align=w.header.markAlign
 				style.rect=ui:box(button,"MarkBounds",0,0,1,1)
 				style.parts=Tabs.drawMark(w,style.rect,n,style.align)
@@ -267,6 +284,10 @@ function Tabs.row(w,button,label,active,heading)
 					style.ink.Size=UDim2.new(1,-14,0,2)
 				end
 			elseif n==5 or n==10 then style.ink=edge(ui,button,"PrimaryColor") end
+		end
+		if style.cap and style.active~=active then
+			style.cap.Visible=active==true
+			if active and style.active~=nil then ui.Motion:pulse(style.cap,.92) end
 		end
 		if style.ink then
 			local prop=style.ink:IsA("UIStroke") and "Transparency" or "BackgroundTransparency"

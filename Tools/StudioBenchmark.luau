@@ -14,7 +14,7 @@
 -- The optional "all" pass also loads StudioCoverage, StudioSubtabDrag,
 -- StudioSurfaceEffects, StudioPageHolders, StudioPresets, StudioPickerPopups,
 -- StudioInlineTabs, StudioCustomization, StudioSettingsReview, StudioWindowDrag, StudioMobileControls,
--- StudioRenderers, StudioPerformance, StudioHeaderStyles, StudioEditing and StudioControlInput from this script's parent.
+-- StudioFidelity, StudioRenderers, StudioPerformance, StudioHeaderStyles, StudioEditing and StudioControlInput from this script's parent.
 -- Keep the Studio client focused for VirtualInput during the full run.
 -- Pass a disposable main example factory as argument 13 for the example-specific
 -- performance and profile checks. It mounts the UI once with the supplied store.
@@ -347,7 +347,7 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 				cards[i]=p:createSection({text="Section "..i,type=i,position=i%2==1 and "Left" or "Right"})
 				result.count+=1
 			end
-			for _,family in ipairs({"Checkbox","Switch","Button","Slider","RangeSlider","Dropdown","ColorPicker","Input","Divider","Progress","Curve","ItemGrid","BarChart","BindTable","Segments","IconStrip"}) do
+			for _,family in ipairs({"Checkbox","Switch","Button","Slider","RangeSlider","Dropdown","ColorPicker","Input","Divider","Progress","Curve","ItemGrid","BarChart","BindTable","Segments","IconStrip","Keybind"}) do
 				for i=1,#Library.types[family] do
 					local c=cards[result.count%#cards+1]
 					local o={id=family..i,text=family.." "..i,type=i}
@@ -367,6 +367,11 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 			result.instances=#v.screenGui:GetDescendants()
 			local function time(name,reps,fn,prepare) measure(name,reps,fn,prepare,result) end
 			local f=v.Flags
+			time("keybindVisibility",#Library.types.Keybind,function(j) local bind=f["Keybind"..j] bind:setListed(not bind.listed) end)
+			f.Keybind2:setListed(false)
+			v:setWatermark(true,"Reading width")
+			time("watermark",3,function(j) v:setWatermarkStyle(j) end)
+			v:setTitleEffect("Wave")
 			time("checkbox",#Library.types.Checkbox,function(j) f["Checkbox"..j]:press() end)
 			time("slider",#Library.types.Slider,function(j) f["Slider"..j]:set(4*j,true) end)
 			time("picker",#Library.types.ColorPicker,function(j) f["ColorPicker"..j]:open() end)
@@ -385,9 +390,10 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 			time("restore",1,function() v.SaveManager:load("Variant") end,function()
 				f.Checkbox1:set(false,true)
 				f.Input1:set("Changed",true)
+				v:setWatermarkStyle(1) v:setTitleEffect("Still") f.Keybind2:setListed(true)
 			end)
-			result.restorePassed=f.Checkbox1.value==true and f.Input1.value=="Saved"
-			assert(result.restorePassed and result.count==332,"Variant benchmark failed")
+			result.restorePassed=f.Checkbox1.value==true and f.Input1.value=="Saved" and not f.Keybind2.listed and v.watermarkStyle==3 and v.titleEffect=="Wave"
+			assert(result.restorePassed and result.count==356,"Variant benchmark failed")
 			output.variants=result
 		end
 		if includeVariants then
@@ -491,6 +497,7 @@ return function(module, tabs, pages, rows, samples, onDemand, dock, scale, layou
 		-- An exhaustive pass can run once per batch, or with this single call.
 		if includeVariants=="all" then
 			if window then window:destroy() window=nil end
+			output.fidelity=require(script.Parent.StudioFidelity)(module)
 			output.renderers=require(script.Parent.StudioRenderers)(module)
 			output.editing=require(script.Parent.StudioEditing)(module)
 			output.coverage=require(script.Parent.StudioCoverage)(module)

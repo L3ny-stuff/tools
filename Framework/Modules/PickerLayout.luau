@@ -83,7 +83,7 @@ function Picker.editor(w,tab)
 					Picker.setPopup(w,table.find(available,name))
 				end})
 		end
-		choose:createPicker({text="Try popup",id="picker.preview",default=Color3.fromHex("89A8FA"),save=false})
+		choose:createPicker({text="Try popup",id="picker.preview",motion=true,default=Color3.fromHex("89A8FA"),save=false})
 		choose:createParagraph({text="Choose a menu, then open a swatch. Split menus keep the editor in its own column."})
 		local order=page:createSection({text="Block order",id="picker.layout"})
 		local list=table.clone(names)

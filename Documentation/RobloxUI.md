@@ -107,3 +107,9 @@ Screen captures may have different dimensions from the Studio viewport. Measure 
 ## Playback lifecycle
 
 When adding a frame-driven color effect, check [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService#Heartbeat), [GuiService](https://create.roblox.com/docs/reference/engine/classes/GuiService#ReducedMotionEnabled), [events](https://create.roblox.com/docs/scripting/events) and [UI animation](https://create.roblox.com/docs/ui/animation). Verify reduced motion on the client, stop unused connections and separate sampling from profile writes. Use a scaled popup's measured bounds to test the entire input region.
+
+## Native and bitmap label checks
+
+Review current Creator Hub entries for [TextLabel](https://create.roblox.com/docs/reference/engine/classes/TextLabel), [EditableImage](https://create.roblox.com/docs/reference/engine/classes/EditableImage), [ImageLabel](https://create.roblox.com/docs/reference/engine/classes/ImageLabel) and [RunService](https://create.roblox.com/docs/reference/engine/classes/RunService) before changing the renderer. Measure actual output in Studio. Use the same text, family, weight and size in an unconstrained measurement label to size a dynamic overlay. Measuring text after ellipsis can lock a label to its previous width.
+
+Preserve native text for localization and fallback. Treat editable image creation as fallible. Share strips within one window, release the previous strip when a caption changes, and dispose of the atlas on close. Verify unsupported glyphs, constrained labels, fallback after resizing and switching back to native text. Sample motion on the client with PreRender and retain real frame timestamps.

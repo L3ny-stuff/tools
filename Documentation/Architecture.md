@@ -135,3 +135,15 @@ In the main example and gallery, the same constructors populate the normal famil
 [Renderer](../Framework/Modules/Renderer.luau) resolves hooks locally. A partial view inherits the shared drawing functions without modifying the module. Controllers keep validation, saved IDs and callback semantics. Renderers for new rows use `createControl`, with the same registration and loading path as the other rows. See the [hook contracts](Components.md#custom-views-and-color-playback).
 
 [ColorMotion](../Framework/Modules/ColorMotion.luau) validates, samples and serializes the keyframes. [The editor](../Framework/Views/ColorMotion.luau) owns the transient popup. One Heartbeat connection per playing window updates active swatches at up to 30 Hz. Removing or disabling the last player disconnects it. The base Color3 stays in the control, transparency in the layout and motion definitions in ViewState. Keep programmatic, deferred and restored states consistent.
+
+## Display and editor modules
+
+| Responsibility | Source |
+| --- | --- |
+| Native roles and optional glyph atlas | `Modules/Fonts.luau`, `Modules/Pixel.luau` |
+| Shared edges, selection hit targets and panel strips | `Views/PanelTabs.luau`, `Modules/PageTabs.luau` |
+| Compact menus and shortcut options | `Views/Menu.luau`, `Views/Keybind.luau` |
+| Color editor tabs, palette and motion | `Views/PickerTabs.luau`, `Views/PickerPopup.luau` |
+| Overlay preferences, title animation and adaptive caption | `Modules/OverlayOptions.luau`, `Views/TitleMotion.luau`, `Components/Watermark.luau` |
+
+An independent binding owns its flag and callback. A recycled settings or comparison row reuses the binding by ID. The row releases only its own view on teardown. Presentation choices live in the design export. User selections and layout preferences travel with the value profile.

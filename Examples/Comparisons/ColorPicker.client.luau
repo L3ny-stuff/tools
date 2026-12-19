@@ -38,7 +38,7 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 	local Page = Tab:createSubTab({
 		text = Animation and (Animation .. "   " .. Leny.animations[Animation]) or "All types",
 	})
-	local ColorPickerTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20}
+	local ColorPickerTypes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22}
 	local Prefix = "test.ColorPicker." .. Mode .. "."
 	local Split = math.ceil(#ColorPickerTypes / 2)
 	local Section = Page:createSection({id = Prefix .. "Left", text = "Color pickers"})
@@ -84,7 +84,7 @@ for _, Mode in ipairs({"auto", 0, 1, 2, 3, 4, 5, 6}) do
 	for Id, Name in ipairs(Leny.pickerPopupTypes) do
 		Popups:createPicker({
 			id = "compare.popup." .. Mode .. "." .. Id, text = Id .. "   " .. Name,
-			popupType = Id, animation = Animation, default = Color3.fromHex("8BADFF"),
+			popupType = Id, motion = Id >= 12, animation = Animation, default = Color3.fromHex("8BADFF"),
 		})
 	end
 end

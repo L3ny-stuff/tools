@@ -46,10 +46,15 @@ function Marks.checkbox(window, button, control, theme, n)
 	else
 		for _,p in ipairs({{3,7},{5,9},{7,7},{9,5},{11,3}}) do stroke(p[1],p[2],2,0) end
 	end
+	if control.type==23 then
+		well.UICorner.CornerRadius=UDim.new()
+		fill.UICorner.CornerRadius=UDim.new()
+		ui:gradient(fill,Color3.new(1,1,1),Color3.new(.55,.55,.6),90)
+	end
 	local function paint(on,duration)
 		theme:bind(fill,{BackgroundColor3=on and not hollow and "PrimaryColor" or "Control",
 			BackgroundTransparency=on and not hollow and "AccentTransparency" or "ControlTransparency"},duration)
-		mark.Visible=on
+		mark.Visible=on and control.type~=23
 		feedback(duration==0 or not on or control.value==on)
 	end
 	return paint,well,hollow

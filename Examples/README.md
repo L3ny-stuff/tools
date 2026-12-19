@@ -60,7 +60,7 @@ If you already have a window, copy the relevant control call into your section. 
 
 ![Original checkbox designs in Studio](../Documentation/Images/CheckboxExample.jpg)
 
-The 28 [comparison scripts](Comparisons) are optional. For example, run [Checkbox](Comparisons/Checkbox.client.luau) as a separate LocalScript with Leny in **ReplicatedStorage**. The **Usage** page gives context for the controls being tested. Choose **All types** to view the designs with type 1 first. Select **0 Instant**, **1 Ease**, **2 Spring**, **3 Pop**, **4 Bounce**, **5 Sweep** or **6 Turn** in the page list to test that motion on all available designs. Each comparison file declares its own test controls. The [combined animations comparison](Comparisons/Animations.client.luau) creates each large motion page on its first visit.
+The 29 [comparison scripts](Comparisons) are optional. For example, run [Checkbox](Comparisons/Checkbox.client.luau) as a separate LocalScript with Leny in **ReplicatedStorage**. The **Usage** page gives context for the controls being tested. Choose **All types** to view the designs with type 1 first. Select **0 Instant**, **1 Ease**, **2 Spring**, **3 Pop**, **4 Bounce**, **5 Sweep** or **6 Turn** in the page list to test that motion on all available designs. Each comparison file declares its own test controls. The [combined animations comparison](Comparisons/Animations.client.luau) creates each large motion page on its first visit.
 
 | What to test | How to test it |
 | --- | --- |
@@ -77,7 +77,7 @@ The [short animation example](Components/Animations.client.luau) applies Spring 
 
 | Studio model | Source | Try this |
 | --- | --- | --- |
-| [Main window](LenyMainExample.rbxmx) | [MainExample](MainExample.client.luau) | Start on **General** with type 1 defaults. Choose **Actions → Browse variants** to compare 332 designs and seven motion settings. Open **Settings → Appearance → Layout & style** for the ten preset buttons. |
+| [Main window](LenyMainExample.rbxmx) | [MainExample](MainExample.client.luau) | Start on **General** with type 1 defaults. Choose **Actions → Browse variants** to compare 356 designs and seven motion settings. Open **Settings → Appearance → Layout & style** for the ten preset buttons. |
 | [Gallery](LenyGallery.rbxmx) | [Gallery](Gallery.client.luau) | Open every color editor, compare dropdowns and switch the layout without losing the current controls. |
 | [Design showcase](LenyDesignShowcase.rbxmx) | [DesignShowcase](DesignShowcase.client.luau) | Try a playback mixer, grouped buttons, a sortable table and a live progress display. |
 
@@ -102,7 +102,7 @@ See the [component API](../Documentation/Components.md), [test guide](../Documen
 
 ## Compare navigation and effects
 
-In the full kit, start with **PageHolders** for the 24 page styles, Left, Center and Right alignment, and the shared title row and **SurfaceEffects** to apply a shadow or glow to one control family. Try a theme change and reload a saved profile. **Appearance** exposes the same settings in the main window. The individual component scripts use the enabled IDs in the source library, so a focused project can keep its own defaults.
+In the full kit, start with **PageHolders** for the 26 page styles, Left, Center and Right alignment, and the shared title row and **SurfaceEffects** to apply a shadow or glow to one control family. Try a theme change and reload a saved profile. **Appearance** exposes the same settings in the main window. The individual component scripts use the enabled IDs in the source library, so a focused project can keep its own defaults.
 
 ## Editing and docking
 
@@ -112,6 +112,13 @@ In [LenyMainExample](LenyMainExample.rbxmx), start on **Components → General**
 2. Use **Move a section** to select a card and try Left, Right, Float and Return. The two instruction and action cards stay docked. Lock and Unlock affect the whole window. Reset all restores section placement across pages. The same lock and reset are in **Settings → General → Window**.
 3. From General, open **Curve editor**. Drag a point, edit X and Y, cycle the segment easing, add or remove a point and use Undo or Redo. The upper plus expands the graph. Choose **Plot curve** to resample nine points. **Add sample** appends an input and output pair to a rolling 24-sample chart. Drag the chart cursor to read the values.
 4. Save a named profile. Change positions and graph values, then load the profile. Check card positions, lock, control values, curve points, easing and the chart cursor. The action target, undo history and sample buffer are temporary. Use **Plot curve** to regenerate the chart from the restored points.
+
+## Panel and overlay examples
+
+- Open **Variants → Explore → Panel tabs** in the main example. Select Motion, change the speed and reopen a saved profile. The four designs share tab hit targets and preserve the selected content. Under **Tab indicators** try Beveled cap and Side brackets on the page.
+- Run [Keybind](Comparisons/Keybind.client.luau) for all four styles and seven motion choices. Bind a shortcut, open its options and turn off Show in list. The shortcut should still work.
+- Run [Color picker](Comparisons/ColorPicker.client.luau) for swatch styles and editor layouts. Menus 12 and 13 include keyframe controls when motion is enabled.
+- Run [Watermark](Components/Watermark.client.luau) to try the beveled overlay and title highlight. In the full example choose **Settings → General → Title and watermark** to change the live fields and the title effect. Classic starts with a stationary title.
 
 ## Component index
 
@@ -214,7 +221,7 @@ For smaller examples, import the following scripts with the library.
 | [BindTable](Components/BindTable.client.luau) | Register two keys, then change an assignment in the shortcut table. |
 | [Console](Components/Console.client.luau) | Try split scrolling, quick configurations, appearance controls and shortcuts. |
 | [Onyx](Components/Onyx.client.luau) | Compare Onyx, Cobalt, Jade, Slate and Dusk. Under Header, hide the title icon and user row. Check that the list expands. Save a profile, restore the defaults and load the profile. Try the user icon and labels independently. |
-| [Page holders](Components/PageHolders.client.luau) | Try all 24 styles. Compare Dot (9) beside the label with Center dot (15) below it. Use **Adjust size and padding** to switch automatic expansion off. Open Display or Audio from Preferences. Restore expansion and check both pages reappear in a wide row. Save and reload the dot gap and group choice. |
+| [Page holders](Components/PageHolders.client.luau) | Try all 26 styles. Compare Dot (9) beside the label with Center dot (15) below it. Use **Adjust size and padding** to switch automatic expansion off. Open Display or Audio from Preferences. Restore expansion and check both pages reappear in a wide row. Save and reload the dot gap and group choice. |
 | [Surface effects](Components/SurfaceEffects.client.luau) | Open **Edit effects → Section shadow**. Change opacity, blur, offset and spread. Reset the section shadow and check that the window stays unchanged. Compare **Shorter shadow** (14 px blur) and **Automatic blur** (26 px in Classic). Save the shorter shadow and reload it after restoring the defaults. Check that control effects stay independent. |
 | [Appearance](Components/Appearance.client.luau) | Keep Classic and apply the Onyx layout only. Hide the top bar and adjust one control in Spacing. Reload the profile and verify the same ID. |
 

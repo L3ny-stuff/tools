@@ -23,7 +23,7 @@ local Effects = require(script.Modules.Effects)
 local Appearance = require(script.Modules.Appearance)
 -- types lists the available numeric IDs. defaultTypes records the first ID selected
 -- for each family in a focused build. Existing full-library callers keep their defaults.
-local Library = {version = "1.9.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
+local Library = {version = "1.10.0", types = Variants.catalog, defaultTypes = Variants.projectDefaults, animations = Effects.names}
 local SectionDock=require(script.Modules.SectionDock)
 Library.setSectionsLocked=SectionDock.setLocked
 Library.resetSectionLayout=SectionDock.reset
@@ -32,6 +32,10 @@ Library.setSurfaceEffects,Library.getSurfaceEffects=SurfaceEffects.set,SurfaceEf
 local Header=require(script.Modules.Header)
 local PickerLayout=require(script.Modules.PickerLayout)
 Library.setPickerOrder,Library.pickerOrders=PickerLayout.set,PickerLayout.names
+function Library:createTabStrip(parent,options)
+	return require(script.Views.PanelTabs).new(self,parent,options)
+end
+
 Library.setPickerPopupType,Library.pickerPopupTypes=PickerLayout.setPopup,PickerLayout.popup.names
 Library.subtabStyles=Header.styles
 Library.drawSubtabMark=require(script.Modules.PageTabs).drawMark

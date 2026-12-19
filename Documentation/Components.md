@@ -205,6 +205,39 @@ routes:filter("")
 
 Click a table header twice to reverse the order. `sortBy(column, descending)` uses a one-based column index and defaults to ascending. Fully numeric columns sort by number. Others sort by lowercase text. Equal items retain source order. `clearSort()` restores source order. Neither filtering nor sorting invokes a selection callback. Saved sort preferences use column position, so keep the column order stable across releases.
 
+## Panel tabs and display options
+
+The Classic defaults are unchanged. Use the full library to compare designs. In a focused library choose only the IDs needed by the reference and omit explicit type numbers where the selected default already applies.
+
+```luau
+local Library = Leny.new({
+    title = "Playback", titleEffect = "Glimmer",
+    watermark = true, watermarkStyle = 2,
+    watermarkFields = {"FPS", "Time"},
+})
+local Page = Library:createTab({text = "Playback"})
+local Panel = Page:createSection({
+    id = "preview", text = "Preview", type = 31, tabs = {"Color", "Keys"},
+})
+Panel:tab("Color"):createPicker({
+    id = "accent", text = "Accent", type = 21, popupType = 12, motion = true,
+})
+local Shortcut = Panel:tab("Keys"):createKeybind({
+    id = "pause", text = "Pause", type = 3, default = "K", mode = "Toggle",
+    callback = function(active) print("Paused", active) end,
+})
+Shortcut:setListed(false)
+Library:mount()
+```
+
+- **Section tabs** use 31 Joined, 32 Inset, 33 Capped or 34 Bracket. Call `Panel:selectTab("Keys")` to change pages from code. The section ID stores the selection. The section owns its content and drag grip.
+- **Custom panels** can call `Library:createTabStrip(parent, {tabs={"Edit","Review"}, type=1, default="Edit", animation=1, callback=function(name, strip) print(name) end})`. The four strip types follow the section order above. Supply one to eight unique labels and optional `name`, `x`, `y` and `width`. The strip is 27 units tall. Use `strip:select(name, quiet)` to switch and `strip.selected` to read it. A custom strip owns no page state. Supply your own content and persistence, or use a tabbed section.
+- **Keybinds** support keyboard input, MouseButton2 and MouseButton3. Keep the left button free for UI activation. Types 2–4 add an options menu with Show in list and Press, Hold, Toggle or Release. `listed=false` hides the HUD entry while leaving activation intact. Use `binding:set(key, false)` to disable it. The list preference, key, activation mode and enabled state are stored separately. Reuse `binding=existing` if a recycled page presents the same shortcut twice.
+- **Dropdowns** 23 and 24 use a compact opening list for up to seven unfiltered options. Longer lists, search, paging and chip displays retain their specialized menu behavior.
+- **Title** accepts `titleEffect` or `Library:setTitleEffect(name)` with Still, Wave, Glimmer or Wave + glimmer. Reduced motion and wrapped rail titles suspend decoration. Still releases the frame listener.
+- **Watermark** accepts `watermarkStyle` 1 Classic, 2 Bevel or 3 Capsule and an ordered `watermarkFields` array of unique FPS, Ping, Time, Date and Build fields. Call `Library:setWatermarkFields({})` to keep just the caption or `Library:setWatermarkStyle(3)` to change the frame. The legacy `liveWatermark=true` selects FPS and Time when no field list is supplied. The layout stores field names, style, title effect, visibility and normalized position. Live samples and application captions are transient.
+- **Fonts** accept Jura and Pixel through `Library:setFont("Pixel", "Regular")` or a label override such as `Library:setLabelFont("Controls", {font="Pixel",size=12})`. Pixel supports regular, medium and bold Latin display text. It uses a shared 512 × 512 image per window. Unsupported text, input, rich text, italic, unavailable image allocation and small or overflowing labels use native rendering. Clear a role override with `Library:setLabelFont("Controls", nil)`.
+
 ## Inputs and readouts
 
 - `createInput({text = "Name", default = "", placeholder = "Enter a name", maxLength = 128})` accepts 1–4096 Unicode code points. The single-line field replaces line breaks with spaces. Changes call the callback as you type. Use `getValue()` and `set(text, silent)` for code-driven edits.
@@ -1242,6 +1275,8 @@ Use **Settings → Appearance → Header → Subtabs → Page**, then choose **P
 | 22 | Morse | Two short dashes around a longer stroke. |
 | 23 | Long and short | A line with a small tail. |
 | 24 | Slashes | Three diagonal ticks. |
+| 25 | Beveled cap | A stepped accent along the selected page’s top edge. |
+| 26 | Side brackets | Two short vertical accents on the selected page. |
 
 Type 9 follows the text or icon when the row stretches or the Settings dropdown expands into individual pages. It keeps the configured icon gap. To place a dot below the label instead, choose type 15.
 
@@ -1472,6 +1507,10 @@ Section:createPicker({id="accent", text="Accent", type=1, popupType=7, animation
 | 9 | Vertical opacity | Adjust opacity on the side rail |
 | 10 | Compact | Short layout with a narrow-screen fallback |
 | 11 | Text preview | Inspect text on light and dark surfaces |
+| 12 | Joined editor | Shared beveled tabs over a color editor and palette or animation controls |
+| 13 | Segmented editor | Inset segmented selector and the same two editor pages |
+
+A picker with `motion=true` shows Animations as its second tab. Adjust playback, mode, speed or keyframes. These changes update the motion control directly. The base swatch still needs Apply. Without motion, the second tab offers 24 shades. The color field also accepts `#RRGGBBAA` and `R,G,B,A`. Hex alpha ranges from 00 to FF and decimal alpha from 0 to 1, where 1 means opaque. The stored Roblox transparency is one minus alpha.
 
 The constructor accepts `pickerPopupType`. `Window:setPickerPopupType(nil)` restores the constructor default. An individual `popupType` takes priority. Use `Leny.pickerPopupTypes` to read the enabled IDs. The window selection is saved with the layout. Per-control presentation overrides use design saving and stable IDs. Apply commits the value. Closing a menu discards previews. A focused build keeps one menu, selected with `--picker-popup` or Classic if omitted.
 

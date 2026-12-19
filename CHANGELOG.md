@@ -1,4 +1,12 @@
-# Leny UI DevKit 1.9.0
+# Leny UI DevKit 1.10.0
+
+## 1.10.0
+
+- Added 24 numbered designs across ten families, including four keybind styles and four tabbed section treatments. Added two page caps and two color editor layouts. Type 1 and the Classic window keep their existing defaults.
+- Added a shared panel strip, compact menus, right and middle mouse shortcuts, shortcut list visibility, RGBA input, editable title motion and adaptive watermark styles and fields.
+- Added Pixel display rendering with a native fallback and the Jura family. The per-window atlas is released at teardown.
+- Added scale, label, tab alignment, profile and watermark checks in Studio. Added command-line typography and sampled motion comparisons to the kit and generated projects.
+- Updated the main example, gallery, comparison scripts and focused generator. Recycled motion pages reuse their bindings.
 
 ## 1.9.0
 

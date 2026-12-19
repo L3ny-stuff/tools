@@ -71,3 +71,7 @@ When a reference introduces a distinct look, keep the controller if its behavior
 Inspect animated swatches separately from ordinary transitions. Match keyframe colors, opacity, sequence, speed, looping and the editor itself. Add `motion` only where it fits. A static theme color should not repaint the entire window on every frame. Test pause, cancel, reset, hidden windows, reduced motion and fresh-profile loading. Save the motion definition and exclude the current playback phase.
 
 Record the actual viewport and capture image dimensions. Compare matching UI crops at native resolution when possible. For different resolutions, declare both viewport mappings and compare on a shared grid. Keep a reference-grid result too. Record both changed pixels and mean color error, and inspect the difference images. Never choose a sampling mode or tolerance after the fact just to make a result pass.
+
+## Fidelity checks for a new view
+
+Follow [Check the details of a reference](AI-GUIDE.md#check-the-details-of-a-reference) and [Visual fidelity](Documentation/VisualFidelity.md). Inspect typography and panel corners, record transition timing, verify clipped and long text, and check each open editor at multiple scales. Run the Studio fidelity suite and both generated and full control checks. Keep Classic defaults stable. Record evidence and name any checks that could not run.

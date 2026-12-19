@@ -179,7 +179,9 @@ function Dock.attach(w,page,s,config,side)
 	local ui=w.UI
 	local grip=ui:box(s.root,"MoveSection",ui:span(27),4,24,24,nil,nil,"TextButton")
 	grip.ZIndex=10 grip.Visible=not w.sectionsLocked s.grip=grip
-	if s.tabViews then
+	if s.tabStrip then
+		s.tabStrip.root.Size-=UDim2.fromOffset(26,0)
+	elseif s.tabViews then
 		for _,tab in pairs(s.tabViews) do
 			local button=tab.button
 			local pos,size=button.Position,button.Size

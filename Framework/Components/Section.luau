@@ -16,6 +16,7 @@ function Section.create(window, parent, options)
 	local UI = window.UI
 	local saved=window.designElements["section/"..(options.id or options.flag or options.text)]
 	local n = saved and saved.family=="Section" and saved.type or Variants.get(window,options,"Section")
+	local animation=saved and saved.family=="Section" and saved.animation or options.animation
 	local width = options.width or 238
 	local padding = window.design.SectionPadding
 	if n==15 then padding=math.max(12,padding) end
@@ -35,7 +36,7 @@ function Section.create(window, parent, options)
 	local Root = UI:box(parent, options.text, 0, 0, width, 40, "Section", 12)
 	local Title = UI:caption(Root, "Title", options.text, padding, 7, UI:span(2 * padding), 20, "PrimaryTextColor", nil, nil, "Section titles")
 	local section = setmetatable({
-		type = n,
+		type = n, animation = animation,
 		window = window, root = Root, title = Title, width = width - 2 * padding, padding = padding,
 		text = options.text, rows = {}, id = options.id or options.flag, depth = 1,
 	}, Section)
@@ -97,7 +98,9 @@ function Section.create(window, parent, options)
 			UI:outline(Root)
 
 		end
-		if number and number>20 then
+		if number and number>=31 and tabs then
+			-- The persistent strip owns the top edge, including while docked.
+		elseif number and number>20 then
 			require(script.Parent.Parent.Views.Finishes).apply(UI,Root,"Section",number)
 		else
 			Skins.section(UI,Root,Title,padding,number,ordinal,tabs)
@@ -112,6 +115,11 @@ function Section.create(window, parent, options)
 	window.designSections[section]=true
 	if not tabs then return section end
 	Title.Parent.Visible = false
+	if n and n>=31 then
+		section.tabStrip=window:createTabStrip(Root,{tabs=tabs,type=n-30,x=5,y=5,width=UI:span(10),
+			animation=animation,callback=function(name) section:selectTab(name) end})
+		section.tabViews=section.tabStrip.views
+	else
 	section.tabViews = {}
 	for i, name in ipairs(tabs) do
 		local button = UI:box(Root, name, 0, 0, 0, 30, "Control", 7, "TextButton",false)
@@ -122,6 +130,7 @@ function Section.create(window, parent, options)
 		line.Position = UDim2.new(0.5, -9, 0, 25)
 		section.tabViews[name] = {button = button, label = label, line = line}
 		button.Activated:Connect(function() section:selectTab(name) end)
+	end
 	end
 	local initial = tabs[1]
 	section:selectTab(initial, true)
@@ -139,12 +148,14 @@ function Section:selectTab(name, quiet)
 	assert(self.tabViews and self.tabViews[name], "Unknown section tab " .. tostring(name))
 	if not quiet and self.selectedTab ~= name then self.window.SaveManager:changed() end
 	self.selectedTab, self.layoutHeight = name, nil
+	if self.tabStrip then self.tabStrip:select(name,true) else
 	for key, view in pairs(self.tabViews) do
 		local selected = key == name
 		view.line.Visible = selected
 		self.window.UI.surfaces:attach(view.button,"subtabs",nil,selected)
 		self.window.Theme:bind(view.label, {TextColor3 = selected and "PrimaryTextColor" or "Muted"}, 0.12)
 		self.window.Theme:bind(view.button, {BackgroundColor3 = selected and "TabOnColor" or "Control"}, 0.12)
+	end
 	end
 	if not quiet and self.window.active and not self.window.pageBuild then
 		require(script.Parent.Popup).close(self.window)

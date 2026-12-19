@@ -106,3 +106,9 @@ Test rapid reversals, reopen during dismissal, focus loss, resize, hidden parent
 ## Animated swatches
 
 Use `motion = true` for a static swatch with an optional Motion editor. Supply an enabled definition only if the design should play on launch. Compare the first frame, turning point, final frame and wrap. Verify the base color never changes during playback. Test editing a keyframe with transparency, canceling a live draft, pausing the window and reopening the profile on an unbuilt page. Confirm that repeated frames do not write a profile, refresh search results or rebuild the popup. Use a short, non-yielding onFrame callback for external previews.
+
+## Tab and window animation
+
+Keep selection input stationary. Move a single decorative surface by the measured slot distance, including gaps, and cancel the previous tween before a rapid switch. A silent restoration settles immediately. Re-read motion settings at selection time. Disable frame-driven title motion on wrapped titles and pause updates while the window is hidden. Remove connections when the effect is cleared or its window is destroyed.
+
+For comparison, log the same channel on each rendered frame with elapsed milliseconds. Follow [Trace an animation](VisualFidelity.md#trace-an-animation). Compare normal, interrupted and reduced-motion runs. Keep a visibly instant reference action instant.

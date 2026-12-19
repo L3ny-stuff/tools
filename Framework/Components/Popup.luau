@@ -21,6 +21,11 @@ function Popup.close(window, depth, immediate)
 			if window.addonBody.Parent and window.root.Parent then window.addonBody.Parent = window.root end
 			window.addonBody = nil
 		end
+		local arrow=window.menuArrows and window.menuArrows[i]
+		if arrow then
+			window.menuArrows[i]=nil
+			if arrow.icon.Parent and not window.destroyed then motion:play(arrow.icon,arrow.seconds,{Rotation=0}) end
+		end
 		local panel = layer:FindFirstChild("Panel")
 		local scale = panel and panel:FindFirstChild("Reveal")
 		local cache = window.pickerCache
@@ -33,7 +38,14 @@ function Popup.close(window, depth, immediate)
 			end
 			layer:Destroy()
 		end
-		if not immediate and scale and panel:GetAttribute("Animation")~=0 and motion:duration(0.11) > 0 then
+		if not immediate and panel and panel:GetAttribute("Fold") and motion:duration(.1)>0 then
+			layer.Interactable=false
+			layer.ZIndex=9
+			local dismiss=layer:FindFirstChild("HitArea")
+			if dismiss then dismiss.Visible=false end
+			local closing=motion:play(panel,.1,{Size=offset(panel.Size.X.Offset,0)})
+			closing.Completed:Once(release)
+		elseif not immediate and scale and panel:GetAttribute("Animation")~=0 and motion:duration(0.11) > 0 then
 			layer.Interactable = false
 			layer.ZIndex = 9
 			local dismiss = layer:FindFirstChild("HitArea")
@@ -70,7 +82,7 @@ local function place(window, panel, anchor, width, height, dockEdge)
 	local size = anchor.AbsoluteSize/scale
 	local x,y = a.X+size.X-width, a.Y+size.Y+5
 	local parent = anchor:FindFirstAncestor("Panel")
-	local side = parent ~= nil or anchor.Name=="More" or anchor.Name=="Swatch" or anchor.Name=="HitArea"
+	local side = not dockEdge and (parent ~= nil or anchor.Name=="More" or anchor.Name=="Swatch" or anchor.Name=="HitArea")
 	local ax,ay = 1,0
 	if dockEdge then
 		-- Horizontal tab menus open toward the page, including on a detached rail.
@@ -116,7 +128,7 @@ function Popup.open(window, anchor, width, height, depth, color, dockEdge, anima
 	-- Keep active menus above notifications and below the confirmation veil.
 	Layer.ZIndex = 30 + depth
 	Dismiss.Activated:Connect(function() Popup.close(window, depth) end)
-	local Panel = reuse or UI:box(Layer, "Panel", 0, 0, width, height, color or "Section", 11, "TextButton")
+	local Panel = reuse or UI:box(Layer, "Panel", 0, 0, width, height, color or "Section", (dockEdge=="List" or dockEdge=="Bind") and 0 or 11, "TextButton")
 	if reuse then Panel.Parent = Layer Panel.Rotation = 0 end
 	Panel.ZIndex = 2
 	place(window, Panel, anchor, width, height, dockEdge)

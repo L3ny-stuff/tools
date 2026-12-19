@@ -20,6 +20,7 @@ Section:createPicker({
 })
 
 Section:createPicker({
+	-- Add popupType = 12 or 13 and motion = true for a tabbed animation editor.
 	text = "Reordered", id = "preferences.marker",
 	pickerOrder = {"Code", "Editor", "Transparency", "Actions", "Preview"},
 	default = Color3.fromRGB(246, 175, 89),

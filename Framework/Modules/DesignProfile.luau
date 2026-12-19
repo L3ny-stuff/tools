@@ -14,7 +14,7 @@ function Profile.read(options)
 	Validate.expect(type(data)=="table" and data.format=="LenyDesign/1","designProfile","missing LenyDesign/1 data")
 	Validate.expect(type(data.elements)=="table","designProfile","expected elements")
 	local result=table.clone(options)
-	for _,key in ipairs({"types","animation","layout","design","styleMode","spacing","sectionSpacing","controlPadding","appearanceOptions","surfaceEffects","header","pickerOrder","pickerPopupType"}) do
+	for _,key in ipairs({"types","animation","layout","design","styleMode","spacing","sectionSpacing","controlPadding","appearanceOptions","surfaceEffects","header","pickerOrder","pickerPopupType","titleEffect","watermarkStyle","watermarkFields"}) do
 		if result[key]==nil then result[key]=data[key] end
 	end
 	if data.needsHooks then
@@ -37,6 +37,7 @@ function Profile.snapshot(w)
 	local data={format="LenyDesign/1",types=w.types,animation=w.animation,design=design,
 		surfaceEffects=require(script.Parent.SurfaceEffects).snapshot(w),
 		pickerPopupType=w.pickerPopupType,
+		titleEffect=w.titleEffect,watermarkStyle=w.watermarkStyle,watermarkFields=table.clone(w.watermarkFields),
 		pickerOrder=w.savePicker and table.clone(w.pickerOrder) or nil,
 		header=w.saveHeader and require(script.Parent.Header).read(w.header) or nil,
 		spacing=next(w.spacing) and table.clone(w.spacing) or nil,
@@ -67,14 +68,14 @@ function Profile.snapshot(w)
 	for _, page in ipairs(w.previewPages or {}) do
 		for _, column in ipairs(page.previewIndex or {}) do
 			for _, section in ipairs(column) do
-				keep("section/"..section.id, "Section", section.type, nil)
+				keep("section/"..section.id, "Section", section.type, section.animation)
 				for _, row in ipairs(section.rows) do recordControl(row.id, row) end
 			end
 		end
 	end
 	for id, control in pairs(w.Flags) do recordControl(id, control) end
 	for section in pairs(w.designSections) do
-		if section.id and section.root.Parent then keep("section/"..section.id,"Section",section.type,nil) end
+		if section.id and section.root.Parent then keep("section/"..section.id,"Section",section.type,section.animation) end
 	end
 	return data
 end

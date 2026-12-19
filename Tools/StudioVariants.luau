@@ -47,7 +47,7 @@ return function(module)
 			return c["create"..f](c,o)
 		end
 		local total,inputs,panels=0,0,0
-		local families={"Checkbox","Switch","Button","Slider","RangeSlider","Dropdown","ColorPicker","Input","Divider","Progress","Segments","IconStrip","Curve","ItemGrid","BarChart","BindTable"}
+		local families={"Checkbox","Switch","Button","Slider","RangeSlider","Dropdown","ColorPicker","Input","Divider","Progress","Segments","IconStrip","Curve","ItemGrid","BarChart","BindTable","Keybind"}
 		local function build(left,right,blank)
 			for _,f in ipairs(families) do
 				for i=1,#UI.types[f] do

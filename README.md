@@ -1,8 +1,6 @@
 # Leny UI DevKit
 
-**1.9.0 · Roblox Studio · Luau**
-
-Try **Components → Custom views** in the main example. [Override a renderer or animate a color](Documentation/Components.md#custom-views-and-color-playback) while keeping Leny’s profile and input handling. The [visual comparison tool](Documentation/VisualFidelity.md) can map live viewport coordinates to resampled captures.
+**1.10.0 · Roblox Studio · Luau**
 
 Use Leny UI in a Roblox experience or build an independent library from its source.
 
@@ -15,6 +13,10 @@ Use Leny UI in a Roblox experience or build an independent library from its sour
 
 > [!WARNING]
 > **The first version may not match your reference exactly.** Point out the details that matter most with a timestamp or an annotated screenshot. If a menu or animation is hard to see, an extra reference can help. Say which details to take from each source and what to keep unchanged. [See an example of useful feedback](Documentation/Reference.md#refine-the-first-version).
+
+**New in 1.10.0** · Try **Variants → Explore → Panel tabs**, **Controls → Keybinds** and **Picker popups**. Change the title effect and watermark in **Settings → General → Title and watermark**. See the [356 designs](Documentation/Variants.md), [rendering options](Documentation/Components.md#panel-tabs-and-display-options) and [Studio results](Documentation/StudioResults.md).
+
+Try **Components → Custom views** in the main example. [Override a renderer or animate a color](Documentation/Components.md#custom-views-and-color-playback) while keeping Leny’s profile and input handling. The [visual comparison tool](Documentation/VisualFidelity.md) can map live viewport coordinates to resampled captures.
 
 ![Leny UI with the classic layout in Roblox Studio](Documentation/Images/ReleaseGeneral.jpg)
 

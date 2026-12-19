@@ -150,6 +150,21 @@ function Dropdown.create(window, section, options, currentChoice)
 		end
 		local paging = self.paged
 		local searchable = options.search == true or (not chips and (paging or #values > 7))
+		if (id==23 or id==24) and not searchable and not chips and #values>0 then
+			local view=require(script.Parent.Parent.Views.Menu)
+			local panel,refresh=view.menu(window,Box,Arrow,depth,values,function() return self.value end,function(item)
+				if not multi then self:set(item) return end
+				local selected=self:getValue()
+				local i=table.find(selected,item)
+				if i then table.remove(selected,i) else table.insert(selected,item) end
+				self:set(selected)
+			end,nil,multi,self.animation,Theme,nil,id==24)
+			self.panel,self.refreshList=panel,refresh
+			panel.Destroying:Connect(function()
+				if self.panel==panel then self.panel,self.refreshList=nil,nil end
+			end)
+			return panel
+		end
 		local inset = paging and 32 or 0
 		local header = searchable and 46 or 7
 		local top = header + inset
